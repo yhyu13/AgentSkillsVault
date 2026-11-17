@@ -347,3 +347,6 @@ course-repack|A
 long-ai-project|A
 bili-talk-showreel|A
 bili-video-brief|A
+
+# 2026-11-17 video-to-deck-reel（讲解视频 -> 课件 + 口播成片；容量分 10.0，独立评审 HIGH）
+video-to-deck-reel|A

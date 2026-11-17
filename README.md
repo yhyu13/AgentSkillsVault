@@ -276,6 +276,7 @@ AgentSkillsVault/
 | video/manim-video | video | 数学/公式动画 |
 | video/make-interfaces-feel-better | video | UI 与动效细节打磨（做界面镜头时用） |
 | video/lemo-opuscar | video | 39 种纯代码影片风格库（每种一段可复用风格提示�?+ 样片�?|
+| video/video-to-deck-reel | video | 中文讲解视频 → 中文课件 + 画布口播网页 + 1920×1080 MP4：一条命令九阶段，四道机械闸门（数字溯源 / 逐段动帧 / 时间码 / 包完整性），pptx 真实几何预览；score 10.0, tier0 |
 | video/mengto/* (29) | video | MengTo 设计�?skills�?D 材质/光照/�?天空 (16) + 素材�?(2) + 视频与审查向 (11) |
 | design/html-artifacts | design | 自包�?HTML artifact 生成（reference/ + scripts/�?|
 | design/slideshow | design | 幻灯片编�?|

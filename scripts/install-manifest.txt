@@ -172,6 +172,7 @@ tygg-ai-film-studio|SKILL/video/tier1/tygg-ai-film-studio|A
 ue-renderdoc-auto-capture|SKILL/game-dev/tier0/ue-renderdoc-auto-capture|A
 upward-email|SKILL/management/tier3/upward-email|B
 video-production|SKILL/design/tier0/video-production|A
+video-to-deck-reel|SKILL/video/tier0/video-to-deck-reel|A
 visual-explainer|SKILL/design/tier1/visual-explainer|A
 visual-learner|SKILL/design/tier1/visual-learner|B
 webapp-testing|SKILL/game-dev/tier1/webapp-testing|A
