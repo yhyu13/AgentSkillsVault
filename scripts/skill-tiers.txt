@@ -356,3 +356,6 @@ truly-anti-ai-flavor|A
 humanize-ppt-team-lead|A
 opc-orchestrator|A
 aris-install-and-run|A
+
+# 2026-11-28 ink-studio-pixel-3d（Ink Studio 像素 3D；容量 10.0）
+ink-studio-pixel-3d|A
