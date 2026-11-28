@@ -3,8 +3,8 @@
   "generatedBy": "scripts/skills_lock.py",
   "note": "hash is this tool's own tree hash; it is NOT byte-compatible with Get-TreeHash in scripts/verify-install.ps1 (independent implementations).",
   "counts": {
-    "skills": 168,
-    "resolved": 106,
+    "skills": 169,
+    "resolved": 107,
     "unresolved": 62
   },
   "unresolved": [
@@ -115,7 +115,7 @@
         "repo": "vercel-labs/agent-browser",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:62"
+        "evidence": "INSTRUCTION.md:63"
       },
       "resolved": true
     },
@@ -140,7 +140,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:243"
+        "evidence": "INSTRUCTION.md:244"
       },
       "resolved": true
     },
@@ -154,7 +154,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:172"
+        "evidence": "INSTRUCTION.md:173"
       },
       "resolved": true
     },
@@ -168,7 +168,7 @@
         "repo": "jiemianduan/poster-style-transfer",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:65"
+        "evidence": "INSTRUCTION.md:66"
       },
       "resolved": true
     },
@@ -215,7 +215,7 @@
         "repo": "alexgreensh/anidoodle",
         "ref": "f746cbd",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:275"
+        "evidence": "INSTRUCTION.md:276"
       },
       "resolved": true
     },
@@ -229,7 +229,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:152"
+        "evidence": "INSTRUCTION.md:153"
       },
       "resolved": true
     },
@@ -243,6 +243,20 @@
         "evidence": ""
       },
       "resolved": false
+    },
+    "aris-install-and-run": {
+      "path": "SKILL/agents/tier0/aris-install-and-run",
+      "tier": "A",
+      "hash": "efd6d1362171fc3e52af9717cee6ef3c741889c2459bc796fd0b51cad4a71537",
+      "files": 8,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:50"
+      },
+      "resolved": true
     },
     "arming-thought": {
       "path": "SKILL/management/tier3/arming-thought",
@@ -287,7 +301,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:296"
+        "evidence": "INSTRUCTION.md:297"
       },
       "resolved": true
     },
@@ -301,7 +315,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:271"
+        "evidence": "INSTRUCTION.md:272"
       },
       "resolved": true
     },
@@ -315,7 +329,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:282"
+        "evidence": "INSTRUCTION.md:283"
       },
       "resolved": true
     },
@@ -329,7 +343,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:152"
+        "evidence": "INSTRUCTION.md:153"
       },
       "resolved": true
     },
@@ -343,7 +357,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:175"
+        "evidence": "INSTRUCTION.md:176"
       },
       "resolved": true
     },
@@ -368,7 +382,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:57"
+        "evidence": "INSTRUCTION.md:58"
       },
       "resolved": true
     },
@@ -382,7 +396,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:56"
+        "evidence": "INSTRUCTION.md:57"
       },
       "resolved": true
     },
@@ -396,7 +410,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:138"
+        "evidence": "INSTRUCTION.md:139"
       },
       "resolved": true
     },
@@ -410,7 +424,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:75"
+        "evidence": "INSTRUCTION.md:76"
       },
       "resolved": true
     },
@@ -424,7 +438,7 @@
         "repo": "obra/superpowers",
         "ref": "2ce8aa1",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:257"
+        "evidence": "INSTRUCTION.md:258"
       },
       "resolved": true
     },
@@ -438,7 +452,7 @@
         "repo": "ferdinandobons/brand-docs",
         "ref": "97a6e38",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:108"
+        "evidence": "INSTRUCTION.md:109"
       },
       "resolved": true
     },
@@ -452,7 +466,7 @@
         "repo": "ferdinandobons/brand-docs",
         "ref": "97a6e38",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:108"
+        "evidence": "INSTRUCTION.md:109"
       },
       "resolved": true
     },
@@ -466,7 +480,7 @@
         "repo": "ferdinandobons/brand-docs",
         "ref": "97a6e38",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:108"
+        "evidence": "INSTRUCTION.md:109"
       },
       "resolved": true
     },
@@ -502,7 +516,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:153"
+        "evidence": "INSTRUCTION.md:154"
       },
       "resolved": true
     },
@@ -596,7 +610,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:152"
+        "evidence": "INSTRUCTION.md:153"
       },
       "resolved": true
     },
@@ -610,7 +624,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:152"
+        "evidence": "INSTRUCTION.md:153"
       },
       "resolved": true
     },
@@ -635,7 +649,7 @@
         "repo": "Leonxlnx/cook",
         "ref": "b23cac6fd9",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:116"
+        "evidence": "INSTRUCTION.md:117"
       },
       "resolved": true
     },
@@ -649,7 +663,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:292"
+        "evidence": "INSTRUCTION.md:293"
       },
       "resolved": true
     },
@@ -674,7 +688,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:147"
+        "evidence": "INSTRUCTION.md:148"
       },
       "resolved": true
     },
@@ -688,7 +702,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:295"
+        "evidence": "INSTRUCTION.md:296"
       },
       "resolved": true
     },
@@ -724,7 +738,7 @@
         "repo": "titanwings/distilly",
         "ref": "0afc45c",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:260"
+        "evidence": "INSTRUCTION.md:261"
       },
       "resolved": true
     },
@@ -738,7 +752,7 @@
         "repo": "anthropics/skills",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:54"
+        "evidence": "INSTRUCTION.md:55"
       },
       "resolved": true
     },
@@ -763,7 +777,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:224"
+        "evidence": "INSTRUCTION.md:225"
       },
       "resolved": true
     },
@@ -799,7 +813,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:152"
+        "evidence": "INSTRUCTION.md:153"
       },
       "resolved": true
     },
@@ -813,7 +827,7 @@
         "repo": "BayramAnnakov/excel-hygiene",
         "ref": "bca5a74",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:81"
+        "evidence": "INSTRUCTION.md:82"
       },
       "resolved": true
     },
@@ -827,7 +841,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:192"
+        "evidence": "INSTRUCTION.md:193"
       },
       "resolved": true
     },
@@ -841,7 +855,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:146"
+        "evidence": "INSTRUCTION.md:147"
       },
       "resolved": true
     },
@@ -855,7 +869,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:133"
+        "evidence": "INSTRUCTION.md:134"
       },
       "resolved": true
     },
@@ -869,7 +883,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:293"
+        "evidence": "INSTRUCTION.md:294"
       },
       "resolved": true
     },
@@ -894,7 +908,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:191"
+        "evidence": "INSTRUCTION.md:192"
       },
       "resolved": true
     },
@@ -908,7 +922,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:170"
+        "evidence": "INSTRUCTION.md:171"
       },
       "resolved": true
     },
@@ -922,7 +936,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:177"
+        "evidence": "INSTRUCTION.md:178"
       },
       "resolved": true
     },
@@ -936,7 +950,7 @@
         "repo": "TheLazyHatGuy/GDDMarkdownTemplate",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:154"
+        "evidence": "INSTRUCTION.md:155"
       },
       "resolved": true
     },
@@ -950,7 +964,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:152"
+        "evidence": "INSTRUCTION.md:153"
       },
       "resolved": true
     },
@@ -1052,7 +1066,7 @@
         "repo": "op7418/guizang-product-video-skill",
         "ref": "18842e0",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:276"
+        "evidence": "INSTRUCTION.md:277"
       },
       "resolved": true
     },
@@ -1066,7 +1080,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:273"
+        "evidence": "INSTRUCTION.md:274"
       },
       "resolved": true
     },
@@ -1080,7 +1094,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:67"
+        "evidence": "INSTRUCTION.md:68"
       },
       "resolved": true
     },
@@ -1094,7 +1108,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:152"
+        "evidence": "INSTRUCTION.md:153"
       },
       "resolved": true
     },
@@ -1108,7 +1122,7 @@
         "repo": "EveryInc/hands-on-deck",
         "ref": "a24b996",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:105"
+        "evidence": "INSTRUCTION.md:106"
       },
       "resolved": true
     },
@@ -1122,7 +1136,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:152"
+        "evidence": "INSTRUCTION.md:153"
       },
       "resolved": true
     },
@@ -1136,7 +1150,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:152"
+        "evidence": "INSTRUCTION.md:153"
       },
       "resolved": true
     },
@@ -1150,7 +1164,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:98"
+        "evidence": "INSTRUCTION.md:99"
       },
       "resolved": true
     },
@@ -1186,7 +1200,7 @@
         "repo": "alchaincyf/huashu-design",
         "ref": "4fc7bfd",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:109"
+        "evidence": "INSTRUCTION.md:110"
       },
       "resolved": true
     },
@@ -1200,7 +1214,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:118"
+        "evidence": "INSTRUCTION.md:119"
       },
       "resolved": true
     },
@@ -1214,7 +1228,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:71"
+        "evidence": "INSTRUCTION.md:72"
       },
       "resolved": true
     },
@@ -1239,7 +1253,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:417"
+        "evidence": "INSTRUCTION.md:418"
       },
       "resolved": true
     },
@@ -1264,7 +1278,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:265"
+        "evidence": "INSTRUCTION.md:266"
       },
       "resolved": true
     },
@@ -1278,7 +1292,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:58"
+        "evidence": "INSTRUCTION.md:59"
       },
       "resolved": true
     },
@@ -1292,7 +1306,7 @@
         "repo": "jakubkrehel/make-interfaces-feel-better",
         "ref": "35545ea",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:279"
+        "evidence": "INSTRUCTION.md:280"
       },
       "resolved": true
     },
@@ -1306,7 +1320,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:208"
+        "evidence": "INSTRUCTION.md:209"
       },
       "resolved": true
     },
@@ -1320,7 +1334,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:216"
+        "evidence": "INSTRUCTION.md:217"
       },
       "resolved": true
     },
@@ -1334,7 +1348,7 @@
         "repo": "browser-use/video-use",
         "ref": "43cfc56",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:278"
+        "evidence": "INSTRUCTION.md:279"
       },
       "resolved": true
     },
@@ -1348,7 +1362,7 @@
         "repo": "ConardLi/garden-skills",
         "ref": "2b9a893",
         "vendor": "vendor/garden-skills",
-        "evidence": "INSTRUCTION.md:283"
+        "evidence": "INSTRUCTION.md:284"
       },
       "resolved": true
     },
@@ -1362,7 +1376,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:251"
+        "evidence": "INSTRUCTION.md:252"
       },
       "resolved": true
     },
@@ -1376,7 +1390,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:263"
+        "evidence": "INSTRUCTION.md:264"
       },
       "resolved": true
     },
@@ -1401,7 +1415,7 @@
         "repo": "feitangyuan/onetake",
         "ref": "013a61a",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:280"
+        "evidence": "INSTRUCTION.md:281"
       },
       "resolved": true
     },
@@ -1415,7 +1429,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:214"
+        "evidence": "INSTRUCTION.md:215"
       },
       "resolved": true
     },
@@ -1451,7 +1465,7 @@
         "repo": "anthropics/skills",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:55"
+        "evidence": "INSTRUCTION.md:56"
       },
       "resolved": true
     },
@@ -1476,7 +1490,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:158"
+        "evidence": "INSTRUCTION.md:159"
       },
       "resolved": true
     },
@@ -1490,7 +1504,7 @@
         "repo": "yhyu13/opus55-3d-games",
         "ref": "05966a9",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:164"
+        "evidence": "INSTRUCTION.md:165"
       },
       "resolved": true
     },
@@ -1504,7 +1518,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:222"
+        "evidence": "INSTRUCTION.md:223"
       },
       "resolved": true
     },
@@ -1540,7 +1554,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:152"
+        "evidence": "INSTRUCTION.md:153"
       },
       "resolved": true
     },
@@ -1565,7 +1579,7 @@
         "repo": "cursor/plugins",
         "ref": "e58dd043600587dbaf58ba315e7f2b38373eeb43",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:241"
+        "evidence": "INSTRUCTION.md:242"
       },
       "resolved": true
     },
@@ -1579,7 +1593,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:262"
+        "evidence": "INSTRUCTION.md:263"
       },
       "resolved": true
     },
@@ -1593,7 +1607,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:152"
+        "evidence": "INSTRUCTION.md:153"
       },
       "resolved": true
     },
@@ -1607,7 +1621,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:266"
+        "evidence": "INSTRUCTION.md:267"
       },
       "resolved": true
     },
@@ -1632,7 +1646,7 @@
         "repo": "obra/superpowers",
         "ref": "2ce8aa1",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:257"
+        "evidence": "INSTRUCTION.md:258"
       },
       "resolved": true
     },
@@ -1657,7 +1671,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:152"
+        "evidence": "INSTRUCTION.md:153"
       },
       "resolved": true
     },
@@ -1671,7 +1685,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:229"
+        "evidence": "INSTRUCTION.md:230"
       },
       "resolved": true
     },
@@ -1710,7 +1724,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:161"
+        "evidence": "INSTRUCTION.md:162"
       },
       "resolved": true
     },
@@ -1735,7 +1749,7 @@
         "repo": "NVIDIA/SkillSpector",
         "ref": "d7338f5",
         "vendor": "vendor/skillspector",
-        "evidence": "INSTRUCTION.md:357"
+        "evidence": "INSTRUCTION.md:358"
       },
       "resolved": true
     },
@@ -1760,7 +1774,7 @@
         "repo": "microsoft/SkillOpt",
         "ref": "84b36cd",
         "vendor": "vendor/skillopt",
-        "evidence": "INSTRUCTION.md:358"
+        "evidence": "INSTRUCTION.md:359"
       },
       "resolved": true
     },
@@ -1785,7 +1799,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:247"
+        "evidence": "INSTRUCTION.md:248"
       },
       "resolved": true
     },
@@ -1810,7 +1824,7 @@
         "repo": "benjitaylor/skills",
         "ref": "299140f",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:88"
+        "evidence": "INSTRUCTION.md:89"
       },
       "resolved": true
     },
@@ -1824,7 +1838,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:217"
+        "evidence": "INSTRUCTION.md:218"
       },
       "resolved": true
     },
@@ -1838,7 +1852,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:218"
+        "evidence": "INSTRUCTION.md:219"
       },
       "resolved": true
     },
@@ -1852,7 +1866,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:219"
+        "evidence": "INSTRUCTION.md:220"
       },
       "resolved": true
     },
@@ -1866,7 +1880,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:220"
+        "evidence": "INSTRUCTION.md:221"
       },
       "resolved": true
     },
@@ -1880,7 +1894,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:221"
+        "evidence": "INSTRUCTION.md:222"
       },
       "resolved": true
     },
@@ -1905,7 +1919,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:223"
+        "evidence": "INSTRUCTION.md:224"
       },
       "resolved": true
     },
@@ -1919,7 +1933,7 @@
         "repo": "obra/superpowers",
         "ref": "2ce8aa1",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:257"
+        "evidence": "INSTRUCTION.md:258"
       },
       "resolved": true
     },
@@ -1933,7 +1947,7 @@
         "repo": "Siitoo/Technical-Design-Document",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:162"
+        "evidence": "INSTRUCTION.md:163"
       },
       "resolved": true
     },
@@ -1947,7 +1961,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:249"
+        "evidence": "INSTRUCTION.md:250"
       },
       "resolved": true
     },
@@ -1961,7 +1975,7 @@
         "repo": "yhyu13/opus55-3d-games",
         "ref": "05966a9",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:165"
+        "evidence": "INSTRUCTION.md:166"
       },
       "resolved": true
     },
@@ -1975,7 +1989,7 @@
         "repo": "yhyu13/opus55-3d-games",
         "ref": "05966a9",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:166"
+        "evidence": "INSTRUCTION.md:167"
       },
       "resolved": true
     },
@@ -2000,7 +2014,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:117"
+        "evidence": "INSTRUCTION.md:118"
       },
       "resolved": true
     },
@@ -2014,7 +2028,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:418"
+        "evidence": "INSTRUCTION.md:419"
       },
       "resolved": true
     },
@@ -2028,7 +2042,7 @@
         "repo": "SusamMinami/tygg-ai-film-studio",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:535"
+        "evidence": "INSTRUCTION.md:536"
       },
       "resolved": true
     },
@@ -2042,7 +2056,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:168"
+        "evidence": "INSTRUCTION.md:169"
       },
       "resolved": true
     },
@@ -2056,7 +2070,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:167"
+        "evidence": "INSTRUCTION.md:168"
       },
       "resolved": true
     },
@@ -2070,7 +2084,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:152"
+        "evidence": "INSTRUCTION.md:153"
       },
       "resolved": true
     },
@@ -2084,7 +2098,7 @@
         "repo": "speechlab0210/video-production-skill",
         "ref": "8c46c40",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:114"
+        "evidence": "INSTRUCTION.md:115"
       },
       "resolved": true
     },
@@ -2098,7 +2112,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:294"
+        "evidence": "INSTRUCTION.md:295"
       },
       "resolved": true
     },
@@ -2123,7 +2137,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:102"
+        "evidence": "INSTRUCTION.md:103"
       },
       "resolved": true
     },
@@ -2137,7 +2151,7 @@
         "repo": "huseyingayiran/visual-learner",
         "ref": "e3c6497",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:111"
+        "evidence": "INSTRUCTION.md:112"
       },
       "resolved": true
     },
@@ -2162,7 +2176,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:103"
+        "evidence": "INSTRUCTION.md:104"
       },
       "resolved": true
     },
@@ -2187,7 +2201,7 @@
         "repo": "ComposioHQ/awesome-claude-skills",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:169"
+        "evidence": "INSTRUCTION.md:170"
       },
       "resolved": true
     },
@@ -2234,7 +2248,7 @@
         "repo": "appautomaton/document-SKILLs",
         "ref": "dfb5685",
         "vendor": "vendor/document-SKILLs",
-        "evidence": "INSTRUCTION.md:336"
+        "evidence": "INSTRUCTION.md:337"
       },
       "resolved": true
     }
