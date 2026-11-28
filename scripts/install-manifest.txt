@@ -110,6 +110,7 @@ html-to-interaction-prompts|SKILL/video/tier2/html-to-interaction-prompts|B
 huashu-design|SKILL/design/tier0/huashu-design|B
 humanize-ppt-team-lead|SKILL/design/tier0/humanize-ppt-team-lead|A
 hyperframes|SKILL/content/tier1/hyperframes|B
+ink-studio-pixel-3d|SKILL/game-dev/tier0/ink-studio-pixel-3d|A
 karpathy-explain-better|SKILL/writing/tier1/karpathy-explain-better|B
 lease-accounting|SKILL/management/tier3/lease-accounting|B
 long-ai-project|SKILL/software-development/tier0/long-ai-project|A
