@@ -3,9 +3,9 @@
   "generatedBy": "scripts/skills_lock.py",
   "note": "hash is this tool's own tree hash; it is NOT byte-compatible with Get-TreeHash in scripts/verify-install.ps1 (independent implementations).",
   "counts": {
-    "skills": 169,
+    "skills": 170,
     "resolved": 107,
-    "unresolved": 62
+    "unresolved": 63
   },
   "unresolved": [
     "3d-ultra-realistic-water",
@@ -46,6 +46,7 @@
     "grafana-tempo",
     "html-ppt",
     "html-to-interaction-prompts",
+    "ink-studio-pixel-3d",
     "investment-masters",
     "lease-accounting",
     "one-on-one-prep",
@@ -1231,6 +1232,17 @@
         "evidence": "INSTRUCTION.md:72"
       },
       "resolved": true
+    },
+    "ink-studio-pixel-3d": {
+      "path": "SKILL/game-dev/tier0/ink-studio-pixel-3d",
+      "tier": "A",
+      "hash": "c24b28a6d35ed5bca90e5e0cdabbc56991d310ca00926f2ffed01ef999b96a01",
+      "files": 13,
+      "origin": {
+        "type": "unknown",
+        "evidence": ""
+      },
+      "resolved": false
     },
     "investment-masters": {
       "path": "vendor/investment-masters",

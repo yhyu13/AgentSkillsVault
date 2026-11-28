@@ -5,7 +5,7 @@
     "url": "https://github.com/yhyu13"
   },
   "metadata": {
-    "description": "AgentSkillsVault — 159 curated agent skills across 11 categories, one plugin per category. Curated skills are generated from the install manifest; skills-lock.json records source-resolution status.",
+    "description": "AgentSkillsVault — 160 curated agent skills across 11 categories, one plugin per category. Curated skills are generated from the install manifest; skills-lock.json records source-resolution status.",
     "version": "1.0.0"
   },
   "plugins": [
@@ -56,7 +56,7 @@
     {
       "name": "vault-game-dev",
       "source": "./SKILL/game-dev",
-      "description": "31 skills — Godot/Phaser/Blender/UE game production and rendering.",
+      "description": "32 skills — Godot/Phaser/Blender/UE game production and rendering.",
       "version": "1.0.0",
       "category": "game-dev",
       "tags": [
