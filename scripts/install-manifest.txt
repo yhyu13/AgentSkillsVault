@@ -38,6 +38,7 @@ anatomy|SKILL/design/tier0/anatomy|B
 anidoodle|SKILL/video/tier1/anidoodle|B
 animation|SKILL/game-dev/tier2/animation|B
 apk-ndk-version-check|SKILL/software-development/tier1/apk-ndk-version-check|A
+aris-install-and-run|SKILL/agents/tier0/aris-install-and-run|A
 arming-thought|SKILL/management/tier3/arming-thought|A
 article-prompts-to-skills|SKILL/video/tier1/article-prompts-to-skills|B
 aura-asset-images|SKILL/video/tier2/aura-asset-images|B

@@ -1,7 +1,7 @@
 {
   "name": "vault-agents",
   "version": "1.0.0",
-  "description": "5 curated skills — Agent behaviour, self-review loops and problem-solving methods.. Provenance resolution status is recorded in skills-lock.json.",
+  "description": "6 curated skills — Agent behaviour, self-review loops and problem-solving methods.. Provenance resolution status is recorded in skills-lock.json.",
   "author": {
     "name": "yhyu13",
     "url": "https://github.com/yhyu13"
@@ -13,6 +13,7 @@
     "skills-vault"
   ],
   "skills": [
+    "./tier0/aris-install-and-run",
     "./tier3/colleague-ue-app-specialist",
     "./tier3/colleague-ue-engine-architect",
     "./tier3/colleague-ue-prod-team-lead",

@@ -1,0 +1,11 @@
+{
+  "executor_provider": "openai",
+  "executor_base_url": "https://api.deepseek.com",
+  "executor_model": "deepseek-chat",
+  "executor_api_key": "PUT_DEEPSEEK_KEY_HERE",
+  "reviewer_provider": "minimax",
+  "reviewer_base_url": "https://api.minimaxi.com/v1",
+  "reviewer_model": "MiniMax-M3",
+  "reviewer_api_key": "PUT_MINIMAX_KEY_HERE",
+  "language": "cn"
+}
