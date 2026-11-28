@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "llm-chat": {
+      "command": "python",
+      "args": ["C:/path/to/Auto-claude-code-research-in-sleep-main/mcp-servers/llm-chat/server.py"],
+      "env": {
+        "LLM_API_KEY": "PUT_REVIEWER_KEY_HERE",
+        "LLM_BASE_URL": "https://api.minimaxi.com/v1",
+        "LLM_MODEL": "MiniMax-M3",
+        "LLM_REVIEW_FALLBACK_ENABLED": "true"
+      }
+    }
+  }
+}
