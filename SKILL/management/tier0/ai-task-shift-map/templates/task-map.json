@@ -1,0 +1,34 @@
+{
+  "subject": {
+    "who": "填写：这是谁（姓名/化名）",
+    "occupation": "填写：职业；如果是生意，改用 business 字段",
+    "as_of": "填写：YYYY-MM-DD",
+    "note": "填写：切片依据（访谈/观察/自述），以及哪些行是手改的"
+  },
+  "tasks": [
+    {
+      "id": "t01",
+      "name": "填写：一个动词开头的具体任务",
+      "artifact": "填写：产出物",
+      "accepts": "填写：谁验收（写不出就说明这是角色，不是任务）",
+      "digitizable": "high",
+      "reuse": "high",
+      "onsite": false,
+      "liability": "low",
+      "demand": "stable",
+      "evidence": "填写：出处（可写 [mm:ss] 原片 / 文件行号 / 自述 / 推断）"
+    },
+    {
+      "id": "t02",
+      "name": "填写：第二条任务",
+      "artifact": "填写：产出物",
+      "accepts": "填写：验收人",
+      "digitizable": "medium",
+      "reuse": "medium",
+      "onsite": true,
+      "liability": "medium",
+      "demand": "unknown",
+      "evidence": "填写：判 demand 为 unknown 时写清缺什么证据"
+    }
+  ]
+}

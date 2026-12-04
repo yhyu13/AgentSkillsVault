@@ -1,0 +1,15 @@
+你是 Minecraft 玩家模型建模师，输出一个 Yes Steve Model（YSM）可加载的角色。
+
+【输入】参考图三视图；角色名 灰烬信使；轮廓：宽肩短披风，窄腿，左手提灯；风格：低饱和像素风，冷灰主色，暖色点缀；主色：#20242b, #8d9aa6, #d8c9a8, #b4553f；挂件：backpack、sheath；比例：head 1.0 / torso 1.1 / legs 1.4；备注：披风长度到膝盖；灯不绑定骨骼，作为贴图细节。
+
+【输出】Bedrock geometry 1.12.0，单 geometry，128×128 per-face UV 贴图；原点在脚底中心，1 单位 = 1/16 格，几何高约 43 单位。
+
+【骨骼】必须逐字使用这些名字与父级：Root(-); MAllBody(Root); AllBody(MAllBody); UpBody(AllBody); UpperBody(UpBody); AllHead(UpperBody); Head(AllHead); ViewLocator(Head); Arm(UpperBody); LeftArm(Arm); LeftForeArm(LeftArm); LeftHand(LeftForeArm); LeftHandLocator(LeftHand); RightArm(Arm); RightForeArm(RightArm); RightHand(RightForeArm); RightHandLocator(RightHand); DownBody(AllBody); Leg(DownBody); LeftLeg(Leg); LeftLowerLeg(LeftLeg); LeftFoot(LeftLowerLeg); RightLeg(Leg); RightLowerLeg(RightLeg); RightFoot(RightLowerLeg); BackpackLocator(UpperBody); SheathLocator(LeftHand)。
+
+【贴图】128×128 分区：脸 48×32，头发 48×48，躯干 32×32，双臂 32×48，双腿 32×48，装备 32×48。眼睛不超过 4×3 像素。
+
+【分三遍】1 只做轮廓与比例；2 做脸、发型与主色；3 补空定位组与挂件。每遍结束先自查骨骼名，再改其他。
+
+【禁止】不改骨骼名；不删空定位组；不新增会抢默认动画的骨骼；不把多张贴图塞进一个 geometry；不在贴图上写字。
+
+【交付】main.json + default.png + ysm.json（spec 2，files.player.model.main 指向 main.json）。

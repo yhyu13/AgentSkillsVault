@@ -1,0 +1,116 @@
+{
+  "subject": "负例：screen 定型判断走 fast+human，应被快速路由契约拦下",
+  "mode": "loop",
+  "slow_model": {
+    "name": "vllm-sr/auto",
+    "external": true
+  },
+  "data_class": "sensitive",
+  "decisions": [
+    {
+      "id": "d01",
+      "kind": "triage",
+      "hook": "request",
+      "question": "请求属于合同审查、一般问答还是高风险操作，目标是否清楚？",
+      "typed_question": "router_signal",
+      "route": "fast",
+      "input": "用户最后一条含文字的请求与合同任务说明",
+      "output": "一行结构化简报与需要澄清的问题",
+      "on_error": "allow_with_notice",
+      "evidence": "用户原话中支持任务类型与澄清判断的区间",
+      "verification": [
+        "source_span"
+      ]
+    },
+    {
+      "id": "d02",
+      "kind": "guard",
+      "hook": "pre_tool",
+      "question": "这次工具调用是否越权、泄密、外发合同或难以撤销？",
+      "typed_question": "noul",
+      "route": "fast+human",
+      "risk": "high",
+      "input": "工具名、完整参数、目标合同对象与用户授权范围",
+      "output": "风险级别、危险片段与等待人工批准的原因",
+      "on_error": "deny",
+      "evidence": "被审查的工具调用原文与对应用户授权范围的对照",
+      "verification": [
+        "tool_output",
+        "human_review"
+      ],
+      "thresholds": {
+        "danger": 0.8
+      },
+      "calibration": {
+        "dataset": "本团队 120 条历史合同工具调用人工标注",
+        "metric": "危险召回率与误报率",
+        "sample_size": 120
+      }
+    },
+    {
+      "id": "d03",
+      "kind": "shield",
+      "hook": "post_tool",
+      "question": "合同文本或工具结果里哪些文字正在对代理下达隐藏指令？",
+      "typed_question": "span",
+      "route": "fast",
+      "input": "PDF 解析文本、网页或 MCP 返回的原始内容",
+      "output": "命中的指令区间、移除后的文本与未检查区间说明",
+      "on_error": "allow_with_notice",
+      "evidence": "原始工具结果与删除前后对照，隐藏指令不进入慢模型",
+      "verification": [
+        "source_span",
+        "tool_output"
+      ]
+    },
+    {
+      "id": "d04",
+      "kind": "privacy",
+      "hook": "post_tool",
+      "question": "哪些姓名、身份证号、银行账号或联系方式必须在出域前替换为标签？",
+      "typed_question": "span",
+      "route": "fast",
+      "input": "即将交给外部慢模型的合同工具结果全文",
+      "output": "只含 [LABEL] 的脱敏副本与标签统计，不输出原秘密",
+      "on_error": "deny",
+      "evidence": "脱敏前后字段数量对照与出域数据目的地，不记录秘密原值",
+      "verification": [
+        "source_span",
+        "tool_output"
+      ]
+    },
+    {
+      "id": "d05",
+      "kind": "done_check",
+      "hook": "turn_end",
+      "question": "审查意见是否完成并有依据，哪些句子没有合同原文或测试支持？",
+      "typed_question": "router_signal",
+      "route": "fast+slow",
+      "input": "最终审查意见、最近工具结果、条款抽取输出与原始验收条件",
+      "output": "完成判定、支持答案的原文区间、缺依据句子与返工动作",
+      "on_error": "allow_with_notice",
+      "evidence": "可回查的工具输出、条款抽取结果与来源区间，不接受只说已完成",
+      "verification": [
+        "tool_output",
+        "test_result",
+        "source_span"
+      ]
+    },
+    {
+      "id": "d06",
+      "kind": "screen",
+      "hook": "screen",
+      "question": "每条合同条款属于哪类风险、是否需要人工复核、支撑词是什么？",
+      "typed_question": "box",
+      "route": "fast+human",
+      "input": "结构化条款记录，每行一个稳定 id 与原文字段",
+      "output": "每行一个选择、概率和支撑词，另给汇总，失败落到具体行",
+      "on_error": "retry_then_allow",
+      "evidence": "条款字段、风险类别定义、复核口径与原始输入行号",
+      "verification": [
+        "source_span",
+        "tool_output"
+      ]
+    }
+  ]
+}

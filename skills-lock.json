@@ -3,15 +3,14 @@
   "generatedBy": "scripts/skills_lock.py",
   "note": "hash is this tool's own tree hash; it is NOT byte-compatible with Get-TreeHash in scripts/verify-install.ps1 (independent implementations).",
   "counts": {
-    "skills": 170,
-    "resolved": 107,
-    "unresolved": 63
+    "skills": 199,
+    "resolved": 143,
+    "unresolved": 56
   },
   "unresolved": [
     "3d-ultra-realistic-water",
     "3d-underwater-god-rays",
     "3d-wood-lighting-scorecard",
-    "agent-desktop",
     "aigc-video-creation",
     "algorithmic-art",
     "anatomy",
@@ -23,8 +22,6 @@
     "browser-automation",
     "canvas-design",
     "claude-api",
-    "code-review",
-    "codebase-design",
     "colleague-ue-engine-architect",
     "colleague-ue-prod-team-lead",
     "colleague-ue-tech-planner",
@@ -32,9 +29,7 @@
     "deep-research",
     "diagnosing-bugs",
     "discernment-nudge",
-    "domain-modeling",
     "earnings-models",
-    "elevenlabs-tts",
     "finance-lead",
     "grafana-alerting-irm",
     "grafana-dashboarding",
@@ -59,17 +54,15 @@
     "quarterly-review",
     "remotion-markup",
     "sector-analysis",
+    "skill-ablation-bench",
     "skill-doctor",
     "skill-trigger",
     "slack-gif-creator",
-    "spark-prairie-fire",
     "style-report",
-    "triage",
     "video-to-superprompt",
     "web-artifacts-builder",
     "web-technique-to-skill",
     "weekly-report",
-    "wizard",
     "workflows"
   ],
   "skills": {
@@ -106,6 +99,20 @@
       },
       "resolved": false
     },
+    "agent-blast-radius-gate": {
+      "path": "SKILL/agents/tier0/agent-blast-radius-gate",
+      "tier": "A",
+      "hash": "bb15b4d0593c0db0cd9ece8479ae0d19dea906afd6a6cf3f7ef26d037302ff8c",
+      "files": 17,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1158"
+      },
+      "resolved": true
+    },
     "agent-browser": {
       "path": "SKILL/content/tier1/agent-browser",
       "tier": "A",
@@ -116,20 +123,9 @@
         "repo": "vercel-labs/agent-browser",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:63"
+        "evidence": "INSTRUCTION.md:125"
       },
       "resolved": true
-    },
-    "agent-desktop": {
-      "path": "SKILL/software-development/tier2/agent-desktop",
-      "tier": "A",
-      "hash": "804732e9e0efd5e2fa126b99a45263d1dfca91444e8c7cc1fb1ea13560e995dd",
-      "files": 6,
-      "origin": {
-        "type": "unknown",
-        "evidence": ""
-      },
-      "resolved": false
     },
     "agent-eval-loop": {
       "path": "SKILL/software-development/tier0/agent-eval-loop",
@@ -141,7 +137,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:244"
+        "evidence": "INSTRUCTION.md:487"
       },
       "resolved": true
     },
@@ -155,7 +151,35 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:173"
+        "evidence": "INSTRUCTION.md:345"
+      },
+      "resolved": true
+    },
+    "ai-coworker-factory": {
+      "path": "SKILL/agents/tier0/ai-coworker-factory",
+      "tier": "A",
+      "hash": "8a5be3099c3c016ee4d1035a0866d3bbb40c6d1bb43ddedca934a415c8258d96",
+      "files": 21,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1117"
+      },
+      "resolved": true
+    },
+    "ai-task-shift-map": {
+      "path": "SKILL/management/tier0/ai-task-shift-map",
+      "tier": "A",
+      "hash": "3ce41c6909fddc568d9468ca3d478cea1099f40c9891c377f1eebd46bb52823a",
+      "files": 14,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1160"
       },
       "resolved": true
     },
@@ -169,7 +193,7 @@
         "repo": "jiemianduan/poster-style-transfer",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:66"
+        "evidence": "INSTRUCTION.md:131"
       },
       "resolved": true
     },
@@ -216,7 +240,7 @@
         "repo": "alexgreensh/anidoodle",
         "ref": "f746cbd",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:276"
+        "evidence": "INSTRUCTION.md:551"
       },
       "resolved": true
     },
@@ -230,7 +254,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:153"
+        "evidence": "INSTRUCTION.md:305"
       },
       "resolved": true
     },
@@ -255,7 +279,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:50"
+        "evidence": "INSTRUCTION.md:99"
       },
       "resolved": true
     },
@@ -292,6 +316,20 @@
       },
       "resolved": false
     },
+    "bili-talk-repack": {
+      "path": "SKILL/video/tier0/bili-talk-repack",
+      "tier": "A",
+      "hash": "132f024220bc7ccae801bb413a8c516cb99193ea4f3073f79585a4a9f2d228c3",
+      "files": 16,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1121"
+      },
+      "resolved": true
+    },
     "bili-talk-showreel": {
       "path": "SKILL/video/tier0/bili-talk-showreel",
       "tier": "A",
@@ -302,7 +340,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:297"
+        "evidence": "INSTRUCTION.md:593"
       },
       "resolved": true
     },
@@ -316,7 +354,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:272"
+        "evidence": "INSTRUCTION.md:543"
       },
       "resolved": true
     },
@@ -330,7 +368,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:283"
+        "evidence": "INSTRUCTION.md:565"
       },
       "resolved": true
     },
@@ -344,7 +382,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:153"
+        "evidence": "INSTRUCTION.md:305"
       },
       "resolved": true
     },
@@ -358,7 +396,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:176"
+        "evidence": "INSTRUCTION.md:351"
       },
       "resolved": true
     },
@@ -373,6 +411,34 @@
       },
       "resolved": false
     },
+    "blockbench-ai-modeling": {
+      "path": "SKILL/game-dev/tier0/blockbench-ai-modeling",
+      "tier": "A",
+      "hash": "815cdda01397c1fdf4f8c7dda8913a0bf168cb8d503bdcedf0420c0fcace4d0f",
+      "files": 23,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1125"
+      },
+      "resolved": true
+    },
+    "blockbench-mcp-modeling": {
+      "path": "SKILL/game-dev/tier0/blockbench-mcp-modeling",
+      "tier": "A",
+      "hash": "096c2f23b90d25f08d39791596de103402e1d072ee912aded619b36d36e7fd24",
+      "files": 11,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1162"
+      },
+      "resolved": true
+    },
     "blog-to-linkedin-post": {
       "path": "SKILL/content/tier1/blog-to-linkedin-post",
       "tier": "A",
@@ -383,7 +449,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:58"
+        "evidence": "INSTRUCTION.md:115"
       },
       "resolved": true
     },
@@ -397,7 +463,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:57"
+        "evidence": "INSTRUCTION.md:113"
       },
       "resolved": true
     },
@@ -411,7 +477,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:139"
+        "evidence": "INSTRUCTION.md:277"
       },
       "resolved": true
     },
@@ -425,21 +491,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:76"
-      },
-      "resolved": true
-    },
-    "brainstorming": {
-      "path": "SKILL/software-development/tier2/brainstorming",
-      "tier": "B",
-      "hash": "da95fcd797ad5f5497a8dc7c9498f3179774b9c02b6e22bae0d2cad4dd364f85",
-      "files": 8,
-      "origin": {
-        "type": "repo",
-        "repo": "obra/superpowers",
-        "ref": "2ce8aa1",
-        "vendor": "",
-        "evidence": "INSTRUCTION.md:258"
+        "evidence": "INSTRUCTION.md:151"
       },
       "resolved": true
     },
@@ -453,7 +505,7 @@
         "repo": "ferdinandobons/brand-docs",
         "ref": "97a6e38",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:109"
+        "evidence": "INSTRUCTION.md:217"
       },
       "resolved": true
     },
@@ -467,7 +519,7 @@
         "repo": "ferdinandobons/brand-docs",
         "ref": "97a6e38",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:109"
+        "evidence": "INSTRUCTION.md:217"
       },
       "resolved": true
     },
@@ -481,7 +533,7 @@
         "repo": "ferdinandobons/brand-docs",
         "ref": "97a6e38",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:109"
+        "evidence": "INSTRUCTION.md:217"
       },
       "resolved": true
     },
@@ -517,7 +569,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:154"
+        "evidence": "INSTRUCTION.md:307"
       },
       "resolved": true
     },
@@ -526,28 +578,6 @@
       "tier": "B",
       "hash": "gitlink:dbd4588f9e1033efb41dad4bef2f7947c8993d44",
       "files": 0,
-      "origin": {
-        "type": "unknown",
-        "evidence": ""
-      },
-      "resolved": false
-    },
-    "code-review": {
-      "path": "SKILL/software-development/tier2/code-review",
-      "tier": "B",
-      "hash": "f6a4a914150214766d5ec46d9cf99a62dbea73f9713a87273bb236ff1bad37f2",
-      "files": 2,
-      "origin": {
-        "type": "unknown",
-        "evidence": ""
-      },
-      "resolved": false
-    },
-    "codebase-design": {
-      "path": "SKILL/software-development/tier2/codebase-design",
-      "tier": "B",
-      "hash": "e629cb621f5a90c98dd8301f668a4dc19825d55b945b867722c4a3b66c03583b",
-      "files": 4,
       "origin": {
         "type": "unknown",
         "evidence": ""
@@ -564,7 +594,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:49"
+        "evidence": "INSTRUCTION.md:97"
       },
       "resolved": true
     },
@@ -611,21 +641,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:153"
-      },
-      "resolved": true
-    },
-    "compositing": {
-      "path": "SKILL/game-dev/tier2/compositing",
-      "tier": "B",
-      "hash": "3fa8497aadfda9025c1ed33c1014035cbffbfa94df5ec39bd177cb538ad27fd5",
-      "files": 4,
-      "origin": {
-        "type": "repo",
-        "repo": "arjun988/blender-skills",
-        "ref": "904f095",
-        "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:153"
+        "evidence": "INSTRUCTION.md:305"
       },
       "resolved": true
     },
@@ -650,7 +666,7 @@
         "repo": "Leonxlnx/cook",
         "ref": "b23cac6fd9",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:117"
+        "evidence": "INSTRUCTION.md:233"
       },
       "resolved": true
     },
@@ -664,7 +680,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:293"
+        "evidence": "INSTRUCTION.md:585"
       },
       "resolved": true
     },
@@ -679,6 +695,20 @@
       },
       "resolved": false
     },
+    "deepseek-stack": {
+      "path": "SKILL/software-development/tier1/deepseek-stack",
+      "tier": "B",
+      "hash": "69a02664e602dfca7d7f13bdb03e8c0c43dae84c9fa3d8e65d58d47b090a737c",
+      "files": 5,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1164"
+      },
+      "resolved": true
+    },
     "deliberate-practice": {
       "path": "SKILL/knowledge-vault/tier0/deliberate-practice",
       "tier": "A",
@@ -689,7 +719,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:148"
+        "evidence": "INSTRUCTION.md:295"
       },
       "resolved": true
     },
@@ -703,7 +733,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:296"
+        "evidence": "INSTRUCTION.md:591"
       },
       "resolved": true
     },
@@ -729,20 +759,6 @@
       },
       "resolved": false
     },
-    "distilly": {
-      "path": "SKILL/software-development/tier2/distilly",
-      "tier": "B",
-      "hash": "2ee93453edab761b716b6b2cff1a2ad7a82ae70c21b6bcb7373070fb155909a3",
-      "files": 106,
-      "origin": {
-        "type": "repo",
-        "repo": "titanwings/distilly",
-        "ref": "0afc45c",
-        "vendor": "",
-        "evidence": "INSTRUCTION.md:261"
-      },
-      "resolved": true
-    },
     "docx": {
       "path": "SKILL/content/tier0/docx",
       "tier": "A",
@@ -753,20 +769,9 @@
         "repo": "anthropics/skills",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:55"
+        "evidence": "INSTRUCTION.md:109"
       },
       "resolved": true
-    },
-    "domain-modeling": {
-      "path": "SKILL/software-development/tier2/domain-modeling",
-      "tier": "B",
-      "hash": "af98c4359285b8f0a6ec7d853dfea761cbdb7c5531206ec98f753eaea617a059",
-      "files": 4,
-      "origin": {
-        "type": "unknown",
-        "evidence": ""
-      },
-      "resolved": false
     },
     "doubaofeishu_industry-analysis": {
       "path": "SKILL/management/tier2/doubaofeishu_industry-analysis",
@@ -778,7 +783,427 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:225"
+        "evidence": "INSTRUCTION.md:449"
+      },
+      "resolved": true
+    },
+    "ds-adopt": {
+      "path": "SKILL/software-development/tier1/ds-adopt",
+      "tier": "B",
+      "hash": "f15c66704b7132e8b986934bc1e58f42eeb61ce9e9b61f5de9d46140d7db10d2",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1175"
+      },
+      "resolved": true
+    },
+    "ds-best-of-n": {
+      "path": "SKILL/software-development/tier1/ds-best-of-n",
+      "tier": "B",
+      "hash": "fea7bae75a630756829afbdcc989187206bfa095a40f7dbf99bbb7674c255821",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1176"
+      },
+      "resolved": true
+    },
+    "ds-blast-radius": {
+      "path": "SKILL/software-development/tier1/ds-blast-radius",
+      "tier": "B",
+      "hash": "492556ad3e5e2de6f201028320afc60f01d262698cfc93d62b2b47260e9f02bc",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1177"
+      },
+      "resolved": true
+    },
+    "ds-blueprint": {
+      "path": "SKILL/software-development/tier1/ds-blueprint",
+      "tier": "B",
+      "hash": "22b998d7d89db087088570790d76df2c750e4b9999ecde105b9fa76b6705043a",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1178"
+      },
+      "resolved": true
+    },
+    "ds-catchup": {
+      "path": "SKILL/software-development/tier1/ds-catchup",
+      "tier": "B",
+      "hash": "9bf0d0165fec62dd01a87a9c0b06514bb6a9f85d49326dc66cb6276a0fdbabe6",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1179"
+      },
+      "resolved": true
+    },
+    "ds-context-reset": {
+      "path": "SKILL/software-development/tier1/ds-context-reset",
+      "tier": "B",
+      "hash": "0252f94d8cdf334f3f8ef35fa5c95656387b6a92ab94c4a13242c5214c25cc5d",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1180"
+      },
+      "resolved": true
+    },
+    "ds-design": {
+      "path": "SKILL/software-development/tier1/ds-design",
+      "tier": "B",
+      "hash": "205687ae9eadb9931d1565ad574d20cd49751f51c4fd8bf3ccf54a005a854c28",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1181"
+      },
+      "resolved": true
+    },
+    "ds-design-audit": {
+      "path": "SKILL/software-development/tier1/ds-design-audit",
+      "tier": "B",
+      "hash": "969b4e926ebdd82bfd0af9a569b961a935263a0bf1575c752026a0b6c5af260a",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1182"
+      },
+      "resolved": true
+    },
+    "ds-explain": {
+      "path": "SKILL/software-development/tier1/ds-explain",
+      "tier": "B",
+      "hash": "3cf4ae9723ed2dd8104031c5924319174cd58ab1e6121267e6af3993e92bd02d",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1183"
+      },
+      "resolved": true
+    },
+    "ds-help": {
+      "path": "SKILL/software-development/tier1/ds-help",
+      "tier": "B",
+      "hash": "ef0f9d9b1a45a27ca71a4a436527631854355d733c0aa1bd74dd2b267456128a",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1184"
+      },
+      "resolved": true
+    },
+    "ds-jury": {
+      "path": "SKILL/software-development/tier1/ds-jury",
+      "tier": "B",
+      "hash": "9068181c015bac5cd5905a2bd256a98521e4024e36837437a98d241cec9f464a",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1185"
+      },
+      "resolved": true
+    },
+    "ds-ledger": {
+      "path": "SKILL/software-development/tier1/ds-ledger",
+      "tier": "B",
+      "hash": "834dd78364408a3c15988790870be21b5cd6bbd5d6705cc34cf2b21be9d14c4a",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1186"
+      },
+      "resolved": true
+    },
+    "ds-lessons": {
+      "path": "SKILL/software-development/tier1/ds-lessons",
+      "tier": "B",
+      "hash": "3bc5114f76d32afabf53128506035cd9b545ffba169b103fb2bd784f28d9d618",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1187"
+      },
+      "resolved": true
+    },
+    "ds-mode": {
+      "path": "SKILL/software-development/tier1/ds-mode",
+      "tier": "B",
+      "hash": "e88e2fffbcbbab91963ad8c2a8f9c3c39b2385f292c21eabca9a3acfd874800a",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1188"
+      },
+      "resolved": true
+    },
+    "ds-plan-loop": {
+      "path": "SKILL/software-development/tier1/ds-plan-loop",
+      "tier": "B",
+      "hash": "e6b22ed4b050f45369d5979c9e1acbfa3079325533c5b8f52e8520691b06cda8",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1189"
+      },
+      "resolved": true
+    },
+    "ds-pr": {
+      "path": "SKILL/software-development/tier1/ds-pr",
+      "tier": "B",
+      "hash": "0cf53db4cb8e54edd7edf1c43877db95b9e6259ced4797a22bb04172ec7522f9",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1190"
+      },
+      "resolved": true
+    },
+    "ds-pr-comments": {
+      "path": "SKILL/software-development/tier1/ds-pr-comments",
+      "tier": "B",
+      "hash": "4a6e92ce8b46ecf31fa57471c83b8308f1320870ebba014acdc885f951071744",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1191"
+      },
+      "resolved": true
+    },
+    "ds-principles": {
+      "path": "SKILL/software-development/tier1/ds-principles",
+      "tier": "B",
+      "hash": "176f1968d65f3427809cdea27cf4f4864d119e00558c1ca0dddb46d826a4d4a8",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1192"
+      },
+      "resolved": true
+    },
+    "ds-ready": {
+      "path": "SKILL/software-development/tier1/ds-ready",
+      "tier": "B",
+      "hash": "bef35a028fd53fa72fd93b65ff8b80069841c1eb35942f8e24e75190e83bd8fd",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1193"
+      },
+      "resolved": true
+    },
+    "ds-review-loop": {
+      "path": "SKILL/software-development/tier1/ds-review-loop",
+      "tier": "B",
+      "hash": "5e618635419373a669a27c45846692c9774790e4304292cbed4f73cb7a400149",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1194"
+      },
+      "resolved": true
+    },
+    "ds-revive": {
+      "path": "SKILL/software-development/tier1/ds-revive",
+      "tier": "B",
+      "hash": "e1ef72765e301f97fb33a917b80b78f74e2be6512ecf37fb72b2fc000a53d41d",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1195"
+      },
+      "resolved": true
+    },
+    "ds-sharpen": {
+      "path": "SKILL/software-development/tier1/ds-sharpen",
+      "tier": "B",
+      "hash": "77465371edc192fa4042fa002521f2f05e52ac17ca40a2136079f3d71a0d44a3",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1196"
+      },
+      "resolved": true
+    },
+    "ds-ship": {
+      "path": "SKILL/software-development/tier1/ds-ship",
+      "tier": "B",
+      "hash": "fed56facda0bbe7e6d5686f552f693aeec5eb2b84f631e517fc74a181fc5798d",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1197"
+      },
+      "resolved": true
+    },
+    "ds-swarm": {
+      "path": "SKILL/software-development/tier1/ds-swarm",
+      "tier": "B",
+      "hash": "cc21d6a75a059217c6f289ced58843c30285c252a2eafe5c3071487ac6df2fbb",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1198"
+      },
+      "resolved": true
+    },
+    "ds-tdd": {
+      "path": "SKILL/software-development/tier1/ds-tdd",
+      "tier": "B",
+      "hash": "0527bd2ebfa9469a3b20e69863ecdfb7d891edabca0d74b1c56d48ad88cacf29",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1199"
+      },
+      "resolved": true
+    },
+    "ds-unslop": {
+      "path": "SKILL/software-development/tier1/ds-unslop",
+      "tier": "B",
+      "hash": "44aadc1d3bdd813336fd69a3a7f03fe53ec40bf9315f1e47d892444473453bce",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1200"
+      },
+      "resolved": true
+    },
+    "ds-unstick": {
+      "path": "SKILL/software-development/tier1/ds-unstick",
+      "tier": "B",
+      "hash": "a8c7aaa3f698903c884196d793c677dca086acc653b315c1c06f540f66d65502",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1201"
+      },
+      "resolved": true
+    },
+    "ds-verify-loop": {
+      "path": "SKILL/software-development/tier1/ds-verify-loop",
+      "tier": "B",
+      "hash": "d81a22fb992ec2e599557cbde30182132bf99e0add50d29e34e632d906443657",
+      "files": 3,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1202"
+      },
+      "resolved": true
+    },
+    "ds-watch-pr": {
+      "path": "SKILL/software-development/tier1/ds-watch-pr",
+      "tier": "B",
+      "hash": "4ad6c6941d66a39b6db00aa14230be6b6c6070a8f105d22e06fecccfe2cb8626",
+      "files": 4,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1203"
+      },
+      "resolved": true
+    },
+    "duo-engineering": {
+      "path": "SKILL/management/tier0/duo-engineering",
+      "tier": "A",
+      "hash": "72595e5b14c241725a7ae793bfe31137148915e0f386d758d87ea6ee2c8c9e53",
+      "files": 11,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1166"
       },
       "resolved": true
     },
@@ -793,16 +1218,19 @@
       },
       "resolved": false
     },
-    "elevenlabs-tts": {
-      "path": "SKILL/video/tier2/elevenlabs-tts",
-      "tier": "B",
-      "hash": "e8e5f92aa1ed38cb86d058d79c6941c03201c958615f2e5d8d449262ae9410f6",
-      "files": 7,
+    "edithere": {
+      "path": "SKILL/software-development/tier0/edithere",
+      "tier": "A",
+      "hash": "8e19eaedb73dbfd237e88e251c413c095d86cb842ab9e5195522820f64d81484",
+      "files": 5,
       "origin": {
-        "type": "unknown",
-        "evidence": ""
+        "type": "repo",
+        "repo": "Inginnng/EditHere",
+        "ref": "5b7fb78797af81f79e6f99c1f37d5ae3ac5e33ef",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1129"
       },
-      "resolved": false
+      "resolved": true
     },
     "environment-artist": {
       "path": "SKILL/game-dev/tier2/environment-artist",
@@ -814,7 +1242,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:153"
+        "evidence": "INSTRUCTION.md:305"
       },
       "resolved": true
     },
@@ -828,7 +1256,21 @@
         "repo": "BayramAnnakov/excel-hygiene",
         "ref": "bca5a74",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:82"
+        "evidence": "INSTRUCTION.md:163"
+      },
+      "resolved": true
+    },
+    "expert-team-orchestration": {
+      "path": "SKILL/agents/tier0/expert-team-orchestration",
+      "tier": "A",
+      "hash": "bcb888db79c242988cd2e726240272f80dfd8b32910f5e8cbfd651cea8f59049",
+      "files": 20,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1168"
       },
       "resolved": true
     },
@@ -842,7 +1284,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:193"
+        "evidence": "INSTRUCTION.md:385"
       },
       "resolved": true
     },
@@ -856,7 +1298,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:147"
+        "evidence": "INSTRUCTION.md:293"
       },
       "resolved": true
     },
@@ -870,7 +1312,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:134"
+        "evidence": "INSTRUCTION.md:267"
       },
       "resolved": true
     },
@@ -884,7 +1326,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:294"
+        "evidence": "INSTRUCTION.md:587"
       },
       "resolved": true
     },
@@ -909,7 +1351,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:192"
+        "evidence": "INSTRUCTION.md:383"
       },
       "resolved": true
     },
@@ -923,7 +1365,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:171"
+        "evidence": "INSTRUCTION.md:341"
       },
       "resolved": true
     },
@@ -937,7 +1379,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:178"
+        "evidence": "INSTRUCTION.md:355"
       },
       "resolved": true
     },
@@ -951,21 +1393,7 @@
         "repo": "TheLazyHatGuy/GDDMarkdownTemplate",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:155"
-      },
-      "resolved": true
-    },
-    "geometry-nodes": {
-      "path": "SKILL/game-dev/tier2/geometry-nodes",
-      "tier": "B",
-      "hash": "6b89f2f657e112721b868aa6e05c97d23e15c111f1d5c69b397c325539349d3c",
-      "files": 3,
-      "origin": {
-        "type": "repo",
-        "repo": "arjun988/blender-skills",
-        "ref": "904f095",
-        "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:153"
+        "evidence": "INSTRUCTION.md:309"
       },
       "resolved": true
     },
@@ -1067,7 +1495,7 @@
         "repo": "op7418/guizang-product-video-skill",
         "ref": "18842e0",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:277"
+        "evidence": "INSTRUCTION.md:553"
       },
       "resolved": true
     },
@@ -1081,7 +1509,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:274"
+        "evidence": "INSTRUCTION.md:547"
       },
       "resolved": true
     },
@@ -1095,21 +1523,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:68"
-      },
-      "resolved": true
-    },
-    "hair-groom": {
-      "path": "SKILL/game-dev/tier2/hair-groom",
-      "tier": "B",
-      "hash": "146ebd135c1167a865b5bad4c6fce5d23903b1b8b594a2837af085fdbd704cf4",
-      "files": 4,
-      "origin": {
-        "type": "repo",
-        "repo": "arjun988/blender-skills",
-        "ref": "904f095",
-        "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:153"
+        "evidence": "INSTRUCTION.md:135"
       },
       "resolved": true
     },
@@ -1123,7 +1537,7 @@
         "repo": "EveryInc/hands-on-deck",
         "ref": "a24b996",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:106"
+        "evidence": "INSTRUCTION.md:211"
       },
       "resolved": true
     },
@@ -1137,7 +1551,21 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:153"
+        "evidence": "INSTRUCTION.md:305"
+      },
+      "resolved": true
+    },
+    "harness-evidence-loop": {
+      "path": "SKILL/agents/tier0/harness-evidence-loop",
+      "tier": "A",
+      "hash": "dda747c221a3f12665f6c6ac1db1db4f5e0cab974e1ef86a0a8c0e63366f13d5",
+      "files": 11,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1133"
       },
       "resolved": true
     },
@@ -1151,7 +1579,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:153"
+        "evidence": "INSTRUCTION.md:305"
       },
       "resolved": true
     },
@@ -1165,7 +1593,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:99"
+        "evidence": "INSTRUCTION.md:197"
       },
       "resolved": true
     },
@@ -1201,7 +1629,7 @@
         "repo": "alchaincyf/huashu-design",
         "ref": "4fc7bfd",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:110"
+        "evidence": "INSTRUCTION.md:219"
       },
       "resolved": true
     },
@@ -1215,7 +1643,21 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:119"
+        "evidence": "INSTRUCTION.md:237"
+      },
+      "resolved": true
+    },
+    "humanizer-zh": {
+      "path": "SKILL/writing/tier1/humanizer-zh",
+      "tier": "A",
+      "hash": "858a7a50248aeb3133bfb9fbeeadb3f11de1fcb2e800dcc6823d7069b57638fb",
+      "files": 9,
+      "origin": {
+        "type": "repo",
+        "repo": "op7418/Humanizer-zh",
+        "ref": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1137"
       },
       "resolved": true
     },
@@ -1229,7 +1671,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:72"
+        "evidence": "INSTRUCTION.md:143"
       },
       "resolved": true
     },
@@ -1265,7 +1707,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:418"
+        "evidence": "INSTRUCTION.md:835"
       },
       "resolved": true
     },
@@ -1290,7 +1732,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:266"
+        "evidence": "INSTRUCTION.md:531"
       },
       "resolved": true
     },
@@ -1304,7 +1746,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:59"
+        "evidence": "INSTRUCTION.md:117"
       },
       "resolved": true
     },
@@ -1318,7 +1760,7 @@
         "repo": "jakubkrehel/make-interfaces-feel-better",
         "ref": "35545ea",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:280"
+        "evidence": "INSTRUCTION.md:559"
       },
       "resolved": true
     },
@@ -1332,7 +1774,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:209"
+        "evidence": "INSTRUCTION.md:417"
       },
       "resolved": true
     },
@@ -1346,7 +1788,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:217"
+        "evidence": "INSTRUCTION.md:433"
       },
       "resolved": true
     },
@@ -1360,7 +1802,21 @@
         "repo": "browser-use/video-use",
         "ref": "43cfc56",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:279"
+        "evidence": "INSTRUCTION.md:557"
+      },
+      "resolved": true
+    },
+    "mg-code-to-video": {
+      "path": "SKILL/video/tier0/mg-code-to-video",
+      "tier": "A",
+      "hash": "3134731e1257e151fa3f5b648ff18d9a0eea6c6e4b3bd8e2e10bccc18d1ab7bf",
+      "files": 13,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1141"
       },
       "resolved": true
     },
@@ -1374,7 +1830,7 @@
         "repo": "ConardLi/garden-skills",
         "ref": "2b9a893",
         "vendor": "vendor/garden-skills",
-        "evidence": "INSTRUCTION.md:284"
+        "evidence": "INSTRUCTION.md:567"
       },
       "resolved": true
     },
@@ -1388,7 +1844,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:252"
+        "evidence": "INSTRUCTION.md:503"
       },
       "resolved": true
     },
@@ -1402,7 +1858,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:264"
+        "evidence": "INSTRUCTION.md:527"
       },
       "resolved": true
     },
@@ -1427,7 +1883,7 @@
         "repo": "feitangyuan/onetake",
         "ref": "013a61a",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:281"
+        "evidence": "INSTRUCTION.md:561"
       },
       "resolved": true
     },
@@ -1441,7 +1897,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:215"
+        "evidence": "INSTRUCTION.md:429"
       },
       "resolved": true
     },
@@ -1467,6 +1923,20 @@
       },
       "resolved": false
     },
+    "papercraft-diorama-pipeline": {
+      "path": "SKILL/game-dev/tier0/papercraft-diorama-pipeline",
+      "tier": "A",
+      "hash": "5803a4499f27132c870ca77af2e2f305437249b89fa56ff9a360988ff099a5fa",
+      "files": 35,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1145"
+      },
+      "resolved": true
+    },
     "pdf": {
       "path": "SKILL/content/tier0/pdf",
       "tier": "A",
@@ -1477,7 +1947,7 @@
         "repo": "anthropics/skills",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:56"
+        "evidence": "INSTRUCTION.md:111"
       },
       "resolved": true
     },
@@ -1502,7 +1972,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:159"
+        "evidence": "INSTRUCTION.md:317"
       },
       "resolved": true
     },
@@ -1516,7 +1986,7 @@
         "repo": "yhyu13/opus55-3d-games",
         "ref": "05966a9",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:165"
+        "evidence": "INSTRUCTION.md:329"
       },
       "resolved": true
     },
@@ -1530,7 +2000,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:223"
+        "evidence": "INSTRUCTION.md:445"
       },
       "resolved": true
     },
@@ -1566,7 +2036,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:153"
+        "evidence": "INSTRUCTION.md:305"
       },
       "resolved": true
     },
@@ -1591,7 +2061,7 @@
         "repo": "cursor/plugins",
         "ref": "e58dd043600587dbaf58ba315e7f2b38373eeb43",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:242"
+        "evidence": "INSTRUCTION.md:483"
       },
       "resolved": true
     },
@@ -1605,7 +2075,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:263"
+        "evidence": "INSTRUCTION.md:525"
       },
       "resolved": true
     },
@@ -1619,7 +2089,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:153"
+        "evidence": "INSTRUCTION.md:305"
       },
       "resolved": true
     },
@@ -1633,7 +2103,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:267"
+        "evidence": "INSTRUCTION.md:533"
       },
       "resolved": true
     },
@@ -1648,17 +2118,17 @@
       },
       "resolved": false
     },
-    "receiving-code-review": {
-      "path": "SKILL/software-development/tier2/receiving-code-review",
+    "reference-to-3d-scene": {
+      "path": "SKILL/game-dev/tier0/reference-to-3d-scene",
       "tier": "A",
-      "hash": "98c909c95725f2b1078b38e539aa6efa6b6bea6d92570f5dd67fcb7e40aa1226",
-      "files": 1,
+      "hash": "4de5813a4d298fde0988f672f64f684e78cf1bfe0d09f5a4aa0d4fc511e58b4b",
+      "files": 10,
       "origin": {
-        "type": "repo",
-        "repo": "obra/superpowers",
-        "ref": "2ce8aa1",
+        "type": "local",
+        "repo": "",
+        "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:258"
+        "evidence": "INSTRUCTION.md:1170"
       },
       "resolved": true
     },
@@ -1683,7 +2153,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:153"
+        "evidence": "INSTRUCTION.md:305"
       },
       "resolved": true
     },
@@ -1697,7 +2167,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:230"
+        "evidence": "INSTRUCTION.md:459"
       },
       "resolved": true
     },
@@ -1711,7 +2181,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:47"
+        "evidence": "INSTRUCTION.md:93"
       },
       "resolved": true
     },
@@ -1736,9 +2206,20 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:162"
+        "evidence": "INSTRUCTION.md:323"
       },
       "resolved": true
+    },
+    "skill-ablation-bench": {
+      "path": "SKILL/agents/tier0/skill-ablation-bench",
+      "tier": "A",
+      "hash": "f43df3f45669552b7360020e6eb7ffeb7e178f72c2fc06c8aec7d279bdc1677e",
+      "files": 18,
+      "origin": {
+        "type": "unknown",
+        "evidence": ""
+      },
+      "resolved": false
     },
     "skill-doctor": {
       "path": "SKILL/software-development/tier0/skill-doctor",
@@ -1751,20 +2232,6 @@
       },
       "resolved": false
     },
-    "skill-inspector": {
-      "path": "SKILL/software-development/tier2/skill-inspector",
-      "tier": "A",
-      "hash": "e1a37d340a090246e2d741825eac4d3f095fa7b79ce4a5c10fb7c8dd2f30d6a3",
-      "files": 1,
-      "origin": {
-        "type": "repo",
-        "repo": "NVIDIA/SkillSpector",
-        "ref": "d7338f5",
-        "vendor": "vendor/skillspector",
-        "evidence": "INSTRUCTION.md:358"
-      },
-      "resolved": true
-    },
     "skill-trigger": {
       "path": "SKILL/software-development/tier0/skill-trigger",
       "tier": "A",
@@ -1776,50 +2243,11 @@
       },
       "resolved": false
     },
-    "skillopt-sleep": {
-      "path": "SKILL/software-development/tier2/skillopt-sleep",
-      "tier": "B",
-      "hash": "4a2bd496b50dd667b36bafbf429e1e76a560f2a241753a95bd0a1a3b0279c709",
-      "files": 1,
-      "origin": {
-        "type": "repo",
-        "repo": "microsoft/SkillOpt",
-        "ref": "84b36cd",
-        "vendor": "vendor/skillopt",
-        "evidence": "INSTRUCTION.md:359"
-      },
-      "resolved": true
-    },
     "slack-gif-creator": {
       "path": "vendor/anthropics-skills/skills/slack-gif-creator",
       "tier": "B",
       "hash": "gitlink:dbd4588f9e1033efb41dad4bef2f7947c8993d44",
       "files": 0,
-      "origin": {
-        "type": "unknown",
-        "evidence": ""
-      },
-      "resolved": false
-    },
-    "software-dev-loop": {
-      "path": "SKILL/software-development/tier2/software-dev-loop",
-      "tier": "A",
-      "hash": "9363fc5ab4aa7bd78a2a326e3da1315c121b6d1b23ca3170886d7123fde6d7ba",
-      "files": 1,
-      "origin": {
-        "type": "local",
-        "repo": "",
-        "ref": "",
-        "vendor": "",
-        "evidence": "INSTRUCTION.md:248"
-      },
-      "resolved": true
-    },
-    "spark-prairie-fire": {
-      "path": "SKILL/management/tier3/spark-prairie-fire",
-      "tier": "B",
-      "hash": "0c9d72e5f0b4fef36157ceb461a9c326952221e61797326406919c9fab53f22f",
-      "files": 2,
       "origin": {
         "type": "unknown",
         "evidence": ""
@@ -1836,7 +2264,7 @@
         "repo": "benjitaylor/skills",
         "ref": "299140f",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:89"
+        "evidence": "INSTRUCTION.md:177"
       },
       "resolved": true
     },
@@ -1850,7 +2278,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:218"
+        "evidence": "INSTRUCTION.md:435"
       },
       "resolved": true
     },
@@ -1864,7 +2292,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:219"
+        "evidence": "INSTRUCTION.md:437"
       },
       "resolved": true
     },
@@ -1878,7 +2306,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:220"
+        "evidence": "INSTRUCTION.md:439"
       },
       "resolved": true
     },
@@ -1892,7 +2320,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:221"
+        "evidence": "INSTRUCTION.md:441"
       },
       "resolved": true
     },
@@ -1906,7 +2334,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:222"
+        "evidence": "INSTRUCTION.md:443"
       },
       "resolved": true
     },
@@ -1931,21 +2359,35 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:224"
+        "evidence": "INSTRUCTION.md:447"
       },
       "resolved": true
     },
-    "systematic-debugging": {
-      "path": "SKILL/software-development/tier1/systematic-debugging",
+    "system-duo-decision-layer": {
+      "path": "SKILL/agents/tier0/system-duo-decision-layer",
       "tier": "A",
-      "hash": "c8e5ff7574edad5daab075aaf96aee0e5ed4b6b0fada1f3994abf059b9bd7fd9",
-      "files": 11,
+      "hash": "77dd7b20729e7653cbb580130e69a936917e79b31e76da6f019268514045f6c0",
+      "files": 28,
       "origin": {
-        "type": "repo",
-        "repo": "obra/superpowers",
-        "ref": "2ce8aa1",
+        "type": "local",
+        "repo": "",
+        "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:258"
+        "evidence": "INSTRUCTION.md:1172"
+      },
+      "resolved": true
+    },
+    "system-prompt-anatomy": {
+      "path": "SKILL/agents/tier0/system-prompt-anatomy",
+      "tier": "A",
+      "hash": "eb230ef658c7025e8656fa9899791908ff35a25fbd5df5914d7da55058b36c55",
+      "files": 17,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1156"
       },
       "resolved": true
     },
@@ -1959,21 +2401,7 @@
         "repo": "Siitoo/Technical-Design-Document",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:163"
-      },
-      "resolved": true
-    },
-    "technical-research-analysis-doc": {
-      "path": "SKILL/software-development/tier2/technical-research-analysis-doc",
-      "tier": "B",
-      "hash": "cd42c1037e0086ef44086e9fe461ee668f3af96afcdbf7fcb4e6528ad694ef77",
-      "files": 6,
-      "origin": {
-        "type": "local",
-        "repo": "",
-        "ref": "",
-        "vendor": "",
-        "evidence": "INSTRUCTION.md:250"
+        "evidence": "INSTRUCTION.md:325"
       },
       "resolved": true
     },
@@ -1987,7 +2415,7 @@
         "repo": "yhyu13/opus55-3d-games",
         "ref": "05966a9",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:166"
+        "evidence": "INSTRUCTION.md:331"
       },
       "resolved": true
     },
@@ -2001,20 +2429,9 @@
         "repo": "yhyu13/opus55-3d-games",
         "ref": "05966a9",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:167"
+        "evidence": "INSTRUCTION.md:333"
       },
       "resolved": true
-    },
-    "triage": {
-      "path": "SKILL/software-development/tier2/triage",
-      "tier": "B",
-      "hash": "59899300f341e1c280d529fde5e71a4567cec6f0e42fb56f164998c63b6eba92",
-      "files": 4,
-      "origin": {
-        "type": "unknown",
-        "evidence": ""
-      },
-      "resolved": false
     },
     "trimsheet-disguise": {
       "path": "SKILL/design/tier0/trimsheet-disguise",
@@ -2026,7 +2443,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:118"
+        "evidence": "INSTRUCTION.md:235"
       },
       "resolved": true
     },
@@ -2040,7 +2457,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:419"
+        "evidence": "INSTRUCTION.md:837"
       },
       "resolved": true
     },
@@ -2054,7 +2471,7 @@
         "repo": "SusamMinami/tygg-ai-film-studio",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:536"
+        "evidence": "INSTRUCTION.md:1071"
       },
       "resolved": true
     },
@@ -2068,7 +2485,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:169"
+        "evidence": "INSTRUCTION.md:337"
       },
       "resolved": true
     },
@@ -2082,7 +2499,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:168"
+        "evidence": "INSTRUCTION.md:335"
       },
       "resolved": true
     },
@@ -2096,7 +2513,7 @@
         "repo": "arjun988/blender-skills",
         "ref": "904f095",
         "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:153"
+        "evidence": "INSTRUCTION.md:305"
       },
       "resolved": true
     },
@@ -2110,7 +2527,7 @@
         "repo": "speechlab0210/video-production-skill",
         "ref": "8c46c40",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:115"
+        "evidence": "INSTRUCTION.md:229"
       },
       "resolved": true
     },
@@ -2124,7 +2541,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:295"
+        "evidence": "INSTRUCTION.md:589"
       },
       "resolved": true
     },
@@ -2149,7 +2566,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:103"
+        "evidence": "INSTRUCTION.md:205"
       },
       "resolved": true
     },
@@ -2163,7 +2580,7 @@
         "repo": "huseyingayiran/visual-learner",
         "ref": "e3c6497",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:112"
+        "evidence": "INSTRUCTION.md:223"
       },
       "resolved": true
     },
@@ -2188,7 +2605,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:104"
+        "evidence": "INSTRUCTION.md:207"
       },
       "resolved": true
     },
@@ -2213,7 +2630,7 @@
         "repo": "ComposioHQ/awesome-claude-skills",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:170"
+        "evidence": "INSTRUCTION.md:339"
       },
       "resolved": true
     },
@@ -2222,17 +2639,6 @@
       "tier": "A",
       "hash": "c165c7b975033e8e83da97334a5484432b0d2c444c052a1095035685f575abcb",
       "files": 2,
-      "origin": {
-        "type": "unknown",
-        "evidence": ""
-      },
-      "resolved": false
-    },
-    "wizard": {
-      "path": "SKILL/software-development/tier2/wizard",
-      "tier": "B",
-      "hash": "73db76ddc9963ee4102c61af617836a6b6f4e55894995233e370a5805a201043",
-      "files": 3,
       "origin": {
         "type": "unknown",
         "evidence": ""
@@ -2260,7 +2666,21 @@
         "repo": "appautomaton/document-SKILLs",
         "ref": "dfb5685",
         "vendor": "vendor/document-SKILLs",
-        "evidence": "INSTRUCTION.md:337"
+        "evidence": "INSTRUCTION.md:673"
+      },
+      "resolved": true
+    },
+    "ysm-ai-model-forge": {
+      "path": "SKILL/game-dev/tier0/ysm-ai-model-forge",
+      "tier": "A",
+      "hash": "80aa07bf5044801dd90fbaa5e21f25b316831a8bbbf7cad27aa4c8c5ab613f7d",
+      "files": 16,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1174"
       },
       "resolved": true
     }

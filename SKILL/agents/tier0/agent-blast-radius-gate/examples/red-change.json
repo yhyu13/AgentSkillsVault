@@ -1,0 +1,48 @@
+{
+  "id": "PR-2044",
+  "title": "结算：优惠券改为按行抵扣",
+  "loop": {
+    "signal": "Slack #checkout 用户贴的重复扣款截图",
+    "ticket": "LIN-4907",
+    "reproduce": "Cursor Cloud agent 在副本环境复现：同一张券下两单，第二单抵扣翻倍",
+    "change": "src/app/checkout/coupon.ts + src/pricing/rules.ts",
+    "prove": "tests/e2e/coupon.spec.ts 改前红、改后绿；fuzz 180s / 0 fail",
+    "report": "Slack 线程 + Linear 状态"
+  },
+  "files": [
+    {
+      "path": "src/app/checkout/coupon.ts",
+      "added": 54,
+      "removed": 31
+    },
+    {
+      "path": "src/pricing/rules.ts",
+      "added": 88,
+      "removed": 12
+    },
+    {
+      "path": "src/billing/proration.ts",
+      "added": 6,
+      "removed": 2
+    },
+    {
+      "path": "tests/e2e/coupon.spec.ts",
+      "added": 120,
+      "removed": 4
+    }
+  ],
+  "tests_changed": true,
+  "flags": {
+    "migration": false,
+    "public_api": false,
+    "dependency": false,
+    "data_delete": false,
+    "payment": true
+  },
+  "band": "RED",
+  "review": "HUMAN",
+  "score": 20,
+  "proof": "pytest tests/e2e/coupon.spec.ts -q → 改前 3 failed / 改后 9 passed；fuzz 180s / 0 fail",
+  "rollback": "revert src/app/checkout/coupon.ts、src/pricing/rules.ts、src/billing/proration.ts；无迁移",
+  "notes": "路径命中 billing/checkout，且 flags.payment=true；两条都独立指向 RED"
+}

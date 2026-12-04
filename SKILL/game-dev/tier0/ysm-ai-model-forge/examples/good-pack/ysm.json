@@ -1,0 +1,30 @@
+{
+  "spec": 2,
+  "metadata": {
+    "name": "Selftest Model",
+    "license": {
+      "type": "CC0"
+    },
+    "authors": [
+      {
+        "name": "selftest"
+      }
+    ]
+  },
+  "properties": {
+    "height_scale": 0.7,
+    "width_scale": 0.7,
+    "default_texture": "default"
+  },
+  "files": {
+    "player": {
+      "model": {
+        "main": "models/main.json",
+        "arm": "models/arm.json"
+      },
+      "texture": [
+        "textures/default.png"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "duration": 10,
+  "cues": [
+    { "t": 0.0, "kind": "hit", "note": "标题入画" },
+    { "t": 1.2, "kind": "click", "note": "主标题落定" },
+    { "t": 2.0, "kind": "click", "note": "第一个信息点" },
+    { "t": 5.0, "kind": "whoosh", "note": "镜头开始运动" },
+    { "t": 8.0, "kind": "hit", "note": "落版" }
+  ]
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MG film</title>
+<style>
+  html, body { margin: 0; background: #0e0e0e; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<script>
+// Deterministic scaffold: every frame is a pure function of t.
+window.DEMO = { width: 1920, height: 1080, fps: 30, duration: 10 };
+
+const cv = document.getElementById('stage');
+cv.width = DEMO.width;
+cv.height = DEMO.height;
+const ctx = cv.getContext('2d');
+
+const INK = '#1d1c1a';
+const PAPER = '#f2efe9';
+const ACCENT = '#e2522f';
+const MUTED = '#8c877d';
+
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function ease(t) { return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2; }
+function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+function drawFrame(t) {
+  const W = DEMO.width, H = DEMO.height, D = DEMO.duration;
+  ctx.fillStyle = PAPER;
+  ctx.fillRect(0, 0, W, H);
+
+  // paper grid
+  ctx.strokeStyle = 'rgba(29,28,26,0.06)';
+  ctx.lineWidth = 1;
+  for (let x = 80; x < W; x += 80) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 80; y < H; y += 80) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+
+  // top rule and small labels
+  ctx.fillStyle = INK;
+  ctx.font = '600 22px "Microsoft YaHei", sans-serif';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText('MG / CODE TO VIDEO', 96, 92);
+  ctx.fillStyle = MUTED;
+  ctx.font = '400 18px Georgia, serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('DETERMINISTIC  ·  30 FPS  ·  1920×1080', W - 96, 92);
+  ctx.textAlign = 'left';
+
+  // progress
+  const p = clamp(t / D, 0, 1);
+  ctx.fillStyle = 'rgba(29,28,26,0.12)';
+  ctx.fillRect(96, 110, W - 192, 2);
+  ctx.fillStyle = ACCENT;
+  ctx.fillRect(96, 110, (W - 192) * p, 2);
+
+  // a rule that draws on, then settles
+  const head = easeOut(clamp(t / 1.2, 0, 1));
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(96, 430);
+  ctx.lineTo(96 + 900 * head, 430);
+  ctx.stroke();
+
+  // oversized title
+  const ty = 520 + 18 * (1 - easeOut(clamp(t / 1.0, 0, 1)));
+  ctx.fillStyle = INK;
+  ctx.font = '700 132px "Microsoft YaHei", sans-serif';
+  ctx.fillText('让画面', 96, ty);
+  ctx.fillStyle = ACCENT;
+  ctx.fillText('自己计算', 96, ty + 158);
+
+  // deterministic orbit cluster
+  const cx = 1480, cy = 640;
+  const orbit = clamp((t - 1.0) / (D - 2.0), 0, 1);
+  ctx.strokeStyle = 'rgba(29,28,26,0.18)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, 210, 0, Math.PI * 2); ctx.stroke();
+  for (let i = 0; i < 7; i++) {
+    const a = -Math.PI / 2 + i * (Math.PI * 2 / 7) + orbit * Math.PI * 1.4;
+    const r = 210 - 26 * (i % 3);
+    const x = cx + Math.cos(a) * r;
+    const y = cy + Math.sin(a) * r;
+    const s = 10 + 6 * (0.5 + 0.5 * Math.sin(t * 2 + i));
+    ctx.fillStyle = i === 0 ? ACCENT : INK;
+    ctx.beginPath(); ctx.arc(x, y, s, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = INK;
+  ctx.font = '600 30px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('renderAt(t)', cx, cy + 10);
+  ctx.textAlign = 'left';
+
+  // caption strip
+  ctx.fillStyle = MUTED;
+  ctx.font = '400 30px "Microsoft YaHei", sans-serif';
+  ctx.fillText('每一帧由时间算出，文字与数字不经过图像模型。', 96, 980);
+
+  // end hold with micro motion
+  if (t > D - 1.0) {
+    const a = 0.5 + 0.5 * Math.sin((t - (D - 1.0)) * 4);
+    ctx.fillStyle = 'rgba(226,82,47,' + (0.25 + 0.25 * a).toFixed(3) + ')';
+    ctx.fillRect(96, 1000, 120, 6);
+  }
+}
+
+window.renderAt = async (t) => { drawFrame(t); };
+document.fonts.ready.then(() => { window.__ready = true; });
+</script>
+</body>
+</html>

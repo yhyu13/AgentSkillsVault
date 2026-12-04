@@ -1,0 +1,73 @@
+{
+  "case": "",
+  "evidence": {
+    "first_hand_url": "",
+    "source_code_url": "",
+    "runtime_url": "",
+    "confidence": "visual_observation | static_inference | runtime_capture | direct_source | third_party_claim | unverified",
+    "notes": []
+  },
+  "visual": {
+    "one_liner": "",
+    "palette": [
+      {
+        "hex": "#000000",
+        "role": "",
+        "share": 0
+      }
+    ],
+    "key_light": {
+      "azimuth_deg": 0,
+      "elevation_deg": 0,
+      "kelvin": 0
+    },
+    "fill_ratio": 0.3,
+    "edge_treatment": "",
+    "camera": {
+      "fov_mm": 35,
+      "pitch_deg": 45,
+      "dof": ""
+    },
+    "post": {
+      "allowed": [],
+      "forbidden": []
+    },
+    "forbidden": []
+  },
+  "interaction": {
+    "inputs": [],
+    "response_ms": 100,
+    "camera_behavior": "",
+    "state_machine": []
+  },
+  "tech": {
+    "renderer": "",
+    "version": "",
+    "draw_call_budget": 30,
+    "instancing": "",
+    "shadows": "",
+    "assets": "",
+    "basis": "chosen_target"
+  },
+  "perf": {
+    "fps_target": 60,
+    "resolution": "1440x810",
+    "first_paint_ms": 2000,
+    "memory_mb": 0
+  },
+  "acceptance": {
+    "shots": [
+      "default",
+      "closeup",
+      "alternate_time"
+    ],
+    "gates": [
+      "no_page_errors",
+      "not_blank",
+      "fps_avg_ge_min",
+      "draw_calls_in_range",
+      "palette_gate"
+    ]
+  },
+  "unverified": []
+}

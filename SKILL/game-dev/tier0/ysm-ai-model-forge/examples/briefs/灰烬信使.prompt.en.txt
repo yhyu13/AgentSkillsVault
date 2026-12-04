@@ -1,0 +1,15 @@
+You are a Minecraft player-model builder. Produce a character that loads in Yes Steve Model (YSM).
+
+INPUT: three-view reference; name 灰烬信使; silhouette: 宽肩短披风，窄腿，左手提灯; style: 低饱和像素风，冷灰主色，暖色点缀; palette: #20242b, #8d9aa6, #d8c9a8, #b4553f; attachments: backpack, sheath; proportions: head 1.0 / torso 1.1 / legs 1.4; notes: 披风长度到膝盖；灯不绑定骨骼，作为贴图细节.
+
+OUTPUT: Bedrock geometry 1.12.0, one geometry, 128x128 per-face UV texture; origin at the feet centre; 1 unit = 1/16 block; about 43 units tall.
+
+BONES: use these exact names and parents: Root(-); MAllBody(Root); AllBody(MAllBody); UpBody(AllBody); UpperBody(UpBody); AllHead(UpperBody); Head(AllHead); ViewLocator(Head); Arm(UpperBody); LeftArm(Arm); LeftForeArm(LeftArm); LeftHand(LeftForeArm); LeftHandLocator(LeftHand); RightArm(Arm); RightForeArm(RightArm); RightHand(RightForeArm); RightHandLocator(RightHand); DownBody(AllBody); Leg(DownBody); LeftLeg(Leg); LeftLowerLeg(LeftLeg); LeftFoot(LeftLowerLeg); RightLeg(Leg); RightLowerLeg(RightLeg); RightFoot(RightLowerLeg); BackpackLocator(UpperBody); SheathLocator(LeftHand).
+
+TEXTURE: 128x128 with face 48x32, hair 48x48, torso 32x32, arms 32x48, legs 32x48, gear 32x48. Eyes no larger than 4x3 pixels.
+
+PASSES: 1 silhouette and proportion only; 2 face, hair and main colours; 3 empty locator groups and attachments. Re-check bone names after every pass.
+
+FORBIDDEN: renaming bones, deleting empty locator groups, adding bones that steal default animations, multiple textures in one geometry, text baked into the texture.
+
+DELIVER: main.json, default.png, ysm.json (spec 2, files.player.model.main -> main.json).

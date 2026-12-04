@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "session_id": "2026-12-01",
+  "date": "2026-12-01",
+  "duo": "index-core",
+  "members": ["a", "b"],
+  "started_at": "2026-12-01T09:30:00+08:00",
+  "ended_at": "2026-12-01T11:30:00+08:00",
+  "duration_min": 120,
+  "shared_minutes": 105,
+  "driver_swaps": 2,
+  "stop_used": 1,
+  "pain_points": [
+    {
+      "id": "p1",
+      "what": "每次新增数据源都要手写重试与去重",
+      "count": 2,
+      "first_seen": "2026-11-24T10:10:00+08:00",
+      "resolution": {"kind": "none", "note": ""}
+    }
+  ],
+  "decisions": [
+    {
+      "at": "2026-12-01T10:20:00+08:00",
+      "what": "先共用一条分支，不再各开分支",
+      "why": "上周两次合并都丢了上下文"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "lead": 1.4,
+  "gap": 0.55,
+  "tail": 2.6,
+  "total": 24.15,
+  "shots": [
+    {"id": "s01", "audioStart": 1.4, "audioEnd": 11.4, "start": 0, "end": 11.95, "duration": 10},
+    {"id": "s02", "audioStart": 11.95, "audioEnd": 21.55, "start": 11.95, "end": 24.15, "duration": 9.6}
+  ]
+}

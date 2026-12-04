@@ -1,0 +1,13 @@
+{
+  "name": "dagger-greybox",
+  "format": "java_block",
+  "cubes": [
+    {"name": "handle", "from": [7, 0, 7], "to": [9, 4, 9], "origin": [8, 2, 8]},
+    {"name": "pommel", "from": [7.5, -1, 7.5], "to": [8.5, 0, 8.5], "origin": [8, -0.5, 8]},
+    {"name": "guard", "from": [4, 4, 7], "to": [12, 5, 9], "origin": [8, 4.5, 8]},
+    {"name": "blade_low", "from": [7, 5, 7.5], "to": [9, 11, 8.5], "origin": [8, 8, 8]},
+    {"name": "blade_high", "from": [7, 11, 7.5], "to": [9, 15, 8.5], "origin": [8, 13, 8]},
+    {"name": "tip", "from": [7.5, 15, 7.5], "to": [8.5, 17, 8.5], "origin": [8, 16, 8]}
+  ]
+}
+

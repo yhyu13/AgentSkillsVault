@@ -1,0 +1,37 @@
+{
+  "model_file": "iron_lantern.bbmodel",
+  "cubes": 6,
+  "budget": 40,
+  "texture_size": [
+    16,
+    16
+  ],
+  "texture_max": 64,
+  "dimensions": {
+    "model": 10.0,
+    "texture": 10.0,
+    "animation": 7.56
+  },
+  "detail": {
+    "budget": 10.0,
+    "structure": 10.0,
+    "symmetry": 10.0,
+    "resolution": 10.0,
+    "coverage": 10.0,
+    "integrity": 10.0,
+    "rig": 6.67,
+    "loops": 10.0,
+    "clips": 6.0
+  },
+  "weights": {
+    "model": 0.375,
+    "texture": 0.375,
+    "animation": 0.25
+  },
+  "identify": 8.0,
+  "identify_included": true,
+  "identify_weight": 0.2,
+  "total": 9.11,
+  "symmetry_flag": "checked",
+  "notes": []
+}
