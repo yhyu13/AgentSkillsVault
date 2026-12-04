@@ -19,8 +19,11 @@
 # HOST entries in the manifest are left untouched (installed outside this vault).
 # A skill absent from the manifest is never installed.
 #
-# Deleting a junction uses `cmd /c rmdir` (removes the link only, not the target).
-# Usage: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sync-skills.ps1
+# Deleting a junction uses `cmd /c rmdir` on Windows and `rm` on macOS/Linux, so the
+# link goes away and the target is never touched. Views are directory symlinks off
+# Windows, where junctions do not exist.
+# Usage: pwsh -NoProfile -File scripts/sync-skills.ps1        (macOS/Linux)
+#        powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sync-skills.ps1
 #        ... -AutoRegenerate   # rewrite the manifest first instead of aborting
 #        ... -SkipFreshnessCheck
 #
@@ -38,7 +41,7 @@
 # accident. A full reinstall without `-Yes` only prints the removal plan.
 
 param(
-  [string]$Manifest = (Join-Path (Split-Path -Parent $PSScriptRoot) 'scripts\install-manifest.txt'),
+  [string]$Manifest = (Join-Path (Join-Path (Split-Path -Parent $PSScriptRoot) 'scripts') 'install-manifest.txt'),
   [switch]$Prune,        # legacy flag; only takes effect together with -FullReinstall
   [switch]$FullReinstall,# full reinstall: also remove installed vault skills that left the manifest
   [switch]$Yes,          # confirm -FullReinstall non-interactively (otherwise dry run)
@@ -52,25 +55,79 @@ param(
 $ErrorActionPreference = 'Continue'
 $Vault = Split-Path -Parent $PSScriptRoot
 
+# --- platform (Windows vs macOS/Linux) --------------------------------------
+# Windows keeps junctions and robocopy. macOS and Linux use directory symlinks
+# and cp: `cmd /c mklink /J` and robocopy do not exist there, and a POSIX
+# symlink is the equivalent "view" onto the one real copy.
+# `$IsWindows` only exists on PowerShell 6+, so Windows PowerShell 5.1 ($null)
+# is treated as Windows.
+$script:OnWindows = if ($null -ne $IsWindows) { $IsWindows } else { $true }
+$script:PowerShellExe = (Get-Process -Id $PID).Path
+
+# Vault-relative path in either separator style -> native absolute path.
+# Committed scripts and the manifest are written with '/', which Join-Path
+# treats as a plain character on Windows, so the separators are normalized here.
+function Resolve-VaultPath {
+  param([string]$Relative)
+  $parts = @($Relative -split '[\\/]' | Where-Object { $_ })
+  return (Join-Path $Vault ($parts -join [System.IO.Path]::DirectorySeparatorChar))
+}
+
+# Remove a link only; the content it points at is never touched.
+function Remove-Link {
+  param([string]$Path)
+  if (-not (Test-Path -LiteralPath $Path)) { return }
+  if ($script:OnWindows) { cmd /c rmdir "$Path" 2>&1 | Out-Null }
+  else { & /bin/rm -f -- $Path }
+}
+
+# Mirror a skill directory into the store (source wins, extra files removed).
+function Copy-Tree {
+  param([string]$Source, [string]$Destination)
+  if ($script:OnWindows) {
+    robocopy $Source $Destination /MIR /NFL /NDL /NJH /NJS /NP /NC /NS | Out-Null
+    return
+  }
+  Get-ChildItem -LiteralPath $Destination -Force -ErrorAction SilentlyContinue |
+    Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+  New-Item -ItemType Directory -Force -Path $Destination | Out-Null
+  & /bin/cp -R (Join-Path $Source '.') $Destination
+}
+
 # --- manifest freshness guard ------------------------------------------------
 if (-not $SkipFreshnessCheck) {
   $gen = Join-Path $PSScriptRoot 'build-manifest.ps1'
   if ((Test-Path -LiteralPath $gen) -and (Test-Path -LiteralPath $Manifest)) {
     if ($AutoRegenerate) {
       Write-Host 'freshness: regenerating the manifest (-AutoRegenerate)'
-      & powershell -NoProfile -ExecutionPolicy Bypass -File $gen | Out-Host
+      & $script:PowerShellExe -NoProfile -ExecutionPolicy Bypass -File $gen | Out-Host
     } else {
       $probeDir = Join-Path ([System.IO.Path]::GetTempPath()) ('manifest-probe-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
       New-Item -ItemType Directory -Force -Path $probeDir | Out-Null
       $probe = Join-Path $probeDir 'install-manifest.txt'
-      & powershell -NoProfile -ExecutionPolicy Bypass -File $gen -OutFile $probe -Quiet | Out-Null
-      $a = @(Get-Content -LiteralPath $Manifest -Encoding UTF8)
-      $b = @(Get-Content -LiteralPath $probe -Encoding UTF8 -ErrorAction SilentlyContinue)
+      & $script:PowerShellExe -NoProfile -ExecutionPolicy Bypass -File $gen -OutFile $probe -Quiet | Out-Null
+      # Compared as SETS of entry lines, not as whole files:
+      #  * line order follows the host's string collation, and a macOS checkout
+      #    reorders a few rows (ai-task-shift-map against agent-*) with exactly the
+      #    same 199 entries;
+      #  * the comment lines carry the host's number formatting and were written by
+      #    older PowerShell versions with mangled UTF-8, so they differ per machine
+      #    without any skill changing.
+      # What the guard must catch is a manifest that installs a DIFFERENT SET of
+      # skills than this checkout selects.
+      $entries = {
+        param([string]$File)
+        @(Get-Content -LiteralPath $File -Encoding UTF8 -ErrorAction SilentlyContinue |
+          Where-Object { $_.Trim() -and -not $_.TrimStart().StartsWith('#') } |
+          ForEach-Object { $_.Trim() } | Sort-Object)
+      }
+      $a = & $entries $Manifest
+      $b = & $entries $probe
       $same = ($a.Count -eq $b.Count) -and -not (Compare-Object $a $b -SyncWindow 0)
       Remove-Item -LiteralPath $probeDir -Recurse -Force -ErrorAction SilentlyContinue
       if (-not $same) {
         Write-Host ''
-        Write-Error ("manifest is STALE: {0} does not match what this checkout generates. Refusing to touch the stores.`n  fix: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-manifest.ps1`n  or:  add -AutoRegenerate to this command`n  a stale manifest re-installs skills that the current install scope holds back." -f $Manifest)
+        Write-Error ("manifest is STALE: {0} does not match what this checkout generates. Refusing to touch the stores.`n  fix: pwsh -NoProfile -File scripts/build-manifest.ps1`n  or:  add -AutoRegenerate to this command`n  a stale manifest re-installs skills that the current install scope holds back." -f $Manifest)
         exit 3
       }
       Write-Host 'freshness: manifest matches this checkout'
@@ -82,7 +139,7 @@ if (-not $SkipFreshnessCheck) {
 # directory its Pi engine scans directly; Cindy re-projects that directory into
 # .claude/skills on every start, so keeping the real copy there matches the host.
 # Override with "primaryStore" in scripts/install-scope.json (e.g. ".claude").
-$ScopeFile = Join-Path $Vault 'scripts\install-scope.json'
+$ScopeFile = Resolve-VaultPath 'scripts/install-scope.json'
 $PrimaryStore = '.agents'
 $LinkViews = $true
 # Stores whose views belong to the host, not to this vault. Cindy re-projects
@@ -135,7 +192,7 @@ function Remove-LinkOrDir {
   param([string]$Path)
   if (-not (Test-Path -LiteralPath $Path)) { return }
   $item = Get-Item -LiteralPath $Path -Force
-  if ($item.LinkType) { cmd /c rmdir "$Path" 2>&1 | Out-Null }
+  if ($item.LinkType) { Remove-Link -Path $Path }
   else { Remove-Item -LiteralPath $Path -Recurse -Force -ErrorAction SilentlyContinue }
 }
 
@@ -146,7 +203,13 @@ function Ensure-Junction {
     if ($item.LinkType -and ($item.Target -contains $Target)) { return 'unchanged' }
     Remove-LinkOrDir -Path $Link
   }
-  cmd /c mklink /J "$Link" "$Target" 2>&1 | Out-Null
+  if ($script:OnWindows) {
+    cmd /c mklink /J "$Link" "$Target" 2>&1 | Out-Null
+  }
+  else {
+    # macOS has no junctions: a directory symlink is the same view onto $Target.
+    & /bin/ln -sfn -- $Target $Link
+  }
   if (Test-Path -LiteralPath $Link) { return 'linked' }
   return 'LINK-FAILED'
 }
@@ -251,10 +314,10 @@ foreach ($e in $entries) {
         if (-not $item.LinkType) { $donor = $candidate; break }
       }
       if ($donor) {
-        if ($realIsLink) { cmd /c rmdir "$real" 2>&1 | Out-Null }
+        if ($realIsLink) { Remove-Link -Path $real }
         New-Item -ItemType Directory -Force -Path $real | Out-Null
-        robocopy $donor $real /MIR /NFL /NDL /NJH /NJS /NP /NC /NS | Out-Null
-        cmd /c rmdir "$donor" 2>&1 | Out-Null
+        Copy-Tree -Source $donor -Destination $real
+        Remove-Link -Path $donor
         $report.Add([pscustomobject]@{ Skill = $e.Name; Action = 'host-materialized'; ViewAction = '' }) | Out-Null
       }
       else {
@@ -280,7 +343,7 @@ foreach ($e in $entries) {
     $report.Add([pscustomobject]@{ Skill = $e.Name; Action = 'host-skip' }) | Out-Null
     continue
   }
-  $srcPath = Join-Path $Vault ($e.Source -replace '/', '\')
+  $srcPath = Resolve-VaultPath $e.Source
   if (-not (Test-Path -LiteralPath $srcPath)) {
     # The vault source is gone (usually an uninitialized submodule in this
     # worktree) but the canonical copy is still installed and valid. Views must
@@ -305,7 +368,7 @@ foreach ($e in $entries) {
       if ($item.LinkType) { Remove-LinkOrDir -Path $real }
     }
     New-Item -ItemType Directory -Force -Path $real | Out-Null
-    robocopy $srcPath $real /MIR /NFL /NDL /NJH /NJS /NP /NC /NS | Out-Null
+    Copy-Tree -Source $srcPath -Destination $real
     $action = if ($dstHash) { 'updated' } else { 'installed' }
   }
   foreach ($v in $Views) {
@@ -328,7 +391,7 @@ foreach ($e in $entries) { $manifestNames[$e.Name] = $true }
 # and `media-use` are on the retired list and are also real dirs in the six
 # hyperframes stores, installed by the hyperframes installer. Deleting those
 # would break another toolchain, so they are kept and reported.
-$RetiredFile = Join-Path $Vault '.kilo\removed-skills.txt'
+$RetiredFile = Resolve-VaultPath '.kilo/removed-skills.txt'
 $retired = @{}
 if (Test-Path -LiteralPath $RetiredFile) {
   foreach ($l in Get-Content -LiteralPath $RetiredFile -Encoding UTF8) {
@@ -351,7 +414,7 @@ if ($retired.Count -gt 0) {
     foreach ($d in (Get-ChildItem -LiteralPath $v -Directory -Force -ErrorAction SilentlyContinue)) {
       if (-not $retired.ContainsKey($d.Name)) { continue }
       if ($d.LinkType) {
-        cmd /c rmdir "$($d.FullName)" 2>&1 | Out-Null
+        Remove-Link -Path $d.FullName
         $retiredRemoved++
       }
       else { $retiredKept.Add(('{0}/{1}' -f (Get-StoreName $v), $d.Name)) }
@@ -399,7 +462,7 @@ if ($FullReinstall) {
     foreach ($v in $Views) {
       foreach ($d in (Get-ChildItem -LiteralPath $v -Directory -Force -ErrorAction SilentlyContinue)) {
         if (-not $manifestNames.ContainsKey($d.Name) -and $d.LinkType) {
-          cmd /c rmdir "$($d.FullName)" 2>&1 | Out-Null
+          Remove-Link -Path $d.FullName
           Write-Host ("PRUNED {0} :: {1}" -f $d.Name, (Get-StoreName $v))
           $pruned++
         }
@@ -430,7 +493,7 @@ if (-not $LinkViews) {
       if (-not $d.LinkType) { continue }
       $target = @($d.Target)[0]
       if ($target -and $target.StartsWith($PrimaryPath, [System.StringComparison]::OrdinalIgnoreCase)) {
-        cmd /c rmdir "$($d.FullName)" 2>&1 | Out-Null
+        Remove-Link -Path $d.FullName
         $lifted++
       }
     }
