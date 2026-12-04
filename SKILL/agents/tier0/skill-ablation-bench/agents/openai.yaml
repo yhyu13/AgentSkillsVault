@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill 配对实验"
+  short_description: "检查加载、配对回归和验证器，判断 Skill 值不值得保留"
+  default_prompt: "用 $skill-ablation-bench 判断这份 Skill 有没有真实增益，并说明证据和下一步。"

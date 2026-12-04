@@ -1,0 +1,82 @@
+{
+  "subject": {
+    "who": "客服岗（算例，非真实个人）",
+    "occupation": "企业客服",
+    "as_of": "2026-11-21",
+    "note": "切片取 BV1i8JD6WE3j 原片 04:03-04:24 点名的任务；数值是本技能按四问判的"
+  },
+  "tasks": [
+    {
+      "id": "t01",
+      "name": "接电话并录入工单",
+      "artifact": "工单记录",
+      "accepts": "当班组长",
+      "digitizable": "high", "reuse": "high", "onsite": false, "liability": "low",
+      "demand": "expands",
+      "evidence": "[04:03] 原片：过去企业养客服团队成本很高，只能服务一小部分客户 推断：成本降后接线量需求扩大"
+    },
+    {
+      "id": "t02",
+      "name": "标准化答疑（运费、退货政策）",
+      "artifact": "答复记录",
+      "accepts": "质检抽检",
+      "digitizable": "high", "reuse": "high", "onsite": false, "liability": "low",
+      "demand": "expands",
+      "evidence": "[04:16] 原片：原来的客服人员从接电话转向处理更复杂的投诉业务 推断：标准化部分整块交给 AI"
+    },
+    {
+      "id": "t03",
+      "name": "处理复杂投诉",
+      "artifact": "投诉处理结论",
+      "accepts": "投诉客户本人",
+      "digitizable": "medium", "reuse": "low", "onsite": false, "liability": "medium",
+      "demand": "expands",
+      "evidence": "[04:20] 原片：转向处理更加复杂的投诉业务"
+    },
+    {
+      "id": "t04",
+      "name": "维护大客户关系",
+      "artifact": "客户续约与增购",
+      "accepts": "销售负责人与客户",
+      "digitizable": "low", "reuse": "low", "onsite": true, "liability": "high",
+      "demand": "expands",
+      "evidence": "[04:22] 原片：或者维护大客户的关系"
+    },
+    {
+      "id": "t05",
+      "name": "按渠道做细分服务方案",
+      "artifact": "渠道服务包",
+      "accepts": "渠道负责人",
+      "digitizable": "medium", "reuse": "medium", "onsite": false, "liability": "medium",
+      "demand": "expands",
+      "evidence": "[04:12] 原片：企业反而愿意花更多时间去开拓渠道、做细分服务"
+    },
+    {
+      "id": "t06",
+      "name": "整理常见问题知识库",
+      "artifact": "知识库条目",
+      "accepts": "质检与培训",
+      "digitizable": "high", "reuse": "high", "onsite": false, "liability": "low",
+      "demand": "stable",
+      "evidence": "[04:10] 原片：AI 把客服成本打下来 推断：知识库整理属于被 AI 直接接手的部分"
+    },
+    {
+      "id": "t07",
+      "name": "现场接待到店客户",
+      "artifact": "到店服务记录",
+      "accepts": "到店客户",
+      "digitizable": "low", "reuse": "low", "onsite": true, "liability": "medium",
+      "demand": "stable",
+      "evidence": "推断：到店接待必须人在现场，原片未单独讨论这一项"
+    },
+    {
+      "id": "t08",
+      "name": "把投诉归类成产品改进项",
+      "artifact": "改进项清单",
+      "accepts": "产品负责人",
+      "digitizable": "medium", "reuse": "medium", "onsite": false, "liability": "medium",
+      "demand": "expands",
+      "evidence": "[15:00] 原片：有人主动用 AI 分析趋势、选品定价投广告 推断：把一线信号转成决策输入属于扩张端"
+    }
+  ]
+}

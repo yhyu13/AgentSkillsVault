@@ -1,0 +1,118 @@
+{
+  "subject": {
+    "who": "放射科医生（算例，非真实个人）",
+    "occupation": "放射科医生",
+    "as_of": "2026-11-21",
+    "note": "切片取 BV1i8JD6WE3j 原片 02:03-02:38 点名的任务，共九条；数值是本技能按四问判的，不是原片给的"
+  },
+  "tasks": [
+    {
+      "id": "t01",
+      "name": "读片与影像判读",
+      "artifact": "影像报告初稿",
+      "accepts": "主治医师签字",
+      "digitizable": "high",
+      "reuse": "high",
+      "onsite": false,
+      "liability": "high",
+      "demand": "stable",
+      "evidence": "[02:10] 原片 自述：2017 年已有 AI 先驱称深度学习读片超过人类；[02:13] 原片：该岗位薪酬目前仍然可以"
+    },
+    {
+      "id": "t02",
+      "name": "与病人当面解释结果并谈坏消息",
+      "artifact": "病人知情与后续安排",
+      "accepts": "病人与家属",
+      "digitizable": "low",
+      "reuse": "low",
+      "onsite": true,
+      "liability": "high",
+      "demand": "stable",
+      "evidence": "[02:26] 原片：跟病人沟通属于二十六项任务之一 推断：不可数字化的部分主要是当场反应"
+    },
+    {
+      "id": "t03",
+      "name": "体格检查与现场观察",
+      "artifact": "体征记录",
+      "accepts": "接诊医师",
+      "digitizable": "low",
+      "reuse": "low",
+      "onsite": true,
+      "liability": "high",
+      "demand": "stable",
+      "evidence": "[02:21] 原片：体格检查是二十六项任务之一 推断：必须到场的物理接触"
+    },
+    {
+      "id": "t04",
+      "name": "审查实验室数据并与影像对照",
+      "artifact": "综合判断意见",
+      "accepts": "主治医师",
+      "digitizable": "high",
+      "reuse": "medium",
+      "onsite": false,
+      "liability": "high",
+      "demand": "stable",
+      "evidence": "[02:22] 原片：审查实验室数据属于二十六项任务之一"
+    },
+    {
+      "id": "t05",
+      "name": "与其他医生协调治疗方案",
+      "artifact": "会诊记录与方案",
+      "accepts": "多学科团队",
+      "digitizable": "medium",
+      "reuse": "low",
+      "onsite": false,
+      "liability": "high",
+      "demand": "stable",
+      "evidence": "[02:24] 原片：跟其他医生协调治疗方案属于二十六项任务之一"
+    },
+    {
+      "id": "t06",
+      "name": "写结构化报告与归档",
+      "artifact": "归档报告",
+      "accepts": "科室质控",
+      "digitizable": "high",
+      "reuse": "high",
+      "onsite": false,
+      "liability": "medium",
+      "demand": "stable",
+      "evidence": "[01:55] 原片：应以任务而非职业为单位观察 推断：结构化文书属于高可数字化的通用任务"
+    },
+    {
+      "id": "t07",
+      "name": "决定是否需要加做序列",
+      "artifact": "加做指令",
+      "accepts": "主治医师",
+      "digitizable": "medium",
+      "reuse": "low",
+      "onsite": false,
+      "liability": "high",
+      "demand": "stable",
+      "evidence": "[02:30] 原片：把一项变高效会释放人力去做更复杂、更需要人的任务 推断：加做判断属于这类"
+    },
+    {
+      "id": "t08",
+      "name": "值班处理急诊影像优先级",
+      "artifact": "优先处理顺序",
+      "accepts": "急诊值班负责人",
+      "digitizable": "medium",
+      "reuse": "medium",
+      "onsite": true,
+      "liability": "high",
+      "demand": "stable",
+      "evidence": "[02:27] 原片：跟病人沟通等任务数与其余任务并列 推断：急诊排序依赖现场，原片未单独讨论这一项"
+    },
+    {
+      "id": "t09",
+      "name": "带教与病例复盘",
+      "artifact": "带教记录",
+      "accepts": "科主任",
+      "digitizable": "medium",
+      "reuse": "low",
+      "onsite": true,
+      "liability": "medium",
+      "demand": "expands",
+      "evidence": "[11:16] 原片 自述：他把这叫协调问题，培训成本很少有人主动承担；[11:32] 原片：Infosys 重新设计初级成长路径 推断：带教需求随底端收窄而上升"
+    }
+  ]
+}

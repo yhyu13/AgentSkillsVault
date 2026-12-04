@@ -1,0 +1,106 @@
+{
+  "subject": {
+    "who": "知识付费作者（反例算例，非真实个人）",
+    "business": "知识付费课程与专栏",
+    "as_of": "2026-11-21",
+    "note": "反例：BV1i8JD6WE3j 原片 06:04-06:21 是唯一一处反向论证；这一张表故意留成三条任务被人整块拿走、只剩偏线下的活——不是「没有出路」，是「出路很窄」"
+  },
+  "tasks": [
+    {
+      "id": "t01",
+      "name": "整理归纳已有内容成课",
+      "artifact": "课程稿件",
+      "accepts": "自己（无外部验收）",
+      "digitizable": "high",
+      "reuse": "high",
+      "onsite": false,
+      "liability": "low",
+      "demand": "dilutes",
+      "evidence": "[06:21] 原片：被拿走的这些（归纳、免费初稿）共同点是可以被复制；[06:16] 原片：知识变得几乎免费，没人因此多买几门课"
+    },
+    {
+      "id": "t02",
+      "name": "出一份入门稿",
+      "artifact": "入门文档",
+      "accepts": "自己",
+      "digitizable": "high",
+      "reuse": "high",
+      "onsite": false,
+      "liability": "low",
+      "demand": "dilutes",
+      "evidence": "[06:21] 原片：免费初稿属于被拿走的那一类"
+    },
+    {
+      "id": "t03",
+      "name": "把公开信息做成对比表",
+      "artifact": "对比表",
+      "accepts": "读者",
+      "digitizable": "high",
+      "reuse": "high",
+      "onsite": false,
+      "liability": "low",
+      "demand": "dilutes",
+      "evidence": "[05:46] 原片 自述：知识付费的核心任务是整理、归纳、输出，而这是 AI 最擅长的部分"
+    },
+    {
+      "id": "t04",
+      "name": "讲自己的失败复盘",
+      "artifact": "复盘文章",
+      "accepts": "读者",
+      "digitizable": "medium",
+      "reuse": "low",
+      "onsite": false,
+      "liability": "medium",
+      "demand": "dilutes",
+      "evidence": "[06:31] 原片：拿不走的是复制不了的东西——你过去真的做过什么"
+    },
+    {
+      "id": "t05",
+      "name": "陪学员改一次真实作业",
+      "artifact": "批注后的作业",
+      "accepts": "学员本人",
+      "digitizable": "low",
+      "reuse": "low",
+      "onsite": true,
+      "liability": "medium",
+      "demand": "stable",
+      "evidence": "[15:48] 原片：未来人们会越来越愿意为物理场景、可以确认由人完成的东西付溢价 推断：一对一改作业属于这类"
+    },
+    {
+      "id": "t06",
+      "name": "线下小班现场带做",
+      "artifact": "现场产出物",
+      "accepts": "到场学员",
+      "digitizable": "low",
+      "reuse": "low",
+      "onsite": true,
+      "liability": "medium",
+      "demand": "expands",
+      "evidence": "[15:41] 原片：AI 能生成完美的音乐，但生成不了线下一起快乐的感觉 推断：现场共同经历的需求扩张"
+    },
+    {
+      "id": "t07",
+      "name": "发内容做获客",
+      "artifact": "内容与线索",
+      "accepts": "数据后台",
+      "digitizable": "high",
+      "reuse": "medium",
+      "onsite": false,
+      "liability": "low",
+      "demand": "stable",
+      "evidence": "[07:11] 原片：信任的来源正在从你由什么头衔变成你曾经、你现在做过什么 推断：获客仍需要人设与记录"
+    },
+    {
+      "id": "t08",
+      "name": "决定讲什么不讲什么",
+      "artifact": "选题清单",
+      "accepts": "自己与付费学员",
+      "digitizable": "medium",
+      "reuse": "low",
+      "onsite": false,
+      "liability": "medium",
+      "demand": "stable",
+      "evidence": "[14:41] 原片：AI 放大意图而不只是人工智能，它放大人的行动力；如果你没有目标它帮不了你 推断：AI 不产生意图，所以意图本身仍是人的活"
+    }
+  ]
+}

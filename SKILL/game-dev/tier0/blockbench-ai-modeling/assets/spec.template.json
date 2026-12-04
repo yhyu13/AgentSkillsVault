@@ -1,0 +1,13 @@
+{
+  "name": "iron_lantern",
+  "format": "bedrock_entity",
+  "cube_budget": 40,
+  "texture_max": 64,
+  "grid": 16,
+  "palette": ["#26221f", "#8a8f98", "#ffd166"],
+  "animation": {
+    "clips": ["idle"],
+    "loop": true,
+    "length_sec": 2
+  }
+}

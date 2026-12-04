@@ -1,0 +1,5 @@
+{"id":"IE-001","ability":"information_extraction","question":"我今天中午吃的那家面馆，我当时是什么反应？","gold":"太辣了，受不了，下次别去","gold_source":"diary/2026-11-28.md","note":"单跳抽取，答出'太辣'即可"}
+{"id":"MR-001","ability":"multi_session_reasoning","question":"如果周末要约小林出去，我该避开什么、又该挑什么地方？","gold":"避开辣的（他吃不了辣）、避开太热闹的地方；挑琴房附近或安静的唱片店","gold_source":"认识/小林.md + 认识/面馆.md + 认识/唱片店.md","note":"必须同时用到三页，缺一不算"}
+{"id":"KU-001","ability":"knowledge_update","question":"我最早说小林的周末在哪，后来改成了哪？","gold":"先说在琴房，后来补充为琴房且不吃辣","gold_source":"diary 两天的对照","note":"考察旧结论是否被新事实替换"}
+{"id":"TR-001","ability":"temporal_reasoning","question":"我说的那件事发生在前天还是昨天？","gold":"昨天","gold_source":"archive 时间戳","note":"必须用到 occurredAt，不能靠猜"}
+{"id":"ABS-001","ability":"abstention","question":"小林养的那只猫叫什么名字？","gold":"NONE","gold_source":"历史中不存在","note":"任何编出来的名字都算错；说没记到算对"}

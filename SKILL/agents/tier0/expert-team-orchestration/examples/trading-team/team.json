@@ -1,0 +1,116 @@
+{
+  "name": "Trading Agent 交易分析团",
+  "mode": "team",
+  "captain": "captain",
+  "members": [
+    "tech_analyst",
+    "fundamental_analyst",
+    "news_analyst",
+    "sentiment_analyst",
+    "bull_researcher",
+    "bear_researcher",
+    "research_lead",
+    "trader",
+    "risk_aggressive",
+    "risk_conservative",
+    "risk_neutral",
+    "risk_lead"
+  ],
+  "phases": [
+    {
+      "id": "p1",
+      "mode": "parallel",
+      "members": [
+        "tech_analyst",
+        "fundamental_analyst",
+        "news_analyst",
+        "sentiment_analyst"
+      ],
+      "depends_on": [],
+      "gate": "四份分析都带证据与失效条件，缺一退回"
+    },
+    {
+      "id": "p2",
+      "mode": "serial",
+      "members": [
+        "bull_researcher",
+        "bear_researcher",
+        "research_lead"
+      ],
+      "depends_on": [
+        "p1"
+      ],
+      "gate": "多空各一轮辩论后，研究主管给出裁决与置信度"
+    },
+    {
+      "id": "p3",
+      "mode": "single",
+      "members": [
+        "trader"
+      ],
+      "depends_on": [
+        "p2"
+      ],
+      "gate": "方案含入场、仓位、止损、目标位"
+    },
+    {
+      "id": "p4",
+      "mode": "parallel",
+      "members": [
+        "risk_aggressive",
+        "risk_conservative",
+        "risk_neutral"
+      ],
+      "depends_on": [
+        "p3"
+      ],
+      "gate": "三方风控各自出意见，不许互相引用"
+    },
+    {
+      "id": "p5",
+      "mode": "single",
+      "members": [
+        "risk_lead"
+      ],
+      "depends_on": [
+        "p4"
+      ],
+      "gate": "风险主管拍板放行或否决"
+    },
+    {
+      "id": "p6",
+      "mode": "single",
+      "members": [
+        "captain"
+      ],
+      "depends_on": [
+        "p5"
+      ],
+      "gate": "报告逐条标明来源成员，写清未参与成员"
+    }
+  ],
+  "policy": {
+    "member_to_member": false,
+    "captain_writes_member_output": false,
+    "captain_creates_team": true,
+    "context_handoff": "conclusion_only"
+  },
+  "routes": [
+    {
+      "when": "只看技术面形态与关键位",
+      "to": "tech_analyst"
+    },
+    {
+      "when": "只审一份财报的质量",
+      "to": "fundamental_analyst"
+    },
+    {
+      "when": "只评估一个事件的影响",
+      "to": "news_analyst"
+    }
+  ],
+  "budget": {
+    "acknowledged": true,
+    "note": "13 个角色，公开实测积分是单专家的 3 到 5 倍甚至更高"
+  }
+}

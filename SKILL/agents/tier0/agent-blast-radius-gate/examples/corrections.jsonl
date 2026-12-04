@@ -1,0 +1,6 @@
+{"id": "c01", "date": "2026-11-10", "rule": "不要用 any 逃类型", "layer": "human", "seen": 1}
+{"id": "c02", "date": "2026-11-11", "rule": "提交前清掉 console.log", "layer": "static", "evidence": "eslint no-console", "seen": 3}
+{"id": "c03", "date": "2026-11-12", "rule": "新接口必须带一个失败用例", "layer": "prose", "evidence": "AGENTS.md#L18-L21", "seen": 2}
+{"id": "c04", "date": "2026-11-13", "rule": "不要用 any 逃类型", "layer": "code", "evidence": "src/types/index.ts:42", "seen": 4}
+{"id": "c05", "date": "2026-11-14", "rule": "发布前先跟客户确认窗口", "layer": "human", "seen": 5, "why_not": "客户侧节奏由客户定，写不成代码约束；每次发布前由客户经理在群里确认窗口，我负责记录结果。", "recheck_by": "2027-01-31"}
+{"id": "c06", "date": "2026-11-15", "rule": "迁移文件名带时间前缀", "layer": "static", "evidence": "scripts/check_migrations.py:31", "seen": 2}

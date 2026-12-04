@@ -1,0 +1,12 @@
+{
+  "_readme": "发布政策。用法：python \"$S/scripts/ship_gate.py\" --change my-cards/change.json --policy my-cards/ship-policy.json。路径按仓库真实布局写：一个词的键按路径段匹配（auth 命中 src/auth/x.ts、auth-service/、src/auth.ts），多词的键按路径片段匹配（services/payments 命中 apps/services/payments/x.ts）。",
+  "freeze_paths": ["infra", "migrations", "auth", "billing", "pricing", "secrets", "github"],
+  "core_paths": ["ui", "components", "theme", "onboarding"],
+  "internal_days_min": 7,
+  "passing_verdicts": ["positive"],
+  "reverts_downgrade": 2,
+  "passing_tests": ["pass"],
+  "_reverts": "change.json 必须显式写 reverts；缺字段按未知处理，直接挂起",
+  "review_budget_tokens": 10000000,
+  "on_exceed": "stop_and_encode"
+}

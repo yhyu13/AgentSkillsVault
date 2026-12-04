@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-11-30T23:53:33",
+  "project": "C:\\Git-repo-my\\个人成长\\大模型小游戏\\skill-build\\papercraft-diorama-pipeline",
+  "page": "examples/spring-garden/index.html",
+  "shots": [
+    "overview"
+  ],
+  "out": "C:\\Git-repo-my\\个人成长\\大模型小游戏\\skill-build\\papercraft-diorama-pipeline\\examples\\spring-garden\\frames",
+  "capture_exit": 0,
+  "checks": [
+    {
+      "name": "frame:overview.png",
+      "ok": true,
+      "path": "C:\\Git-repo-my\\个人成长\\大模型小游戏\\skill-build\\papercraft-diorama-pipeline\\examples\\spring-garden\\frames\\overview.png",
+      "detail": "stddev 47.86, 1600x900"
+    },
+    {
+      "name": "density",
+      "ok": true,
+      "detail": "148 cards >= 100"
+    }
+  ],
+  "build_ms": 1380,
+  "standing_cards": 148,
+  "pieces": 215,
+  "measure": {
+    "exit": 0,
+    "png": "C:\\Git-repo-my\\个人成长\\大模型小游戏\\skill-build\\papercraft-diorama-pipeline\\examples\\spring-garden\\frames\\overview.png",
+    "pass": 15,
+    "warn": 5,
+    "ok": true,
+    "warn_lines": [
+      "lumaP5          0.338     0.03 .. 0.3              WARN   above 0.3: no darks: the frame looks washed out; deepen contact shadows, add dark accents",
+      "cornerCentre    1.24      0.5 .. 1.2               WARN   above 1.2: corners brighter than the centre: the subject sits in shadow (expected when a bright surround such as snow or a cloud sea frames a darker subject: judge by eye)",
+      "printDetail     0.044     >= 0.06                  WARN   below 0.06: the pieces print too little: more, smaller motifs in every print, a dark third value",
+      "localContrast   0.056     >= 0.072                 WARN   below 0.072: prints and shadows too flat: a dark third value in every print, deeper contact shadows",
+      "barePct         69.9      <= 58                    WARN   above 58: the sharp band is too empty: groups of 4-8 different pieces, low fillers between them; open ground on paths, water, clearings"
+    ]
+  },
+  "ok": true
+}

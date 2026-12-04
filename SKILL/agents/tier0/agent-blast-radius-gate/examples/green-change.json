@@ -1,0 +1,31 @@
+{
+  "id": "PR-2041",
+  "title": "文档：补一条迁移说明",
+  "loop": {
+    "signal": "团队在 #eng 问「迁移顺序在哪写」",
+    "ticket": "LIN-4902",
+    "reproduce": "不需要复现：纯文档",
+    "change": "docs/migrations.md",
+    "prove": "链接可达；无测试可跑",
+    "report": "PR 描述里贴 diff"
+  },
+  "files": [
+    {
+      "path": "docs/migrations.md",
+      "added": 42,
+      "removed": 3
+    }
+  ],
+  "tests_changed": false,
+  "flags": {
+    "migration": false,
+    "public_api": false,
+    "dependency": false,
+    "data_delete": false
+  },
+  "band": "GREEN",
+  "review": "AI-L3",
+  "score": 0,
+  "proof": "npx markdown-link-check docs/ -> 0 failed；无代码变更",
+  "rollback": "revert docs/migrations.md；纯文档，无迁移"
+}

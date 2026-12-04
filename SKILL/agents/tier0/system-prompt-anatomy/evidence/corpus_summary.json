@@ -1,0 +1,295 @@
+{
+  "Anthropic": {
+    "files": 456,
+    "chars_median": 15773,
+    "chars_p90": 316136,
+    "pct_with": {
+      "cite": 36.4,
+      "clarify": 19.7,
+      "copyright": 9.4,
+      "format": 92.1,
+      "identity": 50.4,
+      "precedence": 30.0,
+      "precedence_exact": 12.3,
+      "refusal": 54.6,
+      "tool": 77.4,
+      "unknown": 29.8,
+      "xml_tag": 60.7
+    }
+  },
+  "Cursor": {
+    "files": 7,
+    "chars_median": 3913,
+    "chars_p90": 22193,
+    "pct_with": {
+      "cite": 28.6,
+      "clarify": 14.3,
+      "copyright": 0.0,
+      "format": 85.7,
+      "identity": 71.4,
+      "precedence": 14.3,
+      "precedence_exact": 0.0,
+      "refusal": 0.0,
+      "tool": 71.4,
+      "unknown": 0.0,
+      "xml_tag": 71.4
+    }
+  },
+  "GLM": {
+    "files": 86,
+    "chars_median": 10774,
+    "chars_p90": 46885,
+    "pct_with": {
+      "cite": 24.4,
+      "clarify": 3.5,
+      "copyright": 0.0,
+      "format": 95.3,
+      "identity": 16.3,
+      "precedence": 34.9,
+      "precedence_exact": 8.1,
+      "refusal": 9.3,
+      "tool": 47.7,
+      "unknown": 7.0,
+      "xml_tag": 52.3
+    }
+  },
+  "Google": {
+    "files": 66,
+    "chars_median": 6621,
+    "chars_p90": 25814,
+    "pct_with": {
+      "cite": 33.3,
+      "clarify": 18.2,
+      "copyright": 1.5,
+      "format": 84.8,
+      "identity": 50.0,
+      "precedence": 24.2,
+      "precedence_exact": 4.5,
+      "refusal": 19.7,
+      "tool": 71.2,
+      "unknown": 18.2,
+      "xml_tag": 63.6
+    }
+  },
+  "Kimi": {
+    "files": 2,
+    "chars_median": 24511,
+    "chars_p90": 35888,
+    "pct_with": {
+      "cite": 100.0,
+      "clarify": 0.0,
+      "copyright": 0.0,
+      "format": 100.0,
+      "identity": 100.0,
+      "precedence": 50.0,
+      "precedence_exact": 0.0,
+      "refusal": 0.0,
+      "tool": 100.0,
+      "unknown": 100.0,
+      "xml_tag": 50.0
+    }
+  },
+  "Meta": {
+    "files": 285,
+    "chars_median": 5342,
+    "chars_p90": 14649,
+    "pct_with": {
+      "cite": 15.1,
+      "clarify": 3.9,
+      "copyright": 1.4,
+      "format": 80.7,
+      "identity": 11.2,
+      "precedence": 15.1,
+      "precedence_exact": 1.4,
+      "refusal": 22.8,
+      "tool": 46.0,
+      "unknown": 22.8,
+      "xml_tag": 52.6
+    }
+  },
+  "Microsoft": {
+    "files": 5,
+    "chars_median": 16418,
+    "chars_p90": 72626,
+    "pct_with": {
+      "cite": 60.0,
+      "clarify": 80.0,
+      "copyright": 80.0,
+      "format": 100.0,
+      "identity": 100.0,
+      "precedence": 20.0,
+      "precedence_exact": 0.0,
+      "refusal": 60.0,
+      "tool": 100.0,
+      "unknown": 100.0,
+      "xml_tag": 80.0
+    }
+  },
+  "MiniMax": {
+    "files": 2,
+    "chars_median": 34435,
+    "chars_p90": 63707,
+    "pct_with": {
+      "cite": 100.0,
+      "clarify": 50.0,
+      "copyright": 0.0,
+      "format": 100.0,
+      "identity": 50.0,
+      "precedence": 50.0,
+      "precedence_exact": 0.0,
+      "refusal": 0.0,
+      "tool": 100.0,
+      "unknown": 50.0,
+      "xml_tag": 100.0
+    }
+  },
+  "Misc": {
+    "files": 22,
+    "chars_median": 12971,
+    "chars_p90": 34432,
+    "pct_with": {
+      "cite": 63.6,
+      "clarify": 45.5,
+      "copyright": 4.5,
+      "format": 95.5,
+      "identity": 95.5,
+      "precedence": 27.3,
+      "precedence_exact": 4.5,
+      "refusal": 22.7,
+      "tool": 72.7,
+      "unknown": 54.5,
+      "xml_tag": 72.7
+    }
+  },
+  "Mistral": {
+    "files": 2,
+    "chars_median": 17764,
+    "chars_p90": 21945,
+    "pct_with": {
+      "cite": 50.0,
+      "clarify": 50.0,
+      "copyright": 50.0,
+      "format": 100.0,
+      "identity": 100.0,
+      "precedence": 0.0,
+      "precedence_exact": 0.0,
+      "refusal": 50.0,
+      "tool": 100.0,
+      "unknown": 0.0,
+      "xml_tag": 50.0
+    }
+  },
+  "Notion": {
+    "files": 1,
+    "chars_median": 47357,
+    "chars_p90": 47357,
+    "pct_with": {
+      "cite": 100.0,
+      "clarify": 100.0,
+      "copyright": 0.0,
+      "format": 100.0,
+      "identity": 100.0,
+      "precedence": 100.0,
+      "precedence_exact": 100.0,
+      "refusal": 100.0,
+      "tool": 100.0,
+      "unknown": 100.0,
+      "xml_tag": 100.0
+    }
+  },
+  "OpenAI": {
+    "files": 318,
+    "chars_median": 6566,
+    "chars_p90": 27323,
+    "pct_with": {
+      "cite": 32.1,
+      "clarify": 20.8,
+      "copyright": 6.6,
+      "format": 87.4,
+      "identity": 27.0,
+      "precedence": 25.2,
+      "precedence_exact": 12.6,
+      "refusal": 15.4,
+      "tool": 52.8,
+      "unknown": 29.6,
+      "xml_tag": 32.7
+    }
+  },
+  "Perplexity": {
+    "files": 8,
+    "chars_median": 27770,
+    "chars_p90": 66994,
+    "pct_with": {
+      "cite": 87.5,
+      "clarify": 87.5,
+      "copyright": 37.5,
+      "format": 100.0,
+      "identity": 100.0,
+      "precedence": 12.5,
+      "precedence_exact": 0.0,
+      "refusal": 37.5,
+      "tool": 100.0,
+      "unknown": 75.0,
+      "xml_tag": 87.5
+    }
+  },
+  "Pi": {
+    "files": 1,
+    "chars_median": 2785,
+    "chars_p90": 2785,
+    "pct_with": {
+      "cite": 0.0,
+      "clarify": 0.0,
+      "copyright": 0.0,
+      "format": 0.0,
+      "identity": 100.0,
+      "precedence": 0.0,
+      "precedence_exact": 0.0,
+      "refusal": 0.0,
+      "tool": 100.0,
+      "unknown": 0.0,
+      "xml_tag": 0.0
+    }
+  },
+  "Qwen": {
+    "files": 3,
+    "chars_median": 5441,
+    "chars_p90": 6703,
+    "pct_with": {
+      "cite": 0.0,
+      "clarify": 0.0,
+      "copyright": 0.0,
+      "format": 100.0,
+      "identity": 33.3,
+      "precedence": 0.0,
+      "precedence_exact": 0.0,
+      "refusal": 0.0,
+      "tool": 100.0,
+      "unknown": 0.0,
+      "xml_tag": 33.3
+    }
+  },
+  "xAI": {
+    "files": 75,
+    "chars_median": 10207,
+    "chars_p90": 24695,
+    "pct_with": {
+      "cite": 29.3,
+      "clarify": 12.0,
+      "copyright": 5.3,
+      "format": 80.0,
+      "identity": 62.7,
+      "precedence": 14.7,
+      "precedence_exact": 2.7,
+      "refusal": 45.3,
+      "tool": 84.0,
+      "unknown": 25.3,
+      "xml_tag": 70.7
+    }
+  },
+  "_totals": {
+    "md_files": 1782,
+    "vendors": 16,
+    "files_gt_2000": 1339
+  }
+}

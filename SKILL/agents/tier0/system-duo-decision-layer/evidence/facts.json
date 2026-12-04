@@ -1,0 +1,80 @@
+{
+  "repo": {
+    "full_name": "semantic-router/dsh-system-one-plugin",
+    "commit": "9eaed62e4e8c65c68f19308a0872bd2bd77662f9",
+    "retrieved": "2026-11-22",
+    "url": "https://github.com/semantic-router/dsh-system-one-plugin/tree/9eaed62e4e8c65c68f19308a0872bd2bd77662f9"
+  },
+  "sources": {
+    "README.md": {
+      "file": "evidence/README.md",
+      "commit": "9eaed62e4e8c65c68f19308a0872bd2bd77662f9",
+      "url": "https://github.com/semantic-router/dsh-system-one-plugin/blob/9eaed62e4e8c65c68f19308a0872bd2bd77662f9/README.md"
+    },
+    "repo.json": {
+      "file": "evidence/repo.json",
+      "commit": "9eaed62e4e8c65c68f19308a0872bd2bd77662f9",
+      "url": "https://api.github.com/repos/semantic-router/dsh-system-one-plugin"
+    },
+    "reference.md": {
+      "file": "evidence/reference.md",
+      "commit": "9eaed62e4e8c65c68f19308a0872bd2bd77662f9",
+      "url": "https://github.com/semantic-router/dsh-system-one-plugin/blob/9eaed62e4e8c65c68f19308a0872bd2bd77662f9/docs/reference.md"
+    },
+    "package.json": {
+      "file": "evidence/package.json",
+      "commit": "9eaed62e4e8c65c68f19308a0872bd2bd77662f9",
+      "url": "https://github.com/semantic-router/dsh-system-one-plugin/blob/9eaed62e4e8c65c68f19308a0872bd2bd77662f9/package.json"
+    }
+  },
+  "facts": [
+    {
+      "id": "f01-five-reflexes",
+      "claim": "五个自动反射",
+      "kind": "lines",
+      "source": "README.md",
+      "lines": [42, 77],
+      "contains_all": ["Triage", "Guard", "Shield", "Privacy", "Done-check"],
+      "count_of": ["Triage", "Guard", "Shield", "Privacy", "Done-check"],
+      "url": "https://github.com/semantic-router/dsh-system-one-plugin/blob/9eaed62e4e8c65c68f19308a0872bd2bd77662f9/README.md#L42-L77"
+    },
+    {
+      "id": "f02-two-tools",
+      "claim": "两个按需工具",
+      "kind": "lines",
+      "source": "README.md",
+      "lines": [77, 89],
+      "contains_all": ["<code>system_one</code>", "<code>system_one_screen</code>"],
+      "count_of": ["<code>system_one</code>", "<code>system_one_screen</code>"],
+      "url": "https://github.com/semantic-router/dsh-system-one-plugin/blob/9eaed62e4e8c65c68f19308a0872bd2bd77662f9/README.md#L77-L89"
+    },
+    {
+      "id": "f03-node-requirement",
+      "claim": "Node 版本要求",
+      "kind": "lines",
+      "source": "README.md",
+      "lines": [29, 32],
+      "contains_all": ["Node 24.9 or later"],
+      "numbers": ["24.9"],
+      "url": "https://github.com/semantic-router/dsh-system-one-plugin/blob/9eaed62e4e8c65c68f19308a0872bd2bd77662f9/README.md#L29-L32"
+    },
+    {
+      "id": "v01-demo-batch",
+      "claim": "批量工单演示数字",
+      "kind": "video",
+      "t": "00:59-01:02",
+      "keywords": ["230", "3", "7.0"],
+      "numbers": ["230", "3", "7.0"],
+      "url": "https://b23.tv/zMFuxqc"
+    },
+    {
+      "id": "v02-demo-judge",
+      "claim": "标题评分演示数字",
+      "kind": "video",
+      "t": "00:44-00:47",
+      "keywords": ["12", "3", "2.3"],
+      "numbers": ["12", "3", "2.3"],
+      "url": "https://b23.tv/zMFuxqc"
+    }
+  ]
+}

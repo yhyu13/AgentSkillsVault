@@ -1,0 +1,39 @@
+{
+  "_comment": "blast_radius.py --policy 读这份。只有下面这几个键会被真读；写了别的键不会生效，脚本也不会猜你的意思。策略只能把门改严：RED 的 auto_merge 写 true 会直接报错退出 2。",
+  "version": "2026.11.21",
+  "bands": {
+    "GREEN": {
+      "review": "AI-L3",
+      "auto_merge": true,
+      "window_minutes": 60,
+      "proof": "自动测试 + fuzz 全绿；开 PR，1 小时无人反对再合"
+    },
+    "YELLOW": {
+      "review": "AI-L2",
+      "auto_merge": false,
+      "window_minutes": 0,
+      "proof": "自动测试 + fuzz + 独立 reviewer agent 复核；人默认不看"
+    },
+    "RED": {
+      "review": "HUMAN",
+      "auto_merge": false,
+      "window_minutes": 0,
+      "proof": "人完整读 diff；不得自动合并"
+    }
+  },
+  "always_red": [
+    "payment",
+    "auth",
+    "data_delete"
+  ],
+  "sensitive_paths": {
+    "_comment": "add 只加精确路径（目录用结尾 / ）；except 是唯一的改松通道，每条 {pattern, path, reason, recheck_by}，pattern 必须在 RED_PATHS 里、path 必须精确，最多 3 条，pattern 里含 auth/payment/login/session/jwt 的直接拒绝",
+    "add": [],
+    "except": []
+  },
+  "thresholds": {
+    "_comment": "只能往下调：调低=更多改动落进更严的档",
+    "yellow": 25,
+    "red": 60
+  }
+}

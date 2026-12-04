@@ -1,0 +1,11 @@
+{
+  "id": "PR-1841",
+  "title": "fix: 设置页在窄屏下按钮溢出",
+  "paths": ["src/settings/layout.css", "src/settings/panel.tsx"],
+  "kind": "fix",
+  "internal_days": 2,
+  "internal_verdict": "positive",
+  "tests": "pass",
+  "reverts": 0,
+  "note": "维护类改动，期望判定 auto-merge（exit 0）。把 paths 改成 ui/ 开头再跑一次：因为 internal_days 只有 2，会判 hold（exit 2，自用期不足）；把 internal_days 改成 9 才会判 sign-off（同样 exit 2，但理由不同）。"
+}

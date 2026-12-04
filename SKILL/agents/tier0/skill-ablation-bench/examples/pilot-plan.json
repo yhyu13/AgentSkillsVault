@@ -1,0 +1,13 @@
+{
+  "stage": "pilot",
+  "comparison": "enablement",
+  "routing": "natural",
+  "repeats": 3,
+  "protocol_sha256": "e63108bc11fcfe912ee0cf4f88e7812b405d0bbf76a0f7855caa99b1eecfb061",
+  "environment_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "arms": {"A": null, "B": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+  "cases": {
+    "strict-format": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "normal-case": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  }
+}

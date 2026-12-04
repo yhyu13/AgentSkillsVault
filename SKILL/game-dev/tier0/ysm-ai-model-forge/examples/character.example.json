@@ -1,0 +1,13 @@
+{
+  "name": "灰烬信使",
+  "silhouette": "宽肩短披风，窄腿，左手提灯",
+  "style": "低饱和像素风，冷灰主色，暖色点缀",
+  "palette": ["#20242b", "#8d9aa6", "#d8c9a8", "#b4553f"],
+  "proportions": {
+    "head": 1.0,
+    "torso": 1.1,
+    "legs": 1.4
+  },
+  "attachments": ["backpack", "sheath"],
+  "notes": "披风长度到膝盖；灯不绑定骨骼，作为贴图细节"
+}

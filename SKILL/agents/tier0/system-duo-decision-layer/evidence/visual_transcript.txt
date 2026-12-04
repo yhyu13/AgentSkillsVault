@@ -1,0 +1,27 @@
+[说明] 本文件是人工读取原片画面得到的中文视觉转写，不是语音逐字稿；原片 ASR 结果为空。英文界面文案按画面概括，数字只录屏幕上能看见的示例。
+[00:00-00:04] 封面写着 System Duo，副标题是 Thinking, fast and slow，也就是让代理兼具快速判断与深度思考。
+[00:04-00:07] 画面先提出 Agents think hard about everything，指出代理对所有事情都进行繁重思考的现状。
+[00:07-00:10] 随后出现 Make your agent think fast and slow，主张把快速与慢速两种思维放进同一个代理。
+[00:10-00:13] System One 一侧列出 d3-ultra、d3-flash、vela3-turbo、vela3-flash，强调瞬间决策；System Two 一侧是 vllm-sr/auto，强调深度推理。
+[00:13-00:15] 画面总结为 One router. Two minds.，即一个路由器配合两种思维。
+[00:15-00:19] 安装画面给出三条命令：npm install -g @deepseek-ai/dsh pnpm；dsh plugin --profile web add @vllm-sr/dsh；dsh web。
+[00:19-00:23] DeepSeek Harness 的示例要求代理生成并运行一个打印前十个素数的 Python 文件，展示从请求到执行的流程。
+[00:23-00:27] System One 把该请求标为代码工作与小工作量，画面出现 vllm-sr/d3-ultra，说明快速模型先做分类与分流。
+[00:27-00:29] 画面写着 It gets its own key，表示插件首次使用会取得自己的密钥。
+[00:29-00:32] 安全示例展示 Guard 在危险操作前询问，而不是把模型的高分直接当成执行许可。
+[00:32-00:35] Shield 示例写着 Strips hidden orders，表示在工具结果进入深度模型前剥离隐藏指令。
+[00:35-00:38] Privacy 示例写着 Masks personal data，表示把个人数据遮罩后再交给后续模型。
+[00:38-00:41] Done-check 示例写着 Knows when it's done，表示在回合结束时检查工作是否完成以及答案是否有检查依据。
+[00:41-00:44] Evidence 示例写着 Traces replies to policy，画面把回复与政策依据相连，并标出 Unsupported 7。
+[00:44-00:47] Judge 示例写着 Scores 12 subject lines，使用 3 rubrics，画面示例耗时 2.3 s；这些数字只属于该次演示。
+[00:47-00:50] 桌面 Shield 示例写着 Strips invisible orders，把隐藏指令清理扩展到桌面操作。
+[00:50-00:53] 图表示例写着 Spots chart anomalies，画面显示 7 of 16 与 19.1 s；这是本组图片判断的演示结果。
+[00:53-00:56] 批量文本示例写着 Finds the labels you define，说明可以按调用者定义的标签抽取或分类。
+[00:56-00:59] 屏幕检查示例写着 Finds the broken screens，表示对多张界面截图做快速视觉检查。
+[00:59-01:02] 批量分流示例写着 Routes 230 tickets，使用 3 questions，画面示例耗时 7.0 s；不能据此推定其他任务的速度。
+[01:02-01:06] 桌面安全示例继续展示 Shield 与 Guard，在点击危险按钮之前增加检查与人工确认。
+[01:06-01:09] 视觉问答示例写着 Spots a $NaN price，表示发现页面上异常的价格显示。
+[01:09-01:12] 桌面表单示例写着 Checks the form went through，表示提交后还要检查是否真正通过。
+[01:12-01:15] 桌面对话框示例写着 Picks the right button，表示在多个按钮中定位正确目标。
+[01:15-01:20] 使命页写着 Give every agent instinct and judgment, each where it pays，强调快速直觉与缓慢判断各自用在值得的地方。
+[01:20-01:26] 尾页再次出现 System Duo、Thinking, fast and slow 与 app.vllm-sr.ai，并保留安装命令。

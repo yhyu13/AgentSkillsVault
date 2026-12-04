@@ -28,12 +28,14 @@
 3d-ultra-realistic-water|SKILL/video/tier1/3d-ultra-realistic-water|B
 3d-underwater-god-rays|SKILL/video/tier2/3d-underwater-god-rays|B
 3d-wood-lighting-scorecard|SKILL/video/tier1/3d-wood-lighting-scorecard|B
+agent-blast-radius-gate|SKILL/agents/tier0/agent-blast-radius-gate|A
 agent-browser|SKILL/content/tier1/agent-browser|A
-agent-desktop|SKILL/software-development/tier2/agent-desktop|A
 agent-eval-loop|SKILL/software-development/tier0/agent-eval-loop|A
 ai-3d-scene-pipeline|SKILL/game-dev/tier2/ai-3d-scene-pipeline|B
+ai-coworker-factory|SKILL/agents/tier0/ai-coworker-factory|A
 aigc-image-control|SKILL/content/tier1/aigc-image-control|A
 aigc-video-creation|SKILL/content/tier1/aigc-video-creation|B
+ai-task-shift-map|SKILL/management/tier0/ai-task-shift-map|A
 anatomy|SKILL/design/tier0/anatomy|B
 anidoodle|SKILL/video/tier1/anidoodle|B
 animation|SKILL/game-dev/tier2/animation|B
@@ -42,43 +44,72 @@ aris-install-and-run|SKILL/agents/tier0/aris-install-and-run|A
 arming-thought|SKILL/management/tier3/arming-thought|A
 article-prompts-to-skills|SKILL/video/tier1/article-prompts-to-skills|B
 aura-asset-images|SKILL/video/tier2/aura-asset-images|B
+bili-talk-repack|SKILL/video/tier0/bili-talk-repack|A
 bili-talk-showreel|SKILL/video/tier0/bili-talk-showreel|A
 bili-video-brief|SKILL/video/tier0/bili-video-brief|A
 bili-video-repack|SKILL/video/tier1/bili-video-repack|A
 blender-director|SKILL/game-dev/tier1/blender-director|A
 blender-game-assets-v2|SKILL/game-dev/tier2/blender-game-assets-v2|A
 blender-modeler|SKILL/game-dev/tier2/blender-modeler|B
+blockbench-ai-modeling|SKILL/game-dev/tier0/blockbench-ai-modeling|A
+blockbench-mcp-modeling|SKILL/game-dev/tier0/blockbench-mcp-modeling|A
 blog-to-linkedin-post|SKILL/content/tier1/blog-to-linkedin-post|A
 blog-to-twitter-post|SKILL/content/tier1/blog-to-twitter-post|A
 book-chapter-to-vault|SKILL/knowledge-vault/tier0/book-chapter-to-vault|A
 booth-kiosk-deck|SKILL/content/tier1/booth-kiosk-deck|B
-brainstorming|SKILL/software-development/tier2/brainstorming|B
 brand-docx|SKILL/design/tier0/brand-docx|A
 brand-pptx|SKILL/design/tier1/brand-pptx|A
 brand-xlsx|SKILL/design/tier1/brand-xlsx|A
 cat-game-architecture|SKILL/game-dev/tier2/cat-game-architecture|B
-codebase-design|SKILL/software-development/tier2/codebase-design|B
-code-review|SKILL/software-development/tier2/code-review|B
 colleague-ue-app-specialist|SKILL/agents/tier3/colleague-ue-app-specialist|A
 colleague-ue-engine-architect|SKILL/agents/tier3/colleague-ue-engine-architect|A
 colleague-ue-prod-team-lead|SKILL/agents/tier3/colleague-ue-prod-team-lead|A
 colleague-ue-tech-planner|SKILL/agents/tier3/colleague-ue-tech-planner|A
 collision-proxy|SKILL/game-dev/tier2/collision-proxy|B
-compositing|SKILL/game-dev/tier2/compositing|B
 contradiction-analysis|SKILL/management/tier3/contradiction-analysis|A
 cook|SKILL/design/tier0/cook|A
 course-repack|SKILL/video/tier0/course-repack|A
+deepseek-stack|SKILL/software-development/tier1/deepseek-stack|B
 deliberate-practice|SKILL/knowledge-vault/tier0/deliberate-practice|A
 deliberate-practice-talk|SKILL/video/tier0/deliberate-practice-talk|A
 diagnosing-bugs|SKILL/software-development/tier1/diagnosing-bugs|A
-distilly|SKILL/software-development/tier2/distilly|B
 docx|SKILL/content/tier0/docx|A
-domain-modeling|SKILL/software-development/tier2/domain-modeling|B
 doubaofeishu_industry-analysis|SKILL/management/tier2/doubaofeishu_industry-analysis|A
+ds-adopt|SKILL/software-development/tier1/ds-adopt|B
+ds-best-of-n|SKILL/software-development/tier1/ds-best-of-n|B
+ds-blast-radius|SKILL/software-development/tier1/ds-blast-radius|B
+ds-blueprint|SKILL/software-development/tier1/ds-blueprint|B
+ds-catchup|SKILL/software-development/tier1/ds-catchup|B
+ds-context-reset|SKILL/software-development/tier1/ds-context-reset|B
+ds-design|SKILL/software-development/tier1/ds-design|B
+ds-design-audit|SKILL/software-development/tier1/ds-design-audit|B
+ds-explain|SKILL/software-development/tier1/ds-explain|B
+ds-help|SKILL/software-development/tier1/ds-help|B
+ds-jury|SKILL/software-development/tier1/ds-jury|B
+ds-ledger|SKILL/software-development/tier1/ds-ledger|B
+ds-lessons|SKILL/software-development/tier1/ds-lessons|B
+ds-mode|SKILL/software-development/tier1/ds-mode|B
+ds-plan-loop|SKILL/software-development/tier1/ds-plan-loop|B
+ds-pr|SKILL/software-development/tier1/ds-pr|B
+ds-pr-comments|SKILL/software-development/tier1/ds-pr-comments|B
+ds-principles|SKILL/software-development/tier1/ds-principles|B
+ds-ready|SKILL/software-development/tier1/ds-ready|B
+ds-review-loop|SKILL/software-development/tier1/ds-review-loop|B
+ds-revive|SKILL/software-development/tier1/ds-revive|B
+ds-sharpen|SKILL/software-development/tier1/ds-sharpen|B
+ds-ship|SKILL/software-development/tier1/ds-ship|B
+ds-swarm|SKILL/software-development/tier1/ds-swarm|B
+ds-tdd|SKILL/software-development/tier1/ds-tdd|B
+ds-unslop|SKILL/software-development/tier1/ds-unslop|B
+ds-unstick|SKILL/software-development/tier1/ds-unstick|B
+ds-verify-loop|SKILL/software-development/tier1/ds-verify-loop|B
+ds-watch-pr|SKILL/software-development/tier1/ds-watch-pr|B
+duo-engineering|SKILL/management/tier0/duo-engineering|A
 earnings-models|SKILL/management/tier3/earnings-models|B
-elevenlabs-tts|SKILL/video/tier2/elevenlabs-tts|B
+edithere|SKILL/software-development/tier0/edithere|A
 environment-artist|SKILL/game-dev/tier2/environment-artist|B
 excel-hygiene|SKILL/content/tier1/excel-hygiene|B
+expert-team-orchestration|SKILL/agents/tier0/expert-team-orchestration|A
 fable52-reproduction|SKILL/game-dev/tier0/fable52-reproduction|A
 family-edu-gamified-skills|SKILL/knowledge-vault/tier2/family-edu-gamified-skills|A
 feishu-kdocs-cli|SKILL/devops/tier0/feishu-kdocs-cli|A
@@ -88,7 +119,6 @@ game-audio-director|SKILL/game-dev/tier2/game-audio-director|B
 game-dev-loop|SKILL/game-dev/tier2/game-dev-loop|B
 game-liveops-assist-v2|SKILL/game-dev/tier2/game-liveops-assist-v2|A
 gdd-markdown-template|SKILL/game-dev/tier2/gdd-markdown-template|B
-geometry-nodes|SKILL/game-dev/tier2/geometry-nodes|B
 grafana-alerting-irm|SKILL/devops/tier2/grafana-alerting-irm|B
 grafana-dashboarding|SKILL/devops/tier2/grafana-dashboarding|B
 grafana-loki-label-analyzer|SKILL/devops/tier1/grafana-loki-label-analyzer|B
@@ -100,15 +130,16 @@ grafana-tempo|SKILL/devops/tier2/grafana-tempo|B
 guizang-product-video-skill|SKILL/video/tier1/guizang-product-video-skill|B
 h3-seedance-prompt-library|SKILL/video/tier0/h3-seedance-prompt-library|B
 hackathon-pitch-pipeline|SKILL/content/tier2/hackathon-pitch-pipeline|A
-hair-groom|SKILL/game-dev/tier2/hair-groom|B
 hands-on-deck|SKILL/design/tier0/hands-on-deck|A
 hard-surface|SKILL/game-dev/tier2/hard-surface|B
+harness-evidence-loop|SKILL/agents/tier0/harness-evidence-loop|A
 horror-style|SKILL/game-dev/tier2/horror-style|B
 html-artifacts|SKILL/design/tier1/html-artifacts|B
 html-ppt|SKILL/design/tier0/html-ppt|A
 html-to-interaction-prompts|SKILL/video/tier2/html-to-interaction-prompts|B
 huashu-design|SKILL/design/tier0/huashu-design|B
 humanize-ppt-team-lead|SKILL/design/tier0/humanize-ppt-team-lead|A
+humanizer-zh|SKILL/writing/tier1/humanizer-zh|A
 hyperframes|SKILL/content/tier1/hyperframes|B
 ink-studio-pixel-3d|SKILL/game-dev/tier0/ink-studio-pixel-3d|A
 karpathy-explain-better|SKILL/writing/tier1/karpathy-explain-better|B
@@ -119,6 +150,7 @@ make-interfaces-feel-better|SKILL/video/tier2/make-interfaces-feel-better|B
 management-loop|SKILL/management/tier2/management-loop|B
 manage-up-core|SKILL/management/tier2/manage-up-core|A
 manim-video|SKILL/video/tier0/manim-video|B
+mg-code-to-video|SKILL/video/tier0/mg-code-to-video|A
 motion-showreel|SKILL/video/tier0/motion-showreel|A
 multi-agent-repo-governance|SKILL/software-development/tier0/multi-agent-repo-governance|A
 next-token-agent-loop|SKILL/software-development/tier0/next-token-agent-loop|A
@@ -127,6 +159,7 @@ onetake|SKILL/video/tier0/onetake|A
 opc-orchestrator|SKILL/management/tier0/opc-orchestrator|A
 optimize-web-animations|SKILL/video/tier1/optimize-web-animations|B
 overall-planning|SKILL/management/tier3/overall-planning|B
+papercraft-diorama-pipeline|SKILL/game-dev/tier0/papercraft-diorama-pipeline|A
 pdf|SKILL/content/tier0/pdf|A
 performance-review|SKILL/management/tier3/performance-review|B
 phaser-gamedev|SKILL/game-dev/tier2/phaser-gamedev|B
@@ -141,19 +174,16 @@ pstack-trust-ladder|SKILL/software-development/tier0/pstack-trust-ladder|A
 qa-review|SKILL/game-dev/tier2/qa-review|B
 quality-first-delivery|SKILL/software-development/tier0/quality-first-delivery|A
 quarterly-review|SKILL/management/tier2/quarterly-review|B
-receiving-code-review|SKILL/software-development/tier2/receiving-code-review|A
+reference-to-3d-scene|SKILL/game-dev/tier0/reference-to-3d-scene|A
 remotion-markup|SKILL/video/tier1/remotion-markup|B
 rendering|SKILL/game-dev/tier2/rendering|B
 rigorous-proof|SKILL/math/tier2/rigorous-proof|B
 search-fallback|SKILL/agents/tier0/search-fallback|B
 sector-analysis|SKILL/management/tier3/sector-analysis|B
 single-file-html-game|SKILL/game-dev/tier0/single-file-html-game|A
+skill-ablation-bench|SKILL/agents/tier0/skill-ablation-bench|A
 skill-doctor|SKILL/software-development/tier0/skill-doctor|A
-skill-inspector|SKILL/software-development/tier2/skill-inspector|A
-skillopt-sleep|SKILL/software-development/tier2/skillopt-sleep|B
 skill-trigger|SKILL/software-development/tier0/skill-trigger|A
-software-dev-loop|SKILL/software-development/tier2/software-dev-loop|A
-spark-prairie-fire|SKILL/management/tier3/spark-prairie-fire|B
 stageshow|SKILL/design/tier0/stageshow|A
 style-alibaba|SKILL/management/tier3/style-alibaba|A
 style-amazon|SKILL/management/tier2/style-amazon|A
@@ -162,12 +192,11 @@ style-google|SKILL/management/tier2/style-google|A
 style-microsoft|SKILL/management/tier2/style-microsoft|A
 style-report|SKILL/management/tier2/style-report|B
 style-tencent|SKILL/management/tier3/style-tencent|A
-systematic-debugging|SKILL/software-development/tier1/systematic-debugging|A
+system-duo-decision-layer|SKILL/agents/tier0/system-duo-decision-layer|A
+system-prompt-anatomy|SKILL/agents/tier0/system-prompt-anatomy|A
 technical-design-document|SKILL/game-dev/tier1/technical-design-document|B
-technical-research-analysis-doc|SKILL/software-development/tier2/technical-research-analysis-doc|B
 three-clay-scenes|SKILL/game-dev/tier2/three-clay-scenes|B
 three-procedural-scenes|SKILL/game-dev/tier2/three-procedural-scenes|B
-triage|SKILL/software-development/tier2/triage|B
 trimsheet-disguise|SKILL/design/tier0/trimsheet-disguise|A
 truly-anti-ai-flavor|SKILL/writing/tier1/truly-anti-ai-flavor|A
 tygg-ai-film-studio|SKILL/video/tier1/tygg-ai-film-studio|A
@@ -183,8 +212,8 @@ webapp-testing|SKILL/game-dev/tier1/webapp-testing|A
 web-prototype|SKILL/design/tier1/web-prototype|B
 web-technique-to-skill|SKILL/video/tier2/web-technique-to-skill|B
 weekly-report|SKILL/management/tier3/weekly-report|A
-wizard|SKILL/software-development/tier2/wizard|B
 workflows|SKILL/management/tier2/workflows|B
+ysm-ai-model-forge|SKILL/game-dev/tier0/ysm-ai-model-forge|A
 
 # --- vendor-sourced (upstream submodules) ---
 algorithmic-art|vendor/anthropics-skills/skills/algorithmic-art|B
@@ -216,21 +245,30 @@ xlsx|vendor/anthropics-skills/skills/xlsx|A
 # 3d-virtual-tour|SKILL/video/tier3/3d-virtual-tour|B|band=tier3|category=video|select=6.45|capacity=6.45|behavioural=-
 # 3d-wood-material|SKILL/video/tier3/3d-wood-material|B|band=tier3|category=video|select=6.95|capacity=6.95|behavioural=-
 # action-substitution|SKILL/management/tier4/action-substitution|A|band=tier4|category=management|select=5.65|capacity=5.65|behavioural=-
+# agent-desktop|SKILL/software-development/tier2/agent-desktop|A|band=tier2|category=software-development|select=7.7|capacity=7.7|behavioural=-
+# agent-memory-eval|SKILL/agents/tier2/agent-memory-eval|A|band=tier2|category=agents|select=7.25|capacity=7.25|behavioural=-
 # ai-3d-character-pipeline|SKILL/game-dev/tier2/ai-3d-character-pipeline|B|band=tier2|category=game-dev|select=7.0|capacity=7.0|behavioural=-
 # ai-video-production|SKILL/video/tier2/ai-video-production|A|band=tier2|category=video|select=7.25|capacity=7.25|behavioural=-
 # analysis-to-vault|SKILL/knowledge-vault/tier0/analysis-to-vault|A|band=tier0|category=knowledge-vault|select=7.0|capacity=9.0|behavioural=ABSTAIN
 # ask-matt|SKILL/software-development/tier3/ask-matt|B|band=tier3|category=software-development|select=6.95|capacity=6.95|behavioural=-
 # audit-verify-explain-grade-5|SKILL/video/tier2/audit-verify-explain-grade-5|B|band=tier2|category=video|select=7.0|capacity=7.0|behavioural=-
 # bezos-advisor|SKILL/management/tier3/bezos-advisor|B|band=tier3|category=management|select=6.0|capacity=6.0|behavioural=-
+# brainstorming|SKILL/software-development/tier2/brainstorming|B|band=tier2|category=software-development|select=7.7|capacity=7.7|behavioural=-
+# codebase-design|SKILL/software-development/tier2/codebase-design|B|band=tier2|category=software-development|select=7.75|capacity=7.75|behavioural=-
+# code-review|SKILL/software-development/tier2/code-review|B|band=tier2|category=software-development|select=7.2|capacity=7.2|behavioural=-
 # colleague-yuhang|SKILL/agents/tier4/colleague-yuhang|A|band=tier4|category=agents|select=5.95|capacity=5.95|behavioural=-
 # comparable-analysis|SKILL/management/tier3/comparable-analysis|B|band=tier3|category=management|select=6.25|capacity=6.25|behavioural=-
+# compositing|SKILL/game-dev/tier2/compositing|B|band=tier2|category=game-dev|select=7.05|capacity=7.05|behavioural=-
 # concentrate-forces|SKILL/management/tier4/concentrate-forces|B|band=tier4|category=management|select=5.5|capacity=5.5|behavioural=-
 # consolidation|SKILL/management/tier3/consolidation|B|band=tier3|category=management|select=6.25|capacity=6.25|behavioural=-
 # content-craft|SKILL/content/tier2/content-craft|A|band=tier2|category=content|select=7.0|capacity=7.0|behavioural=-
 # criticism-self-criticism|SKILL/management/tier3/criticism-self-criticism|A|band=tier3|category=management|select=5.25|capacity=6.25|behavioural=ABSTAIN
 # dcf-valuation|SKILL/management/tier3/dcf-valuation|B|band=tier3|category=management|select=6.25|capacity=6.25|behavioural=-
 # deal-structuring|SKILL/management/tier3/deal-structuring|B|band=tier3|category=management|select=6.25|capacity=6.25|behavioural=-
+# distilly|SKILL/software-development/tier2/distilly|B|band=tier2|category=software-development|select=7.0|capacity=7.0|behavioural=-
+# domain-modeling|SKILL/software-development/tier2/domain-modeling|B|band=tier2|category=software-development|select=7.05|capacity=7.05|behavioural=-
 # doubaofeishu_ui-design-system|SKILL/design/tier2/doubaofeishu_ui-design-system|B|band=tier2|category=design|select=7.3|capacity=7.3|behavioural=-
+# elevenlabs-tts|SKILL/video/tier2/elevenlabs-tts|B|band=tier2|category=video|select=7.5|capacity=7.5|behavioural=-
 # engine-project-agent-v2|SKILL/game-dev/tier3/engine-project-agent-v2|A|band=tier3|category=game-dev|select=6.65|capacity=6.65|behavioural=-
 # ffmpeg|SKILL/video/tier2/ffmpeg|B|band=tier2|category=video|select=7.0|capacity=7.0|behavioural=-
 # game-archetype-classifier|SKILL/game-dev/tier4/game-archetype-classifier|B|band=tier4|category=game-dev|select=5.5|capacity=5.5|behavioural=-
@@ -252,6 +290,7 @@ xlsx|vendor/anthropics-skills/skills/xlsx|A
 # game-top-down-action|SKILL/game-dev/tier4/game-top-down-action|B|band=tier4|category=game-dev|select=5.5|capacity=5.5|behavioural=-
 # game-tower-defense|SKILL/game-dev/tier3/game-tower-defense|B|band=tier3|category=game-dev|select=6.2|capacity=6.2|behavioural=-
 # game-ui-heavy-narrative|SKILL/game-dev/tier4/game-ui-heavy-narrative|B|band=tier4|category=game-dev|select=5.5|capacity=5.5|behavioural=-
+# geometry-nodes|SKILL/game-dev/tier2/geometry-nodes|B|band=tier2|category=game-dev|select=7.05|capacity=7.05|behavioural=-
 # goal-persistence|SKILL/agents/tier3/goal-persistence|B|band=tier3|category=agents|select=6.5|capacity=6.5|behavioural=-
 # governance-doc-design|SKILL/software-development/tier3/governance-doc-design|B|band=tier3|category=software-development|select=6.45|capacity=6.45|behavioural=-
 # gracker-writing|SKILL/content/tier1/gracker-writing|A|band=tier1|category=content|select=7.0|capacity=8.0|behavioural=ABSTAIN
@@ -266,6 +305,7 @@ xlsx|vendor/anthropics-skills/skills/xlsx|A
 # grilling|SKILL/software-development/tier3/grilling|B|band=tier3|category=software-development|select=6.2|capacity=6.2|behavioural=-
 # grill-me|SKILL/software-development/tier4/grill-me|B|band=tier4|category=software-development|select=5.5|capacity=5.5|behavioural=-
 # grill-with-docs|SKILL/software-development/tier4/grill-with-docs|B|band=tier4|category=software-development|select=5.5|capacity=5.5|behavioural=-
+# hair-groom|SKILL/game-dev/tier2/hair-groom|B|band=tier2|category=game-dev|select=7.05|capacity=7.05|behavioural=-
 # handoff|SKILL/software-development/tier4/handoff|B|band=tier4|category=software-development|select=5.35|capacity=5.35|behavioural=-
 # hgb-standards|SKILL/management/tier3/hgb-standards|B|band=tier3|category=management|select=6.25|capacity=6.25|behavioural=-
 # hyperframes-video-director|SKILL/video/tier2/hyperframes-video-director|B|band=tier2|category=video|select=7.5|capacity=7.5|behavioural=-
@@ -287,6 +327,7 @@ xlsx|vendor/anthropics-skills/skills/xlsx|A
 # mgmt-org|SKILL/management/tier3/mgmt-org|B|band=tier3|category=management|select=6.15|capacity=6.15|behavioural=-
 # notes-on-writing|SKILL/content/tier3/notes-on-writing|B|band=tier3|category=content|select=6.65|capacity=6.65|behavioural=-
 # okr-planner|SKILL/content/tier3/okr-planner|B|band=tier3|category=content|select=6.0|capacity=6.0|behavioural=-
+# opendeck|SKILL/design/tier0/opendeck|A|band=tier0|category=design|select=7.4|capacity=9.0|behavioural=WRONG
 # opus-video-prompts|SKILL/video/tier3/opus-video-prompts|B|band=tier3|category=video|select=6.65|capacity=6.65|behavioural=-
 # physics-sim|SKILL/game-dev/tier2/physics-sim|B|band=tier2|category=game-dev|select=7.05|capacity=7.05|behavioural=-
 # pitch-book-creation|SKILL/management/tier3/pitch-book-creation|B|band=tier3|category=management|select=6.25|capacity=6.25|behavioural=-
@@ -301,6 +342,7 @@ xlsx|vendor/anthropics-skills/skills/xlsx|A
 # prompt-pro|SKILL/software-development/tier3/prompt-pro|A|band=tier3|category=software-development|select=6.5|capacity=6.5|behavioural=-
 # prototype|SKILL/software-development/tier3/prototype|B|band=tier3|category=software-development|select=6.75|capacity=6.75|behavioural=-
 # protracted-strategy|SKILL/management/tier3/protracted-strategy|B|band=tier3|category=management|select=6.25|capacity=6.25|behavioural=-
+# receiving-code-review|SKILL/software-development/tier2/receiving-code-review|A|band=tier2|category=software-development|select=7.0|capacity=7.0|behavioural=-
 # remotion-captions|SKILL/video/tier3/remotion-captions|B|band=tier3|category=video|select=6.7|capacity=6.7|behavioural=-
 # remotion-interactivity|SKILL/video/tier2/remotion-interactivity|B|band=tier2|category=video|select=7.5|capacity=7.5|behavioural=-
 # remotion-video-engineering-distilled|SKILL/video/tier3/remotion-video-engineering-distilled|B|band=tier3|category=video|select=6.0|capacity=6.0|behavioural=-
@@ -314,11 +356,16 @@ xlsx|vendor/anthropics-skills/skills/xlsx|A
 # self-improvement|SKILL/software-development/tier3/self-improvement|B|band=tier3|category=software-development|select=6.0|capacity=6.0|behavioural=-
 # shuorenhua|SKILL/content/tier2/shuorenhua|A|band=tier2|category=content|select=7.2|capacity=7.2|behavioural=-
 # skill-distill|SKILL/software-development/tier3/skill-distill|B|band=tier3|category=software-development|select=6.3|capacity=6.3|behavioural=-
+# skill-inspector|SKILL/software-development/tier2/skill-inspector|A|band=tier2|category=software-development|select=7.0|capacity=7.0|behavioural=-
+# skillopt-sleep|SKILL/software-development/tier2/skillopt-sleep|B|band=tier2|category=software-development|select=7.0|capacity=7.0|behavioural=-
 # slideshow|SKILL/design/tier2/slideshow|A|band=tier2|category=design|select=7.45|capacity=7.45|behavioural=-
 # social-push|SKILL/content/tier3/social-push|B|band=tier3|category=content|select=6.25|capacity=6.25|behavioural=-
+# software-dev-loop|SKILL/software-development/tier2/software-dev-loop|A|band=tier2|category=software-development|select=7.0|capacity=7.0|behavioural=-
 # source-anchored-design|SKILL/software-development/tier3/source-anchored-design|A|band=tier3|category=software-development|select=6.0|capacity=6.0|behavioural=-
+# spark-prairie-fire|SKILL/management/tier3/spark-prairie-fire|B|band=tier3|category=management|select=6.3|capacity=6.3|behavioural=-
 # style-cn-platform-tutorial|SKILL/content/tier2/style-cn-platform-tutorial|B|band=tier2|category=content|select=7.0|capacity=7.0|behavioural=-
 # style-cn-tech-deep-dive|SKILL/content/tier2/style-cn-tech-deep-dive|B|band=tier2|category=content|select=7.5|capacity=7.5|behavioural=-
+# systematic-debugging|SKILL/software-development/tier1/systematic-debugging|A|band=tier1|category=software-development|select=7.0|capacity=8.0|behavioural=WRONG
 # taste-brandkit|SKILL/design/tier3/taste-brandkit|B|band=tier3|category=design|select=6.2|capacity=6.2|behavioural=-
 # taste-director|SKILL/design/tier3/taste-director|B|band=tier3|category=design|select=6.0|capacity=6.0|behavioural=-
 # taste-imagegen-mobile|SKILL/design/tier3/taste-imagegen-mobile|B|band=tier3|category=design|select=6.2|capacity=6.2|behavioural=-
@@ -327,9 +374,11 @@ xlsx|vendor/anthropics-skills/skills/xlsx|A
 # taste-stitch|SKILL/design/tier4/taste-stitch|B|band=tier4|category=design|select=5.7|capacity=5.7|behavioural=-
 # tdd|SKILL/software-development/tier3/tdd|A|band=tier3|category=software-development|select=6.95|capacity=6.95|behavioural=-
 # tech-design-to-zhihu|SKILL/content/tier2/tech-design-to-zhihu|B|band=tier2|category=content|select=7.5|capacity=7.5|behavioural=-
+# technical-research-analysis-doc|SKILL/software-development/tier2/technical-research-analysis-doc|B|band=tier2|category=software-development|select=7.3|capacity=7.3|behavioural=-
 # texture-workflow|SKILL/game-dev/tier2/texture-workflow|B|band=tier2|category=game-dev|select=7.05|capacity=7.05|behavioural=-
 # to-spec|SKILL/software-development/tier3/to-spec|B|band=tier3|category=software-development|select=6.0|capacity=6.0|behavioural=-
 # to-tickets|SKILL/software-development/tier3/to-tickets|B|band=tier3|category=software-development|select=6.7|capacity=6.7|behavioural=-
+# triage|SKILL/software-development/tier2/triage|B|band=tier2|category=software-development|select=7.25|capacity=7.25|behavioural=-
 # truth-seeking-research|SKILL/software-development/tier3/truth-seeking-research|A|band=tier3|category=software-development|select=6.5|capacity=6.5|behavioural=-
 # ui-mockups|SKILL/design/tier3/ui-mockups|A|band=tier3|category=design|select=6.95|capacity=6.95|behavioural=-
 # unsplash-asset-images|SKILL/video/tier2/unsplash-asset-images|B|band=tier2|category=video|select=7.45|capacity=7.45|behavioural=-
@@ -339,6 +388,7 @@ xlsx|vendor/anthropics-skills/skills/xlsx|A
 # vfx-fx|SKILL/game-dev/tier2/vfx-fx|B|band=tier2|category=game-dev|select=7.05|capacity=7.05|behavioural=-
 # video-use|SKILL/video/tier2/video-use|B|band=tier2|category=video|select=7.5|capacity=7.5|behavioural=-
 # wayfinder|SKILL/software-development/tier2/wayfinder|B|band=tier2|category=software-development|select=7.0|capacity=7.0|behavioural=-
+# wizard|SKILL/software-development/tier2/wizard|B|band=tier2|category=software-development|select=7.25|capacity=7.25|behavioural=-
 # xiaoma-studio|SKILL/design/tier1/xiaoma-studio|A|band=tier1|category=design|select=7.5|capacity=8.5|behavioural=WRONG
 # yu-hang-writing-style|SKILL/content/tier3/yu-hang-writing-style|A|band=tier3|category=content|select=6.7|capacity=6.7|behavioural=-
 # zhangyiming-advisor|SKILL/management/tier3/zhangyiming-advisor|B|band=tier3|category=management|select=6.0|capacity=6.0|behavioural=-

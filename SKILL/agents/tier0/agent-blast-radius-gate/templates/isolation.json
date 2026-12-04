@@ -1,0 +1,46 @@
+{
+  "_comment": "每个 worker 一条。merge=auto 必须沙箱 + blast_ceiling=GREEN，且不能有共享的写权限 key。",
+  "shared_keys": [
+    {
+      "name": "ANTHROPIC_API_KEY",
+      "scope": "read_only",
+      "owner": "chief",
+      "revoke_minutes": 2
+    }
+  ],
+  "workers": [
+    {
+      "id": "chief",
+      "role": "编排：收信号、立单、派活、报回",
+      "sandbox": "container",
+      "creds": "read_only",
+      "merge": "none",
+      "kill_switch": true,
+      "shared_machine": true,
+      "network": "scoped",
+      "blast_ceiling": "RED"
+    },
+    {
+      "id": "coder",
+      "role": "施工：改代码、跑测试、开 PR",
+      "sandbox": "container",
+      "creds": "read_write",
+      "merge": "none",
+      "kill_switch": true,
+      "shared_machine": false,
+      "network": "scoped",
+      "blast_ceiling": "YELLOW"
+    },
+    {
+      "id": "merger",
+      "role": "合闸：只处理 GREEN，窗口到了才合",
+      "sandbox": "vm",
+      "creds": "read_only",
+      "merge": "auto",
+      "kill_switch": true,
+      "shared_machine": false,
+      "network": "scoped",
+      "blast_ceiling": "GREEN"
+    }
+  ]
+}
