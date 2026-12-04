@@ -1,7 +1,7 @@
 {
   "name": "vault-management",
   "version": "1.0.0",
-  "description": "28 curated skills — Reports, OKRs, strategy frameworks, PM and finance models.. Provenance resolution status is recorded in skills-lock.json.",
+  "description": "29 curated skills — Reports, OKRs, strategy frameworks, PM and finance models.. Provenance resolution status is recorded in skills-lock.json.",
   "author": {
     "name": "yhyu13",
     "url": "https://github.com/yhyu13"
@@ -13,9 +13,11 @@
     "skills-vault"
   ],
   "skills": [
+    "./tier0/ai-task-shift-map",
     "./tier3/arming-thought",
     "./tier3/contradiction-analysis",
     "./tier2/doubaofeishu_industry-analysis",
+    "./tier0/duo-engineering",
     "./tier3/earnings-models",
     "./tier3/finance-lead",
     "./tier3/lease-accounting",
@@ -31,7 +33,6 @@
     "./tier2/proposal",
     "./tier2/quarterly-review",
     "./tier3/sector-analysis",
-    "./tier3/spark-prairie-fire",
     "./tier3/style-alibaba",
     "./tier2/style-amazon",
     "./tier3/style-bytedance",

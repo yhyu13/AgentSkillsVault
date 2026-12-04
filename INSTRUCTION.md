@@ -1110,7 +1110,7 @@ fork 原因：harness 预算不够时先砍 description 尾巴，首行必须自
 
 |---|---|---|
 
-| agent-memory-eval | local（2026-11-28 本地编写） | 给 agent 记忆系统出可复现成绩单：冻结夹具 → 五类能力出题（抽取/跨会话/更新/时间/弃答）→ 配对条件（A 原话检索、B 加日记注入、C 加整理页）→ 三层指标（Recall@k、上下文成本、正确率与弃答校准）→ scripts/score.mjs 配对 bootstrap 区间。核心纪律含「换条件必须换新会话」（2026-11-28 实测同会话会串历史）、判官与答题模型不同族并抽 <u>10%</u> 人工复核。容量分 7.25，落位 SKILL/agents/tier2/agent-memory-eval；源目录 C:/Git-repo-my/个人成长/skills/agent-memory-eval。 |
+| agent-memory-eval | local（2026-11-28 本地编写） | 给 agent 记忆系统出可复现成绩单：冻结夹具 → 五类能力出题（抽取/跨会话/更新/时间/弃答）→ 配对条件（A 原话检索、B 加日记注入、C 加整理页）→ 三层指标（Recall@k、上下文成本、正确率与弃答校准）→ SKILL/agents/tier2/agent-memory-eval/scripts/score.mjs 配对 bootstrap 区间。核心纪律含「换条件必须换新会话」（2026-11-28 实测同会话会串历史）、判官与答题模型不同族并抽 <u>10%</u> 人工复核。容量分 7.25，落位 SKILL/agents/tier2/agent-memory-eval；源目录 C:/Git-repo-my/个人成长/skills/agent-memory-eval。 |
 
 
 
@@ -1172,6 +1172,32 @@ fork 原因：harness 预算不够时先砍 description 尾巴，首行必须自
 | system-duo-decision-layer | local（DSH System Duo 交付蒸馏） | 双层 Agent loop：快模型分流 + 慢模型作答，工具防护、注入清理、隐私遮罩、完成检查放对钩子；audit_loop 39/39、check_install 32/32。源目录 C:/Git-repo-my/个人成长/skill-build/system-duo-decision-layer。 |
 
 | ysm-ai-model-forge | local（从 astra-ysm-one-shot 交付蒸馏） | 参考图一轮生成 YSM 玩家模型：锁运行时契约、生成 brief、校验 ysm.json / 骨骼 / 贴图 / UV / 缩放与第一人称手臂；自检 25 例。源目录 C:/Git-repo-my/个人成长/astra-ysm-one-shot/skill/ysm-ai-model-forge。 |
-
-
-
+| ds-adopt | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-best-of-n | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-blast-radius | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-blueprint | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-catchup | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-context-reset | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-design | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-design-audit | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-explain | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-help | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-jury | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-ledger | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-lessons | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-mode | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-plan-loop | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-pr | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-pr-comments | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-principles | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-ready | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-review-loop | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-revive | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-sharpen | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-ship | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-swarm | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-tdd | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-unslop | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-unstick | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-verify-loop | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+| ds-watch-pr | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
