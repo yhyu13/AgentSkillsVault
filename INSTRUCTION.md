@@ -1215,3 +1215,10 @@ fork 原因：harness 预算不够时先砍 description 尾巴，首行必须自
 | reference-to-playable-3d | local（2026-12 本地编写） | 把视觉参考转成可走通的灰盒关卡：场景解读、引擎 blockout、并行模块建模、资产交接与试玩验收，覆盖 Blender + UE。源目录 C:/Git-repo-my/个人成长/studio-BV1hf1vzUEbB/candidate/reference-to-playable-3d。 |
 | unreal-mcp-workbench | local（2026-12 本地编写） | 连接、审计并安全操作 UE 5.8/5.9 的 Unreal MCP：点数工具、证明编辑器改动、协调并行 Unreal agent。源目录 C:/Git-repo-my/个人成长/documents/ue-mcp/unreal-mcp-workbench。 |
 
+## 2026-12-06 · 同步第二批（2）
+
+| skill | 来源 | 说明 |
+|---|---|---|
+| home-repo-workflow | local（2026-12 本地编写） | 多仓库协作的 Home Repo 工作模式：只读盘点、迁移表、路由与身份检查、跨仓验收；附 AGENTS 入口模板、routes 样例与 check_routes.py。机械容量分 9.3；三位独立评审 8.3 / 8.7 / 9.1，均 HIGH。源目录 C:/Git-repo-my/个人成长/home-repo-BV14RyRzFE5v/skill/home-repo-workflow。 |
+| domestication-claim-audit | local（2026-12 本地编写） | 把猪 / 牛 / 羊等驯化叙事拆成可溯源主张表：一条记录只判一件事，按 supported / bounded / unresolved / folklore 出可发布句；附 claims 模板、羊猪示例与结构检查脚本。机械容量分 9.3；三位独立评审 8.5 / 8.7 / 9.2，一位指出示例中同一 DOI 兼作 direct 与 counter 的标注需澄清（已记入 SKILL_CANDIDATES #65）。源目录 C:/Git-repo-my/个人成长/sheep-domestication-study/skill/domestication-claim-audit。 |
+

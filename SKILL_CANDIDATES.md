@@ -126,3 +126,4 @@
 | 交付前跑抽帧最近邻校验 + 抖动量化（含阈值） | 同上 §3 + `references/scripts/verify_video.py` | 阈值标定表在 `references/scripts/README.md` |
 | 字体失败即报错，绝不静默回退；图标不用 emoji | 同上 §5 + `SKILL.md` 常见坑 | `ImageFont.load_default()` 回退 = 10px 位图字体，中文豆腐块、字号全失效 |
 | 体积不是质量指标（变小可能是卡顿症状） | `SKILL.md` 常见坑 | 卡顿版 16.7MB < 平滑版 28.8MB（重复帧白拿压缩率） |
+| 65 | domestication-claim-audit 的示例把同一 DOI 同时标成 direct 与 counter（P01），S03 的 direct 实际只支撑缩窄后的句子 | 2026-12-06 三位独立评审之一（8.5 分）指出；文件 examples/pigs.json、examples/sheep.json | SKILL/knowledge-vault/tier0/domestication-claim-audit 示例数据 | **待审**：按「一条记录只判一件事」重写两行，或在 SKILL.md 说明同一来源可对不同层级的句子承担不同角色 |

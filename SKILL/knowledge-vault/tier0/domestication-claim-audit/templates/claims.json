@@ -1,0 +1,16 @@
+{
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "",
+      "taxon": "",
+      "scope": "",
+      "kind": "other",
+      "verdict": "unresolved",
+      "reason": "",
+      "publication": "",
+      "limit": "",
+      "sources": []
+    }
+  ]
+}
