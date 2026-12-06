@@ -17,8 +17,6 @@
       ".gitmodules",
       ".kilo/**",
       "REMOVED-SKILLS.md",
-      "registered_agents.json",
-      "task_agent_mapping.json",
       "scripts/policy_gate.py",
       "scripts/task_policy.py",
       "scripts/merge_authorization.py",
@@ -30,9 +28,7 @@
       "scripts/build-manifest.ps1",
       "scripts/apply-tiers.ps1",
       "scripts/verify-capacity.ps1",
-      "vendor/**",
-      "TEMPLATE",
-      "TEMPLATE-GOVERNANCE"
+      "vendor/**"
     ],
     "conditions": [
       "merge-conflict-with-base",

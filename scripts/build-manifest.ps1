@@ -82,10 +82,6 @@ $VendorSkills = @(
 $HostSkills = @()
 
 # docs/ holds reference material and retired-skill archives, not installable skills.
-# TEMPLATE* 是模板仓（submodule）：里面的 .claude/skills/ 是随模板分发的副本，
-# 不是 vault 的 curated 技能——扫进来会覆盖同名技能。
-# TEMPLATE is a submodule reference repo (Agent_Template_Repo_Setup1); its
-# embedded .claude/skills/ copies must never enter the curated install list.
 # Worktrees inside the repo (.cindy-worktrees/, .worktrees/) are full copies of
 # this same tree — scanning them made the manifest point at throwaway copies.
 # `examples/` is a skill PAYLOAD dir (AGENTS.md), so a SKILL.md inside it is a
