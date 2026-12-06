@@ -1,0 +1,5 @@
+[
+  {"name": "dry-summit", "kind": "stable", "box": [0.61, 0.22, 0.08, 0.09], "limit": 0.45, "seam_limit": 0.8},
+  {"name": "descending-water", "kind": "moving", "box": [0.539, 0.489, 0.036, 0.16], "limit": 0.65, "seam_limit": 22, "seam_min_step": 0.5, "seam_max_step": 22},
+  {"name": "foreground-fog", "kind": "moving", "box": [0.05, 0.68, 0.13, 0.08], "limit": 0.06, "seam_limit": 1.25, "seam_min_step": 0.02, "seam_max_step": 1.25}
+]

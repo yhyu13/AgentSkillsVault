@@ -1,0 +1,8 @@
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {"tools": [
+    {"name": "Fixture.Scene.inspect_light", "inputSchema": {"type": "object"}},
+    {"name": "fixture_top_level", "inputSchema": {"type": "object"}}
+  ]}
+}

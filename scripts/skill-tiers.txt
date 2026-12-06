@@ -423,3 +423,11 @@ ds-watch-pr|B
 bili-talk-repack|A
 mg-code-to-video|A
 humanizer-zh|A
+agent-visual-campaign|A
+ai-composer-design|A
+svg-fluid-shader|A
+layered-landscape-motion|A
+motion-visual-feedback|A
+spatial-cut-continuity|A
+reference-to-playable-3d|A
+unreal-mcp-workbench|A

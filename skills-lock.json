@@ -3,9 +3,9 @@
   "generatedBy": "scripts/skills_lock.py",
   "note": "hash is this tool's own tree hash; it is NOT byte-compatible with Get-TreeHash in scripts/verify-install.ps1 (independent implementations).",
   "counts": {
-    "skills": 199,
-    "resolved": 143,
-    "unresolved": 56
+    "skills": 203,
+    "resolved": 149,
+    "unresolved": 54
   },
   "unresolved": [
     "3d-ultra-realistic-water",
@@ -59,9 +59,7 @@
     "skill-trigger",
     "slack-gif-creator",
     "style-report",
-    "video-to-superprompt",
     "web-artifacts-builder",
-    "web-technique-to-skill",
     "weekly-report",
     "workflows"
   ],
@@ -141,6 +139,20 @@
       },
       "resolved": true
     },
+    "agent-visual-campaign": {
+      "path": "SKILL/design/tier0/agent-visual-campaign",
+      "tier": "A",
+      "hash": "e2182998225449704a9a84fa70e23a1242f4312b94abdc4c0b0cc630242aa75b",
+      "files": 17,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1209"
+      },
+      "resolved": true
+    },
     "ai-3d-scene-pipeline": {
       "path": "SKILL/game-dev/tier2/ai-3d-scene-pipeline",
       "tier": "B",
@@ -152,6 +164,20 @@
         "ref": "",
         "vendor": "",
         "evidence": "INSTRUCTION.md:345"
+      },
+      "resolved": true
+    },
+    "ai-composer-design": {
+      "path": "SKILL/design/tier1/ai-composer-design",
+      "tier": "A",
+      "hash": "4478259138dfdbfb7c7147b5e2ef7c2a011e9da5cba8cf30c648b32674781151",
+      "files": 7,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1210"
       },
       "resolved": true
     },
@@ -630,20 +656,6 @@
         "evidence": ""
       },
       "resolved": false
-    },
-    "collision-proxy": {
-      "path": "SKILL/game-dev/tier2/collision-proxy",
-      "tier": "B",
-      "hash": "bcc02487e0cb7eba942c51c654136d30b3ed1f0b63f4d3ef5e465429dbe65e35",
-      "files": 3,
-      "origin": {
-        "type": "repo",
-        "repo": "arjun988/blender-skills",
-        "ref": "904f095",
-        "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:305"
-      },
-      "resolved": true
     },
     "contradiction-analysis": {
       "path": "SKILL/management/tier3/contradiction-analysis",
@@ -1711,6 +1723,20 @@
       },
       "resolved": true
     },
+    "layered-landscape-motion": {
+      "path": "SKILL/video/tier0/layered-landscape-motion",
+      "tier": "A",
+      "hash": "adfc2de3d4bdc7c4eecc0ed5d78f40577aae07e38d1d96e7d8e26aaebef42bdb",
+      "files": 8,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1212"
+      },
+      "resolved": true
+    },
     "lease-accounting": {
       "path": "SKILL/management/tier3/lease-accounting",
       "tier": "B",
@@ -1831,6 +1857,20 @@
         "ref": "2b9a893",
         "vendor": "vendor/garden-skills",
         "evidence": "INSTRUCTION.md:567"
+      },
+      "resolved": true
+    },
+    "motion-visual-feedback": {
+      "path": "SKILL/video/tier0/motion-visual-feedback",
+      "tier": "A",
+      "hash": "10e1f4ffcadb9765d7c56b3982a289039f3b955ee1c1b5a7dcc8161b93efc148",
+      "files": 6,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1213"
       },
       "resolved": true
     },
@@ -2132,6 +2172,20 @@
       },
       "resolved": true
     },
+    "reference-to-playable-3d": {
+      "path": "SKILL/game-dev/tier0/reference-to-playable-3d",
+      "tier": "A",
+      "hash": "6cdb17b5616f77e6d979d92431b9f6ac01be7effa0c3547c3aea6160f44d091d",
+      "files": 6,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1215"
+      },
+      "resolved": true
+    },
     "remotion-markup": {
       "path": "SKILL/video/tier1/remotion-markup",
       "tier": "B",
@@ -2253,6 +2307,20 @@
         "evidence": ""
       },
       "resolved": false
+    },
+    "spatial-cut-continuity": {
+      "path": "SKILL/video/tier0/spatial-cut-continuity",
+      "tier": "A",
+      "hash": "ab46963bf4705650f585651816d8fa5c9df4991a22c00774a6f62202bf955377",
+      "files": 6,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1214"
+      },
+      "resolved": true
     },
     "stageshow": {
       "path": "SKILL/design/tier0/stageshow",
@@ -2503,6 +2571,20 @@
       },
       "resolved": true
     },
+    "unreal-mcp-workbench": {
+      "path": "SKILL/game-dev/tier0/unreal-mcp-workbench",
+      "tier": "A",
+      "hash": "d4ca4f30805d1fdd02ad6ae0d75050ccc600333f9f7df4614b4cae3805e1cfc1",
+      "files": 9,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1216"
+      },
+      "resolved": true
+    },
     "uv-workflow": {
       "path": "SKILL/game-dev/tier2/uv-workflow",
       "tier": "B",
@@ -2544,17 +2626,6 @@
         "evidence": "INSTRUCTION.md:589"
       },
       "resolved": true
-    },
-    "video-to-superprompt": {
-      "path": "SKILL/video/tier2/video-to-superprompt",
-      "tier": "B",
-      "hash": "db9111a2c9bc79d1ccd9a70ba3482112a4c6b8b7b67806fc33100008aeb6a193",
-      "files": 8,
-      "origin": {
-        "type": "unknown",
-        "evidence": ""
-      },
-      "resolved": false
     },
     "visual-explainer": {
       "path": "SKILL/design/tier1/visual-explainer",
@@ -2608,17 +2679,6 @@
         "evidence": "INSTRUCTION.md:207"
       },
       "resolved": true
-    },
-    "web-technique-to-skill": {
-      "path": "SKILL/video/tier2/web-technique-to-skill",
-      "tier": "B",
-      "hash": "a76a0fd15a320af2c0817300cc03a3b4f7d269c1173a152db39722b36e044cd1",
-      "files": 7,
-      "origin": {
-        "type": "unknown",
-        "evidence": ""
-      },
-      "resolved": false
     },
     "webapp-testing": {
       "path": "SKILL/game-dev/tier1/webapp-testing",

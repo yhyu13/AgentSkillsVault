@@ -31,7 +31,9 @@
 agent-blast-radius-gate|SKILL/agents/tier0/agent-blast-radius-gate|A
 agent-browser|SKILL/content/tier1/agent-browser|A
 agent-eval-loop|SKILL/software-development/tier0/agent-eval-loop|A
+agent-visual-campaign|SKILL/design/tier0/agent-visual-campaign|A
 ai-3d-scene-pipeline|SKILL/game-dev/tier2/ai-3d-scene-pipeline|B
+ai-composer-design|SKILL/design/tier1/ai-composer-design|A
 ai-coworker-factory|SKILL/agents/tier0/ai-coworker-factory|A
 aigc-image-control|SKILL/content/tier1/aigc-image-control|A
 aigc-video-creation|SKILL/content/tier1/aigc-video-creation|B
@@ -65,7 +67,6 @@ colleague-ue-app-specialist|SKILL/agents/tier3/colleague-ue-app-specialist|A
 colleague-ue-engine-architect|SKILL/agents/tier3/colleague-ue-engine-architect|A
 colleague-ue-prod-team-lead|SKILL/agents/tier3/colleague-ue-prod-team-lead|A
 colleague-ue-tech-planner|SKILL/agents/tier3/colleague-ue-tech-planner|A
-collision-proxy|SKILL/game-dev/tier2/collision-proxy|B
 contradiction-analysis|SKILL/management/tier3/contradiction-analysis|A
 cook|SKILL/design/tier0/cook|A
 course-repack|SKILL/video/tier0/course-repack|A
@@ -143,6 +144,7 @@ humanizer-zh|SKILL/writing/tier1/humanizer-zh|A
 hyperframes|SKILL/content/tier1/hyperframes|B
 ink-studio-pixel-3d|SKILL/game-dev/tier0/ink-studio-pixel-3d|A
 karpathy-explain-better|SKILL/writing/tier1/karpathy-explain-better|B
+layered-landscape-motion|SKILL/video/tier0/layered-landscape-motion|A
 lease-accounting|SKILL/management/tier3/lease-accounting|B
 long-ai-project|SKILL/software-development/tier0/long-ai-project|A
 long-blog-to-viral-social-posts|SKILL/content/tier2/long-blog-to-viral-social-posts|B
@@ -152,6 +154,7 @@ manage-up-core|SKILL/management/tier2/manage-up-core|A
 manim-video|SKILL/video/tier0/manim-video|B
 mg-code-to-video|SKILL/video/tier0/mg-code-to-video|A
 motion-showreel|SKILL/video/tier0/motion-showreel|A
+motion-visual-feedback|SKILL/video/tier0/motion-visual-feedback|A
 multi-agent-repo-governance|SKILL/software-development/tier0/multi-agent-repo-governance|A
 next-token-agent-loop|SKILL/software-development/tier0/next-token-agent-loop|A
 one-on-one-prep|SKILL/management/tier3/one-on-one-prep|A
@@ -175,6 +178,7 @@ qa-review|SKILL/game-dev/tier2/qa-review|B
 quality-first-delivery|SKILL/software-development/tier0/quality-first-delivery|A
 quarterly-review|SKILL/management/tier2/quarterly-review|B
 reference-to-3d-scene|SKILL/game-dev/tier0/reference-to-3d-scene|A
+reference-to-playable-3d|SKILL/game-dev/tier0/reference-to-playable-3d|A
 remotion-markup|SKILL/video/tier1/remotion-markup|B
 rendering|SKILL/game-dev/tier2/rendering|B
 rigorous-proof|SKILL/math/tier2/rigorous-proof|B
@@ -184,6 +188,7 @@ single-file-html-game|SKILL/game-dev/tier0/single-file-html-game|A
 skill-ablation-bench|SKILL/agents/tier0/skill-ablation-bench|A
 skill-doctor|SKILL/software-development/tier0/skill-doctor|A
 skill-trigger|SKILL/software-development/tier0/skill-trigger|A
+spatial-cut-continuity|SKILL/video/tier0/spatial-cut-continuity|A
 stageshow|SKILL/design/tier0/stageshow|A
 style-alibaba|SKILL/management/tier3/style-alibaba|A
 style-amazon|SKILL/management/tier2/style-amazon|A
@@ -202,15 +207,14 @@ truly-anti-ai-flavor|SKILL/writing/tier1/truly-anti-ai-flavor|A
 tygg-ai-film-studio|SKILL/video/tier1/tygg-ai-film-studio|A
 ue4-shader-debug|SKILL/game-dev/tier2/ue4-shader-debug|A
 ue-renderdoc-auto-capture|SKILL/game-dev/tier0/ue-renderdoc-auto-capture|A
+unreal-mcp-workbench|SKILL/game-dev/tier0/unreal-mcp-workbench|A
 uv-workflow|SKILL/game-dev/tier2/uv-workflow|B
 video-production|SKILL/design/tier0/video-production|B
 video-to-deck-reel|SKILL/video/tier0/video-to-deck-reel|A
-video-to-superprompt|SKILL/video/tier2/video-to-superprompt|B
 visual-explainer|SKILL/design/tier1/visual-explainer|A
 visual-learner|SKILL/design/tier1/visual-learner|B
 webapp-testing|SKILL/game-dev/tier1/webapp-testing|A
 web-prototype|SKILL/design/tier1/web-prototype|B
-web-technique-to-skill|SKILL/video/tier2/web-technique-to-skill|B
 weekly-report|SKILL/management/tier3/weekly-report|A
 workflows|SKILL/management/tier2/workflows|B
 ysm-ai-model-forge|SKILL/game-dev/tier0/ysm-ai-model-forge|A
@@ -257,6 +261,7 @@ xlsx|vendor/anthropics-skills/skills/xlsx|A
 # codebase-design|SKILL/software-development/tier2/codebase-design|B|band=tier2|category=software-development|select=7.75|capacity=7.75|behavioural=-
 # code-review|SKILL/software-development/tier2/code-review|B|band=tier2|category=software-development|select=7.2|capacity=7.2|behavioural=-
 # colleague-yuhang|SKILL/agents/tier4/colleague-yuhang|A|band=tier4|category=agents|select=5.95|capacity=5.95|behavioural=-
+# collision-proxy|SKILL/game-dev/tier2/collision-proxy|B|band=tier2|category=game-dev|select=7.05|capacity=7.05|behavioural=-
 # comparable-analysis|SKILL/management/tier3/comparable-analysis|B|band=tier3|category=management|select=6.25|capacity=6.25|behavioural=-
 # compositing|SKILL/game-dev/tier2/compositing|B|band=tier2|category=game-dev|select=7.05|capacity=7.05|behavioural=-
 # concentrate-forces|SKILL/management/tier4/concentrate-forces|B|band=tier4|category=management|select=5.5|capacity=5.5|behavioural=-
@@ -365,6 +370,7 @@ xlsx|vendor/anthropics-skills/skills/xlsx|A
 # spark-prairie-fire|SKILL/management/tier3/spark-prairie-fire|B|band=tier3|category=management|select=6.3|capacity=6.3|behavioural=-
 # style-cn-platform-tutorial|SKILL/content/tier2/style-cn-platform-tutorial|B|band=tier2|category=content|select=7.0|capacity=7.0|behavioural=-
 # style-cn-tech-deep-dive|SKILL/content/tier2/style-cn-tech-deep-dive|B|band=tier2|category=content|select=7.5|capacity=7.5|behavioural=-
+# svg-fluid-shader|SKILL/design/tier2/svg-fluid-shader|A|band=tier2|category=design|select=7.9|capacity=7.9|behavioural=-
 # systematic-debugging|SKILL/software-development/tier1/systematic-debugging|A|band=tier1|category=software-development|select=7.0|capacity=8.0|behavioural=WRONG
 # taste-brandkit|SKILL/design/tier3/taste-brandkit|B|band=tier3|category=design|select=6.2|capacity=6.2|behavioural=-
 # taste-director|SKILL/design/tier3/taste-director|B|band=tier3|category=design|select=6.0|capacity=6.0|behavioural=-
@@ -386,8 +392,10 @@ xlsx|vendor/anthropics-skills/skills/xlsx|A
 # using-git-worktrees|SKILL/software-development/tier2/using-git-worktrees|B|band=tier2|category=software-development|select=7.0|capacity=7.0|behavioural=-
 # verification-before-completion|SKILL/software-development/tier3/verification-before-completion|A|band=tier3|category=software-development|select=6.3|capacity=6.3|behavioural=-
 # vfx-fx|SKILL/game-dev/tier2/vfx-fx|B|band=tier2|category=game-dev|select=7.05|capacity=7.05|behavioural=-
+# video-to-superprompt|SKILL/video/tier2/video-to-superprompt|B|band=tier2|category=video|select=7.7|capacity=7.7|behavioural=-
 # video-use|SKILL/video/tier2/video-use|B|band=tier2|category=video|select=7.5|capacity=7.5|behavioural=-
 # wayfinder|SKILL/software-development/tier2/wayfinder|B|band=tier2|category=software-development|select=7.0|capacity=7.0|behavioural=-
+# web-technique-to-skill|SKILL/video/tier2/web-technique-to-skill|B|band=tier2|category=video|select=7.7|capacity=7.7|behavioural=-
 # wizard|SKILL/software-development/tier2/wizard|B|band=tier2|category=software-development|select=7.25|capacity=7.25|behavioural=-
 # xiaoma-studio|SKILL/design/tier1/xiaoma-studio|A|band=tier1|category=design|select=7.5|capacity=8.5|behavioural=WRONG
 # yu-hang-writing-style|SKILL/content/tier3/yu-hang-writing-style|A|band=tier3|category=content|select=6.7|capacity=6.7|behavioural=-

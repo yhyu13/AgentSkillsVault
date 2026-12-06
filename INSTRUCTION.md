@@ -1201,3 +1201,17 @@ fork 原因：harness 预算不够时先砍 description 尾巴，首行必须自
 | ds-unstick | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
 | ds-verify-loop | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
 | ds-watch-pr | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+
+## 2026-12-06 · 同步批次（8）
+
+| skill | 来源 | 说明 |
+|---|---|---|
+| agent-visual-campaign | local（2026-12 本地编写） | 把一个宣传项目的事实、产品参考和视觉基准贯穿到活动提案 / 商品图 / TVC 下游，记录选稿与跨阶段资产复用，避免基线更新后旧产出悄悄过期。源目录 C:/Git-repo-my/个人成长/visual-agent/agent-visual-campaign。 |
+| ai-composer-design | local（2026-12 本地编写） | 设计或审查 AI 聊天输入框：布局、附件与工具控件、模型 / 语音入口、草稿与提交状态，附带 composer 规格与 QA。源目录 C:/Git-repo-my/个人成长/composer/ai-composer-design。 |
+| svg-fluid-shader | local（2026-12 本地编写） | 把域扭曲、流体大理石、翡翠鎏金、墨纹改写成原生 SVG 滤镜或离线单页；不适用于流体物理或逐像素复刻。源目录 C:/Git-repo-my/个人成长/大模型小游戏/skill-build/svg-fluid-shader。 |
+| layered-landscape-motion | local（2026-12 本地编写） | 拆解山水 / 瀑布 / 云雾参考片的分层运动，写可复做提示词，或从单张静帧做无缝循环动景，附抽帧验收脚本。源目录 C:/Git-repo-my/个人成长/yun-ya-tian-pu/layered-landscape-motion。 |
+| motion-visual-feedback | local（2026-12 本地编写） | 审查以时间变化为主的动效讲解与界面演示：开场空窗、主体辨认、口播拥挤、停留不足，交付可验证的时间定位与最小修订。源目录 C:/Git-repo-my/个人成长/fable52-aesthetics/candidate/motion-visual-feedback。 |
+| spatial-cut-continuity | local（2026-12 本地编写） | 规划、生成并检查同一场景两段 AI 视频的硬切：人物位移、地标漂移、视线断裂，要求用上一段尾帧做首帧参考。源目录 C:/Git-repo-my/个人成长/video-blocking/spatial-cut-continuity。 |
+| reference-to-playable-3d | local（2026-12 本地编写） | 把视觉参考转成可走通的灰盒关卡：场景解读、引擎 blockout、并行模块建模、资产交接与试玩验收，覆盖 Blender + UE。源目录 C:/Git-repo-my/个人成长/studio-BV1hf1vzUEbB/candidate/reference-to-playable-3d。 |
+| unreal-mcp-workbench | local（2026-12 本地编写） | 连接、审计并安全操作 UE 5.8/5.9 的 Unreal MCP：点数工具、证明编辑器改动、协调并行 Unreal agent。源目录 C:/Git-repo-my/个人成长/documents/ue-mcp/unreal-mcp-workbench。 |
+

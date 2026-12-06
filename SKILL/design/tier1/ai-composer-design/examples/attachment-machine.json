@@ -1,0 +1,81 @@
+{
+  "initial": "empty",
+  "states": [
+    "empty",
+    "uploading",
+    "ready",
+    "failed"
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "event": "choose",
+      "to": "uploading"
+    },
+    {
+      "from": "uploading",
+      "event": "cancel",
+      "to": "empty"
+    },
+    {
+      "from": "uploading",
+      "event": "uploadReady",
+      "to": "ready"
+    },
+    {
+      "from": "uploading",
+      "event": "uploadFailed",
+      "to": "failed"
+    },
+    {
+      "from": "empty",
+      "event": "staleCallback",
+      "to": "empty"
+    },
+    {
+      "from": "failed",
+      "event": "retry",
+      "to": "uploading"
+    },
+    {
+      "from": "failed",
+      "event": "remove",
+      "to": "empty"
+    },
+    {
+      "from": "ready",
+      "event": "remove",
+      "to": "empty"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "retry then ready",
+      "events": [
+        "choose",
+        "uploadFailed",
+        "retry",
+        "uploadReady"
+      ],
+      "expect": "ready"
+    },
+    {
+      "name": "cancel and ignore stale success",
+      "events": [
+        "choose",
+        "cancel",
+        "staleCallback"
+      ],
+      "expect": "empty"
+    },
+    {
+      "name": "drop failed file",
+      "events": [
+        "choose",
+        "uploadFailed",
+        "remove"
+      ],
+      "expect": "empty"
+    }
+  ]
+}
