@@ -3,8 +3,8 @@
   "generatedBy": "scripts/skills_lock.py",
   "note": "hash is this tool's own tree hash; it is NOT byte-compatible with Get-TreeHash in scripts/verify-install.ps1 (independent implementations).",
   "counts": {
-    "skills": 203,
-    "resolved": 149,
+    "skills": 205,
+    "resolved": 151,
     "unresolved": 54
   },
   "unresolved": [
@@ -782,6 +782,20 @@
         "ref": "",
         "vendor": "",
         "evidence": "INSTRUCTION.md:109"
+      },
+      "resolved": true
+    },
+    "domestication-claim-audit": {
+      "path": "SKILL/knowledge-vault/tier0/domestication-claim-audit",
+      "tier": "A",
+      "hash": "8417deb00f4d1f4d951e697b6f8dfeab47840ec7642d869c6ad0e7b3cc97e5f4",
+      "files": 8,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1223"
       },
       "resolved": true
     },
@@ -1578,6 +1592,20 @@
         "ref": "",
         "vendor": "",
         "evidence": "INSTRUCTION.md:1133"
+      },
+      "resolved": true
+    },
+    "home-repo-workflow": {
+      "path": "SKILL/agents/tier0/home-repo-workflow",
+      "tier": "A",
+      "hash": "33bc4f0b7ba40c9f3b4f956fafd4bb580044a1bf3f8c79f38a6b4e428d0d9843",
+      "files": 7,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1222"
       },
       "resolved": true
     },

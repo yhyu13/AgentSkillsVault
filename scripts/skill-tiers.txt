@@ -431,3 +431,5 @@ motion-visual-feedback|A
 spatial-cut-continuity|A
 reference-to-playable-3d|A
 unreal-mcp-workbench|A
+home-repo-workflow|A
+domestication-claim-audit|A

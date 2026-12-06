@@ -75,6 +75,7 @@ deliberate-practice|SKILL/knowledge-vault/tier0/deliberate-practice|A
 deliberate-practice-talk|SKILL/video/tier0/deliberate-practice-talk|A
 diagnosing-bugs|SKILL/software-development/tier1/diagnosing-bugs|A
 docx|SKILL/content/tier0/docx|A
+domestication-claim-audit|SKILL/knowledge-vault/tier0/domestication-claim-audit|A
 doubaofeishu_industry-analysis|SKILL/management/tier2/doubaofeishu_industry-analysis|A
 ds-adopt|SKILL/software-development/tier1/ds-adopt|B
 ds-best-of-n|SKILL/software-development/tier1/ds-best-of-n|B
@@ -134,6 +135,7 @@ hackathon-pitch-pipeline|SKILL/content/tier2/hackathon-pitch-pipeline|A
 hands-on-deck|SKILL/design/tier0/hands-on-deck|A
 hard-surface|SKILL/game-dev/tier2/hard-surface|B
 harness-evidence-loop|SKILL/agents/tier0/harness-evidence-loop|A
+home-repo-workflow|SKILL/agents/tier0/home-repo-workflow|A
 horror-style|SKILL/game-dev/tier2/horror-style|B
 html-artifacts|SKILL/design/tier1/html-artifacts|B
 html-ppt|SKILL/design/tier0/html-ppt|A

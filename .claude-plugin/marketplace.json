@@ -5,14 +5,14 @@
     "url": "https://github.com/yhyu13"
   },
   "metadata": {
-    "description": "AgentSkillsVault — 193 curated agent skills across 11 categories, one plugin per category. Curated skills are generated from the install manifest; skills-lock.json records source-resolution status.",
+    "description": "AgentSkillsVault — 195 curated agent skills across 11 categories, one plugin per category. Curated skills are generated from the install manifest; skills-lock.json records source-resolution status.",
     "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "vault-agents",
       "source": "./SKILL/agents",
-      "description": "13 skills — Agent behaviour, self-review loops and problem-solving methods.",
+      "description": "14 skills — Agent behaviour, self-review loops and problem-solving methods.",
       "version": "1.0.0",
       "category": "agents",
       "tags": [
@@ -67,7 +67,7 @@
     {
       "name": "vault-knowledge-vault",
       "source": "./SKILL/knowledge-vault",
-      "description": "3 skills — Notes, knowledge bases and vault upkeep.",
+      "description": "4 skills — Notes, knowledge bases and vault upkeep.",
       "version": "1.0.0",
       "category": "knowledge-vault",
       "tags": [

@@ -1,0 +1,139 @@
+{
+  "claims": [
+    {
+      "id": "S01",
+      "claim": "拿破仑亲手削掉瓦朗塞奶酪的尖顶。",
+      "taxon": "山羊乳制品",
+      "scope": "法国；关于拿破仑时代的故事",
+      "kind": "legend",
+      "verdict": "folklore",
+      "reason": "原片及 INAO 页面有不同版本，后者以推测语气讲塔列朗下令。",
+      "publication": "传说这款法国奶酪的平顶与拿破仑的埃及远征有关。",
+      "limit": "历史人物的动作未得到同时代材料证实。",
+      "sources": [
+        {
+          "url": "https://www.bilibili.com/video/BV1HY1GzMEBB/",
+          "at": "00:00–00:22",
+          "role": "attribution",
+          "what": "叙述了拿破仑挥剑削顶的传说。"
+        },
+        {
+          "url": "https://www.inao.gouv.fr/produit/valencay-13170",
+          "at": "Le saviez-vous",
+          "role": "attribution",
+          "what": "转述塔列朗吩咐切去尖端的版本。"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "claim": "瓦朗塞 AOP 以生山羊乳制成，外形为截顶金字塔。",
+      "taxon": "山羊",
+      "scope": "法国 Valençay AOP；现行产品",
+      "kind": "product",
+      "verdict": "supported",
+      "reason": "官方产品介绍直接给出两项产品属性。",
+      "publication": "瓦朗塞 AOP 是平顶的生山羊乳奶酪。",
+      "sources": [
+        {
+          "url": "https://www.inao.gouv.fr/produit/valencay-13170",
+          "at": "Le produit",
+          "role": "direct",
+          "what": "奶酪用生山羊乳制作，外形为截顶金字塔。"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "claim": "原片将西亚羊群进入人类管理描述为捕获、圈养、在村中繁殖的单线过程。",
+      "taxon": "家绵羊",
+      "scope": "西亚和安纳托利亚；新石器时代",
+      "kind": "origin",
+      "verdict": "bounded",
+      "reason": "古基因组说明安纳托利亚中部早期样本与家养起源接近，同时报告祖源的复杂性。",
+      "publication": "古基因组显示，约公元前八千年的安纳托利亚中部样本已与家养绵羊的谱系接近。",
+      "limit": "单一地点和围栏流程缺直接证据。",
+      "sources": [
+        {
+          "url": "https://www.bilibili.com/video/BV1HY1GzMEBB/",
+          "at": "00:30–01:11",
+          "role": "attribution",
+          "what": "早期西亚人群管理羊的叙述。"
+        },
+        {
+          "url": "https://doi.org/10.1126/science.adn2094",
+          "at": "Abstract",
+          "role": "direct",
+          "what": "早期样本接近家养起源；后来的群体还需要其他祖源解释。"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "claim": "青铜时代欧洲大陆的部分地区可能有羊毛专业化生产。",
+      "taxon": "家绵羊",
+      "scope": "青铜时代欧洲大陆；所研究的地点",
+      "kind": "product",
+      "verdict": "supported",
+      "reason": "研究列出纺织工具的集中与动物考古证据，匹配带‘可能’的陈述。",
+      "publication": "欧洲大陆青铜时代的一些遗址呈现羊毛专业化生产的迹象。",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1007/s12520-019-00856-x",
+          "at": "Abstract",
+          "role": "direct",
+          "what": "大量工具与密集养羊的动物考古材料提示专业化中心。"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "claim": "盐池盐碱草经瘤胃发酵一定使滩羊膻味更轻。",
+      "taxon": "家绵羊；盐池滩羊",
+      "scope": "宁夏盐池；同品种、不同饲料的对照",
+      "kind": "mechanism",
+      "verdict": "unresolved",
+      "reason": "可回查研究量的是澳大利亚羊样本脂肪酸，不能直接解答盐池饲料的效果。",
+      "publication": "羊肉气味研究会测支链脂肪酸。盐池滩羊的具体风味成因仍需地方对照。",
+      "limit": "需匹配品种、日龄、处理方式和感官指标的地方样本。",
+      "sources": [
+        {
+          "url": "https://www.bilibili.com/video/BV1HY1GzMEBB/",
+          "at": "03:38–04:00",
+          "role": "attribution",
+          "what": "把当地牧草、微生物和较淡膻味连成一条机制。"
+        },
+        {
+          "url": "https://agris.fao.org/search/en/records/65df9b190f3e94b9e5da689a",
+          "at": "Abstract / 533 sheep carcasses",
+          "role": "context",
+          "what": "澳大利亚样本的结果随年龄、营养等因素而变。"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "claim": "食用未巴氏杀菌的乳制品可传播布鲁氏菌病。",
+      "taxon": "山羊与绵羊等",
+      "scope": "人类布鲁氏菌病传播；公共卫生",
+      "kind": "other",
+      "verdict": "supported",
+      "reason": "WHO 事实表直接陈述该传播方式。",
+      "publication": "未巴氏杀菌的山羊乳或绵羊乳制品可传播布鲁氏菌病。",
+      "sources": [
+        {
+          "url": "https://www.bilibili.com/video/BV1HY1GzMEBB/",
+          "at": "05:43–06:05",
+          "role": "attribution",
+          "what": "马耳他事件用于说明生山羊奶的传播路径。"
+        },
+        {
+          "url": "https://www.who.int/news-room/fact-sheets/detail/brucellosis",
+          "at": "Transmission",
+          "role": "direct",
+          "what": "最常见途径包含食用受感染山羊或绵羊来源的生奶和奶酪。"
+        }
+      ]
+    }
+  ]
+}
