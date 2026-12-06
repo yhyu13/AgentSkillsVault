@@ -18,6 +18,4 @@ scripts/normalize-external-skills.ps1 @yhyu13
 scripts/apply-tiers.ps1 @yhyu13
 scripts/verify-capacity.ps1 @yhyu13
 REMOVED-SKILLS.md @yhyu13
-registered_agents.json @yhyu13
-task_agent_mapping.json @yhyu13
 docs/governance/ @yhyu13
