@@ -5,7 +5,7 @@
     "url": "https://github.com/yhyu13"
   },
   "metadata": {
-    "description": "AgentSkillsVault — 189 curated agent skills across 11 categories, one plugin per category. Curated skills are generated from the install manifest; skills-lock.json records source-resolution status.",
+    "description": "AgentSkillsVault — 193 curated agent skills across 11 categories, one plugin per category. Curated skills are generated from the install manifest; skills-lock.json records source-resolution status.",
     "version": "1.0.0"
   },
   "plugins": [
@@ -34,7 +34,7 @@
     {
       "name": "vault-design",
       "source": "./SKILL/design",
-      "description": "16 skills — HTML/visual design, slides, decks, diagrams and explainers.",
+      "description": "18 skills — HTML/visual design, slides, decks, diagrams and explainers.",
       "version": "1.0.0",
       "category": "design",
       "tags": [
@@ -56,7 +56,7 @@
     {
       "name": "vault-game-dev",
       "source": "./SKILL/game-dev",
-      "description": "34 skills — Godot/Phaser/Blender/UE game production and rendering.",
+      "description": "35 skills — Godot/Phaser/Blender/UE game production and rendering.",
       "version": "1.0.0",
       "category": "game-dev",
       "tags": [
@@ -111,7 +111,7 @@
     {
       "name": "vault-video",
       "source": "./SKILL/video",
-      "description": "27 skills — Code-rendered video, motion design and cinema pipelines.",
+      "description": "28 skills — Code-rendered video, motion design and cinema pipelines.",
       "version": "1.0.0",
       "category": "video",
       "tags": [

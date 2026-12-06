@@ -27,6 +27,7 @@ brainstorming|tier2|software-development
 codebase-design|tier2|software-development
 code-review|tier2|software-development
 colleague-yuhang|tier4|agents
+collision-proxy|tier2|game-dev
 comparable-analysis|tier3|management
 compositing|tier2|game-dev
 concentrate-forces|tier4|management
@@ -135,6 +136,7 @@ source-anchored-design|tier3|software-development
 spark-prairie-fire|tier3|management
 style-cn-platform-tutorial|tier2|content
 style-cn-tech-deep-dive|tier2|content
+svg-fluid-shader|tier2|design
 systematic-debugging|tier1|software-development
 taste-brandkit|tier3|design
 taste-director|tier3|design
@@ -156,8 +158,10 @@ upward-email|tier3|management
 using-git-worktrees|tier2|software-development
 verification-before-completion|tier3|software-development
 vfx-fx|tier2|game-dev
+video-to-superprompt|tier2|video
 video-use|tier2|video
 wayfinder|tier2|software-development
+web-technique-to-skill|tier2|video
 wizard|tier2|software-development
 xiaoma-studio|tier1|design
 yu-hang-writing-style|tier3|content

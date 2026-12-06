@@ -1,7 +1,7 @@
 {
   "name": "vault-game-dev",
   "version": "1.0.0",
-  "description": "34 curated skills — Godot/Phaser/Blender/UE game production and rendering.. Provenance resolution status is recorded in skills-lock.json.",
+  "description": "35 curated skills — Godot/Phaser/Blender/UE game production and rendering.. Provenance resolution status is recorded in skills-lock.json.",
   "author": {
     "name": "yhyu13",
     "url": "https://github.com/yhyu13"
@@ -21,7 +21,6 @@
     "./tier0/blockbench-ai-modeling",
     "./tier0/blockbench-mcp-modeling",
     "./tier2/cat-game-architecture",
-    "./tier2/collision-proxy",
     "./tier2/environment-artist",
     "./tier0/fable52-reproduction",
     "./tier2/game-audio-director",
@@ -37,6 +36,7 @@
     "./tier2/prop-artist",
     "./tier2/qa-review",
     "./tier0/reference-to-3d-scene",
+    "./tier0/reference-to-playable-3d",
     "./tier2/rendering",
     "./tier0/single-file-html-game",
     "./tier1/technical-design-document",
@@ -44,6 +44,7 @@
     "./tier2/three-procedural-scenes",
     "./tier0/ue-renderdoc-auto-capture",
     "./tier2/ue4-shader-debug",
+    "./tier0/unreal-mcp-workbench",
     "./tier2/uv-workflow",
     "./tier1/webapp-testing",
     "./tier0/ysm-ai-model-forge"

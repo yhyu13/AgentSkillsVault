@@ -1,7 +1,7 @@
 {
   "name": "vault-design",
   "version": "1.0.0",
-  "description": "16 curated skills — HTML/visual design, slides, decks, diagrams and explainers.. Provenance resolution status is recorded in skills-lock.json.",
+  "description": "18 curated skills — HTML/visual design, slides, decks, diagrams and explainers.. Provenance resolution status is recorded in skills-lock.json.",
   "author": {
     "name": "yhyu13",
     "url": "https://github.com/yhyu13"
@@ -13,6 +13,8 @@
     "skills-vault"
   ],
   "skills": [
+    "./tier0/agent-visual-campaign",
+    "./tier1/ai-composer-design",
     "./tier0/anatomy",
     "./tier0/brand-docx",
     "./tier1/brand-pptx",

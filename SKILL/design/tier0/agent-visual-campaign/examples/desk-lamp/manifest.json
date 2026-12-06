@@ -1,0 +1,114 @@
+{
+  "project": "折光台灯 · 三线新产品示例",
+  "targets": [
+    "deck",
+    "image",
+    "storyboard"
+  ],
+  "inputs": {
+    "brief": "brief.md",
+    "identity": "identity.md",
+    "style": "style.md"
+  },
+  "stages": {
+    "concept": {
+      "state": "ready",
+      "artifact": "concept.md",
+      "checks": [
+        {
+          "criterion": "可据简报选择一个可以落实的方向",
+          "observation": "对比两种方向的遮光与调试成本，保留体验桌方案和容量假设。"
+        }
+      ],
+      "receipt": "d020e79f74f98320b375c7e232d5711223d4732d43d3f85b8e8d955076c1914f"
+    },
+    "venue": {
+      "state": "ready",
+      "artifact": "venue.md",
+      "checks": [
+        {
+          "criterion": "空间及动线能复述",
+          "observation": "入口到展示、体验桌再到出口，面积和人数均标记为示意。"
+        }
+      ],
+      "receipt": "6d501d2f0712de0060c5c5c285df9eab43cfb7192fa0d6b4068005a7b5d7fcc9"
+    },
+    "deck": {
+      "state": "ready",
+      "artifact": "pitch.pptx",
+      "checks": [
+        {
+          "criterion": "可编辑提案说明决定和动线",
+          "observation": "三页依次说明活动选择、三点动线、确认清单。"
+        }
+      ],
+      "receipt": "fee9406b124bc419d2f797ec9b799b23ba172ec1eacbccd6d95675685d8622a4"
+    },
+    "art-direction": {
+      "state": "ready",
+      "artifact": "art-direction.md",
+      "checks": [
+        {
+          "criterion": "主图通过同一视觉基线",
+          "observation": "保留深绿、暖灰、柔影；基于活动场地版本选择暖灰桌面。"
+        }
+      ],
+      "uses": [
+        "venue"
+      ],
+      "receipt": "362bf11586c15ac24d47e0c3c0c72bbbb6e278461e0eed761b65d16c21848684"
+    },
+    "image": {
+      "state": "ready",
+      "artifact": "hero.png",
+      "checks": [
+        {
+          "criterion": "产品主图对照形态与规格",
+          "observation": "示意图为 960 × 960，可见深绿圆灯罩、圆盘底座和右侧铰链。"
+        }
+      ],
+      "receipt": "ac3b44446b1c43ac1aa08c4b6db941dd55bc4fb971d5e8fe274a0c4c260ecdb7"
+    },
+    "script": {
+      "state": "ready",
+      "artifact": "script.md",
+      "checks": [
+        {
+          "criterion": "短片动作和时长可对照",
+          "observation": "拆为 4、6、5 秒三镜，结束留给品牌语。"
+        }
+      ],
+      "receipt": "67425bd5596bff13e065834052287b1ef1efbb2cbf0c7cbd83d13440080be29d"
+    },
+    "assets": {
+      "state": "ready",
+      "artifact": "assets.md",
+      "checks": [
+        {
+          "criterion": "每项素材有来源和限制",
+          "observation": "P01 L01 H01 提供图示与动作约束，正式拍摄前用实物替换示意。"
+        }
+      ],
+      "receipt": "069bfa03510c781b5cb447e31a80ccdde1080a67d2ab47c287fe2321dbb1c12b"
+    },
+    "storyboard": {
+      "state": "ready",
+      "artifact": "storyboard.md",
+      "checks": [
+        {
+          "criterion": "总时长与接镜明确",
+          "observation": "三段共 15 秒，动作连续，逐镜引用 P01 L01 H01。"
+        }
+      ],
+      "receipt": "a3a91629749f34b988e63772f73e3b646d61de7880aae06a5b8a53453e44fd6a"
+    },
+    "test-shot": {
+      "state": "blocked",
+      "reason": "本示例的输入仅包含设计和分镜，没有实物正侧图或视频制作工具。",
+      "next": "先准备正侧实物参考，再按分镜单做第二镜对照铰链与动作。"
+    },
+    "cut": {
+      "state": "draft"
+    }
+  }
+}
