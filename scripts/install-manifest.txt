@@ -86,6 +86,7 @@ ds-context-reset|SKILL/software-development/tier1/ds-context-reset|B
 ds-design|SKILL/software-development/tier1/ds-design|B
 ds-design-audit|SKILL/software-development/tier1/ds-design-audit|B
 ds-explain|SKILL/software-development/tier1/ds-explain|B
+dsh-delegate|SKILL/agents/tier0/dsh-delegate|A
 ds-help|SKILL/software-development/tier1/ds-help|B
 ds-jury|SKILL/software-development/tier1/ds-jury|B
 ds-ledger|SKILL/software-development/tier1/ds-ledger|B

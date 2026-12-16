@@ -98,6 +98,8 @@
 
 | aris-install-and-run | local (distilled 2026-11-28) | 从 `C:/Git-repo-my/个人成长/aris-eval-2026-11-28` 的一次真实交付蒸馏：ARIS 更新到上游 `0a6382c`（<u>513 个提交</u>，技能 81→91），装进 Claude Code / ARIS-Code（DeepSeek）/ Kilo 三宿主并跑通「执行 + 跨模型评审 + 渲染」九份产物。沉淀的是可复用部分：rebase 更新流程、`-Exclude` 的 PowerShell 字符串绑定陷阱、Kilo 只认实体目录、`aris` 子命令与 MSYS 路径改写、`--probe` 真调用验收。两个脚本实跑：`verify_aris_env.sh` 真机 12 项 PASS（probe 返回 ARIS_PROBE_OK），`sync_aris_skills_to_kilo.ps1` 在 junction / 同名 / 手改三种情形下都不破坏用户内容。容量分 10.0；六轮独立只读评审 6.85 → 8.35 → 7.75 → 8.25 → 8.35 → 8.45，终轮 HIGH，P0 由 1 修到 0；评审记录在 `C:/Git-repo-my/个人成长/agent-skill-vote/2026-11-28-aris-install-and-run.md` |
 
+| dsh-delegate | local (imported 2026-12-16) | 源：`C:/Users/User/.workbuddy/skills/dsh-delegate/SKILL.md`（单文件 52 行，本机既有副本）；本版重写为宿主中立表述（调用方统称主会话），补齐触发与不适用边界、授权边界（委派不等于写入批准）与返回后验证清单；前置条件按 2026-12-16 本机只读核实重写（dsh 0.2.2-rc.5、cli-worker 默认模型 provider xd / meta/muse-ember-1.1、合成配置含 102 个插件包、模型切换须用文件 patch —— 源稿内联 JSON 的 --patch 写法已实测报 ENOENT）；随包 `references/command-paradigms.md`（命令全表与核实记录）、PowerShell 与 bash 两个只读检查脚本、任务书模板。容量分 9.75（A3.0 B2.0 C1.75 D2.0 E1.0），断链 0，v1.0.0 |
+
 
 
 ### content/
