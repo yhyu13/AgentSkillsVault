@@ -531,6 +531,7 @@
 | long-ai-project | local (distilled from a video, imported 2026-11-18) | 只在 store 存在；`metadata.source: oil欧呦 BV1rPWd6nEpP`，vault 与 manifest 都没有。内容：把长期 AI 开发复杂项目的经验收成治理流程——多轮功能迭代、多模型分工、工作区并行、测试分层、文档巡检、缺陷止损、发布回滚。容量分 9.30（A3.0 B1.3 C2.0 D2.0 E1.0），5 refs 自包含 |
 
 | quality-first-delivery | local (imported 2026-11-18) | 只在 store 存在；`metadata.provenance: local`。内容：复杂交互 / 视觉 / 游戏 / 软件产物按证据化的质量线交付，而不是对着功能清单打勾；`references/` + `scripts/` 共 9 个文件。评审史在个人成长账本里：初版 7.0，2026.11.14.5 复核 8.0 HIGH。容量分 9.20（A3.0 B1.7 C1.5 D2.0 E1.0），6 refs 自包含 |
+| testing-workbench | local | written 2026-12-16 — 通用单文件测试 Workbench：先定验收线，再做服务端/构建/真机/边界分层取证，产出脱敏、自包含、离线可打开的 HTML；来自 PBL 测试服 Pad 火山 ASR 验收（issue #332）的沉淀；随包附 HTML 构建脚本与示例 manifest，v1.0.0 |
 
 
 

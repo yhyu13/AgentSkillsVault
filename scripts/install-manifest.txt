@@ -202,6 +202,7 @@ style-tencent|SKILL/management/tier3/style-tencent|A
 system-duo-decision-layer|SKILL/agents/tier0/system-duo-decision-layer|A
 system-prompt-anatomy|SKILL/agents/tier0/system-prompt-anatomy|A
 technical-design-document|SKILL/game-dev/tier1/technical-design-document|B
+testing-workbench|SKILL/software-development/tier2/testing-workbench|A
 three-clay-scenes|SKILL/game-dev/tier2/three-clay-scenes|B
 three-procedural-scenes|SKILL/game-dev/tier2/three-procedural-scenes|B
 trimsheet-disguise|SKILL/design/tier0/trimsheet-disguise|A
