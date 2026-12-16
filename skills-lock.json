@@ -3,8 +3,8 @@
   "generatedBy": "scripts/skills_lock.py",
   "note": "hash is this tool's own tree hash; it is NOT byte-compatible with Get-TreeHash in scripts/verify-install.ps1 (independent implementations).",
   "counts": {
-    "skills": 205,
-    "resolved": 151,
+    "skills": 206,
+    "resolved": 152,
     "unresolved": 54
   },
   "unresolved": [
@@ -107,7 +107,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1158"
+        "evidence": "INSTRUCTION.md:1159"
       },
       "resolved": true
     },
@@ -149,7 +149,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1209"
+        "evidence": "INSTRUCTION.md:1210"
       },
       "resolved": true
     },
@@ -177,7 +177,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1210"
+        "evidence": "INSTRUCTION.md:1211"
       },
       "resolved": true
     },
@@ -191,7 +191,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1117"
+        "evidence": "INSTRUCTION.md:1118"
       },
       "resolved": true
     },
@@ -205,7 +205,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1160"
+        "evidence": "INSTRUCTION.md:1161"
       },
       "resolved": true
     },
@@ -266,7 +266,7 @@
         "repo": "alexgreensh/anidoodle",
         "ref": "f746cbd",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:551"
+        "evidence": "INSTRUCTION.md:552"
       },
       "resolved": true
     },
@@ -352,7 +352,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1121"
+        "evidence": "INSTRUCTION.md:1122"
       },
       "resolved": true
     },
@@ -366,7 +366,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:593"
+        "evidence": "INSTRUCTION.md:594"
       },
       "resolved": true
     },
@@ -380,7 +380,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:543"
+        "evidence": "INSTRUCTION.md:544"
       },
       "resolved": true
     },
@@ -394,7 +394,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:565"
+        "evidence": "INSTRUCTION.md:566"
       },
       "resolved": true
     },
@@ -447,7 +447,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1125"
+        "evidence": "INSTRUCTION.md:1126"
       },
       "resolved": true
     },
@@ -461,7 +461,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1162"
+        "evidence": "INSTRUCTION.md:1163"
       },
       "resolved": true
     },
@@ -692,7 +692,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:585"
+        "evidence": "INSTRUCTION.md:586"
       },
       "resolved": true
     },
@@ -717,7 +717,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1164"
+        "evidence": "INSTRUCTION.md:1165"
       },
       "resolved": true
     },
@@ -745,7 +745,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:591"
+        "evidence": "INSTRUCTION.md:592"
       },
       "resolved": true
     },
@@ -795,7 +795,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1223"
+        "evidence": "INSTRUCTION.md:1224"
       },
       "resolved": true
     },
@@ -823,7 +823,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1175"
+        "evidence": "INSTRUCTION.md:1176"
       },
       "resolved": true
     },
@@ -837,7 +837,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1176"
+        "evidence": "INSTRUCTION.md:1177"
       },
       "resolved": true
     },
@@ -851,7 +851,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1177"
+        "evidence": "INSTRUCTION.md:1178"
       },
       "resolved": true
     },
@@ -865,7 +865,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1178"
+        "evidence": "INSTRUCTION.md:1179"
       },
       "resolved": true
     },
@@ -879,7 +879,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1179"
+        "evidence": "INSTRUCTION.md:1180"
       },
       "resolved": true
     },
@@ -893,7 +893,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1180"
+        "evidence": "INSTRUCTION.md:1181"
       },
       "resolved": true
     },
@@ -907,7 +907,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1181"
+        "evidence": "INSTRUCTION.md:1182"
       },
       "resolved": true
     },
@@ -921,7 +921,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1182"
+        "evidence": "INSTRUCTION.md:1183"
       },
       "resolved": true
     },
@@ -935,7 +935,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1183"
+        "evidence": "INSTRUCTION.md:1184"
       },
       "resolved": true
     },
@@ -949,7 +949,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1184"
+        "evidence": "INSTRUCTION.md:1185"
       },
       "resolved": true
     },
@@ -963,7 +963,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1185"
+        "evidence": "INSTRUCTION.md:1186"
       },
       "resolved": true
     },
@@ -977,7 +977,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1186"
+        "evidence": "INSTRUCTION.md:1187"
       },
       "resolved": true
     },
@@ -991,7 +991,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1187"
+        "evidence": "INSTRUCTION.md:1188"
       },
       "resolved": true
     },
@@ -1005,7 +1005,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1188"
+        "evidence": "INSTRUCTION.md:1189"
       },
       "resolved": true
     },
@@ -1019,7 +1019,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1189"
+        "evidence": "INSTRUCTION.md:1190"
       },
       "resolved": true
     },
@@ -1033,7 +1033,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1190"
+        "evidence": "INSTRUCTION.md:1191"
       },
       "resolved": true
     },
@@ -1047,7 +1047,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1191"
+        "evidence": "INSTRUCTION.md:1192"
       },
       "resolved": true
     },
@@ -1061,7 +1061,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1192"
+        "evidence": "INSTRUCTION.md:1193"
       },
       "resolved": true
     },
@@ -1075,7 +1075,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1193"
+        "evidence": "INSTRUCTION.md:1194"
       },
       "resolved": true
     },
@@ -1089,7 +1089,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1194"
+        "evidence": "INSTRUCTION.md:1195"
       },
       "resolved": true
     },
@@ -1103,7 +1103,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1195"
+        "evidence": "INSTRUCTION.md:1196"
       },
       "resolved": true
     },
@@ -1117,7 +1117,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1196"
+        "evidence": "INSTRUCTION.md:1197"
       },
       "resolved": true
     },
@@ -1131,7 +1131,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1197"
+        "evidence": "INSTRUCTION.md:1198"
       },
       "resolved": true
     },
@@ -1145,7 +1145,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1198"
+        "evidence": "INSTRUCTION.md:1199"
       },
       "resolved": true
     },
@@ -1159,7 +1159,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1199"
+        "evidence": "INSTRUCTION.md:1200"
       },
       "resolved": true
     },
@@ -1173,7 +1173,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1200"
+        "evidence": "INSTRUCTION.md:1201"
       },
       "resolved": true
     },
@@ -1187,7 +1187,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1201"
+        "evidence": "INSTRUCTION.md:1202"
       },
       "resolved": true
     },
@@ -1201,7 +1201,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1202"
+        "evidence": "INSTRUCTION.md:1203"
       },
       "resolved": true
     },
@@ -1215,7 +1215,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1203"
+        "evidence": "INSTRUCTION.md:1204"
       },
       "resolved": true
     },
@@ -1229,7 +1229,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1166"
+        "evidence": "INSTRUCTION.md:1167"
       },
       "resolved": true
     },
@@ -1254,7 +1254,7 @@
         "repo": "Inginnng/EditHere",
         "ref": "5b7fb78797af81f79e6f99c1f37d5ae3ac5e33ef",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1129"
+        "evidence": "INSTRUCTION.md:1130"
       },
       "resolved": true
     },
@@ -1296,7 +1296,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1168"
+        "evidence": "INSTRUCTION.md:1169"
       },
       "resolved": true
     },
@@ -1352,7 +1352,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:587"
+        "evidence": "INSTRUCTION.md:588"
       },
       "resolved": true
     },
@@ -1521,7 +1521,7 @@
         "repo": "op7418/guizang-product-video-skill",
         "ref": "18842e0",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:553"
+        "evidence": "INSTRUCTION.md:554"
       },
       "resolved": true
     },
@@ -1535,7 +1535,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:547"
+        "evidence": "INSTRUCTION.md:548"
       },
       "resolved": true
     },
@@ -1591,7 +1591,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1133"
+        "evidence": "INSTRUCTION.md:1134"
       },
       "resolved": true
     },
@@ -1605,7 +1605,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1222"
+        "evidence": "INSTRUCTION.md:1223"
       },
       "resolved": true
     },
@@ -1697,7 +1697,7 @@
         "repo": "op7418/Humanizer-zh",
         "ref": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1137"
+        "evidence": "INSTRUCTION.md:1138"
       },
       "resolved": true
     },
@@ -1747,7 +1747,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:835"
+        "evidence": "INSTRUCTION.md:836"
       },
       "resolved": true
     },
@@ -1761,7 +1761,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1212"
+        "evidence": "INSTRUCTION.md:1213"
       },
       "resolved": true
     },
@@ -1814,7 +1814,7 @@
         "repo": "jakubkrehel/make-interfaces-feel-better",
         "ref": "35545ea",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:559"
+        "evidence": "INSTRUCTION.md:560"
       },
       "resolved": true
     },
@@ -1856,7 +1856,7 @@
         "repo": "browser-use/video-use",
         "ref": "43cfc56",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:557"
+        "evidence": "INSTRUCTION.md:558"
       },
       "resolved": true
     },
@@ -1870,7 +1870,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1141"
+        "evidence": "INSTRUCTION.md:1142"
       },
       "resolved": true
     },
@@ -1884,7 +1884,7 @@
         "repo": "ConardLi/garden-skills",
         "ref": "2b9a893",
         "vendor": "vendor/garden-skills",
-        "evidence": "INSTRUCTION.md:567"
+        "evidence": "INSTRUCTION.md:568"
       },
       "resolved": true
     },
@@ -1898,7 +1898,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1213"
+        "evidence": "INSTRUCTION.md:1214"
       },
       "resolved": true
     },
@@ -1951,7 +1951,7 @@
         "repo": "feitangyuan/onetake",
         "ref": "013a61a",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:561"
+        "evidence": "INSTRUCTION.md:562"
       },
       "resolved": true
     },
@@ -2001,7 +2001,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1145"
+        "evidence": "INSTRUCTION.md:1146"
       },
       "resolved": true
     },
@@ -2196,7 +2196,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1170"
+        "evidence": "INSTRUCTION.md:1171"
       },
       "resolved": true
     },
@@ -2210,7 +2210,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1215"
+        "evidence": "INSTRUCTION.md:1216"
       },
       "resolved": true
     },
@@ -2346,7 +2346,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1214"
+        "evidence": "INSTRUCTION.md:1215"
       },
       "resolved": true
     },
@@ -2469,7 +2469,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1172"
+        "evidence": "INSTRUCTION.md:1173"
       },
       "resolved": true
     },
@@ -2483,7 +2483,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1156"
+        "evidence": "INSTRUCTION.md:1157"
       },
       "resolved": true
     },
@@ -2498,6 +2498,20 @@
         "ref": "",
         "vendor": "",
         "evidence": "INSTRUCTION.md:325"
+      },
+      "resolved": true
+    },
+    "testing-workbench": {
+      "path": "SKILL/software-development/tier2/testing-workbench",
+      "tier": "A",
+      "hash": "0c371858c69cf028d4ab227c27b42396e9b0e9ae6f1bbf0cf70c0a79de8914ee",
+      "files": 3,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:534"
       },
       "resolved": true
     },
@@ -2553,7 +2567,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:837"
+        "evidence": "INSTRUCTION.md:838"
       },
       "resolved": true
     },
@@ -2567,7 +2581,7 @@
         "repo": "SusamMinami/tygg-ai-film-studio",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1071"
+        "evidence": "INSTRUCTION.md:1072"
       },
       "resolved": true
     },
@@ -2609,7 +2623,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1216"
+        "evidence": "INSTRUCTION.md:1217"
       },
       "resolved": true
     },
@@ -2651,7 +2665,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:589"
+        "evidence": "INSTRUCTION.md:590"
       },
       "resolved": true
     },
@@ -2754,7 +2768,7 @@
         "repo": "appautomaton/document-SKILLs",
         "ref": "dfb5685",
         "vendor": "vendor/document-SKILLs",
-        "evidence": "INSTRUCTION.md:673"
+        "evidence": "INSTRUCTION.md:674"
       },
       "resolved": true
     },
@@ -2768,7 +2782,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1174"
+        "evidence": "INSTRUCTION.md:1175"
       },
       "resolved": true
     }

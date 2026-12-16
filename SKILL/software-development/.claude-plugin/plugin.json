@@ -1,7 +1,7 @@
 {
   "name": "vault-software-development",
   "version": "1.0.0",
-  "description": "42 curated skills — Engineering workflow: specs, review, debugging, skill quality.. Provenance resolution status is recorded in skills-lock.json.",
+  "description": "43 curated skills — Engineering workflow: specs, review, debugging, skill quality.. Provenance resolution status is recorded in skills-lock.json.",
   "author": {
     "name": "yhyu13",
     "url": "https://github.com/yhyu13"
@@ -54,6 +54,7 @@
     "./tier0/pstack-trust-ladder",
     "./tier0/quality-first-delivery",
     "./tier0/skill-doctor",
-    "./tier0/skill-trigger"
+    "./tier0/skill-trigger",
+    "./tier2/testing-workbench"
   ]
 }
