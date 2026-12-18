@@ -1,0 +1,132 @@
+{
+  "title": "示例服务 · 语音输入验收 Workbench",
+  "subtitle": "测试服 https://example.test · 设备 ExamplePad · 2026-01-01 · 种子账号 student-demo",
+  "eyebrow": "SINGLE FILE · TEST REPORT",
+  "badge": { "text": "部分通过 · 真实页面被构建开关阻断", "tone": "warn" },
+  "headline": "后端 ASR 与真机采音通过；测试服前端构建未打开 NEXT_PUBLIC_ASR_ENGINE，真实页面仍走输入法提示。",
+  "summary": "先定验收线，再分别验证服务端、真机页面、确定性样本和边界用例；把全部证据嵌入一个离线可打开的 HTML。",
+  "kpis": [
+    { "value": "3 / 5", "label": "PASS 标准数", "tone": "ok" },
+    { "value": "2", "label": "FAIL / BLOCKED", "tone": "bad" },
+    { "value": "5.2%", "label": "平均 CER（≤10% 通过）", "tone": "ok" }
+  ],
+  "criteria": [
+    {
+      "id": "S1",
+      "name": "服务端 ASR 路由已配置",
+      "line": "GET /api/asr 返回 200，configured=true",
+      "status": "PASS",
+      "note": "实测 configured=true"
+    },
+    {
+      "id": "S2",
+      "name": "测试服前端启用云端引擎",
+      "line": "SSR data-asr-engine=volcano",
+      "status": "FAIL",
+      "note": "实际 SSR 为 native，开关未进入构建"
+    },
+    {
+      "id": "S3",
+      "name": "真实页面出现话筒入口",
+      "line": "AI 助手显示 voice-mic-button",
+      "status": "FAIL",
+      "note": "实际显示输入法提示，无话筒按钮"
+    },
+    {
+      "id": "S4",
+      "name": "真机采音与识别准确率",
+      "line": "3 份真机样本 CER ≤10%，关键短语全中",
+      "status": "PASS",
+      "note": "平均 CER 5.2%，关键短语 4/4"
+    },
+    {
+      "id": "S5",
+      "name": "真实页面实时文字",
+      "line": "录音中出现 voice-live-text",
+      "status": "BLOCKED",
+      "note": "被 S2/S3 阻断，无法验证"
+    }
+  ],
+  "methods": [
+    {
+      "title": "① 服务端与构建探测",
+      "items": [
+        "请求 /api/asr 与 /pad/asr-check",
+        "读取 SSR 的 data-asr-engine 与 JS chunk",
+        "用测试账号直传固定样本作为对照"
+      ]
+    },
+    {
+      "title": "② 真机页面与 DOM",
+      "items": [
+        "adb forward devtools socket 后用 CDP 读取真实 DOM",
+        "用 Input.dispatchTouchEvent 点击页面",
+        "每步保存 DOM 状态 JSON 与截图"
+      ]
+    },
+    {
+      "title": "③ 样本与边界用例",
+      "items": [
+        "3 份 16k WAV 标准句样本",
+        "AudioContext → MediaStreamDestination 注入 getUserMedia 做确定性测试",
+        "静音 / 取消 / 快速停止分别验证"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "样本识别明细",
+      "columns": ["样本", "识别文本", "CER", "状态"],
+      "rows": [
+        [
+          "huawei.wav",
+          "今天的科学课很有趣，我们小组在校园气象站记录温度，发现下午比上午暖和。",
+          "0.0%",
+          "200"
+        ],
+        [
+          "chrome.wav",
+          "今天的科学课很有趣。，我们小组在校园气象站记录温度，发现夏发现下午比上午暖和",
+          "9.4%",
+          "200"
+        ]
+      ]
+    }
+  ],
+  "evidence": [],
+  "findings": [
+    {
+      "level": "P0",
+      "title": "构建期开关未写入客户端 bundle",
+      "body": ["只升级代码不会让 NEXT_PUBLIC_* 生效；必须在构建前写入环境变量并重新构建。"],
+      "bullets": [
+        "验证 SSR HTML 的 data-asr-engine 是否为 volcano",
+        "在真机点击 AI 助手，确认出现话筒按钮而不是输入法提示"
+      ],
+      "code": "NEXT_PUBLIC_ASR_ENGINE=\"volcano\"\n./scripts/upgrade.sh"
+    }
+  ],
+  "checklist": {
+    "title": "修复后复测清单",
+    "items": [
+      "SSR 显示 volcano",
+      "真机出现话筒按钮与录音条",
+      "录音中出现实时文字",
+      "静音/取消/快速停止均可恢复"
+    ]
+  },
+  "artifacts": [
+    {
+      "category": "Workbench",
+      "path": "qa-artifacts/example/workbench.html",
+      "note": "本单文件报告"
+    },
+    {
+      "category": "原始结果",
+      "path": "qa-artifacts/example/results.json",
+      "note": "接口与 DOM 原始记录"
+    }
+  ],
+  "footer": "示例仅用于演示 manifest 格式；实际使用时替换为你的测试证据。",
+  "sidebar_note": "Example only · build with scripts/build_workbench.py"
+}

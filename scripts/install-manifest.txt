@@ -86,6 +86,7 @@ ds-context-reset|SKILL/software-development/tier1/ds-context-reset|B
 ds-design|SKILL/software-development/tier1/ds-design|B
 ds-design-audit|SKILL/software-development/tier1/ds-design-audit|B
 ds-explain|SKILL/software-development/tier1/ds-explain|B
+dsh-delegate|SKILL/agents/tier0/dsh-delegate|A
 ds-help|SKILL/software-development/tier1/ds-help|B
 ds-jury|SKILL/software-development/tier1/ds-jury|B
 ds-ledger|SKILL/software-development/tier1/ds-ledger|B
@@ -202,6 +203,7 @@ style-tencent|SKILL/management/tier3/style-tencent|A
 system-duo-decision-layer|SKILL/agents/tier0/system-duo-decision-layer|A
 system-prompt-anatomy|SKILL/agents/tier0/system-prompt-anatomy|A
 technical-design-document|SKILL/game-dev/tier1/technical-design-document|B
+testing-workbench|SKILL/software-development/tier2/testing-workbench|A
 three-clay-scenes|SKILL/game-dev/tier2/three-clay-scenes|B
 three-procedural-scenes|SKILL/game-dev/tier2/three-procedural-scenes|B
 trimsheet-disguise|SKILL/design/tier0/trimsheet-disguise|A
