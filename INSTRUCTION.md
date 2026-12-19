@@ -88,7 +88,7 @@
 
 |-------|--------|--------|
 
-| goal-persistence | sibling (distilled) | `D:\GitRepo-AI\codex` — goal feature (`codex-rs/ext/goal/`) |
+| goal-persistence | sibling (distilled) | `D:\GitRepo-AI\codex` — goal feature (`codex-rs/ext/goal/`)；2026-12-19 修 frontmatter description 冒号未括起 |
 
 | search-fallback | local (adopted 2026-11-01, reworked 2026-11-14) | adopted from `~/.agents/skills/search-fallback` (previously installed only in the `.agents` store, never vault-tracked); scripts reviewed inline (search ladder: DDG Lite → Baidu via browser → Bing RSS; no exfiltration/injection). 2026-11-14: added the host-plugin provider-switch step (`cindy-web-search` kv semantics), fixed `search.py` (identity ternary, protocol-relative DDG hrefs), aligned the Baidu `word=`/selector payload, moved `agents/tier2` → `agents/tier0` after re-scoring 9.25 |
 
@@ -136,7 +136,7 @@
 
 | hackathon-pitch-pipeline | local (distilled 2026-11-08) | 从 Aholo 黑客松仓 `yhyu13/Hackthon_Aholo_20261107`（2026-11）实战过程蒸馏：idea → 三栏收敛 → 选题大纲 → 正文 → 独立评审回路 → PRD → 交付排期。八个手法每条都带记录位置（`docs/pitch/decisions.md` 决策正本、`docs/review-gate/README.md` 48h Go/No-Go 闸门、`specs/005-hackathon-prd/validate_prd.py` 的反例断言、两轮独立评审的 issue 评论链接）。手法 ↔ 证据逐条映射见 `SKILL/content/tier2/hackathon-pitch-pipeline/references/evidence-map.md`；版本沿革：v1.0.0 初版 6 手法 → v1.1.0 合并并行的第 8 手法版本（手法 7/8 + 单文件交付一节）并修 6 处引用不准 → v1.2.0 样例表补已合入 main 的三个产物 → v1.2.1 修第二轮评审 4 major + 4 minor → v1.2.2 修第三轮评审 3 处引用不准（均为三轮 fresh-context 独立评审所提） |
 
-| style-cn-tech-deep-dive | local (distilled) | iTech @ cnblogs.com/p/23085057 — ZCode 争议 + 开源复盘长文；提炼 10 个指纹（戏剧钩子 / 第 N 层 / 平心而论反转 / 逆向数字 / N 条死线 / 冒号双行标题 / 立场标 / 收尾三段 / 圈层黑话 / 信息差诚实声明）+ 6 节级结构模板 + 句式库。原文全文存 `content/style-cn-tech-deep-dive/references/source-zcode-article.md`（95 行）作为风格 ground truth |
+| style-cn-tech-deep-dive | local (distilled) | iTech @ cnblogs.com/p/23085057 — ZCode 争议 + 开源复盘长文；提炼 10 个指纹（戏剧钩子 / 第 N 层 / 平心而论反转 / 逆向数字 / N 条死线 / 冒号双行标题 / 立场标 / 收尾三段 / 圈层黑话 / 信息差诚实声明）+ 6 节级结构模板 + 句式库。原文全文存 `content/style-cn-tech-deep-dive/references/source-zcode-article.md`（95 行）作为风格 ground truth；2026-12-19 修 frontmatter description 冒号未括起 |
 
 | lieflat-charts (retired) | repo (vendored) | `github.com/larashero3-dotcom/lieflat-charts` — cloned into `content/lieflat-charts`; vendored payload = SKILL.md + catalog.md + report-catalog.md + mono-tokens.js + color-presets.js + templates/ + scripts/ + examples/ + LICENSE. **跳过 `docs/assets/`**（38M README 预览图，可从源码仓库恢复）；PolyForm Noncommercial License. Skill 为「图表品味法典」：数据契约先行选图 + 一张图一个结论 + Lupi/Glance 双阅读速度 + Mono 视觉语法 + 彩色系统 + 12 套中英报告模板 |
 
@@ -276,9 +276,9 @@
 
 |-------|--------|--------|
 
-| book-chapter-to-vault | local | distilled from an FDE book (ch2–4)；模板本身 domain-agnostic，FDE 只是 worked example |
+| book-chapter-to-vault | local | distilled from an FDE book (ch2–4)；模板本身 domain-agnostic，FDE 只是 worked example；2026-12-19 修 frontmatter description 冒号未括起 |
 
-| analysis-to-vault | local | distilled from a deep-analysis FDE article；同上，FDE 语料在 `examples/` |
+| analysis-to-vault | local | distilled from a deep-analysis FDE article；同上，FDE 语料在 `examples/`；2026-12-19 修 frontmatter description 冒号未括起 |
 
 
 
@@ -304,11 +304,11 @@
 
 |-------|--------|--------|
 
-| blender-director + 22（blender-modeler / hard-surface / rendering / uv-workflow / environment-artist / horror-style / prop-artist / animation / collision-proxy / compositing / geometry-nodes / hair-groom / lighting / lod-pipeline / physics-sim / qa-review / retopology / rigging / scene-assembly / texture-workflow / vfx-fx / sculpting） | repo (submodule, 评分筛选) | `github.com/arjun988/blender-skills` @ `904f095`（MIT，2.6k star）— `vendor/blender-skills`；上游 94 个 skill 在 `.claude/skills/`（`.cursor/skills/` 是同一批的镜像）。按 `score_skills.py` 评分取 **>=7.0** 的 23 个（blender-director 8.00 最高，全库无 tier0；未装的 71 个分数 5.5–6.99）。**装库时修了引用**：上游把 9 份共享参考放在 `.claude/skills/references/`，每个 skill 用 `../references/x.md` 指过去——单独安装即断。已把用到的 23 份共享文件复制进各自 `references/` 并改写 33 处路径，另修 1 处跨 skill 引用；`check_selfcontained.py` 23/23 OK。安装前静态审查：无危险命令 / 无凭据 / 无外传（仅文档里的环境变量名） |
+| blender-director + 22（blender-modeler / hard-surface / rendering / uv-workflow / environment-artist / horror-style / prop-artist / animation / collision-proxy / compositing / geometry-nodes / hair-groom / lighting / lod-pipeline / physics-sim / qa-review / retopology / rigging / scene-assembly / texture-workflow / vfx-fx / sculpting） | repo (submodule, 评分筛选) | `github.com/arjun988/blender-skills` @ `904f095`（MIT，2.6k star）— `vendor/blender-skills`；上游 94 个 skill 在 `.claude/skills/`（`.cursor/skills/` 是同一批的镜像）。按 `score_skills.py` 评分取 **>=7.0** 的 23 个（blender-director 8.00 最高，全库无 tier0；未装的 71 个分数 5.5–6.99）。**装库时修了引用**：上游把 9 份共享参考放在 `.claude/skills/references/`，每个 skill 用 `../references/x.md` 指过去——单独安装即断。已把用到的 23 份共享文件复制进各自 `references/` 并改写 33 处路径，另修 1 处跨 skill 引用；`check_selfcontained.py` 23/23 OK。安装前静态审查：无危险命令 / 无凭据 / 无外传（仅文档里的环境变量名）；2026-12-19 修 blender-director frontmatter 重复 role 键（保留 orchestrator） |
 
 | cat-game-architecture | local | distilled from GDC 2026 talk (Hao Yang, Tencent Photon) |
 
-| gdd-markdown-template | repo | `github.com/TheLazyHatGuy/GDDMarkdownTemplate` |
+| gdd-markdown-template | repo | `github.com/TheLazyHatGuy/GDDMarkdownTemplate`；2026-12-19 修 frontmatter license 冒号未括起 |
 
 | guide-from-probes (retired) | local | from a VibeGames project `.claude/skills/` |
 

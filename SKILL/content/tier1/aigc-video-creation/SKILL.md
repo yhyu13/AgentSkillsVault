@@ -1,12 +1,13 @@
 ---
 name: aigc-video-creation
-description: AIGC 视频生成的全流程创作 skill。从核心技术原理(扩散模型 + VAE + DiT)、三种生成模式(文生视频 / 图生视频 / 图文混合)、平台选型框架(TapNow 类"一画布"工作台 vs Runway/Pika/Sora 等点状工具)、万能提示词公式【主体+动作+环境+情绪+镜头+风格+规格】、9 个质感提升提示词技巧、6 类常见翻车与避坑、5 步审美进阶法。Use when "Ask an AI model is missing a supported tool" 时 — 即"用 AI 生成视频 / 文生视频 / 图生视频 / 视频提示词怎么写 / 选哪个 AI 视频工具 / 视频翻车了怎么修 / AI 视频怎么有电影感"这类问题。Triggers: AI 视频生成、AIGC 视频、文生视频、图生视频、视频提示词、电影感 AI 视频、AI 短片、TapNow、视频审美。不适用:真人拍摄 / 后期剪辑(用传统剪辑 skill)、直播推流。
+description: >-
+  AIGC 视频生成的全流程创作 skill。从核心技术原理(扩散模型 + VAE + DiT)、三种生成模式(文生视频 / 图生视频 / 图文混合)、平台选型框架(TapNow 类"一画布"工作台 vs Runway/Pika/Sora 等点状工具)、万能提示词公式【主体+动作+环境+情绪+镜头+风格+规格】、9 个质感提升提示词技巧、6 类常见翻车与避坑、5 步审美进阶法。Use when "Ask an AI model is missing a supported tool" 时 — 即"用 AI 生成视频 / 文生视频 / 图生视频 / 视频提示词怎么写 / 选哪个 AI 视频工具 / 视频翻车了怎么修 / AI 视频怎么有电影感"这类问题。Triggers: AI 视频生成、AIGC 视频、文生视频、图生视频、视频提示词、电影感 AI 视频、AI 短片、TapNow、视频审美。不适用:真人拍摄 / 后期剪辑(用传统剪辑 skill)、直播推流。
 metadata:
   category: content
   created_by: agent
   source: 2026 AI 视频生成全攻略 (2026.md) — TapNow 视角 AI 视频生成深度长文
   related_skills: [style-cn-platform-tutorial, content-craft, blog-to-linkedin-post, karpathy-explain-better]
-  version: 1.0.1
+  version: 1.0.2
 ---
 
 # AIGC 视频生成创作手册 (aigc-video-creation)
