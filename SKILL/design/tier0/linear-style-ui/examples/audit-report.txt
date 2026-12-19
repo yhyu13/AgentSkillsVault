@@ -1,0 +1,35 @@
+=== capacity ===
+  "skills": 1,
+  "avg": 10.0,
+  "median": 10.0,
+  "min": 10.0,
+  "max": 10.0,
+  "dup_groups": 0,
+  "broken_ref_skills": 0,
+  "no_frontmatter": 0,
+  "name_mismatch": 0
+}
+=== evidence ===
+evidence matches templates/tokens.css and references/tokens.md
+=== lint ===
+
+Linear-style lint  linear-ui-skill\skill\linear-style-ui\templates\app-shell.html
+score 9.7/10   failures 0   warnings 0
+backdrop-filter: 0   accent refs: 7
+  info  pure-white: Found #FFF. Prefer #F7F8F8 for text and rgba white for borders.
+  info  small-type: 6 font-size(s) 10–11px; allowed only for uppercase micro-labels.
+  info  shadow-budget: 9 box-shadows; dark surfaces should rely on the ladder.
+
+=== layout ===
+PASS  task progress wraps below the title ([{'ok': True, 'top': 262, 'bottom': 244}, {'ok': True, 'top': 372, 'bottom': 354}, {'ok': True, 'top': 482, 'bottom': 464}, {'ok': True, 'top': 592, 'bottom': 574}, {'ok': True, 'top': 748, 'bottom': 730}, {'ok': True, 'top': 858, 'bottom': 840}])
+
+0 failed assertion(s)
+=== tests ===
+PASS  clean: exit 0 (expected 0)
+PASS  low-primary-contrast: exit 2 (expected 2)
+PASS  thick-border: exit 2 (expected 2)
+PASS  encoded-selector: exit 2 (expected 2)
+PASS  encoded-text: exit 2 (expected 2)
+PASS  three-blurs: exit 1 (expected 1)
+PASS  nine-px-type: exit 2 (expected 2)
+PASS  hardcoded-contrast: exit 2 (expected 2)

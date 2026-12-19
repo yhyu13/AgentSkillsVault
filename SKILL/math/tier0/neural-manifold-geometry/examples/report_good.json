@@ -1,0 +1,2334 @@
+{
+  "version": "1.0.0",
+  "spec_name": "mfc-visual-search-demo",
+  "data": "examples/synthetic_population.csv",
+  "n_rows": 120,
+  "n_neurons": 12,
+  "meta_columns": [
+    "session",
+    "condition",
+    "region",
+    "stage",
+    "role",
+    "fixation",
+    "rt_group",
+    "category",
+    "stimulus"
+  ],
+  "sessions": [
+    "mfc_s1",
+    "mfc_s2",
+    "mfc_s3",
+    "mtl_s1",
+    "mtl_s2",
+    "mtl_s3"
+  ],
+  "degenerate_sessions": [],
+  "warnings": [],
+  "boundary": [
+    "本数据集是人工合成演示，不是人类颅内单神经元记录，不能外推到患者、临床或任何真实人群。",
+    "置换检验只检验标签可交换性；即使显著也不证明因果或机制。",
+    "平均发放轴依赖本次会话纳入的条件集合；换条件或换会话后必须重算轴与所有几何量。",
+    "PCA 为每个会话分别计算，池化嵌入只允许作为描述性可视化。"
+  ],
+  "claims": [
+    {
+      "text": "MFC 合成数据中，再注视目标伴随目标间扩散度下降（目标压缩），且在正交子空间保留、在平均发放轴上无差异",
+      "contrast": [
+        "mfc_target_compression",
+        "mfc_target_compression_orth",
+        "mfc_target_compression_parallel"
+      ],
+      "claim_type": "geometry_change",
+      "strength": "descriptive",
+      "direction": "lt"
+    },
+    {
+      "text": "MFC 合成数据中，首次注视目标后干扰项扩散度上升（扩张），且在正交子空间保留、在平均发放轴上无差异",
+      "contrast": [
+        "mfc_distractor_expansion",
+        "mfc_distractor_expansion_orth",
+        "mfc_distractor_expansion_parallel"
+      ],
+      "claim_type": "geometry_change",
+      "strength": "descriptive",
+      "direction": "gt"
+    },
+    {
+      "text": "MFC 合成数据中，快搜索时全空间与正交子空间的目标间距离更大，平均发放轴无差异",
+      "contrast": [
+        "mfc_fast_dispersion_full",
+        "mfc_fast_dispersion_orth",
+        "mfc_fast_dispersion_parallel"
+      ],
+      "claim_type": "geometry_change",
+      "strength": "associative",
+      "direction": "gt"
+    },
+    {
+      "text": "MFC 快慢搜索沿平均发放轴的投影未检出显著差异",
+      "contrast": "mfc_fast_dispersion_parallel",
+      "claim_type": "single_contrast",
+      "strength": "descriptive",
+      "direction": "ne"
+    },
+    {
+      "text": "MTL 阴性对照中快慢搜索的正交子空间扩散度未检出显著差异",
+      "contrast": "mtl_fast_dispersion_orth",
+      "claim_type": "single_contrast",
+      "strength": "descriptive",
+      "direction": "ne"
+    },
+    {
+      "text": "MFC 从线索期进入搜索期后，刺激表征整体更紧凑",
+      "contrast": "mfc_cue_to_search_compression",
+      "claim_type": "single_contrast",
+      "strength": "descriptive",
+      "direction": "lt"
+    },
+    {
+      "text": "MFC 正交子空间中的目标质心与干扰项质心可分离",
+      "contrast": "mfc_target_vs_distractor_orth",
+      "claim_type": "single_contrast",
+      "strength": "descriptive",
+      "direction": "gt"
+    }
+  ],
+  "seed": 20261216,
+  "permutations": 400,
+  "contrasts": [
+    {
+      "id": "mfc_target_compression",
+      "type": "dispersion_ratio",
+      "label": "MFC 再注视目标：刺激间扩散度下降（目标压缩）",
+      "space": "full",
+      "metric": "distance",
+      "expected": "lt",
+      "permutations": 400,
+      "sessions_used": [
+        "mfc_s1",
+        "mfc_s2",
+        "mfc_s3"
+      ],
+      "sessions_skipped": [
+        {
+          "session": "mtl_s1",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s2",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s3",
+          "reason": "no rows match filter"
+        }
+      ],
+      "status": "ok",
+      "observed_mean": -3.979243,
+      "per_session": [
+        {
+          "session": "mfc_s1",
+          "a_value": 13.245075,
+          "b_value": 9.271279,
+          "diff": -3.973796,
+          "ratio": 0.699979,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s2",
+          "a_value": 13.241179,
+          "b_value": 9.256859,
+          "diff": -3.98432,
+          "ratio": 0.699096,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s3",
+          "a_value": 13.253259,
+          "b_value": 9.273645,
+          "diff": -3.979614,
+          "ratio": 0.699726,
+          "n_a": 4,
+          "n_b": 4
+        }
+      ],
+      "direction_match": true,
+      "mean_ratio": 0.6996,
+      "n_sessions": 3,
+      "permutation_p": 0.004988,
+      "significant_raw_0_05": true,
+      "significant_0_05": true,
+      "null_mean": -0.016417,
+      "p_holm": 0.034916,
+      "significant_holm_0_05": true
+    },
+    {
+      "id": "mfc_target_compression_orth",
+      "type": "dispersion_ratio",
+      "label": "目标压缩：正交子空间对照",
+      "space": "orth",
+      "metric": "distance",
+      "expected": "lt",
+      "permutations": 400,
+      "sessions_used": [
+        "mfc_s1",
+        "mfc_s2",
+        "mfc_s3"
+      ],
+      "sessions_skipped": [
+        {
+          "session": "mtl_s1",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s2",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s3",
+          "reason": "no rows match filter"
+        }
+      ],
+      "status": "ok",
+      "observed_mean": -3.979243,
+      "per_session": [
+        {
+          "session": "mfc_s1",
+          "a_value": 13.245075,
+          "b_value": 9.271279,
+          "diff": -3.973796,
+          "ratio": 0.699979,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s2",
+          "a_value": 13.241179,
+          "b_value": 9.256859,
+          "diff": -3.98432,
+          "ratio": 0.699096,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s3",
+          "a_value": 13.253259,
+          "b_value": 9.273645,
+          "diff": -3.979614,
+          "ratio": 0.699726,
+          "n_a": 4,
+          "n_b": 4
+        }
+      ],
+      "direction_match": true,
+      "mean_ratio": 0.6996,
+      "n_sessions": 3,
+      "permutation_p": 0.004988,
+      "significant_raw_0_05": true,
+      "significant_0_05": true,
+      "null_mean": -0.016417,
+      "p_holm": 0.034916,
+      "significant_holm_0_05": true
+    },
+    {
+      "id": "mfc_target_compression_parallel",
+      "type": "dispersion_ratio",
+      "label": "目标压缩：平均发放轴对照（阴性）",
+      "space": "parallel",
+      "metric": "distance",
+      "expected": "ne",
+      "permutations": 400,
+      "sessions_used": [
+        "mfc_s1",
+        "mfc_s2",
+        "mfc_s3"
+      ],
+      "sessions_skipped": [
+        {
+          "session": "mtl_s1",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s2",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s3",
+          "reason": "no rows match filter"
+        }
+      ],
+      "status": "ok",
+      "observed_mean": -0.0,
+      "per_session": [
+        {
+          "session": "mfc_s1",
+          "a_value": 0.0,
+          "b_value": 0.0,
+          "diff": 0.0,
+          "ratio": null,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s2",
+          "a_value": 0.0,
+          "b_value": 0.0,
+          "diff": -0.0,
+          "ratio": null,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s3",
+          "a_value": 0.0,
+          "b_value": 0.0,
+          "diff": -0.0,
+          "ratio": null,
+          "n_a": 4,
+          "n_b": 4
+        }
+      ],
+      "n_sessions": 3,
+      "permutation_p": 1.0,
+      "significant_raw_0_05": false,
+      "significant_0_05": false,
+      "null_mean": -0.0,
+      "direction_match": null,
+      "null_consistent": true,
+      "p_holm": 1.0,
+      "significant_holm_0_05": false
+    },
+    {
+      "id": "mfc_distractor_expansion",
+      "type": "dispersion_ratio",
+      "label": "MFC 目标首次注视后：干扰项扩散度上升（干扰扩张）",
+      "space": "full",
+      "metric": "distance",
+      "expected": "gt",
+      "permutations": 400,
+      "sessions_used": [
+        "mfc_s1",
+        "mfc_s2",
+        "mfc_s3"
+      ],
+      "sessions_skipped": [
+        {
+          "session": "mtl_s1",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s2",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s3",
+          "reason": "no rows match filter"
+        }
+      ],
+      "status": "ok",
+      "observed_mean": 3.192821,
+      "per_session": [
+        {
+          "session": "mfc_s1",
+          "a_value": 7.852849,
+          "b_value": 11.057905,
+          "diff": 3.205055,
+          "ratio": 1.408139,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s2",
+          "a_value": 7.867758,
+          "b_value": 11.077102,
+          "diff": 3.209345,
+          "ratio": 1.407911,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s3",
+          "a_value": 7.880939,
+          "b_value": 11.045001,
+          "diff": 3.164063,
+          "ratio": 1.401483,
+          "n_a": 4,
+          "n_b": 4
+        }
+      ],
+      "direction_match": true,
+      "mean_ratio": 1.405844,
+      "n_sessions": 3,
+      "permutation_p": 0.002494,
+      "significant_raw_0_05": true,
+      "significant_0_05": true,
+      "null_mean": 0.002811,
+      "p_holm": 0.029928,
+      "significant_holm_0_05": true
+    },
+    {
+      "id": "mfc_distractor_expansion_orth",
+      "type": "dispersion_ratio",
+      "label": "干扰扩张：正交子空间对照",
+      "space": "orth",
+      "metric": "distance",
+      "expected": "gt",
+      "permutations": 400,
+      "sessions_used": [
+        "mfc_s1",
+        "mfc_s2",
+        "mfc_s3"
+      ],
+      "sessions_skipped": [
+        {
+          "session": "mtl_s1",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s2",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s3",
+          "reason": "no rows match filter"
+        }
+      ],
+      "status": "ok",
+      "observed_mean": 3.192821,
+      "per_session": [
+        {
+          "session": "mfc_s1",
+          "a_value": 7.852849,
+          "b_value": 11.057905,
+          "diff": 3.205055,
+          "ratio": 1.408139,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s2",
+          "a_value": 7.867758,
+          "b_value": 11.077102,
+          "diff": 3.209345,
+          "ratio": 1.407911,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s3",
+          "a_value": 7.880939,
+          "b_value": 11.045001,
+          "diff": 3.164063,
+          "ratio": 1.401483,
+          "n_a": 4,
+          "n_b": 4
+        }
+      ],
+      "direction_match": true,
+      "mean_ratio": 1.405844,
+      "n_sessions": 3,
+      "permutation_p": 0.002494,
+      "significant_raw_0_05": true,
+      "significant_0_05": true,
+      "null_mean": 0.002811,
+      "p_holm": 0.029928,
+      "significant_holm_0_05": true
+    },
+    {
+      "id": "mfc_distractor_expansion_parallel",
+      "type": "dispersion_ratio",
+      "label": "干扰扩张：平均发放轴对照（阴性）",
+      "space": "parallel",
+      "metric": "distance",
+      "expected": "ne",
+      "permutations": 400,
+      "sessions_used": [
+        "mfc_s1",
+        "mfc_s2",
+        "mfc_s3"
+      ],
+      "sessions_skipped": [
+        {
+          "session": "mtl_s1",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s2",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s3",
+          "reason": "no rows match filter"
+        }
+      ],
+      "status": "ok",
+      "observed_mean": -0.0,
+      "per_session": [
+        {
+          "session": "mfc_s1",
+          "a_value": 0.0,
+          "b_value": 0.0,
+          "diff": -0.0,
+          "ratio": null,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s2",
+          "a_value": 0.0,
+          "b_value": 0.0,
+          "diff": -0.0,
+          "ratio": null,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s3",
+          "a_value": 1e-06,
+          "b_value": 0.0,
+          "diff": -0.0,
+          "ratio": null,
+          "n_a": 4,
+          "n_b": 4
+        }
+      ],
+      "n_sessions": 3,
+      "permutation_p": 1.0,
+      "significant_raw_0_05": false,
+      "significant_0_05": false,
+      "null_mean": 0.0,
+      "direction_match": null,
+      "null_consistent": true,
+      "p_holm": 1.0,
+      "significant_holm_0_05": false
+    },
+    {
+      "id": "mfc_fast_dispersion_full",
+      "type": "dispersion_ratio",
+      "label": "MFC 快速搜索：全空间目标间距离更大",
+      "space": "full",
+      "metric": "distance",
+      "expected": "gt",
+      "permutations": 400,
+      "sessions_used": [
+        "mfc_s1",
+        "mfc_s2",
+        "mfc_s3"
+      ],
+      "sessions_skipped": [
+        {
+          "session": "mtl_s1",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s2",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s3",
+          "reason": "no rows match filter"
+        }
+      ],
+      "status": "ok",
+      "observed_mean": 4.124542,
+      "per_session": [
+        {
+          "session": "mfc_s1",
+          "a_value": 5.972328,
+          "b_value": 10.086072,
+          "diff": 4.113743,
+          "ratio": 1.688801,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s2",
+          "a_value": 5.962938,
+          "b_value": 10.087895,
+          "diff": 4.124956,
+          "ratio": 1.691766,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s3",
+          "a_value": 5.963893,
+          "b_value": 10.09882,
+          "diff": 4.134927,
+          "ratio": 1.693327,
+          "n_a": 4,
+          "n_b": 4
+        }
+      ],
+      "direction_match": true,
+      "mean_ratio": 1.691298,
+      "n_sessions": 3,
+      "permutation_p": 0.002494,
+      "significant_raw_0_05": true,
+      "significant_0_05": true,
+      "null_mean": -0.081694,
+      "p_holm": 0.029928,
+      "significant_holm_0_05": true
+    },
+    {
+      "id": "mfc_fast_dispersion_orth",
+      "type": "dispersion_ratio",
+      "label": "MFC 快速搜索：正交子空间里目标间距离更大",
+      "space": "orth",
+      "metric": "distance",
+      "expected": "gt",
+      "permutations": 400,
+      "sessions_used": [
+        "mfc_s1",
+        "mfc_s2",
+        "mfc_s3"
+      ],
+      "sessions_skipped": [
+        {
+          "session": "mtl_s1",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s2",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s3",
+          "reason": "no rows match filter"
+        }
+      ],
+      "status": "ok",
+      "observed_mean": 4.124542,
+      "per_session": [
+        {
+          "session": "mfc_s1",
+          "a_value": 5.972328,
+          "b_value": 10.086072,
+          "diff": 4.113743,
+          "ratio": 1.688801,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s2",
+          "a_value": 5.962938,
+          "b_value": 10.087895,
+          "diff": 4.124956,
+          "ratio": 1.691766,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s3",
+          "a_value": 5.963893,
+          "b_value": 10.09882,
+          "diff": 4.134927,
+          "ratio": 1.693327,
+          "n_a": 4,
+          "n_b": 4
+        }
+      ],
+      "direction_match": true,
+      "mean_ratio": 1.691298,
+      "n_sessions": 3,
+      "permutation_p": 0.002494,
+      "significant_raw_0_05": true,
+      "significant_0_05": true,
+      "null_mean": -0.081694,
+      "p_holm": 0.029928,
+      "significant_holm_0_05": true
+    },
+    {
+      "id": "mfc_fast_dispersion_parallel",
+      "type": "dispersion_ratio",
+      "label": "MFC 快速与慢速搜索：平均发放轴投影未检出显著差异（阴性对照）",
+      "space": "parallel",
+      "metric": "distance",
+      "expected": "ne",
+      "permutations": 400,
+      "sessions_used": [
+        "mfc_s1",
+        "mfc_s2",
+        "mfc_s3"
+      ],
+      "sessions_skipped": [
+        {
+          "session": "mtl_s1",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s2",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s3",
+          "reason": "no rows match filter"
+        }
+      ],
+      "status": "ok",
+      "observed_mean": -0.0,
+      "per_session": [
+        {
+          "session": "mfc_s1",
+          "a_value": 0.0,
+          "b_value": 0.0,
+          "diff": -0.0,
+          "ratio": null,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s2",
+          "a_value": 0.0,
+          "b_value": 0.0,
+          "diff": 0.0,
+          "ratio": null,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s3",
+          "a_value": 0.0,
+          "b_value": 0.0,
+          "diff": -0.0,
+          "ratio": null,
+          "n_a": 4,
+          "n_b": 4
+        }
+      ],
+      "n_sessions": 3,
+      "permutation_p": 1.0,
+      "significant_raw_0_05": false,
+      "significant_0_05": false,
+      "null_mean": 0.0,
+      "direction_match": null,
+      "null_consistent": true,
+      "p_holm": 1.0,
+      "significant_holm_0_05": false
+    },
+    {
+      "id": "mtl_fast_dispersion_orth",
+      "type": "dispersion_ratio",
+      "label": "MTL 快速与慢速搜索：正交子空间未检出显著差异（阴性对照）",
+      "space": "orth",
+      "metric": "distance",
+      "expected": "ne",
+      "permutations": 200,
+      "sessions_used": [
+        "mtl_s1",
+        "mtl_s2",
+        "mtl_s3"
+      ],
+      "sessions_skipped": [
+        {
+          "session": "mfc_s1",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mfc_s2",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mfc_s3",
+          "reason": "no rows match filter"
+        }
+      ],
+      "status": "ok",
+      "observed_mean": 0.003744,
+      "per_session": [
+        {
+          "session": "mtl_s1",
+          "a_value": 8.025589,
+          "b_value": 8.030221,
+          "diff": 0.004632,
+          "ratio": 1.000577,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mtl_s2",
+          "a_value": 8.032048,
+          "b_value": 8.031101,
+          "diff": -0.000947,
+          "ratio": 0.999882,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mtl_s3",
+          "a_value": 8.028819,
+          "b_value": 8.036368,
+          "diff": 0.007548,
+          "ratio": 1.00094,
+          "n_a": 4,
+          "n_b": 4
+        }
+      ],
+      "mean_ratio": 1.000466,
+      "n_sessions": 3,
+      "permutation_p": 0.726368,
+      "significant_raw_0_05": false,
+      "significant_0_05": false,
+      "null_mean": -0.068871,
+      "direction_match": null,
+      "null_consistent": true,
+      "p_holm": 1.0,
+      "significant_holm_0_05": false
+    },
+    {
+      "id": "mfc_cue_to_search_compression",
+      "type": "dispersion_ratio",
+      "label": "MFC 从线索到搜索：刺激表征整体更紧凑",
+      "space": "full",
+      "metric": "distance",
+      "expected": "lt",
+      "permutations": 400,
+      "sessions_used": [
+        "mfc_s1",
+        "mfc_s2",
+        "mfc_s3"
+      ],
+      "sessions_skipped": [
+        {
+          "session": "mtl_s1",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s2",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s3",
+          "reason": "no rows match filter"
+        }
+      ],
+      "status": "ok",
+      "observed_mean": -1.740851,
+      "per_session": [
+        {
+          "session": "mfc_s1",
+          "a_value": 14.982937,
+          "b_value": 13.245075,
+          "diff": -1.737861,
+          "ratio": 0.884011,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s2",
+          "a_value": 14.99916,
+          "b_value": 13.241179,
+          "diff": -1.757981,
+          "ratio": 0.882795,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s3",
+          "a_value": 14.979968,
+          "b_value": 13.253259,
+          "diff": -1.72671,
+          "ratio": 0.884732,
+          "n_a": 4,
+          "n_b": 4
+        }
+      ],
+      "direction_match": true,
+      "mean_ratio": 0.883846,
+      "n_sessions": 3,
+      "permutation_p": 0.012469,
+      "significant_raw_0_05": true,
+      "significant_0_05": true,
+      "null_mean": 0.03013,
+      "p_holm": 0.062345,
+      "significant_holm_0_05": false
+    },
+    {
+      "id": "mfc_target_vs_distractor_orth",
+      "type": "separation",
+      "label": "MFC 正交子空间中目标与干扰项可分离",
+      "space": "orth",
+      "metric": "separation",
+      "expected": "gt",
+      "permutations": 400,
+      "sessions_used": [
+        "mfc_s1",
+        "mfc_s2",
+        "mfc_s3"
+      ],
+      "sessions_skipped": [
+        {
+          "session": "mtl_s1",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s2",
+          "reason": "no rows match filter"
+        },
+        {
+          "session": "mtl_s3",
+          "reason": "no rows match filter"
+        }
+      ],
+      "status": "ok",
+      "observed_mean": 1.505171,
+      "per_session": [
+        {
+          "session": "mfc_s1",
+          "separation": 1.505803,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s2",
+          "separation": 1.505741,
+          "n_a": 4,
+          "n_b": 4
+        },
+        {
+          "session": "mfc_s3",
+          "separation": 1.503968,
+          "n_a": 4,
+          "n_b": 4
+        }
+      ],
+      "direction_match": true,
+      "n_sessions": 3,
+      "permutation_p": 0.002494,
+      "significant_raw_0_05": true,
+      "significant_0_05": true,
+      "null_mean": 0.802304,
+      "p_holm": 0.029928,
+      "significant_holm_0_05": true
+    }
+  ],
+  "p_value_note": "permutation_p / significant_0_05 are raw and descriptive only; p_holm / significant_holm_0_05 are Holm-adjusted across the contrasts that have a permutation p and are the confirmatory fields; pre-registered primary contrasts are preferred",
+  "embedding_scope": "session",
+  "embeddings": [
+    {
+      "status": "ok",
+      "center": true,
+      "explained_variance_ratio": [
+        0.306453,
+        0.286177,
+        0.244164
+      ],
+      "components": [
+        [
+          0.302671,
+          0.536542,
+          -0.020716,
+          0.726033,
+          -0.038085,
+          -0.09681,
+          -0.102595,
+          -0.108287,
+          -0.113868,
+          -0.119423,
+          -0.124977,
+          -0.130532
+        ],
+        [
+          0.813219,
+          -0.464167,
+          0.319521,
+          -0.044193,
+          -0.040309,
+          -0.042345,
+          -0.044191,
+          -0.04737,
+          -0.050034,
+          -0.052475,
+          -0.054916,
+          -0.057356
+        ],
+        [
+          -0.344241,
+          -0.649888,
+          0.068263,
+          0.665737,
+          0.058437,
+          0.028475,
+          0.029455,
+          0.032232,
+          0.03338,
+          0.035008,
+          0.036636,
+          0.038264
+        ]
+      ],
+      "coordinates": [
+        {
+          "session": "mfc_s1",
+          "condition": "cue_0",
+          "coords": [
+            3.234353,
+            6.86861,
+            -4.076727
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "tfirst_0",
+          "coords": [
+            7.604501,
+            7.520652,
+            -1.399781
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "trefix_0",
+          "coords": [
+            6.410323,
+            5.248936,
+            0.050167
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "dbefore_0",
+          "coords": [
+            -2.3612,
+            3.635103,
+            -5.10473
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "dafter_0",
+          "coords": [
+            -1.57463,
+            5.099988,
+            -6.030054
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "cue_1",
+          "coords": [
+            3.164562,
+            -6.861843,
+            -4.14031
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "tfirst_1",
+          "coords": [
+            7.506334,
+            -7.590008,
+            -1.440476
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "trefix_1",
+          "coords": [
+            6.345311,
+            -5.32225,
+            0.017009
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "dbefore_1",
+          "coords": [
+            -2.406386,
+            -3.571785,
+            -5.105211
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "dafter_1",
+          "coords": [
+            -1.649219,
+            -5.041072,
+            -6.061732
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "cue_2",
+          "coords": [
+            -3.794448,
+            -3.74617,
+            4.775125
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "tfirst_2",
+          "coords": [
+            1.412891,
+            -2.466799,
+            6.345844
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "trefix_2",
+          "coords": [
+            2.077874,
+            -1.731825,
+            5.470085
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "dbefore_2",
+          "coords": [
+            -6.053619,
+            -1.962289,
+            -0.479374
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "dafter_2",
+          "coords": [
+            -6.803565,
+            -2.72573,
+            0.504044
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "cue_3",
+          "coords": [
+            -3.770286,
+            3.753683,
+            4.796514
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "tfirst_3",
+          "coords": [
+            1.427091,
+            2.409582,
+            6.357734
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "trefix_3",
+          "coords": [
+            2.088517,
+            1.674741,
+            5.478274
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "dbefore_3",
+          "coords": [
+            -6.056904,
+            2.006454,
+            -0.44934
+          ]
+        },
+        {
+          "session": "mfc_s1",
+          "condition": "dafter_3",
+          "coords": [
+            -6.801498,
+            2.802021,
+            0.492937
+          ]
+        }
+      ],
+      "session": "mfc_s1",
+      "scope": "session"
+    },
+    {
+      "status": "ok",
+      "center": true,
+      "explained_variance_ratio": [
+        0.306907,
+        0.286026,
+        0.243925
+      ],
+      "components": [
+        [
+          0.302823,
+          0.542349,
+          -0.025018,
+          0.721669,
+          -0.0384,
+          -0.096786,
+          -0.101509,
+          -0.107514,
+          -0.113994,
+          -0.119555,
+          -0.125115,
+          -0.130676
+        ],
+        [
+          0.806246,
+          -0.476611,
+          0.321247,
+          -0.026242,
+          -0.039525,
+          -0.042719,
+          -0.044377,
+          -0.046435,
+          -0.049697,
+          -0.052121,
+          -0.054545,
+          -0.056969
+        ],
+        [
+          -0.359955,
+          -0.63578,
+          0.059149,
+          0.671635,
+          0.059738,
+          0.028928,
+          0.030802,
+          0.032637,
+          0.033566,
+          0.035203,
+          0.036841,
+          0.038478
+        ]
+      ],
+      "coordinates": [
+        {
+          "session": "mfc_s2",
+          "condition": "cue_0",
+          "coords": [
+            3.268611,
+            6.77857,
+            -4.210446
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "tfirst_0",
+          "coords": [
+            7.57693,
+            7.510346,
+            -1.517932
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "trefix_0",
+          "coords": [
+            6.368007,
+            5.28082,
+            -0.012539
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "dbefore_0",
+          "coords": [
+            -2.341513,
+            3.493599,
+            -5.194327
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "dafter_0",
+          "coords": [
+            -1.567326,
+            4.945674,
+            -6.159235
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "cue_1",
+          "coords": [
+            3.248285,
+            -6.975038,
+            -3.975978
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "tfirst_1",
+          "coords": [
+            7.553406,
+            -7.598072,
+            -1.210581
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "trefix_1",
+          "coords": [
+            6.377889,
+            -5.281835,
+            0.177178
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "dbefore_1",
+          "coords": [
+            -2.346762,
+            -3.709167,
+            -5.064084
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "dafter_1",
+          "coords": [
+            -1.57725,
+            -5.188543,
+            -5.960288
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "cue_2",
+          "coords": [
+            -3.871285,
+            -3.649398,
+            4.786789
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "tfirst_2",
+          "coords": [
+            1.364937,
+            -2.291276,
+            6.40594
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "trefix_2",
+          "coords": [
+            2.047029,
+            -1.581208,
+            5.506043
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "dbefore_2",
+          "coords": [
+            -6.066408,
+            -1.966545,
+            -0.462721
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "dafter_2",
+          "coords": [
+            -6.811201,
+            -2.760391,
+            0.514991
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "cue_3",
+          "coords": [
+            -3.817629,
+            3.847256,
+            4.679967
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "tfirst_3",
+          "coords": [
+            1.387905,
+            2.56308,
+            6.317139
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "trefix_3",
+          "coords": [
+            2.063831,
+            1.808842,
+            5.467272
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "dbefore_3",
+          "coords": [
+            -6.056854,
+            1.971122,
+            -0.523524
+          ]
+        },
+        {
+          "session": "mfc_s2",
+          "condition": "dafter_3",
+          "coords": [
+            -6.800604,
+            2.802165,
+            0.436336
+          ]
+        }
+      ],
+      "session": "mfc_s2",
+      "scope": "session"
+    },
+    {
+      "status": "ok",
+      "center": true,
+      "explained_variance_ratio": [
+        0.306585,
+        0.286114,
+        0.2443
+      ],
+      "components": [
+        [
+          0.300867,
+          0.540733,
+          -0.024501,
+          0.723838,
+          -0.038084,
+          -0.097235,
+          -0.102505,
+          -0.108387,
+          -0.113392,
+          -0.118923,
+          -0.124455,
+          -0.129986
+        ],
+        [
+          0.813846,
+          -0.462189,
+          0.320649,
+          -0.040191,
+          -0.040228,
+          -0.042504,
+          -0.045935,
+          -0.047896,
+          -0.050493,
+          -0.052957,
+          -0.05542,
+          -0.057883
+        ],
+        [
+          -0.343601,
+          -0.647594,
+          0.066551,
+          0.668533,
+          0.059177,
+          0.02827,
+          0.02991,
+          0.031155,
+          0.032995,
+          0.034604,
+          0.036214,
+          0.037823
+        ]
+      ],
+      "coordinates": [
+        {
+          "session": "mfc_s3",
+          "condition": "cue_0",
+          "coords": [
+            3.226137,
+            6.86629,
+            -4.089491
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "tfirst_0",
+          "coords": [
+            7.577256,
+            7.573615,
+            -1.389115
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "trefix_0",
+          "coords": [
+            6.384185,
+            5.277257,
+            0.06667
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "dbefore_0",
+          "coords": [
+            -2.359129,
+            3.626733,
+            -5.118592
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "dafter_0",
+          "coords": [
+            -1.582453,
+            5.071637,
+            -6.054712
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "cue_1",
+          "coords": [
+            3.221931,
+            -6.864344,
+            -4.105058
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "tfirst_1",
+          "coords": [
+            7.552471,
+            -7.569234,
+            -1.398439
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "trefix_1",
+          "coords": [
+            6.374221,
+            -5.29978,
+            0.0522
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "dbefore_1",
+          "coords": [
+            -2.366391,
+            -3.598978,
+            -5.127893
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "dafter_1",
+          "coords": [
+            -1.600318,
+            -5.054468,
+            -6.061575
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "cue_2",
+          "coords": [
+            -3.821502,
+            -3.750707,
+            4.744076
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "tfirst_2",
+          "coords": [
+            1.390519,
+            -2.424856,
+            6.353416
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "trefix_2",
+          "coords": [
+            2.061004,
+            -1.709047,
+            5.475215
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "dbefore_2",
+          "coords": [
+            -6.066054,
+            -1.965829,
+            -0.480327
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "dafter_2",
+          "coords": [
+            -6.79212,
+            -2.752172,
+            0.465514
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "cue_3",
+          "coords": [
+            -3.8159,
+            3.736467,
+            4.765322
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "tfirst_3",
+          "coords": [
+            1.392649,
+            2.401227,
+            6.381504
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "trefix_3",
+          "coords": [
+            2.067455,
+            1.685214,
+            5.490482
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "dbefore_3",
+          "coords": [
+            -6.060885,
+            1.97498,
+            -0.457316
+          ]
+        },
+        {
+          "session": "mfc_s3",
+          "condition": "dafter_3",
+          "coords": [
+            -6.783077,
+            2.775995,
+            0.488118
+          ]
+        }
+      ],
+      "session": "mfc_s3",
+      "scope": "session"
+    },
+    {
+      "status": "ok",
+      "center": true,
+      "explained_variance_ratio": [
+        0.286854,
+        0.267977,
+        0.267962
+      ],
+      "components": [
+        [
+          0.005714,
+          0.02564,
+          0.022801,
+          0.982908,
+          0.009084,
+          -0.057629,
+          -0.061184,
+          -0.064504,
+          -0.068028,
+          -0.071346,
+          -0.074665,
+          -0.077983
+        ],
+        [
+          -0.261412,
+          0.952087,
+          -0.038129,
+          -0.047753,
+          -0.043075,
+          -0.044998,
+          -0.047821,
+          -0.04998,
+          -0.052631,
+          -0.055199,
+          -0.057766,
+          -0.060333
+        ],
+        [
+          0.945118,
+          0.219327,
+          -0.05726,
+          -0.049691,
+          -0.06689,
+          -0.070659,
+          -0.07386,
+          -0.079597,
+          -0.082769,
+          -0.086806,
+          -0.090844,
+          -0.094881
+        ]
+      ],
+      "coordinates": [
+        {
+          "session": "mtl_s1",
+          "condition": "cue_0",
+          "coords": [
+            -0.146429,
+            0.240976,
+            7.995357
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "tfirst_0",
+          "coords": [
+            4.96828,
+            0.171474,
+            7.057628
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "trefix_0",
+          "coords": [
+            4.969378,
+            0.120707,
+            4.961637
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "dbefore_0",
+          "coords": [
+            -5.088591,
+            0.169651,
+            4.134127
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "dafter_0",
+          "coords": [
+            -5.085553,
+            0.215549,
+            5.832197
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "cue_1",
+          "coords": [
+            0.032804,
+            8.000467,
+            -0.255438
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "tfirst_1",
+          "coords": [
+            5.112023,
+            6.972933,
+            -0.149464
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "trefix_1",
+          "coords": [
+            5.070209,
+            4.856987,
+            -0.079671
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "dbefore_1",
+          "coords": [
+            -5.00212,
+            4.224717,
+            -0.197259
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "dafter_1",
+          "coords": [
+            -4.964642,
+            5.933622,
+            -0.236108
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "cue_2",
+          "coords": [
+            0.063859,
+            -0.242281,
+            -7.998983
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "tfirst_2",
+          "coords": [
+            5.141226,
+            -0.268256,
+            -6.939421
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "trefix_2",
+          "coords": [
+            5.089577,
+            -0.187464,
+            -4.836365
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "dbefore_2",
+          "coords": [
+            -4.986233,
+            -0.099171,
+            -4.227488
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "dafter_2",
+          "coords": [
+            -4.940745,
+            -0.141386,
+            -5.961545
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "cue_3",
+          "coords": [
+            -0.09595,
+            -8.000363,
+            0.235177
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "tfirst_3",
+          "coords": [
+            4.999233,
+            -7.019311,
+            0.272937
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "trefix_3",
+          "coords": [
+            4.991589,
+            -4.935557,
+            0.20611
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "dbefore_3",
+          "coords": [
+            -5.069433,
+            -4.174913,
+            0.071007
+          ]
+        },
+        {
+          "session": "mtl_s1",
+          "condition": "dafter_3",
+          "coords": [
+            -5.058483,
+            -5.838382,
+            0.115566
+          ]
+        }
+      ],
+      "session": "mtl_s1",
+      "scope": "session"
+    },
+    {
+      "status": "ok",
+      "center": true,
+      "explained_variance_ratio": [
+        0.286687,
+        0.268377,
+        0.267815
+      ],
+      "components": [
+        [
+          0.016527,
+          0.037507,
+          0.020058,
+          0.981749,
+          0.007664,
+          -0.059272,
+          -0.062089,
+          -0.065023,
+          -0.069692,
+          -0.073091,
+          -0.076491,
+          -0.07989
+        ],
+        [
+          -0.398215,
+          0.909017,
+          -0.030796,
+          -0.046767,
+          -0.032657,
+          -0.033798,
+          -0.035109,
+          -0.036837,
+          -0.039424,
+          -0.041347,
+          -0.04327,
+          -0.045193
+        ],
+        [
+          0.895951,
+          0.357026,
+          -0.059788,
+          -0.071374,
+          -0.07214,
+          -0.076631,
+          -0.080488,
+          -0.083783,
+          -0.088971,
+          -0.093311,
+          -0.097651,
+          -0.101991
+        ]
+      ],
+      "coordinates": [
+        {
+          "session": "mtl_s2",
+          "condition": "cue_0",
+          "coords": [
+            -0.03118,
+            -0.94973,
+            7.962317
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "tfirst_0",
+          "coords": [
+            5.076362,
+            -0.915272,
+            6.946637
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "trefix_0",
+          "coords": [
+            5.028564,
+            -0.665346,
+            4.857572
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "dbefore_0",
+          "coords": [
+            -5.038396,
+            -0.418826,
+            4.207086
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "dafter_0",
+          "coords": [
+            -5.012269,
+            -0.614448,
+            5.883626
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "cue_1",
+          "coords": [
+            0.105024,
+            7.976819,
+            0.870188
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "tfirst_1",
+          "coords": [
+            5.190935,
+            6.875363,
+            0.786402
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "trefix_1",
+          "coords": [
+            5.112586,
+            4.786259,
+            0.549417
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "dbefore_1",
+          "coords": [
+            -4.911489,
+            4.255703,
+            0.508235
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "dafter_1",
+          "coords": [
+            -4.904535,
+            5.945768,
+            0.704956
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "cue_2",
+          "coords": [
+            -0.063821,
+            0.932691,
+            -7.926467
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "tfirst_2",
+          "coords": [
+            5.028546,
+            0.732129,
+            -6.955951
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "trefix_2",
+          "coords": [
+            5.008779,
+            0.484974,
+            -4.868372
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "dbefore_2",
+          "coords": [
+            -5.055139,
+            0.568971,
+            -4.133516
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "dafter_2",
+          "coords": [
+            -5.036309,
+            0.76585,
+            -5.81636
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "cue_3",
+          "coords": [
+            -0.164786,
+            -7.935802,
+            -0.95304
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "tfirst_3",
+          "coords": [
+            4.937944,
+            -7.026348,
+            -0.857349
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "trefix_3",
+          "coords": [
+            4.946427,
+            -4.944284,
+            -0.603173
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "dbefore_3",
+          "coords": [
+            -5.106198,
+            -4.083928,
+            -0.479419
+          ]
+        },
+        {
+          "session": "mtl_s2",
+          "condition": "dafter_3",
+          "coords": [
+            -5.111046,
+            -5.770541,
+            -0.682791
+          ]
+        }
+      ],
+      "session": "mtl_s2",
+      "scope": "session"
+    },
+    {
+      "status": "ok",
+      "center": true,
+      "explained_variance_ratio": [
+        0.286981,
+        0.267761,
+        0.267862
+      ],
+      "components": [
+        [
+          0.011715,
+          0.02717,
+          0.019618,
+          0.982794,
+          0.007748,
+          -0.058392,
+          -0.06158,
+          -0.064519,
+          -0.068117,
+          -0.07144,
+          -0.074762,
+          -0.078085
+        ],
+        [
+          -0.358169,
+          0.924154,
+          -0.031192,
+          -0.041907,
+          -0.035643,
+          -0.036497,
+          -0.039873,
+          -0.042046,
+          -0.04406,
+          -0.046209,
+          -0.048358,
+          -0.050507
+        ],
+        [
+          0.912805,
+          0.316854,
+          -0.060886,
+          -0.06076,
+          -0.069482,
+          -0.075022,
+          -0.078293,
+          -0.083354,
+          -0.087618,
+          -0.091892,
+          -0.096166,
+          -0.10044
+        ]
+      ],
+      "coordinates": [
+        {
+          "session": "mtl_s3",
+          "condition": "cue_0",
+          "coords": [
+            -0.12803,
+            -0.604734,
+            7.973148
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "tfirst_0",
+          "coords": [
+            5.002356,
+            -0.549929,
+            7.012832
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "trefix_0",
+          "coords": [
+            4.994047,
+            -0.394115,
+            4.913744
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "dbefore_0",
+          "coords": [
+            -5.066281,
+            -0.271159,
+            4.161881
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "dafter_0",
+          "coords": [
+            -5.056164,
+            -0.396067,
+            5.858194
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "cue_1",
+          "coords": [
+            0.047387,
+            7.941485,
+            0.57327
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "tfirst_1",
+          "coords": [
+            5.123543,
+            6.940911,
+            0.542722
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "trefix_1",
+          "coords": [
+            5.079387,
+            4.849554,
+            0.388996
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "dbefore_1",
+          "coords": [
+            -4.994786,
+            4.236533,
+            0.28494
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "dafter_1",
+          "coords": [
+            -4.949922,
+            5.930969,
+            0.410072
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "cue_2",
+          "coords": [
+            -0.008634,
+            0.585783,
+            -7.978505
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "tfirst_2",
+          "coords": [
+            5.083788,
+            0.482162,
+            -6.948834
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "trefix_2",
+          "coords": [
+            5.051342,
+            0.326882,
+            -4.855705
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "dbefore_2",
+          "coords": [
+            -5.017909,
+            0.359633,
+            -4.210592
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "dafter_2",
+          "coords": [
+            -4.987912,
+            0.481374,
+            -5.906533
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "cue_3",
+          "coords": [
+            -0.079717,
+            -7.985682,
+            -0.595716
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "tfirst_3",
+          "coords": [
+            5.016501,
+            -7.018321,
+            -0.489075
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "trefix_3",
+          "coords": [
+            5.017882,
+            -4.926864,
+            -0.335084
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "dbefore_3",
+          "coords": [
+            -5.048955,
+            -4.152182,
+            -0.339222
+          ]
+        },
+        {
+          "session": "mtl_s3",
+          "condition": "dafter_3",
+          "coords": [
+            -5.077922,
+            -5.836235,
+            -0.460537
+          ]
+        }
+      ],
+      "session": "mtl_s3",
+      "scope": "session"
+    }
+  ]
+}

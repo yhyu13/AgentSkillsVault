@@ -1,0 +1,312 @@
+# Typed, SQL-backed MCP tools for a system of record.
+# Design rule: one tool = one bounded query or one reviewable write proposal.
+# SQL returns citation columns; the server serializer wraps every response in
+# output_envelope before returning it to the agent.
+
+version: 1
+server: system-of-record
+auth:
+  posture: row_level_security
+  audit: append_only_audit_event
+  default_limits:
+    max_rows: 50
+    max_hops: 2
+    timeout_ms: 5000
+  deployment_checks:
+    - "Every protected table has ENABLE ROW LEVEL SECURITY and FORCE ROW LEVEL SECURITY."
+    - "The MCP server connects as a non-owner least-privilege role."
+    - "The MCP role has no UPDATE or DELETE privilege on audit_event."
+    - "audit_event_no_update trigger rejects UPDATE and DELETE."
+    - "Actor identity is derived from session_user mapped to app_user.db_role; the login role is a per-user role, never the schema owner."
+    - "Read tools run in a READ ONLY transaction with SET LOCAL statement_timeout = 5000."
+    - "Write tools execute one approved function in one transaction."
+
+server_contract:
+  auth_context: "Connect as the authenticated per-user login role (session_user maps to app_user.db_role); BEGIN; SET LOCAL statement_timeout = 5000; ...; COMMIT;"
+  read_transaction: "BEGIN READ ONLY; SET LOCAL statement_timeout = 5000; SELECT ...; COMMIT;"
+  write_transaction: "BEGIN; SET LOCAL statement_timeout = 5000; SELECT confirm_review_item(...); COMMIT;"
+  envelope_serializer: "Wrap rows and citations into output_envelope; never return raw unwrapped result sets."
+  truncation_caveat: "When a query returns limit_reached=true or max_rows rows, add a truncation caveat."
+
+output_envelope:
+  required:
+    - tool
+    - generated_at
+    - records
+    - citations
+    - caveats
+  citation_fields:
+    - record_id
+    - source_span_id
+    - document_id
+    - page_no
+    - locator
+    - quote
+    - confidence
+    - review_state
+    - confirmed_by
+    - confirmed_at
+
+tools:
+  - name: find_similar_deals
+    mode: read
+    description: Select the latest confirmed revenue observation per deal first, then return deals whose latest revenue falls in the requested sector and band, ranked by proximity to the band midpoint, with citations.
+    input_schema:
+      type: object
+      additionalProperties: false
+      required: [sector, revenue_min_usd, revenue_max_usd]
+      properties:
+        sector: {type: string, minLength: 1}
+        revenue_min_usd: {type: number, minimum: 0}
+        revenue_max_usd: {type: number, minimum: 0}
+        k: {type: integer, default: 10, minimum: 1, maximum: 50}
+    validation:
+      - "revenue_min_usd <= revenue_max_usd"
+    backing_sql: |
+      SELECT d.id AS record_id, d.code_name, d.sector, d.stage,
+             m.value_numeric AS revenue, m.as_of_date,
+             s.id AS source_span_id, s.document_id, s.page_no, s.locator, s.quote,
+             m.confidence, m.review_state, m.confirmed_by, m.confirmed_at,
+             (COUNT(*) OVER () > :k) AS limit_reached
+      FROM deal d
+      JOIN LATERAL (
+        SELECT m.* FROM metric_observation m
+        WHERE m.deal_id = d.id
+          AND m.metric_name = 'revenue'
+          AND m.review_state = 'confirmed'
+        ORDER BY m.as_of_date DESC NULLS LAST, m.id DESC
+        LIMIT 1
+      ) m ON true
+      JOIN source_span s ON s.id = m.source_span_id
+      WHERE d.sector = :sector
+        AND m.value_numeric BETWEEN :revenue_min_usd AND :revenue_max_usd
+      ORDER BY ABS(m.value_numeric - ((:revenue_min_usd + :revenue_max_usd) / 2.0)) ASC,
+               d.effective_date DESC NULLS LAST
+      LIMIT :k;
+
+  - name: who_do_we_know
+    mode: read
+    description: Return direct people at a company (hop 1) and new people reachable through those people at other companies (hop 2), with the full path and all path span ids. source_span_id/quote hydrate the final hop; path_span_ids are full-path span references to resolve under RLS. limit_reached is true when more than 50 rows were truncated.
+    input_schema:
+      type: object
+      additionalProperties: false
+      required: [company_id]
+      properties:
+        company_id: {type: string, format: uuid}
+        max_hops: {type: integer, default: 2, minimum: 1, maximum: 2}
+        as_of_date: {type: string, format: date}
+    backing_sql: |
+      WITH seed_people AS (
+        SELECT DISTINCT pcr.person_id, pcr.source_span_id AS seed_span_id,
+               pcr.confidence AS seed_confidence, pcr.review_state AS seed_review_state,
+               pcr.confirmed_by AS seed_confirmed_by, pcr.confirmed_at AS seed_confirmed_at
+        FROM person_company_role pcr
+        WHERE pcr.company_id = :company_id
+          AND pcr.review_state = 'confirmed'
+          AND (pcr.started_on IS NULL OR pcr.started_on <= COALESCE(:as_of_date, CURRENT_DATE))
+          AND (pcr.ended_on IS NULL OR pcr.ended_on >= COALESCE(:as_of_date, CURRENT_DATE))
+      ),
+      hop1_companies AS (
+        SELECT DISTINCT sp.person_id AS via_person_id, pcr2.company_id,
+               pcr2.source_span_id AS first_span_id, sp.seed_span_id
+        FROM seed_people sp
+        JOIN person_company_role pcr2
+          ON pcr2.person_id = sp.person_id
+         AND pcr2.review_state = 'confirmed'
+         AND pcr2.company_id <> :company_id
+         AND (pcr2.started_on IS NULL OR pcr2.started_on <= COALESCE(:as_of_date, CURRENT_DATE))
+         AND (pcr2.ended_on IS NULL OR pcr2.ended_on >= COALESCE(:as_of_date, CURRENT_DATE))
+        WHERE :max_hops >= 2
+      ),
+      hop2 AS (
+        SELECT DISTINCT h.via_person_id, h.company_id, pcr3.person_id AS person_id,
+               pcr3.source_span_id AS final_span_id, h.first_span_id, h.seed_span_id
+        FROM hop1_companies h
+        JOIN person_company_role pcr3
+          ON pcr3.company_id = h.company_id
+         AND pcr3.person_id <> h.via_person_id
+         AND pcr3.review_state = 'confirmed'
+         AND (pcr3.started_on IS NULL OR pcr3.started_on <= COALESCE(:as_of_date, CURRENT_DATE))
+         AND (pcr3.ended_on IS NULL OR pcr3.ended_on >= COALESCE(:as_of_date, CURRENT_DATE))
+      ),
+      results AS (
+        SELECT c.id AS record_id, c.canonical_name AS company_name,
+               NULL::uuid AS via_person_id, NULL::text AS via_person_name,
+               sp.person_id, p.canonical_name AS person_name,
+               1 AS hops, ARRAY[:company_id::uuid] AS path,
+               ARRAY[sp.seed_span_id] AS path_span_ids,
+               s.id AS source_span_id, s.document_id, s.page_no, s.locator, s.quote,
+               sp.seed_confidence AS confidence, sp.seed_review_state AS review_state,
+               sp.seed_confirmed_by AS confirmed_by, sp.seed_confirmed_at AS confirmed_at,
+               NULL::bigint AS first_hop_span_id
+        FROM seed_people sp
+        JOIN person p ON p.id = sp.person_id
+        JOIN company c ON c.id = :company_id::uuid
+        JOIN source_span s ON s.id = sp.seed_span_id
+        WHERE :max_hops >= 1
+        UNION ALL
+        SELECT c.id, c.canonical_name, vp.id, vp.canonical_name,
+               reached.id, reached.canonical_name,
+               2, ARRAY[:company_id::uuid, c.id],
+               ARRAY[h.seed_span_id, h.first_span_id, h.final_span_id],
+               s.id, s.document_id, s.page_no, s.locator, s.quote,
+               pcr3.confidence, pcr3.review_state,
+               pcr3.confirmed_by, pcr3.confirmed_at,
+               h.first_hop_span_id
+        FROM (SELECT h.*, h.first_span_id AS first_hop_span_id FROM hop2 h) h
+        JOIN company c ON c.id = h.company_id
+        JOIN person vp ON vp.id = h.via_person_id
+        JOIN person reached ON reached.id = h.person_id
+        JOIN source_span s ON s.id = h.final_span_id
+        JOIN person_company_role pcr3
+          ON pcr3.source_span_id = h.final_span_id
+         AND pcr3.company_id = c.id AND pcr3.person_id = reached.id
+         AND pcr3.review_state = 'confirmed'
+         AND (pcr3.started_on IS NULL OR pcr3.started_on <= COALESCE(:as_of_date, CURRENT_DATE))
+         AND (pcr3.ended_on IS NULL OR pcr3.ended_on >= COALESCE(:as_of_date, CURRENT_DATE))
+      )
+      SELECT q.*, (COUNT(*) OVER () > 50) AS limit_reached
+      FROM (
+        SELECT DISTINCT ON (record_id, person_id)
+               record_id, company_name, via_person_id, via_person_name,
+               person_id, person_name, hops, path, path_span_ids,
+               source_span_id, document_id, page_no, locator, quote,
+               confidence, review_state, confirmed_by, confirmed_at,
+               first_hop_span_id
+        FROM results
+        ORDER BY record_id, person_id, hops
+      ) q
+      LIMIT 50;
+
+  - name: open_items
+    mode: read
+    description: List unresolved deal review items joined to the deal and hydrated source citations. Rows with NULL source_span_id are uncited open items; keep them but label them uncited in the output envelope.
+    input_schema:
+      type: object
+      additionalProperties: false
+      required: [deal_id]
+      properties:
+        deal_id: {type: string, format: uuid}
+        stage: {type: string, minLength: 1}
+    backing_sql: |
+      SELECT rq.id AS record_id, rq.subject_table, rq.subject_id,
+             d.code_name AS deal_name, rq.stage, rq.reason, rq.payload, rq.created_at,
+             s.id AS source_span_id, s.document_id, s.page_no, s.locator, s.quote,
+             rq.confidence, rq.status AS review_state,
+             rq.created_by AS confirmed_by, NULL::timestamptz AS confirmed_at,
+             (COUNT(*) OVER () > 50) AS limit_reached
+      FROM review_queue rq
+      JOIN deal d ON d.id = rq.deal_id
+      LEFT JOIN source_span s ON s.id = rq.source_span_id
+      WHERE rq.status = 'open'
+        AND rq.deal_id = :deal_id
+        AND (:stage IS NULL OR rq.stage = :stage)
+      ORDER BY rq.created_at
+      LIMIT 50;
+
+  - name: pipeline_over_time
+    mode: read
+    result_kind: aggregate_with_citations
+    description: Return distinct deal counts by month for fund, stage, or sector, keeping unfunded/unassigned deals in stage/sector groups and returning a citations array per bucket (empty for buckets with no confirmed funding evidence). Citations are capped at 20 per bucket; citations_truncated and citations_omitted report the cap.
+    input_schema:
+      type: object
+      additionalProperties: false
+      required: [group_by, start_date, end_date]
+      properties:
+        group_by: {type: string, enum: [fund, stage, sector]}
+        start_date: {type: string, format: date}
+        end_date: {type: string, format: date}
+    validation:
+      - "start_date <= end_date"
+    backing_sql: |
+      WITH base AS (
+        SELECT date_trunc('month', d.effective_date) AS month,
+               CASE :group_by
+                 WHEN 'fund' THEN COALESCE(fi.fund_id::text, 'unassigned')
+                 WHEN 'stage' THEN COALESCE(d.stage, 'unassigned')
+                 WHEN 'sector' THEN COALESCE(d.sector, 'unassigned')
+               END AS bucket,
+               d.id AS deal_id,
+               CASE WHEN s.id IS NOT NULL THEN jsonb_build_object(
+                 'record_id', d.id,
+                 'source_span_id', s.id,
+                 'document_id', s.document_id,
+                 'page_no', s.page_no,
+                 'locator', s.locator,
+                 'quote', s.quote,
+                 'confidence', fi.confidence,
+                 'review_state', fi.review_state,
+                 'confirmed_by', fi.confirmed_by,
+                 'confirmed_at', fi.confirmed_at
+               ) END AS citation
+        FROM deal d
+        LEFT JOIN LATERAL (
+          SELECT f.* FROM fund_investment f
+          WHERE f.deal_id = d.id AND f.review_state = 'confirmed'
+          ORDER BY f.as_of_date DESC NULLS LAST, f.id DESC
+          LIMIT 1
+        ) fi ON true
+        LEFT JOIN source_span s ON s.id = fi.source_span_id
+        WHERE d.effective_date BETWEEN :start_date AND :end_date
+      ),
+      numbered AS (
+        SELECT base.*,
+               ROW_NUMBER() OVER (PARTITION BY month, bucket ORDER BY (citation IS NULL), deal_id) AS bucket_rn,
+               COUNT(*) FILTER (WHERE citation IS NOT NULL) OVER (PARTITION BY month, bucket) AS citation_total
+        FROM base
+      )
+      SELECT month, bucket,
+             COUNT(DISTINCT deal_id) AS deals,
+             COALESCE(jsonb_agg(DISTINCT citation) FILTER (WHERE citation IS NOT NULL AND bucket_rn <= 20), '[]'::jsonb) AS citations,
+             (MAX(citation_total) > 20) AS citations_truncated,
+             GREATEST(MAX(citation_total) - 20, 0)::int AS citations_omitted,
+             (COUNT(*) OVER () > 50) AS limit_reached
+      FROM numbered
+      GROUP BY month, bucket
+      ORDER BY 1, 2
+      LIMIT 50;
+
+  - name: propose_learning
+    mode: write_proposal
+    description: Propose a durable preference or rule with accessible evidence documents; creates review_queue and audit_event atomically.
+    requires_confirmation: true
+    input_schema:
+      type: object
+      additionalProperties: false
+      required: [scope, text, document_ids]
+      properties:
+        scope: {type: string, minLength: 1, maxLength: 200}
+        text: {type: string, minLength: 1, maxLength: 2000}
+        document_ids: {type: array, items: {type: string, format: uuid}, minItems: 1}
+    backing_sql: |
+      SELECT propose_learning(:scope, :text, :document_ids) AS review_queue_id;
+    transaction_requirements:
+      - "propose_learning derives the actor from session_user -> app_user.db_role and validates every document_id is readable."
+      - "It inserts review_queue and audit_event in one SECURITY DEFINER transaction and returns the queue id."
+
+  - name: confirm_field
+    mode: write_confirmed
+    description: Apply a human reviewer decision to a review_queue field item; reviewer identity comes from trusted session context, never tool input.
+    requires_confirmation: true
+    input_schema:
+      type: object
+      additionalProperties: false
+      required: [review_queue_id, decision]
+      properties:
+        review_queue_id: {type: integer, minimum: 1}
+        decision: {type: string, enum: [confirmed, rejected]}
+        source_span_id: {type: integer, minimum: 1}
+    validation:
+      - "decision=confirmed requires source_span_id; rejected may omit it."
+    backing_sql: |
+      SELECT confirm_review_item(:review_queue_id, :decision, :source_span_id) AS audit_event_id;
+    allowed_fields:
+      person_company_role: [role, review_state]
+      deal_company_role: [role, review_state]
+      metric_observation: [value_numeric, unit, review_state]
+      company: [canonical_name]
+    transaction_requirements:
+      - "confirm_review_item derives the actor from session_user -> app_user.db_role and requires role reviewer or admin."
+      - "It checks queue assignment, readable existing and proposed source spans, and locks the queue row FOR UPDATE."
+      - "It allows only allowlisted table/field pairs, updates confirmed_by/confirmed_at and review_state, closes the queue item, and appends audit_event in one transaction."
+      - "The MCP database role receives EXECUTE on propose_learning and confirm_review_item only; it has no direct write privilege on protected fact tables."

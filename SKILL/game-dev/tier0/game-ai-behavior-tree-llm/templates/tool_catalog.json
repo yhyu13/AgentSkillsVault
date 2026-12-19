@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0",
+  "catalogId": "demo_gym_leader_catalog",
+  "description": "示例工具目录：战斗 AI 与道馆馆主 demo 可用的 Condition/Action 与 Jev 式快决策工具白名单。LLM 只能从这里挑工具；参数范围由 min/max 强制。",
+  "tools": [
+    {
+      "name": "is_low_health",
+      "kind": "condition",
+      "description": "自身血量不高于 threshold 时成立（范围 0..100）。",
+      "args": {
+        "threshold": {"type": "number", "required": false, "default": 30, "min": 0, "max": 100}
+      }
+    },
+    {
+      "name": "find_player",
+      "kind": "condition",
+      "description": "黑板上存在当前目标（target 非空）时成立。",
+      "args": {}
+    },
+    {
+      "name": "should_flee",
+      "kind": "noul",
+      "description": "Jev 式 Noul（是/否）快决策：未处于撤退状态且血量不高于 flee_threshold 时判定应当撤退；retreat 置位撤退状态，heal_self 清除。",
+      "args": {
+        "flee_threshold": {"type": "number", "required": false, "default": 30, "min": 0, "max": 100}
+      }
+    },
+    {
+      "name": "pick_attack_plan",
+      "kind": "choice",
+      "description": "Jev 式 Choice（多选一）快决策：按属性克制与血量在候选攻击方案中选一个。",
+      "args": {}
+    },
+    {
+      "name": "score_target",
+      "kind": "score",
+      "description": "Jev 式 Score（评分）快决策：给候选目标打分（0..1）并取最高分写入 store_as。",
+      "args": {}
+    },
+    {
+      "name": "heal_self",
+      "kind": "action",
+      "description": "回复自身血量（不超过上限）并清除撤退状态。",
+      "args": {
+        "amount": {"type": "number", "required": true, "min": 1, "max": 999}
+      },
+      "returns": "Status"
+    },
+    {
+      "name": "retreat",
+      "kind": "action",
+      "description": "置位撤退状态、清空当前目标并清理攻击前摇瞬态键 _attack_pending。",
+      "args": {},
+      "returns": "Status"
+    },
+    {
+      "name": "select_target",
+      "kind": "action",
+      "description": "按 source_key 指向的结果切换当前目标：保存旧目标剩余血量，恢复新目标各自血量（首次使用 target_hp_default），并取消未完成的攻击前摇。",
+      "args": {
+        "source_key": {"type": "string", "required": false, "default": "target_priority"}
+      },
+      "returns": "Status"
+    },
+    {
+      "name": "attack_player",
+      "kind": "action",
+      "description": "对当前目标发动一次攻击；按黑板 attack_plan 计算伤害倍率（normal_attack 1.0、quick_attack 0.75、type_advantage_attack 1.5）；前摇期间返回 Running，目标不存在或数据异常时返回 Failure 并清理前摇状态。",
+      "args": {
+        "damage": {"type": "number", "required": true, "min": 1, "max": 999},
+        "windup_ticks": {"type": "integer", "required": false, "default": 1, "min": 0, "max": 10}
+      },
+      "returns": "Status"
+    }
+  ]
+}

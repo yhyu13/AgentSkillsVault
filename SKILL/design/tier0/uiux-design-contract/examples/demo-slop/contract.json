@@ -1,0 +1,465 @@
+{
+  "schema": 1,
+  "tool": "uiux-design-contract/contract.py",
+  "tool_version": "1.0.0",
+  "brief": "healthcare booking for seniors, calm and trustworthy",
+  "project_name": "CareLoop",
+  "stack": "react",
+  "catalog": {
+    "snapshot_date": "2026-12-16",
+    "verified_at": "2026-11-26",
+    "upstream_version": "2.15.0",
+    "upstream_commit": "4c3e245ba35b05be63768977a7e185acb95d77d4",
+    "catalog_sha256": "73067d76e546278b8ba794232f06552140d03d622bdb4fcc7664caf99103f73b"
+  },
+  "product": {
+    "no": 8,
+    "product_type": "Healthcare App",
+    "match": "explicit",
+    "score": 100,
+    "evidence": [
+      "explicit --product"
+    ],
+    "alternatives": [],
+    "keywords": "app, clinic, health, healthcare, medical, patient",
+    "palette_focus": "Calm blue + health green + trust",
+    "key_considerations": "Accessibility mandatory. Calming aesthetic.",
+    "rtl_level": "partial",
+    "landing_pattern_requested": "Social Proof-Focused",
+    "reasoning": "",
+    "confidence": "",
+    "ref": "products.csv#8"
+  },
+  "style": {
+    "id": "neumorphism",
+    "no": 2,
+    "name": "Neumorphism",
+    "type": "General",
+    "status": "active",
+    "keywords": "Soft UI, embossed, debossed, convex, concave, light source, subtle depth, rounded (12-16px), monochromatic",
+    "effects": "Soft box-shadow (multiple: -5px -5px 15px, 5px 5px 15px), smooth press (150ms), inner subtle shadow",
+    "best_for": "Health/wellness apps, meditation platforms, fitness trackers, minimal interaction UIs",
+    "do_not_use_for": "Complex apps, critical accessibility, data-heavy dashboards, high-contrast required",
+    "accessibility": "risk:high|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion",
+    "performance": "cost:low|drivers:none",
+    "light_mode": "supported",
+    "dark_mode": "conditional",
+    "complexity": "Medium",
+    "rtl_level": "full",
+    "css_keywords": "border-radius: 12-16px, box-shadow: -5px -5px 15px rgba(0,0,0,0.1), 5px 5px 15px rgba(255,255,255,0.8), background: linear-gradient(145deg, color1, color2), transform: scale on press",
+    "checklist": "☐ Rounded corners 12-16px consistent, ☐ Multiple shadow layers (2-3), ☐ Pastel color verified, ☐ Monochromatic palette checked, ☐ Press animation smooth 150ms",
+    "ref": "styles.csv#2"
+  },
+  "style_chain": [
+    {
+      "id": "neumorphism",
+      "no": 2,
+      "name": "Neumorphism",
+      "type": "General",
+      "status": "active",
+      "keywords": "Soft UI, embossed, debossed, convex, concave, light source, subtle depth, rounded (12-16px), monochromatic",
+      "effects": "Soft box-shadow (multiple: -5px -5px 15px, 5px 5px 15px), smooth press (150ms), inner subtle shadow",
+      "best_for": "Health/wellness apps, meditation platforms, fitness trackers, minimal interaction UIs",
+      "do_not_use_for": "Complex apps, critical accessibility, data-heavy dashboards, high-contrast required",
+      "accessibility": "risk:high|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion",
+      "performance": "cost:low|drivers:none",
+      "light_mode": "supported",
+      "dark_mode": "conditional",
+      "complexity": "Medium",
+      "rtl_level": "full",
+      "css_keywords": "border-radius: 12-16px, box-shadow: -5px -5px 15px rgba(0,0,0,0.1), 5px 5px 15px rgba(255,255,255,0.8), background: linear-gradient(145deg, color1, color2), transform: scale on press",
+      "checklist": "☐ Rounded corners 12-16px consistent, ☐ Multiple shadow layers (2-3), ☐ Pastel color verified, ☐ Monochromatic palette checked, ☐ Press animation smooth 150ms",
+      "ref": "styles.csv#2"
+    },
+    {
+      "id": "accessible-and-ethical",
+      "no": 8,
+      "name": "Accessible & Ethical",
+      "type": "General",
+      "status": "active",
+      "keywords": "Accessible, inclusive interface, high contrast, large text (16px+), keyboard navigation, screen reader friendly, accessibility standards aware, focus state, semantic",
+      "effects": "Clear focus rings (3-4px), ARIA labels, skip links, responsive design, reduced motion, 44x44px touch targets",
+      "best_for": "Government, healthcare, education, inclusive products, large audience, legal compliance, public",
+      "do_not_use_for": "None - accessibility universal",
+      "accessibility": "risk:low|requires:contrast-text-4.5,keyboard,visible-focus,reduced-motion",
+      "performance": "cost:low|drivers:none",
+      "light_mode": "supported",
+      "dark_mode": "supported",
+      "complexity": "Low",
+      "rtl_level": "full",
+      "css_keywords": "color-contrast: 7:1+, font-size: 16px+, outline: 3-4px on :focus-visible, aria-label, role attributes, @media (prefers-reduced-motion), touch-target: 44x44px, cursor: pointer",
+      "checklist": "☐ complete-page conformance tested against the chosen target, ☐ 7:1+ contrast checked, ☐ Keyboard navigation tested, ☐ Screen reader tested, ☐ Focus visible 3-4px, ☐ Semantic HTML used, ☐ Touch targets 44x44px",
+      "ref": "styles.csv#8"
+    }
+  ],
+  "secondary_styles": [
+    {
+      "id": "soft-ui-evolution",
+      "no": 19,
+      "name": "Soft UI Evolution",
+      "type": "General",
+      "status": "active",
+      "ref": "styles.csv#19"
+    },
+    {
+      "id": "claymorphism",
+      "no": 9,
+      "name": "Claymorphism",
+      "type": "General",
+      "status": "active",
+      "ref": "styles.csv#9"
+    }
+  ],
+  "pattern": {
+    "no": 2,
+    "name": "Hero + Testimonials + CTA",
+    "selection": "token-match",
+    "score": 8,
+    "evidence": [
+      "token:proof",
+      "token:social"
+    ],
+    "requested": "Social Proof-Focused",
+    "sections": "Hero > Problem statement > Solution overview > Testimonials carousel > CTA",
+    "cta_placement": "Hero (sticky) + Post-testimonials",
+    "color_strategy": "Hero: Brand color. Testimonials: Light bg #F5F5F5. Quotes: Italic, muted color #666. CTA: Vibrant",
+    "effects": "Testimonial carousel slide animations, quote marks animations, avatar fade-in",
+    "conversion": "Social proof before CTA. Use a concise set of verified testimonials with photo, name, and role. CTA after social proof. Provide previous/next and pause controls; stop rotation on focus, hover, and reduced motion; announce slide position. Previous/next buttons and keyboard controls must expose every slide without dragging.",
+    "ref": "landing.csv#2"
+  },
+  "palette": {
+    "primary": "#0891B2",
+    "on_primary": "#000000",
+    "secondary": "#22D3EE",
+    "on_secondary": "#0F172A",
+    "accent": "#059669",
+    "on_accent": "#000000",
+    "background": "#ECFEFF",
+    "foreground": "#164E63",
+    "card": "#FFFFFF",
+    "card_foreground": "#164E63",
+    "muted": "#E8F1F6",
+    "muted_foreground": "#475569",
+    "border": "#A5F3FC",
+    "destructive": "#DC2626",
+    "on_destructive": "#FFFFFF",
+    "ring": "#0891B2",
+    "notes": "Calm cyan + health green",
+    "contrast": [
+      {
+        "pair": "primary/on_primary",
+        "text": "#000000",
+        "surface": "#0891B2",
+        "fg": "#000000",
+        "bg": "#0891B2",
+        "ratio": 5.7,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "pair": "secondary/on_secondary",
+        "text": "#0F172A",
+        "surface": "#22D3EE",
+        "fg": "#0F172A",
+        "bg": "#22D3EE",
+        "ratio": 9.88,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "pair": "accent/on_accent",
+        "text": "#000000",
+        "surface": "#059669",
+        "fg": "#000000",
+        "bg": "#059669",
+        "ratio": 5.57,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "pair": "background/foreground",
+        "text": "#164E63",
+        "surface": "#ECFEFF",
+        "fg": "#164E63",
+        "bg": "#ECFEFF",
+        "ratio": 8.76,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "pair": "card/card_foreground",
+        "text": "#164E63",
+        "surface": "#FFFFFF",
+        "fg": "#164E63",
+        "bg": "#FFFFFF",
+        "ratio": 9.11,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "pair": "muted/muted_foreground",
+        "text": "#475569",
+        "surface": "#E8F1F6",
+        "fg": "#475569",
+        "bg": "#E8F1F6",
+        "ratio": 6.62,
+        "required": 4.5,
+        "pass": true
+      },
+      {
+        "pair": "destructive/on_destructive",
+        "text": "#FFFFFF",
+        "surface": "#DC2626",
+        "fg": "#FFFFFF",
+        "bg": "#DC2626",
+        "ratio": 4.83,
+        "required": 4.5,
+        "pass": true
+      }
+    ],
+    "ref": "colors.csv#8"
+  },
+  "typography": {
+    "no": 30,
+    "name": "Medical Clean",
+    "category": "Sans + Sans",
+    "heading": "Figtree",
+    "body": "Noto Sans",
+    "mood": "medical, clean, accessible, professional, healthcare, trustworthy",
+    "best_for": "Healthcare, medical clinics, pharma, health apps, accessibility",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;700&display=swap",
+    "css_import": "@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;700&display=swap');",
+    "tailwind_config": "fontFamily: { heading: ['Figtree', 'sans-serif'], body: ['Noto Sans', 'sans-serif'] }",
+    "selection": "scored",
+    "score": 22,
+    "evidence": [
+      "mood-in-product:medical",
+      "mood-in-brief:healthcare",
+      "mood-in-product:healthcare",
+      "mood-in-brief:trustworthy",
+      "best-for-in-brief:healthcare",
+      "best-for-in-product:accessibility"
+    ],
+    "ref": "typography.csv#30"
+  },
+  "chart": {
+    "no": 1,
+    "data_type": "Trend Over Time",
+    "best_chart": "Line Chart",
+    "secondary": "Area Chart, Smooth Area",
+    "when_to_use": "Data has a time axis; user needs to observe rise/fall trends or rate of change over a continuous period",
+    "when_not_to_use": "Fewer than 4 data points (use stat card); more than 6 series (visual noise); no time dimension exists",
+    "accessibility_grade": "deprecated: use Accessibility Risk",
+    "accessibility_risk": "risk:low",
+    "accessibility_notes": "Use solid, dashed, and dotted line styles plus direct series labels; never distinguish series by hue alone.",
+    "a11y_fallback": "Visible data table plus concise trend summary. Keyboard: focus reveals hover values; +/- buttons zoom; Reset restores the full range.",
+    "library_recommendation": "Chart.js, Recharts, ApexCharts",
+    "selection": "scored",
+    "score": 40,
+    "evidence": [
+      "data_type-exact",
+      "keyword:trend",
+      "data_type-token:time",
+      "data_type-token:trend"
+    ],
+    "ref": "charts.csv#1"
+  },
+  "motion": {
+    "no": 1,
+    "category": "Hover Micro-interaction",
+    "tier": "Subtle",
+    "keywords": "hover, button, opacity, lift, press feedback",
+    "trigger": "hover",
+    "duration": "150-200ms",
+    "easing": "power1.out",
+    "gsap": "gsap.to(el, { y: -1, opacity: 0.9, duration: 0.15, ease: 'power1.out' });",
+    "do": "Keep displacement under 2px so it reads as feedback not motion",
+    "dont": "Don't animate layout-affecting props (width/height/margin) on hover",
+    "performance": "Runs on transform/opacity only so it stays on the compositor thread",
+    "selection": "intensity-tier",
+    "score": 0,
+    "evidence": [
+      "tier:Subtle"
+    ],
+    "intensity": 3,
+    "ref": "motion.csv#1"
+  },
+  "ux_guidelines": [
+    {
+      "no": 36,
+      "category": "Accessibility",
+      "issue": "Color Contrast",
+      "severity": "High",
+      "description": "Text must be readable against background",
+      "do": "Minimum 4.5:1 ratio for normal text",
+      "dont": "Low contrast text",
+      "score": 6,
+      "evidence": [
+        "category-exact"
+      ],
+      "ref": "ux-guidelines.csv#36"
+    },
+    {
+      "no": 37,
+      "category": "Accessibility",
+      "issue": "Color Only",
+      "severity": "High",
+      "description": "Don't convey information by color alone",
+      "do": "Use icons/text in addition to color",
+      "dont": "Red/green only for error/success",
+      "score": 6,
+      "evidence": [
+        "category-exact"
+      ],
+      "ref": "ux-guidelines.csv#37"
+    },
+    {
+      "no": 38,
+      "category": "Accessibility",
+      "issue": "Alt Text",
+      "severity": "High",
+      "description": "Images need text alternatives",
+      "do": "Descriptive alt text for meaningful images",
+      "dont": "Empty or missing alt attributes",
+      "score": 6,
+      "evidence": [
+        "category-exact"
+      ],
+      "ref": "ux-guidelines.csv#38"
+    },
+    {
+      "no": 39,
+      "category": "Accessibility",
+      "issue": "Heading Hierarchy",
+      "severity": "Medium",
+      "description": "Screen readers use headings for navigation",
+      "do": "Use sequential heading levels h1-h6",
+      "dont": "Skip heading levels or misuse for styling",
+      "score": 6,
+      "evidence": [
+        "category-exact"
+      ],
+      "ref": "ux-guidelines.csv#39"
+    },
+    {
+      "no": 40,
+      "category": "Accessibility",
+      "issue": "ARIA Labels",
+      "severity": "High",
+      "description": "Interactive elements need accessible names",
+      "do": "Add aria-label for icon-only buttons",
+      "dont": "Icon buttons without labels",
+      "score": 6,
+      "evidence": [
+        "category-exact"
+      ],
+      "ref": "ux-guidelines.csv#40"
+    }
+  ],
+  "stack_guidance": [
+    {
+      "no": 43,
+      "category": "Accessibility",
+      "guideline": "Use semantic HTML",
+      "severity": "High",
+      "description": "Use semantic HTML elements for their intended behavior.",
+      "do": "button for clicks nav for navigation",
+      "dont": "div with onClick for buttons",
+      "score": 6,
+      "evidence": [
+        "category-exact"
+      ],
+      "docs_url": "https://react.dev/reference/react-dom/components#all-html-components",
+      "ref": "stacks/react.csv#43"
+    },
+    {
+      "no": 44,
+      "category": "Accessibility",
+      "guideline": "Manage focus properly",
+      "severity": "High",
+      "description": "Handle focus for modals dialogs",
+      "do": "Focus trap in modals return focus on close",
+      "dont": "No focus management",
+      "score": 6,
+      "evidence": [
+        "category-exact"
+      ],
+      "docs_url": "https://react.dev/reference/react/useRef",
+      "ref": "stacks/react.csv#44"
+    },
+    {
+      "no": 45,
+      "category": "Accessibility",
+      "guideline": "Announce dynamic content",
+      "severity": "Medium",
+      "description": "Use ARIA live regions for updates",
+      "do": "aria-live for dynamic updates",
+      "dont": "Silent updates to screen readers",
+      "score": 6,
+      "evidence": [
+        "category-exact"
+      ],
+      "docs_url": "",
+      "ref": "stacks/react.csv#45"
+    },
+    {
+      "no": 46,
+      "category": "Accessibility",
+      "guideline": "Label form controls",
+      "severity": "High",
+      "description": "Associate labels with inputs",
+      "do": "htmlFor matching input id",
+      "dont": "Placeholder as only label",
+      "score": 6,
+      "evidence": [
+        "category-exact"
+      ],
+      "docs_url": "https://react.dev/reference/react-dom/components/input",
+      "ref": "stacks/react.csv#46"
+    },
+    {
+      "no": 32,
+      "category": "Context",
+      "guideline": "Use context for global data",
+      "severity": "Medium",
+      "description": "Context for theme auth locale",
+      "do": "Context for app-wide state",
+      "dont": "Context for frequently changing data",
+      "score": 1,
+      "evidence": [
+        "do:app"
+      ],
+      "docs_url": "https://react.dev/learn/passing-data-deeply-with-context",
+      "ref": "stacks/react.csv#32"
+    }
+  ],
+  "anti_patterns": {
+    "from_reasoning": [
+      "Bright neon colors",
+      "Motion-heavy animations",
+      "AI purple/pink gradients"
+    ],
+    "from_style_do_not_use_for": "Complex apps, critical accessibility, data-heavy dashboards, high-contrast required"
+  },
+  "allowed_colors": [
+    "#000000",
+    "#059669",
+    "#0891B2",
+    "#0F172A",
+    "#164E63",
+    "#22D3EE",
+    "#475569",
+    "#A5F3FC",
+    "#DC2626",
+    "#E8F1F6",
+    "#ECFEFF",
+    "#FFFFFF"
+  ],
+  "allowed_fonts": [
+    "Figtree",
+    "Noto Sans"
+  ],
+  "warnings": [
+    "style-boundary-conflict:accessibility"
+  ]
+}

@@ -1,0 +1,1 @@
+Simulated build receipt. Candidate rc42@184:android. Build job 184, exit_code=0. Result: pass.

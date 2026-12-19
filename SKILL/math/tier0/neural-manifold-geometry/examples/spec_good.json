@@ -1,0 +1,295 @@
+{
+  "name": "mfc-visual-search-demo",
+  "data": "synthetic_population.csv",
+  "meta_columns": [
+    "session",
+    "condition",
+    "region",
+    "stage",
+    "role",
+    "fixation",
+    "rt_group",
+    "category",
+    "stimulus"
+  ],
+  "permutations": 400,
+  "seed": 20261216,
+  "embedding": {
+    "k": 3,
+    "center": true,
+    "seed": 7,
+    "scope": "session"
+  },
+  "contrasts": [
+    {
+      "id": "mfc_target_compression",
+      "label": "MFC 再注视目标：刺激间扩散度下降（目标压缩）",
+      "type": "dispersion_ratio",
+      "filter": {
+        "region": "MFC",
+        "stage": "search",
+        "role": "target"
+      },
+      "split_field": "fixation",
+      "a": "first",
+      "b": "refixation",
+      "space": "full",
+      "metric": "distance",
+      "expected": "lt"
+    },
+    {
+      "id": "mfc_target_compression_orth",
+      "label": "目标压缩：正交子空间对照",
+      "type": "dispersion_ratio",
+      "filter": {
+        "region": "MFC",
+        "stage": "search",
+        "role": "target"
+      },
+      "split_field": "fixation",
+      "a": "first",
+      "b": "refixation",
+      "space": "orth",
+      "metric": "distance",
+      "expected": "lt"
+    },
+    {
+      "id": "mfc_target_compression_parallel",
+      "label": "目标压缩：平均发放轴对照（阴性）",
+      "type": "dispersion_ratio",
+      "filter": {
+        "region": "MFC",
+        "stage": "search",
+        "role": "target"
+      },
+      "split_field": "fixation",
+      "a": "first",
+      "b": "refixation",
+      "space": "parallel",
+      "metric": "distance",
+      "expected": "ne"
+    },
+    {
+      "id": "mfc_distractor_expansion",
+      "label": "MFC 目标首次注视后：干扰项扩散度上升（干扰扩张）",
+      "type": "dispersion_ratio",
+      "filter": {
+        "region": "MFC",
+        "stage": "search",
+        "role": "distractor"
+      },
+      "split_field": "fixation",
+      "a": "before_target",
+      "b": "after_target",
+      "space": "full",
+      "metric": "distance",
+      "expected": "gt"
+    },
+    {
+      "id": "mfc_distractor_expansion_orth",
+      "label": "干扰扩张：正交子空间对照",
+      "type": "dispersion_ratio",
+      "filter": {
+        "region": "MFC",
+        "stage": "search",
+        "role": "distractor"
+      },
+      "split_field": "fixation",
+      "a": "before_target",
+      "b": "after_target",
+      "space": "orth",
+      "metric": "distance",
+      "expected": "gt"
+    },
+    {
+      "id": "mfc_distractor_expansion_parallel",
+      "label": "干扰扩张：平均发放轴对照（阴性）",
+      "type": "dispersion_ratio",
+      "filter": {
+        "region": "MFC",
+        "stage": "search",
+        "role": "distractor"
+      },
+      "split_field": "fixation",
+      "a": "before_target",
+      "b": "after_target",
+      "space": "parallel",
+      "metric": "distance",
+      "expected": "ne"
+    },
+    {
+      "id": "mfc_fast_dispersion_full",
+      "label": "MFC 快速搜索：全空间目标间距离更大",
+      "type": "dispersion_ratio",
+      "filter": {
+        "region": "MFC",
+        "stage": "search",
+        "role": "target"
+      },
+      "split_field": "rt_group",
+      "a": "slow",
+      "b": "fast",
+      "space": "full",
+      "metric": "distance",
+      "expected": "gt"
+    },
+    {
+      "id": "mfc_fast_dispersion_orth",
+      "label": "MFC 快速搜索：正交子空间里目标间距离更大",
+      "type": "dispersion_ratio",
+      "filter": {
+        "region": "MFC",
+        "stage": "search",
+        "role": "target"
+      },
+      "split_field": "rt_group",
+      "a": "slow",
+      "b": "fast",
+      "space": "orth",
+      "metric": "distance",
+      "expected": "gt"
+    },
+    {
+      "id": "mfc_fast_dispersion_parallel",
+      "label": "MFC 快速与慢速搜索：平均发放轴投影未检出显著差异（阴性对照）",
+      "type": "dispersion_ratio",
+      "filter": {
+        "region": "MFC",
+        "stage": "search",
+        "role": "target"
+      },
+      "split_field": "rt_group",
+      "a": "slow",
+      "b": "fast",
+      "space": "parallel",
+      "metric": "distance",
+      "expected": "ne"
+    },
+    {
+      "id": "mtl_fast_dispersion_orth",
+      "label": "MTL 快速与慢速搜索：正交子空间未检出显著差异（阴性对照）",
+      "type": "dispersion_ratio",
+      "filter": {
+        "region": "MTL",
+        "stage": "search",
+        "role": "target"
+      },
+      "split_field": "rt_group",
+      "a": "slow",
+      "b": "fast",
+      "space": "orth",
+      "metric": "distance",
+      "expected": "ne",
+      "permutations": 200
+    },
+    {
+      "id": "mfc_cue_to_search_compression",
+      "label": "MFC 从线索到搜索：刺激表征整体更紧凑",
+      "type": "dispersion_ratio",
+      "filter": {
+        "region": "MFC",
+        "role": [
+          "cue",
+          "target"
+        ],
+        "fixation": [
+          "cue",
+          "first"
+        ]
+      },
+      "split_field": "stage",
+      "a": "cue",
+      "b": "search",
+      "space": "full",
+      "metric": "distance",
+      "expected": "lt"
+    },
+    {
+      "id": "mfc_target_vs_distractor_orth",
+      "label": "MFC 正交子空间中目标与干扰项可分离",
+      "type": "separation",
+      "filter": {
+        "region": "MFC",
+        "stage": "search",
+        "fixation": [
+          "first",
+          "before_target"
+        ]
+      },
+      "split_field": "role",
+      "a": "distractor",
+      "b": "target",
+      "space": "orth",
+      "expected": "gt"
+    }
+  ],
+  "claims": [
+    {
+      "text": "MFC 合成数据中，再注视目标伴随目标间扩散度下降（目标压缩），且在正交子空间保留、在平均发放轴上无差异",
+      "contrast": [
+        "mfc_target_compression",
+        "mfc_target_compression_orth",
+        "mfc_target_compression_parallel"
+      ],
+      "claim_type": "geometry_change",
+      "strength": "descriptive",
+      "direction": "lt"
+    },
+    {
+      "text": "MFC 合成数据中，首次注视目标后干扰项扩散度上升（扩张），且在正交子空间保留、在平均发放轴上无差异",
+      "contrast": [
+        "mfc_distractor_expansion",
+        "mfc_distractor_expansion_orth",
+        "mfc_distractor_expansion_parallel"
+      ],
+      "claim_type": "geometry_change",
+      "strength": "descriptive",
+      "direction": "gt"
+    },
+    {
+      "text": "MFC 合成数据中，快搜索时全空间与正交子空间的目标间距离更大，平均发放轴无差异",
+      "contrast": [
+        "mfc_fast_dispersion_full",
+        "mfc_fast_dispersion_orth",
+        "mfc_fast_dispersion_parallel"
+      ],
+      "claim_type": "geometry_change",
+      "strength": "associative",
+      "direction": "gt"
+    },
+    {
+      "text": "MFC 快慢搜索沿平均发放轴的投影未检出显著差异",
+      "contrast": "mfc_fast_dispersion_parallel",
+      "claim_type": "single_contrast",
+      "strength": "descriptive",
+      "direction": "ne"
+    },
+    {
+      "text": "MTL 阴性对照中快慢搜索的正交子空间扩散度未检出显著差异",
+      "contrast": "mtl_fast_dispersion_orth",
+      "claim_type": "single_contrast",
+      "strength": "descriptive",
+      "direction": "ne"
+    },
+    {
+      "text": "MFC 从线索期进入搜索期后，刺激表征整体更紧凑",
+      "contrast": "mfc_cue_to_search_compression",
+      "claim_type": "single_contrast",
+      "strength": "descriptive",
+      "direction": "lt"
+    },
+    {
+      "text": "MFC 正交子空间中的目标质心与干扰项质心可分离",
+      "contrast": "mfc_target_vs_distractor_orth",
+      "claim_type": "single_contrast",
+      "strength": "descriptive",
+      "direction": "gt"
+    }
+  ],
+  "boundary": [
+    "本数据集是人工合成演示，不是人类颅内单神经元记录，不能外推到患者、临床或任何真实人群。",
+    "置换检验只检验标签可交换性；即使显著也不证明因果或机制。",
+    "平均发放轴依赖本次会话纳入的条件集合；换条件或换会话后必须重算轴与所有几何量。",
+    "PCA 为每个会话分别计算，池化嵌入只允许作为描述性可视化。"
+  ]
+}

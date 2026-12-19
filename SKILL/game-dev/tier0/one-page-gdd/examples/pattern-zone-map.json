@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "author": "One-Page GDD skill example",
+    "title": "雾港 · 世界地图",
+    "version": "1.0",
+    "date": "2026-12-18",
+    "source": "原创示例"
+  },
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "margin": 44
+  },
+  "palette": {
+    "ink": "#1B1F24",
+    "muted": "#5B6470",
+    "accent": "#B23A26",
+    "line": "#3C4652",
+    "background": "#FFFFFF",
+    "fills": [
+      "#EAF2F7",
+      "#F7EBDD",
+      "#E7F1E4",
+      "#F3E8F0",
+      "#F1F1E6",
+      "#E3EDF2"
+    ]
+  },
+  "title": "雾港：一页看懂世界与路线",
+  "subtitle": "六个区域、三条主路线与四个关键地点，一页看完玩家在哪、为什么去",
+  "sidebar": {
+    "heading": "路线原则",
+    "bullets": [
+      "每条路线只服务一种情绪",
+      "地标必须能一眼认出",
+      "区域之间用箭头说明因果"
+    ]
+  },
+  "description": "雾港由六个区域组成：营地是起点，灯塔是目标，港口与集市提供资源，森林与废墟制造风险。箭头表示主要移动方向。",
+  "notes": [
+    "地图比例不按真实尺寸"
+  ],
+  "legend": [
+    {
+      "label": "安全区",
+      "shape": "square",
+      "fill": "#E7F1E4"
+    },
+    {
+      "label": "资源区",
+      "shape": "square",
+      "fill": "#F7EBDD"
+    },
+    {
+      "label": "危险区",
+      "shape": "square",
+      "fill": "#F3E8F0"
+    },
+    {
+      "label": "主路线",
+      "shape": "arrow",
+      "fill": "#B23A26"
+    }
+  ],
+  "pattern": "zone-map",
+  "pattern_data": {
+    "zones": [
+      {
+        "id": "camp",
+        "label": "营地",
+        "x": 0.03,
+        "y": 0.36,
+        "w": 0.2,
+        "h": 0.26,
+        "fill": "#E7F1E4"
+      },
+      {
+        "id": "port",
+        "label": "港口",
+        "x": 0.27,
+        "y": 0.06,
+        "w": 0.24,
+        "h": 0.28,
+        "fill": "#F7EBDD"
+      },
+      {
+        "id": "market",
+        "label": "集市",
+        "x": 0.27,
+        "y": 0.42,
+        "w": 0.24,
+        "h": 0.28,
+        "fill": "#F7EBDD"
+      },
+      {
+        "id": "forest",
+        "label": "迷雾森林",
+        "x": 0.27,
+        "y": 0.75,
+        "w": 0.24,
+        "h": 0.22,
+        "fill": "#F3E8F0"
+      },
+      {
+        "id": "ruins",
+        "label": "旧城废墟",
+        "x": 0.57,
+        "y": 0.1,
+        "w": 0.2,
+        "h": 0.3,
+        "fill": "#F3E8F0"
+      },
+      {
+        "id": "lighthouse",
+        "label": "灯塔",
+        "x": 0.8,
+        "y": 0.36,
+        "w": 0.17,
+        "h": 0.28,
+        "fill": "#EAF2F7"
+      }
+    ],
+    "routes": [
+      {
+        "from": "camp",
+        "to": "market",
+        "label": "补给"
+      },
+      {
+        "from": "market",
+        "to": "port",
+        "label": "运货"
+      },
+      {
+        "from": "port",
+        "to": "ruins",
+        "label": "探索"
+      },
+      {
+        "from": "ruins",
+        "to": "lighthouse",
+        "label": "主线"
+      },
+      {
+        "from": "forest",
+        "to": "ruins",
+        "label": "捷径"
+      }
+    ],
+    "pois": [
+      {
+        "zone": "camp",
+        "label": "存档点"
+      },
+      {
+        "zone": "port",
+        "label": "船坞"
+      },
+      {
+        "zone": "ruins",
+        "label": "钟楼"
+      },
+      {
+        "zone": "lighthouse",
+        "label": "终章入口"
+      }
+    ]
+  }
+}

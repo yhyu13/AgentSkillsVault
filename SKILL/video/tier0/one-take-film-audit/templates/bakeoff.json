@@ -1,0 +1,24 @@
+{
+  "source": "",
+  "source_duration_s": null,
+  "mode": "reported",
+  "controls": {
+    "brief": "unknown",
+    "assets": "unknown",
+    "runtime": "unknown",
+    "output": "unknown",
+    "clock": "unknown",
+    "retry_budget": "unknown"
+  },
+  "control_evidence": {},
+  "runs": [
+    {
+      "tool": "",
+      "elapsed": null,
+      "tool_metric": null,
+      "verifier_result": null,
+      "attempts": [],
+      "handoffs": []
+    }
+  ]
+}

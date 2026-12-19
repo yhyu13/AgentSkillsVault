@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "video-feedback-1",
+  "video": {
+    "source": "synthetic-demo.mp4",
+    "width": 1280,
+    "height": 720,
+    "durationMs": 9000
+  },
+  "frames": [
+    {
+      "id": "first",
+      "timestampMs": 3420,
+      "feedback": {
+        "schemaVersion": "feedback-minimal-4",
+        "annotationSpace": "result",
+        "image": {
+          "mode": "none",
+          "width": 1280,
+          "height": 720,
+          "mimeType": "image/png",
+          "devicePixelRatio": 1,
+          "sha256": "a4edfdbe26b4b924e4e276eeb48a8d7c544d0f4f96f797b2b158a8ef48c6d15e"
+        },
+        "objects": [
+          {
+            "id": "caption",
+            "kind": "point",
+            "point": {
+              "x": 640,
+              "y": 660
+            },
+            "annotations": [
+              {
+                "number": 1,
+                "text": "这里的字幕提前出现半秒。"
+              }
+            ]
+          }
+        ],
+        "tool": {
+          "name": "EditHere",
+          "version": "0.14.14"
+        }
+      },
+      "timestampUs": 3420000
+    },
+    {
+      "id": "second",
+      "timestampMs": 6180,
+      "feedback": {
+        "schemaVersion": "feedback-minimal-4",
+        "annotationSpace": "result",
+        "image": {
+          "mode": "none",
+          "width": 1280,
+          "height": 720,
+          "mimeType": "image/png",
+          "devicePixelRatio": 1,
+          "sha256": "2b2cc6d395e9db0b48bdef9bafdf13e136ef565061b22d8e655c3d556067141d"
+        },
+        "objects": [
+          {
+            "id": "caption",
+            "kind": "point",
+            "point": {
+              "x": 640,
+              "y": 660
+            },
+            "annotations": [
+              {
+                "number": 1,
+                "text": "这里的字幕移到主体上方。"
+              }
+            ]
+          }
+        ],
+        "tool": {
+          "name": "EditHere",
+          "version": "0.14.14"
+        }
+      },
+      "timestampUs": 6180000
+    }
+  ],
+  "objects": [
+    {
+      "id": "caption",
+      "frameId": "first",
+      "timestampMs": 3420,
+      "kind": "point",
+      "point": {
+        "x": 640,
+        "y": 660
+      },
+      "annotations": [
+        {
+          "number": 1,
+          "text": "这里的字幕提前出现半秒。"
+        }
+      ]
+    },
+    {
+      "id": "caption",
+      "frameId": "second",
+      "timestampMs": 6180,
+      "kind": "point",
+      "point": {
+        "x": 640,
+        "y": 660
+      },
+      "annotations": [
+        {
+          "number": 1,
+          "text": "这里的字幕移到主体上方。"
+        }
+      ]
+    }
+  ],
+  "tool": "EditHere",
+  "exportedAt": "2026-12-07T00:00:00Z"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "astra-qa",
+  "name": "Astra QA",
+  "status": "done",
+  "activity": "Checked 12 FBX exports and recorded the size-sheet regression.",
+  "model": "gpt-6.1-terra",
+  "role": "QA helper",
+  "job": "fbx-export-check",
+  "updated_at": "2026-12-17T03:35:00Z",
+  "jobs_started": 1,
+  "jobs_finished": 1,
+  "image": null
+}

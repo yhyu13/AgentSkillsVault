@@ -1,0 +1,355 @@
+{
+  "plan_version": "1.1",
+  "protocol": {
+    "scope": "full_paper",
+    "train_split": "train",
+    "validation_split": "validation",
+    "test_split": "test",
+    "primary_metric": "macro_f1",
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55,
+      66,
+      77,
+      88,
+      99
+    ],
+    "group_key": "subject_id",
+    "search_budget": "same_trials_per_variant",
+    "decision_rule": "paired_permutation_holm",
+    "contamination_check": "checked",
+    "evaluation_variance_control": "seed_averaged",
+    "split_registry": {
+      "train": {
+        "role": "train",
+        "domain": "source"
+      },
+      "validation": {
+        "role": "validation",
+        "domain": "source"
+      },
+      "test": {
+        "role": "test",
+        "domain": "source"
+      },
+      "source_train": {
+        "role": "train",
+        "domain": "source"
+      },
+      "target_test_unseen": {
+        "role": "test",
+        "domain": "target"
+      },
+      "secondary_fit": {
+        "role": "train",
+        "domain": "secondary_backbone"
+      },
+      "heldout_eval": {
+        "role": "test",
+        "domain": "secondary_backbone"
+      }
+    },
+    "efficiency_claims": [
+      "C1"
+    ],
+    "claims": {
+      "C0": "基准模型可在固定划分与预算下复现公开量级",
+      "C1": "轻量模块 A 在相同预算下提高 macro_f1，且时延不越界",
+      "C2": "完整方法在相同协议下与代表性强基线可比",
+      "C3": "模块 A 在未见目标域上仍保持相对收益",
+      "C4": "模块 A 迁移到另一主干网络时仍有收益"
+    }
+  },
+  "experiments": [
+    {
+      "experiment_id": "base",
+      "claim": "C0",
+      "type": "基础实验",
+      "baseline": "external_baseline",
+      "change": [
+        "none"
+      ],
+      "frozen_factors": [
+        "data",
+        "preprocessing",
+        "budget"
+      ],
+      "metric": "macro_f1",
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55,
+        66,
+        77,
+        88,
+        99
+      ],
+      "budget": "same",
+      "decision_rule": "paired_permutation_holm",
+      "result": "NOT_RUN",
+      "status": "PLANNED",
+      "train_data": "train",
+      "test_data": "test",
+      "source_protocol": "reproduced",
+      "comparability": "same_protocol",
+      "cost_metric": "latency_ms"
+    },
+    {
+      "experiment_id": "full",
+      "claim": "C1",
+      "type": "改进实验",
+      "baseline": "base",
+      "change": [
+        "add_module_A"
+      ],
+      "frozen_factors": [
+        "data",
+        "preprocessing",
+        "budget"
+      ],
+      "metric": "macro_f1",
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55,
+        66,
+        77,
+        88,
+        99
+      ],
+      "budget": "same",
+      "decision_rule": "paired_permutation_holm",
+      "result": "NOT_RUN",
+      "status": "PLANNED",
+      "train_data": "train",
+      "test_data": "test",
+      "source_protocol": "reproduced",
+      "comparability": "same_protocol",
+      "cost_metric": "latency_ms"
+    },
+    {
+      "experiment_id": "ablate_A",
+      "claim": "C1",
+      "type": "消融实验",
+      "baseline": "full",
+      "change": [
+        "remove_module_A_only"
+      ],
+      "frozen_factors": [
+        "data",
+        "budget",
+        "preprocessing"
+      ],
+      "ablation_direction": "leave_one_out",
+      "metric": "macro_f1",
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55,
+        66,
+        77,
+        88,
+        99
+      ],
+      "budget": "same",
+      "decision_rule": "paired_permutation_holm",
+      "train_data": "train",
+      "test_data": "test",
+      "source_protocol": "reproduced",
+      "comparability": "same_protocol",
+      "cost_metric": "latency_ms",
+      "result": "NOT_RUN",
+      "status": "PLANNED"
+    },
+    {
+      "experiment_id": "sota_reproduced",
+      "claim": "C2",
+      "type": "对比实验",
+      "baseline": "full",
+      "change": [
+        "evaluate_sota_same_protocol"
+      ],
+      "frozen_factors": [
+        "data",
+        "metric",
+        "search_budget"
+      ],
+      "metric": "macro_f1",
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55,
+        66,
+        77,
+        88,
+        99
+      ],
+      "budget": "same",
+      "decision_rule": "paired_permutation_holm",
+      "train_data": "train",
+      "test_data": "test",
+      "source_protocol": "reproduced",
+      "comparability": "same_protocol",
+      "cost_metric": "latency_ms",
+      "result": "NOT_RUN",
+      "status": "PLANNED"
+    },
+    {
+      "experiment_id": "cross_domain_base",
+      "claim": "C3",
+      "type": "泛化实验",
+      "baseline": "external_baseline",
+      "change": [
+        "evaluate_base_on_target"
+      ],
+      "frozen_factors": [
+        "weights",
+        "threshold"
+      ],
+      "target_data_usage": "none",
+      "transfer_mode": "frozen_evaluation",
+      "metric": "macro_f1",
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55,
+        66,
+        77,
+        88,
+        99
+      ],
+      "budget": "same",
+      "decision_rule": "paired_permutation_holm",
+      "train_data": "source_train",
+      "test_data": "target_test_unseen",
+      "source_protocol": "reproduced",
+      "comparability": "same_protocol",
+      "cost_metric": "latency_ms",
+      "result": "NOT_RUN",
+      "status": "PLANNED"
+    },
+    {
+      "experiment_id": "cross_domain_full",
+      "claim": "C3",
+      "type": "泛化实验",
+      "baseline": "cross_domain_base",
+      "change": [
+        "evaluate_full_on_target"
+      ],
+      "frozen_factors": [
+        "weights",
+        "threshold"
+      ],
+      "target_data_usage": "none",
+      "transfer_mode": "frozen_evaluation",
+      "metric": "macro_f1",
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55,
+        66,
+        77,
+        88,
+        99
+      ],
+      "budget": "same",
+      "decision_rule": "paired_permutation_holm",
+      "train_data": "source_train",
+      "test_data": "target_test_unseen",
+      "source_protocol": "reproduced",
+      "comparability": "same_protocol",
+      "cost_metric": "latency_ms",
+      "result": "NOT_RUN",
+      "status": "PLANNED"
+    },
+    {
+      "experiment_id": "cross_backbone_base",
+      "claim": "C4",
+      "type": "泛化实验",
+      "baseline": "external_baseline",
+      "change": [
+        "evaluate_base_model_on_other_backbone"
+      ],
+      "frozen_factors": [
+        "data",
+        "preprocessing",
+        "budget"
+      ],
+      "target_data_usage": "none",
+      "transfer_mode": "cross_backbone",
+      "metric": "macro_f1",
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55,
+        66,
+        77,
+        88,
+        99
+      ],
+      "budget": "same",
+      "decision_rule": "paired_permutation_holm",
+      "train_data": "secondary_fit",
+      "test_data": "heldout_eval",
+      "source_protocol": "reproduced",
+      "comparability": "same_protocol",
+      "cost_metric": "latency_ms",
+      "result": "NOT_RUN",
+      "status": "PLANNED"
+    },
+    {
+      "experiment_id": "cross_backbone_full",
+      "claim": "C4",
+      "type": "泛化实验",
+      "baseline": "cross_backbone_base",
+      "change": [
+        "evaluate_full_model_on_other_backbone"
+      ],
+      "frozen_factors": [
+        "data",
+        "preprocessing",
+        "budget"
+      ],
+      "target_data_usage": "none",
+      "transfer_mode": "cross_backbone",
+      "metric": "macro_f1",
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55,
+        66,
+        77,
+        88,
+        99
+      ],
+      "budget": "same",
+      "decision_rule": "paired_permutation_holm",
+      "train_data": "secondary_fit",
+      "test_data": "heldout_eval",
+      "source_protocol": "reproduced",
+      "comparability": "same_protocol",
+      "cost_metric": "latency_ms",
+      "result": "NOT_RUN",
+      "status": "PLANNED"
+    }
+  ]
+}

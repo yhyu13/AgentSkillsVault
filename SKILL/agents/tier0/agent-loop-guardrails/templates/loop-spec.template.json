@@ -1,0 +1,137 @@
+{
+  "name": "my-agent-loop",
+  "stages": [
+    "identify",
+    "write",
+    "verify",
+    "resolve",
+    "iterate"
+  ],
+  "trigger": {
+    "label": "trigger:write-tests",
+    "generated_label": "generated-test",
+    "draft_pr": true,
+    "pr_comment_links_source": true
+  },
+  "scoring": {
+    "file_type": {
+      "weight": 2.5,
+      "preferred": [
+        "ViewModel",
+        "Repository",
+        "DataSource"
+      ]
+    },
+    "coverage_gap": {
+      "weight": 0.5
+    },
+    "size": {
+      "weight": -0.3
+    },
+    "module_priority": {
+      "weight": 0.5,
+      "priorities": {
+        "Feature": 1.0,
+        "Legacy": 1.0,
+        "Core": 0.3
+      }
+    }
+  },
+  "filters": {
+    "skip_open_pr": true,
+    "skip_existing_test": true,
+    "cooldown_days": 30,
+    "top_n": 5,
+    "exclude_file_types": [
+      "View"
+    ]
+  },
+  "lifecycle": {
+    "stale_days": 14,
+    "max_retries": 5,
+    "rules": [
+      {
+        "when": {
+          "merge_conflict": true
+        },
+        "action": "close",
+        "cooldown": false
+      },
+      {
+        "when": {
+          "age_days_gt": 14
+        },
+        "action": "close",
+        "cooldown": true
+      },
+      {
+        "when": {
+          "ci": "pending"
+        },
+        "action": "skip"
+      },
+      {
+        "when": {
+          "reviewer_decision": "rejected"
+        },
+        "action": "cooldown",
+        "cooldown": true
+      },
+      {
+        "when": {
+          "pre_commit": "failed"
+        },
+        "action": "apply_pre_commit"
+      },
+      {
+        "when": {
+          "ci": "red",
+          "retries_gte": 5
+        },
+        "action": "close",
+        "cooldown": true
+      },
+      {
+        "when": {
+          "ci": "red"
+        },
+        "action": "fix_ci"
+      },
+      {
+        "when": {
+          "ci": "green",
+          "reviewer": "none"
+        },
+        "action": "assign_reviewer",
+        "auto_merge": true
+      },
+      {
+        "when": {
+          "ci": "green",
+          "reviewer": "assigned"
+        },
+        "action": "skip"
+      }
+    ]
+  },
+  "guardrails": {
+    "rule_based_filter": true,
+    "bot_comment_resolver": true,
+    "llm_judge": true,
+    "scope_limit": true,
+    "ci_autofix_scope": "test_only",
+    "max_retries": 5,
+    "cooldown_days": 30
+  },
+  "state_store": {
+    "type": "s3-json",
+    "per_file": true,
+    "per_pr": true,
+    "tracks": [
+      "prs",
+      "retries",
+      "actions",
+      "cooldown_until"
+    ]
+  }
+}

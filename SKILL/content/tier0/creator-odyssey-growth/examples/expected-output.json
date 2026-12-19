@@ -1,0 +1,23 @@
+{
+  "creator_id": "artist_sample_01",
+  "name": "Alex Vance",
+  "assessed_stage": "STAGE-3",
+  "stage_name": "生理抗议 (Somatic Wall - 生理极限与被动停机)",
+  "maturity_scores": {
+    "psychological_sovereignty": 7.5,
+    "somatic_respect": 4.5,
+    "commercial_sovereignty": 10.0,
+    "relational_anchor": 8.0
+  },
+  "composite_maturity_score": 7.5,
+  "critical_flags": [
+    "早熟型名利暴露 (Premature Fame Exposure at age 14)",
+    "急性/亚急性周围性神经面瘫或慢性感染活跃 (Somatic Wall Active)"
+  ],
+  "action_priorities": [
+    "【P0 红色熔断】立即执行物理停机：取消一切公开演出、巡演及商业直播",
+    "【P1 临床转介】由合格三甲医院急诊/神经内科医生介入诊治，禁忌表演型硬撑",
+    "【P2 边界保护】设立完全无噪音与无镜头的私密休养空间，保障基础神经节律恢复"
+  ],
+  "medical_legal_disclaimer": "【专业边界与免责声明】本模型与分析输出仅作为创作者职业发展、生命周期节律与团队组织维度的咨询评估工具，不构成任何临床医学诊断、精神科处方、正式法律意见或证券投资建议。如发现当事人存在急性神经病变、严重抑郁自残倾向或严重物质成瘾，必须立即终止非临床干预并转介至专业三甲医疗机构急诊/神经内科与心理危机干预热线。"
+}

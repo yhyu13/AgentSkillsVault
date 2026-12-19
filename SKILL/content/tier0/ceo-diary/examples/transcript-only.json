@@ -1,0 +1,33 @@
+{
+  "episode": {
+    "show": "The Diary Of A CEO",
+    "title": "用户粘贴的无时标片段（使用演示）",
+    "identity": "unconfirmed"
+  },
+  "sources": {
+    "pasted": {
+      "type": "transcript",
+      "version": "演示片段第 1 行 · 嘉宾说他星期五下班后把步行加入日历。"
+    },
+    "chapter-list": {
+      "type": "chapters",
+      "version": "同一次提交的章节清单 · 日程与日常运动"
+    }
+  },
+  "claims": [
+    {
+      "id": "guest-example",
+      "kind": "reported",
+      "text": "嘉宾举例说，他把步行加入日历。",
+      "limitation": "仅依据用户提供的文字。原集身份和播放时间未确认。",
+      "anchors": [{"source": "pasted", "kind": "text", "locator": "第 1 行，嘉宾说他星期五下班后"}]
+    },
+    {
+      "id": "chapter-index",
+      "kind": "chapter_heading",
+      "text": "材料包含一节题为「日程与日常运动」。",
+      "limitation": "章节名仅确定话题，引用节目说法需要节目或逐字稿。",
+      "anchors": [{"source": "chapter-list", "kind": "chapter", "locator": "日程与日常运动"}]
+    }
+  ]
+}
