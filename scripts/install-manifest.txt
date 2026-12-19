@@ -25,6 +25,7 @@
 # Skills below the cut are listed as comments at the end of this file, with their score.
 
 # --- curated (vault-owned) ---
+3d-metal-material|SKILL/video/tier2/3d-metal-material|B
 3d-ultra-realistic-water|SKILL/video/tier1/3d-ultra-realistic-water|B
 3d-underwater-god-rays|SKILL/video/tier2/3d-underwater-god-rays|B
 3d-wood-lighting-scorecard|SKILL/video/tier1/3d-wood-lighting-scorecard|B
@@ -151,7 +152,6 @@ layered-landscape-motion|SKILL/video/tier0/layered-landscape-motion|A
 lease-accounting|SKILL/management/tier3/lease-accounting|B
 long-ai-project|SKILL/software-development/tier0/long-ai-project|A
 long-blog-to-viral-social-posts|SKILL/content/tier2/long-blog-to-viral-social-posts|B
-make-interfaces-feel-better|SKILL/video/tier2/make-interfaces-feel-better|B
 management-loop|SKILL/management/tier2/management-loop|B
 manage-up-core|SKILL/management/tier2/manage-up-core|A
 manim-video|SKILL/video/tier0/manim-video|B
@@ -244,7 +244,6 @@ xlsx|vendor/anthropics-skills/skills/xlsx|A
 # 3d-four-seasons|SKILL/video/tier2/3d-four-seasons|B|band=tier2|category=video|select=7.25|capacity=7.25|behavioural=-
 # 3d-high-poly-models|SKILL/video/tier2/3d-high-poly-models|B|band=tier2|category=video|select=7.45|capacity=7.45|behavioural=-
 # 3d-high-resolution-textures|SKILL/video/tier3/3d-high-resolution-textures|B|band=tier3|category=video|select=6.45|capacity=6.45|behavioural=-
-# 3d-metal-material|SKILL/video/tier2/3d-metal-material|B|band=tier2|category=video|select=7.45|capacity=7.45|behavioural=-
 # 3d-orbit-inspect-demo|SKILL/video/tier2/3d-orbit-inspect-demo|B|band=tier2|category=video|select=7.2|capacity=7.2|behavioural=-
 # 3d-paper-material|SKILL/video/tier3/3d-paper-material|B|band=tier3|category=video|select=6.95|capacity=6.95|behavioural=-
 # 3d-retina-resolution|SKILL/video/tier3/3d-retina-resolution|B|band=tier3|category=video|select=6.95|capacity=6.95|behavioural=-
@@ -329,6 +328,7 @@ xlsx|vendor/anthropics-skills/skills/xlsx|A
 # lighting|SKILL/game-dev/tier2/lighting|B|band=tier2|category=game-dev|select=7.05|capacity=7.05|behavioural=-
 # llm-friendly-dsl-verification|SKILL/software-development/tier3/llm-friendly-dsl-verification|B|band=tier3|category=software-development|select=6.45|capacity=6.45|behavioural=-
 # lod-pipeline|SKILL/game-dev/tier2/lod-pipeline|B|band=tier2|category=game-dev|select=7.05|capacity=7.05|behavioural=-
+# make-interfaces-feel-better|SKILL/video/tier2/make-interfaces-feel-better|B|band=tier2|category=video|select=7.7|capacity=7.7|behavioural=-
 # mass-line|SKILL/management/tier3/mass-line|B|band=tier3|category=management|select=6.25|capacity=6.25|behavioural=-
 # meeting-summary|SKILL/management/tier3/meeting-summary|A|band=tier3|category=management|select=5.3|capacity=6.3|behavioural=ABSTAIN
 # mgmt-discipline|SKILL/management/tier3/mgmt-discipline|B|band=tier3|category=management|select=6.15|capacity=6.15|behavioural=-
