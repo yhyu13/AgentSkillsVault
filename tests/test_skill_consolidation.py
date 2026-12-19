@@ -267,5 +267,75 @@ class SkillConsolidationTests(unittest.TestCase):
             self.assertIn('missing=', r2.stderr)
             self.assertEqual(len([p for p in store.iterdir() if p.is_dir() and p.name.startswith('hub-')]), 22)
 
+    def test_hub_mode_manifest_passes_check_manifest(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import check_manifest
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            hub_dir = root / "docs/skill-consolidation/hubs/hub-agents"
+            hub_dir.mkdir(parents=True)
+            (hub_dir / "SKILL.md").write_text(
+                "---" + NL + "name: hub-agents" + NL + "description: agents" + NL + "---" + NL,
+                encoding="utf-8")
+            leaf = root / "SKILL/content/tier0/leaf-a"
+            leaf.mkdir(parents=True)
+            (leaf / "SKILL.md").write_text(
+                "---" + NL + "name: leaf-a" + NL + "description: leaf" + NL + "---" + NL,
+                encoding="utf-8")
+            scratch = root / ".scratch/bundle/SKILL/content/tier0/leaf-a"
+            scratch.mkdir(parents=True)
+            (scratch / "SKILL.md").write_text(
+                "---" + NL + "name: leaf-a" + NL + "description: duplicate copy" + NL + "---" + NL,
+                encoding="utf-8")
+            (root / "scripts").mkdir()
+            (root / "scripts/install-manifest.txt").write_text(
+                "hub-agents|docs/skill-consolidation/hubs/hub-agents|A" + NL, encoding="utf-8")
+            (root / "scripts/install-holdback.txt").write_text("leaf-a|tier0|content" + NL, encoding="utf-8")
+            (root / "scripts/skill-tiers.txt").write_text(
+                "hub-agents|A" + NL + "leaf-a|A" + NL, encoding="utf-8")
+            self.assertEqual(check_manifest.check(root), [])
+            (hub_dir / "SKILL.md").write_text(
+                "---" + NL + "name: wrong" + NL + "description: x" + NL + "---" + NL,
+                encoding="utf-8")
+            errors = check_manifest.check(root)
+            self.assertTrue(any("hub name mismatch" in e for e in errors), errors)
+
+    def test_installer_rollback_restores_scope_mode(self):
+        with tempfile.TemporaryDirectory() as td:
+            store = Path(td) / "store"
+            store.mkdir()
+            (store / "old-skill").mkdir()
+            (store / "old-skill" / "SKILL.md").write_text(
+                "---" + NL + "name: old-skill" + NL + "description: old" + NL + "---" + NL,
+                encoding="utf-8")
+            scope = Path(td) / "scope.json"
+            scope.write_text('{"mode": "skills"}', encoding="utf-8")
+            archive = Path(td) / "archive"
+            r = run([sys.executable, "scripts/install-skill-hubs.py", "--store", str(store),
+                     "--archive", str(archive), "--apply", "--archive-mode", "all",
+                     "--confirm-archive", "--set-hub-mode", "--scope-file", str(scope)])
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertEqual(json.loads(scope.read_text(encoding="utf-8"))["mode"], "hubs")
+            r2 = run([sys.executable, "scripts/install-skill-hubs.py", "--store", str(store),
+                      "--archive", str(archive), "--rollback", "--apply"])
+            self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+            self.assertEqual(json.loads(scope.read_text(encoding="utf-8"))["mode"], "skills")
+            self.assertEqual([p.name for p in store.iterdir() if p.is_dir()], ["old-skill"])
+
+    def test_build_manifest_holdback_out_in_skills_mode(self):
+        powershell = shutil.which("powershell")
+        if not powershell:
+            self.skipTest("powershell unavailable")
+        with tempfile.TemporaryDirectory() as td:
+            manifest = Path(td) / "m.txt"
+            holdback = Path(td) / "h.txt"
+            r = run([powershell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+                     "scripts/build-manifest.ps1", "-Mode", "skills", "-OutFile", str(manifest),
+                     "-HoldbackOut", str(holdback), "-Quiet"])
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertTrue(holdback.exists())
+            self.assertFalse((Path(td) / "install-holdback.txt").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

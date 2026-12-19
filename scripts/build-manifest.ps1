@@ -120,7 +120,7 @@ $HostSkills = @()
 # 通用 `skills`——`SKILL/software-development/mattpocock/skills/...`、
 # `SKILL/video/tier2/video-use/skills/`、pstack 的 `references/upstream/.../skills`
 # 都是真正在用的路径，通用匹配会把它们一起吞掉。
-$skipDirs = '[\\/](\.git|\.github|\.changeset|\.claude-plugin|\.out-of-scope|\.cindy-worktrees|\.worktrees|node_modules|archived|vendor|docs|examples|DISTILLED|TEMPLATE[A-Za-z0-9_-]*)[\\/]|[\\/]tier\d[\\/][^\\/]+[\\/]skills[\\/]'
+$skipDirs = '[\\/](\.git|\.github|\.changeset|\.claude-plugin|\.out-of-scope|\.cindy-worktrees|\.worktrees|\.scratch|node_modules|archived|vendor|docs|examples|DISTILLED|TEMPLATE[A-Za-z0-9_-]*)[\\/]|[\\/]tier\d[\\/][^\\/]+[\\/]skills[\\/]'
 
 $curated = @{}
 Get-ChildItem -LiteralPath $Vault -Recurse -Directory -ErrorAction SilentlyContinue |
@@ -435,7 +435,8 @@ foreach ($name in ($excluded.Keys | Sort-Object)) {
   $e = $excluded[$name]
   $holdLines.Add(('{0}|{1}|{2}' -f $name, $e.Band, $e.Category))
 }
-[System.IO.File]::WriteAllLines($holdOut, $holdLines, (New-Object System.Text.UTF8Encoding($false)))
+$holdTarget = if ($HoldbackOut) { $HoldbackOut } else { $holdOut }
+[System.IO.File]::WriteAllLines($holdTarget, $holdLines, (New-Object System.Text.UTF8Encoding($false)))
 if (-not $Quiet) {
   Write-Host ("manifest written: {0} skills installed ({1} held back), {2}" -f ($winner.Count - $excluded.Count), $excluded.Count, $out)
 }
