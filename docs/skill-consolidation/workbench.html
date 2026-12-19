@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill Consolidation Workbench · 2026-12-18</title>
+<style>
+  :root{--bg:#f6f7f9;--panel:#ffffff;--ink:#17202a;--muted:#5d6b7a;--line:#dfe5ec;--accent:#2563eb;--ok:#0f8a5f;--warn:#b45309;--bad:#b91c1c;--chip:#eef2f7;}
+  @media (prefers-color-scheme: dark){:root{--bg:#0f141a;--panel:#161d26;--ink:#e7edf4;--muted:#9aa8b6;--line:#2a3542;--accent:#6ea8ff;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--chip:#1e2833;}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  main{max-width:1180px;margin:0 auto;padding:22px 16px 48px}
+  h1{font-size:24px;margin:0 0 4px} h2{font-size:16px;margin:0 0 12px} h3{font-size:14px;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .grid{display:grid;gap:14px}
+  .kpis{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:14px}
+  .two{grid-template-columns:1.2fr .8fr}
+  .three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+  .kpi .v{font-size:24px;font-weight:700;line-height:1.2} .kpi .l{color:var(--muted);font-size:12px;margin-top:4px}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted);font-size:12px;margin-right:4px}
+  .pill.ok{color:var(--ok)} .pill.warn{color:var(--warn)} .pill.bad{color:var(--bad)}
+  .bar{height:10px;background:var(--chip);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+  .bar > i{display:block;height:100%;background:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
+  .done{color:var(--ok);font-weight:600}.review{color:var(--warn);font-weight:600}.pending{color:var(--muted);font-weight:600}
+  .flow{width:100%;height:auto;display:block}
+  .chart{width:100%;height:auto;display:block}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  ul{margin:6px 0 0 18px;padding:0} li{margin:4px 0}
+  .note{color:var(--muted);font-size:12px}
+  .tag{font-size:11px;padding:2px 6px;border-radius:6px;background:var(--chip);color:var(--muted)}
+  @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.two,.three,.cols{grid-template-columns:1fr}}
+  @media (max-width:520px){main{padding:14px 10px 32px}h1{font-size:20px}.kpi .v{font-size:20px}table{font-size:12px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Skill Context Consolidation</h1>
+  <p class="sub">Workbench · spec 2026-12-18 · 22 hubs / 320 leaves · current progress <b>10/14 done</b> (0 in review, 4 pending)</p>
+
+  <section class="grid kpis">
+    <div class="card kpi"><div class="v">320</div><div class="l">vault leaves (11 categories)</div></div>
+    <div class="card kpi"><div class="v">22</div><div class="l">hub front doors (6.9%)</div></div>
+    <div class="card kpi"><div class="v">5,752</div><div class="l">listing chars ≈ 1.44k–1.64k tok</div></div>
+    <div class="card kpi"><div class="v">94.6%</div><div class="l">lexical routing 53/56</div></div>
+    <div class="card kpi"><div class="v">95.3%</div><div class="l">metadata chars cut vs 121,740</div></div>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Architecture</h2>
+      <svg class="flow" viewBox="0 0 760 300" role="img" aria-label="Architecture diagram">
+        <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+        <g font-family="system-ui,Microsoft YaHei" font-size="12" fill="#17202a">
+          <rect x="8" y="24" width="150" height="82" rx="10" fill="#e8f0fe" stroke="#93b4f5"/>
+          <text x="20" y="48" font-weight="700">SKILL/ vault</text><text x="20" y="68">320 leaf SKILL.md</text><text x="20" y="86">11 categories</text>
+          <rect x="200" y="24" width="150" height="82" rx="10" fill="#fff4e5" stroke="#f0b56a"/>
+          <text x="212" y="48" font-weight="700">build-skill-hubs.py</text><text x="212" y="68">regex + defaults</text><text x="212" y="86">320/320 coverage</text>
+          <rect x="392" y="24" width="150" height="82" rx="10" fill="#e7f7ef" stroke="#7bd3ad"/>
+          <text x="404" y="48" font-weight="700">22 hub SKILL.md</text><text x="404" y="68">description + routes</text><text x="404" y="86">5,752 listing chars</text>
+          <rect x="584" y="24" width="160" height="82" rx="10" fill="#f3e8ff" stroke="#c4a1f0"/>
+          <text x="596" y="48" font-weight="700">Preview store</text><text x="596" y="68">22 hubs only</text><text x="596" y="86">real store untouched</text>
+          <line x1="160" y1="65" x2="196" y2="65" stroke="#64748b" marker-end="url(#a)"/>
+          <line x1="352" y1="65" x2="388" y2="65" stroke="#64748b" marker-end="url(#a)"/>
+          <line x1="544" y1="65" x2="580" y2="65" stroke="#64748b" marker-end="url(#a)"/>
+          <rect x="8" y="150" width="170" height="76" rx="10" fill="#eef2f7" stroke="#cbd5e1"/>
+          <text x="20" y="174" font-weight="700">Audit script</text><text x="20" y="192">buckets + token math</text><text x="20" y="210">121,740 chars</text>
+          <rect x="200" y="150" width="170" height="76" rx="10" fill="#eef2f7" stroke="#cbd5e1"/>
+          <text x="212" y="174" font-weight="700">Tests (unittest)</text><text x="212" y="192">13/13 OK</text><text x="212" y="210">routing smoke 94.6%</text>
+          <rect x="392" y="150" width="170" height="76" rx="10" fill="#eef2f7" stroke="#cbd5e1"/>
+          <text x="404" y="174" font-weight="700">Docs / roles</text><text x="404" y="192">product + technical</text><text x="404" y="210">handoff + 4 roles</text>
+          <rect x="584" y="150" width="160" height="76" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+          <text x="596" y="174" font-weight="700">Cutover (gated)</text><text x="596" y="192">archive old store</text><text x="596" y="210">owner approval required</text>
+          <line x1="90" y1="150" x2="90" y2="110" stroke="#64748b" marker-end="url(#a)"/>
+          <line x1="285" y1="150" x2="285" y2="110" stroke="#64748b" marker-end="url(#a)"/>
+          <line x1="477" y1="150" x2="477" y2="110" stroke="#64748b" marker-end="url(#a)"/>
+          <line x1="664" y1="150" x2="664" y2="110" stroke="#64748b" stroke-dasharray="4 3" marker-end="url(#a)"/>
+          <text x="20" y="270" fill="#5d6b7a">Data flow: leaf catalog → deterministic hub mapping → clean preview → verified docs; destructive cutover stays separate.</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card">
+      <h2>Token budget comparison</h2>
+      <svg class="chart" viewBox="0 0 420 230" role="img" aria-label="Token bar chart">
+        <g font-family="system-ui" font-size="12" fill="#17202a">
+          <text x="8" y="20" fill="#5d6b7a">tokens (3.5 chars/token)</text>
+          <text x="8" y="55">Store full</text><rect x="105" y="42" width="290" height="18" rx="4" fill="#b91c1c"/><text x="402" y="56">34,783</text>
+          <text x="8" y="90">Manifest 120</text><rect x="105" y="77" width="123" height="18" rx="4" fill="#b45309"/><text x="234" y="91">14,947</text>
+          <text x="8" y="125">Cindy listing</text><rect x="105" y="112" width="62" height="18" rx="4" fill="#2563eb"/><text x="173" y="126">7,510</text>
+          <text x="8" y="160">22 hubs</text><rect x="105" y="147" width="14" height="18" rx="4" fill="#0f8a5f"/><text x="125" y="161">1,643</text>
+          <line x1="105" y1="185" x2="395" y2="185" stroke="#94a3b8" stroke-dasharray="4 3"/>
+          <text x="105" y="204" fill="#5d6b7a">Claude 1% budget ≈ 2,000 tok (7,200 chars)</text>
+          <text x="105" y="220" fill="#5d6b7a">22 hubs sit comfortably inside budget; full store is 17x over.</text>
+        </g>
+      </svg>
+      <p class="note">10-turn example: 20k × 10 = 200k uncached; cached illustrative ≈43k equivalent. Cache saves cost, not context window.</p>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:14px">
+    <h2>Spec tasks</h2>
+    <div class="bar"><i style="width:71%"></i></div>
+    <p class="note">10/14 done (71%) · previous session 0% (no spec/handoff found) · current 71% · 0 in review · 4 pending</p>
+    <table>
+      <thead><tr><th>ID</th><th>Task</th><th>Status</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>T1</td><td>Audit current surface</td><td class="done">done</td><td>evidence/context-audit-2026-12-18.json</td></tr>
+        <tr><td>T2</td><td>10-turn token math</td><td class="done">done</td><td>audit JSON + manual</td></tr>
+        <tr><td>T3</td><td>22-hub taxonomy</td><td class="done">done</td><td>hub-catalog.json</td></tr>
+        <tr><td>T4</td><td>Generate hub SKILL.md</td><td class="done">done</td><td>hubs/ (22 dirs)</td></tr>
+        <tr><td>T5</td><td>Clean preview store</td><td class="done">done</td><td>docs/skill-consolidation/preview-store</td></tr>
+        <tr><td>T6</td><td>Unit tests + routing smoke</td><td class="done">done</td><td>13/13 unittest, 94.6%</td></tr>
+        <tr><td>T7</td><td>Manual / handoff / roles</td><td class="done">done</td><td>docs/skill-consolidation/</td></tr>
+        <tr><td>T8</td><td>Mermaid graph + session plan</td><td class="done">done</td><td>dependency-graph.mmd</td></tr>
+        <tr><td>T9</td><td>HTML workbench + screenshot</td><td class="done">done</td><td>workbench.html</td></tr>
+        <tr><td>T10</td><td>Council reviews (3 models x 2 + adversarial)</td><td class="done">done</td><td>council-review.md</td></tr>
+        <tr><td>T11</td><td>Real-store cutover / prune</td><td class="pending">pending</td><td>approval required</td></tr>
+        <tr><td>T12</td><td>Go game-server leaf</td><td class="pending">pending</td><td>gap recorded</td></tr>
+        <tr><td>T13</td><td>Live model routing eval</td><td class="pending">pending</td><td>lexical 94.6% baseline</td></tr>
+        <tr><td>T14</td><td>Skill usage telemetry</td><td class="pending">pending</td><td>no telemetry yet</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="cols" style="margin-top:14px">
+    <div class="card"><h3>Done</h3><ul><li>Audit + evidence</li><li>22 hubs / 320 leaves</li><li>Preview store 22 dirs</li><li>13/13 unittest</li><li>Docs, roles, Mermaid, workbench</li></ul></div>
+    <div class="card"><h3>Todo</h3><ul><li>Cutover approval + archive old store</li><li>game-server-go leaf</li><li>Live model routing eval</li><li>Skill usage telemetry</li></ul></div>
+    <div class="card"><h3>Blocking questions</h3><ul><li>Strict 22: archive the 128 external dirs too?</li><li>Approve moving vault-owned names out of store?</li><li>Who owns Go game-server content?</li></ul></div>
+  </section>
+
+  <section class="card" style="margin-top:14px">
+    <h2>Session dependency plan</h2>
+    <p class="note">Parallel start: S0 (audit/math) + S1 (taxonomy/generator). S2 tests after S1. S3 docs/workbench after S0+S2. S4 council after S3. S5 cutover next approved session.</p>
+    <svg class="flow" viewBox="0 0 900 150" role="img" aria-label="Session dependency graph">
+      <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
+      <g font-family="system-ui" font-size="12" fill="#17202a">
+        <rect x="8" y="20" width="120" height="44" rx="8" fill="#e8f0fe" stroke="#93b4f5"/><text x="22" y="46">S0 Audit / math</text>
+        <rect x="148" y="20" width="140" height="44" rx="8" fill="#e8f0fe" stroke="#93b4f5"/><text x="162" y="46">S1 Taxonomy / build</text>
+        <rect x="312" y="20" width="130" height="44" rx="8" fill="#e7f7ef" stroke="#7bd3ad"/><text x="326" y="46">S2 Tests / smoke</text>
+        <rect x="470" y="20" width="150" height="44" rx="8" fill="#fff4e5" stroke="#f0b56a"/><text x="484" y="46">S3 Docs / workbench</text>
+        <rect x="650" y="20" width="170" height="44" rx="8" fill="#f3e8ff" stroke="#c4a1f0"/><text x="662" y="46">S4 Council (3x2)</text>
+        <rect x="650" y="92" width="220" height="44" rx="8" fill="#fef2f2" stroke="#fca5a5"/><text x="662" y="118">S5 Cutover + telemetry</text>
+        <line x1="128" y1="42" x2="144" y2="42" stroke="#64748b" marker-end="url(#b)"/>
+        <line x1="288" y1="42" x2="308" y2="42" stroke="#64748b" marker-end="url(#b)"/>
+        <line x1="442" y1="42" x2="466" y2="42" stroke="#64748b" marker-end="url(#b)"/>
+        <line x1="620" y1="42" x2="646" y2="42" stroke="#64748b" marker-end="url(#b)"/>
+        <line x1="735" y1="64" x2="735" y2="88" stroke="#64748b" stroke-dasharray="4 3" marker-end="url(#b)"/>
+        <text x="8" y="108" fill="#5d6b7a">S0 and S1 are parallel first steps; S5 is gated by owner approval.</text>
+      </g>
+    </svg>
+  </section>
+</main>
+</body>
+</html>

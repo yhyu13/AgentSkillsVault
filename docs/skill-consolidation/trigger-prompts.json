@@ -1,0 +1,282 @@
+[
+  {
+    "id": "T01",
+    "expected_hub": "hub-video-code",
+    "prompt": "Make a 30-second explainer video with Remotion and animated charts"
+  },
+  {
+    "id": "T02",
+    "expected_hub": "hub-video-code",
+    "prompt": "Turn this HTML animation into a rendered MP4"
+  },
+  {
+    "id": "T03",
+    "expected_hub": "hub-video-3d",
+    "prompt": "Build a 3D underwater scene with volumetric light for a video"
+  },
+  {
+    "id": "T04",
+    "expected_hub": "hub-video-3d",
+    "prompt": "Create a procedural 3D forest flythrough in Three.js"
+  },
+  {
+    "id": "T05",
+    "expected_hub": "hub-video-edit",
+    "prompt": "Repack this 40-minute course video into five short clips"
+  },
+  {
+    "id": "T06",
+    "expected_hub": "hub-video-edit",
+    "prompt": "Add subtitles and TTS voiceover to my existing footage"
+  },
+  {
+    "id": "T07",
+    "expected_hub": "hub-game-ue",
+    "prompt": "Set up an Unreal Engine MCP workflow to debug my UE shader"
+  },
+  {
+    "id": "T08",
+    "expected_hub": "hub-game-ue",
+    "prompt": "Capture a RenderDoc frame in my Unreal project"
+  },
+  {
+    "id": "T09",
+    "expected_hub": "hub-game-h5",
+    "prompt": "Build a Phaser tower defense game in a single HTML file"
+  },
+  {
+    "id": "T10",
+    "expected_hub": "hub-game-h5",
+    "prompt": "Prototype a top-down HTML5 game and test it in browser"
+  },
+  {
+    "id": "T11",
+    "expected_hub": "hub-game-cg",
+    "prompt": "Model and rig a hard-surface prop in Blender"
+  },
+  {
+    "id": "T12",
+    "expected_hub": "hub-game-cg",
+    "prompt": "Create a procedural 3D environment with lighting and textures for my game"
+  },
+  {
+    "id": "T13",
+    "expected_hub": "hub-game-design",
+    "prompt": "Write a one-page GDD and production plan for my game"
+  },
+  {
+    "id": "T14",
+    "expected_hub": "hub-game-design",
+    "prompt": "Plan live ops and QA for a game release"
+  },
+  {
+    "id": "T15",
+    "expected_hub": "hub-design-ui",
+    "prompt": "Design a Linear-style dashboard UI and review the UX"
+  },
+  {
+    "id": "T16",
+    "expected_hub": "hub-design-ui",
+    "prompt": "Apply anti-slop design gates to this web prototype"
+  },
+  {
+    "id": "T17",
+    "expected_hub": "hub-design-presentation",
+    "prompt": "Build an HTML pitch deck for investors"
+  },
+  {
+    "id": "T18",
+    "expected_hub": "hub-design-presentation",
+    "prompt": "Create a branded PPTX presentation from this outline"
+  },
+  {
+    "id": "T19",
+    "expected_hub": "hub-design-visual",
+    "prompt": "Create a visual explainer diagram for this concept"
+  },
+  {
+    "id": "T20",
+    "expected_hub": "hub-design-visual",
+    "prompt": "Develop a brand kit and illustration direction"
+  },
+  {
+    "id": "T21",
+    "expected_hub": "hub-content-docs",
+    "prompt": "Convert this DOCX to PDF and clean the Excel sheet"
+  },
+  {
+    "id": "T22",
+    "expected_hub": "hub-content-docs",
+    "prompt": "Create a Feishu document and spreadsheet from these notes"
+  },
+  {
+    "id": "T23",
+    "expected_hub": "hub-content-media",
+    "prompt": "Generate AI image assets and control the visual style"
+  },
+  {
+    "id": "T24",
+    "expected_hub": "hub-content-media",
+    "prompt": "Use browser capture to collect reference images for a media package"
+  },
+  {
+    "id": "T25",
+    "expected_hub": "hub-content-writing",
+    "prompt": "Turn this blog post into a LinkedIn thread with my writing voice"
+  },
+  {
+    "id": "T26",
+    "expected_hub": "hub-content-writing",
+    "prompt": "Rewrite this technical article in a sharp Chinese style"
+  },
+  {
+    "id": "T27",
+    "expected_hub": "hub-software-core",
+    "prompt": "Fix this failing test and review the patch before shipping"
+  },
+  {
+    "id": "T28",
+    "expected_hub": "hub-software-core",
+    "prompt": "Refactor this module with TDD and verify the build"
+  },
+  {
+    "id": "T29",
+    "expected_hub": "hub-agents",
+    "prompt": "Review my agent loop guardrails and skill orchestration setup"
+  },
+  {
+    "id": "T30",
+    "expected_hub": "hub-agents",
+    "prompt": "Design a multi-agent repo governance workflow"
+  },
+  {
+    "id": "T31",
+    "expected_hub": "hub-software-planning",
+    "prompt": "Refactor my rough request into an executable prompt"
+  },
+  {
+    "id": "T32",
+    "expected_hub": "hub-software-planning",
+    "prompt": "Write a spec and tickets before implementation"
+  },
+  {
+    "id": "T33",
+    "expected_hub": "hub-strategy",
+    "prompt": "Build a DCF valuation and compare sector multiples"
+  },
+  {
+    "id": "T34",
+    "expected_hub": "hub-strategy",
+    "prompt": "Critique this deal structure and strategy proposal"
+  },
+  {
+    "id": "T35",
+    "expected_hub": "hub-wellbeing",
+    "prompt": "Help me design a plan for anxiety regulation and focus habits"
+  },
+  {
+    "id": "T36",
+    "expected_hub": "hub-wellbeing",
+    "prompt": "Create a deliberate practice routine for learning"
+  },
+  {
+    "id": "T37",
+    "expected_hub": "hub-execution",
+    "prompt": "Write my weekly report and summarize the project meeting"
+  },
+  {
+    "id": "T38",
+    "expected_hub": "hub-execution",
+    "prompt": "Prepare a one-on-one and performance review plan"
+  },
+  {
+    "id": "T39",
+    "expected_hub": "hub-devops",
+    "prompt": "Debug a Grafana dashboard with Prometheus cardinality issues"
+  },
+  {
+    "id": "T40",
+    "expected_hub": "hub-devops",
+    "prompt": "Set up Loki and Tempo alerting for incident response"
+  },
+  {
+    "id": "T41",
+    "expected_hub": "hub-knowledge",
+    "prompt": "Turn this analysis into a growing research wiki in my vault"
+  },
+  {
+    "id": "T42",
+    "expected_hub": "hub-knowledge",
+    "prompt": "Build a knowledge graph from my book chapter notes"
+  },
+  {
+    "id": "T43",
+    "expected_hub": "hub-math-data",
+    "prompt": "Check this mathematical proof for rigor"
+  },
+  {
+    "id": "T44",
+    "expected_hub": "hub-math-data",
+    "prompt": "Explain the neural manifold geometry result step by step"
+  },
+  {
+    "id": "T45",
+    "expected_hub": "hub-video-code",
+    "prompt": "用 Remotion 做一个 30 秒科技解释视频"
+  },
+  {
+    "id": "T46",
+    "expected_hub": "hub-game-ue",
+    "prompt": "帮我在 Unreal Engine 里调试 UE 着色器和 RenderDoc 抓帧"
+  },
+  {
+    "id": "T47",
+    "expected_hub": "hub-game-h5",
+    "prompt": "做一个 Phaser 单文件 HTML5 塔防小游戏"
+  },
+  {
+    "id": "T48",
+    "expected_hub": "hub-software-core",
+    "prompt": "修复这个失败测试并做代码审查后提交"
+  },
+  {
+    "id": "T49",
+    "expected_hub": "hub-design-presentation",
+    "prompt": "根据大纲生成一份 PPTX 路演幻灯片"
+  },
+  {
+    "id": "T50",
+    "expected_hub": "hub-devops",
+    "prompt": "排查 Grafana 看板的 Prometheus 基数问题"
+  },
+  {
+    "id": "T51",
+    "expected_hub": "__none__",
+    "prompt": "What is the weather in Shanghai tomorrow?"
+  },
+  {
+    "id": "T52",
+    "expected_hub": "__none__",
+    "prompt": "Tell me a joke about cats"
+  },
+  {
+    "id": "T53",
+    "expected_hub": "__none__",
+    "prompt": "Who won the 1998 World Cup?"
+  },
+  {
+    "id": "T54",
+    "expected_hub": "__none__",
+    "prompt": "What time is it in Tokyo right now?"
+  },
+  {
+    "id": "T55",
+    "expected_hub": "__none__",
+    "prompt": "Recommend a movie for tonight"
+  },
+  {
+    "id": "T56",
+    "expected_hub": "__none__",
+    "prompt": "Book a flight to Paris next Friday"
+  }
+]

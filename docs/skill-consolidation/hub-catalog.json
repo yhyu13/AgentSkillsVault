@@ -1,0 +1,2614 @@
+{
+  "generated_for": "2026-12-18",
+  "hub_count": 22,
+  "leaf_count": 389,
+  "assigned_leaf_count": 389,
+  "listing_chars": 5752,
+  "listing_tokens_3_5": 1643,
+  "listing_tokens_4": 1438,
+  "max_description_chars": 278,
+  "hubs": [
+    {
+      "id": "hub-video-code",
+      "title": "Code-to-video and motion graphics",
+      "description": "Code-to-video, motion graphics, explainers, Remotion, Manim, HyperFrames, HTML/CSS animation, prompt-to-video. Use for programmable or generated video. Not for editing existing footage (hub-video-edit) or 3D asset scenes (hub-video-3d).",
+      "use_when": "The user wants a video generated from code, HTML, prompts, slides, or motion-graphics data.",
+      "not_for": "Editing existing footage, repacking long videos, or building 3D asset scenes.",
+      "leaf_count": 17,
+      "leaves": [
+        {
+          "name": "ai-video-production",
+          "path": "SKILL/video/tier2/ai-video-production/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        },
+        {
+          "name": "anidoodle",
+          "path": "SKILL/video/tier1/anidoodle/SKILL.md",
+          "category": "video",
+          "band": "tier1"
+        },
+        {
+          "name": "guizang-product-video-skill",
+          "path": "SKILL/video/tier1/guizang-product-video-skill/SKILL.md",
+          "category": "video",
+          "band": "tier1"
+        },
+        {
+          "name": "h3-seedance-prompt-library",
+          "path": "SKILL/video/tier0/h3-seedance-prompt-library/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "hyperframes-video-director",
+          "path": "SKILL/video/tier2/hyperframes-video-director/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        },
+        {
+          "name": "lemo-opuscar",
+          "path": "SKILL/video/tier3/lemo-opuscar/SKILL.md",
+          "category": "video",
+          "band": "tier3"
+        },
+        {
+          "name": "manim-video",
+          "path": "SKILL/video/tier0/manim-video/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "motion-showreel",
+          "path": "SKILL/video/tier0/motion-showreel/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "optimize-web-animations",
+          "path": "SKILL/video/tier1/optimize-web-animations/SKILL.md",
+          "category": "video",
+          "band": "tier1"
+        },
+        {
+          "name": "opus-video-prompts",
+          "path": "SKILL/video/tier3/opus-video-prompts/SKILL.md",
+          "category": "video",
+          "band": "tier3"
+        },
+        {
+          "name": "remotion-captions",
+          "path": "SKILL/video/tier3/remotion-captions/SKILL.md",
+          "category": "video",
+          "band": "tier3"
+        },
+        {
+          "name": "remotion-interactivity",
+          "path": "SKILL/video/tier2/remotion-interactivity/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        },
+        {
+          "name": "remotion-markup",
+          "path": "SKILL/video/tier1/remotion-markup/SKILL.md",
+          "category": "video",
+          "band": "tier1"
+        },
+        {
+          "name": "remotion-video-engineering-distilled",
+          "path": "SKILL/video/tier3/remotion-video-engineering-distilled/SKILL.md",
+          "category": "video",
+          "band": "tier3"
+        },
+        {
+          "name": "video-production",
+          "path": "SKILL/design/tier0/video-production/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "video-to-deck-reel",
+          "path": "SKILL/video/tier0/video-to-deck-reel/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "video-to-superprompt",
+          "path": "SKILL/video/tier2/video-to-superprompt/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        }
+      ],
+      "external_routes": [
+        {
+          "name": "mg-code-to-video",
+          "path": "~/.agents/skills/mg-code-to-video/SKILL.md",
+          "trigger": "Code-rendered motion-graphics short film; 15 MG styles, exact text/numbers, deterministic re-render. External skill: route only if installed."
+        }
+      ]
+    },
+    {
+      "id": "hub-video-3d",
+      "title": "3D video scenes and asset looks",
+      "description": "3D video scenes, underwater/sky/terrain worlds, volumetric lighting, materials, water, sky, textures, camera tours, Three.js/Blender looks. Use for a 3D visual built for video. Not for game 3D assets (hub-game-cg) or 2D motion graphics (hub-video-code).",
+      "use_when": "The deliverable is a 3D look, scene, asset, or animation for video.",
+      "not_for": "Game systems, gameplay logic, or 2D code-to-video edits.",
+      "leaf_count": 16,
+      "leaves": [
+        {
+          "name": "3d-cloth-material",
+          "path": "SKILL/video/tier3/3d-cloth-material/SKILL.md",
+          "category": "video",
+          "band": "tier3"
+        },
+        {
+          "name": "3d-falling-leaves",
+          "path": "SKILL/video/tier3/3d-falling-leaves/SKILL.md",
+          "category": "video",
+          "band": "tier3"
+        },
+        {
+          "name": "3d-four-seasons",
+          "path": "SKILL/video/tier2/3d-four-seasons/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        },
+        {
+          "name": "3d-high-poly-models",
+          "path": "SKILL/video/tier2/3d-high-poly-models/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        },
+        {
+          "name": "3d-high-resolution-textures",
+          "path": "SKILL/video/tier3/3d-high-resolution-textures/SKILL.md",
+          "category": "video",
+          "band": "tier3"
+        },
+        {
+          "name": "3d-metal-material",
+          "path": "SKILL/video/tier2/3d-metal-material/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        },
+        {
+          "name": "3d-orbit-inspect-demo",
+          "path": "SKILL/video/tier2/3d-orbit-inspect-demo/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        },
+        {
+          "name": "3d-paper-material",
+          "path": "SKILL/video/tier3/3d-paper-material/SKILL.md",
+          "category": "video",
+          "band": "tier3"
+        },
+        {
+          "name": "3d-retina-resolution",
+          "path": "SKILL/video/tier3/3d-retina-resolution/SKILL.md",
+          "category": "video",
+          "band": "tier3"
+        },
+        {
+          "name": "3d-sky-background",
+          "path": "SKILL/video/tier3/3d-sky-background/SKILL.md",
+          "category": "video",
+          "band": "tier3"
+        },
+        {
+          "name": "3d-sky-rays",
+          "path": "SKILL/video/tier3/3d-sky-rays/SKILL.md",
+          "category": "video",
+          "band": "tier3"
+        },
+        {
+          "name": "3d-ultra-realistic-water",
+          "path": "SKILL/video/tier1/3d-ultra-realistic-water/SKILL.md",
+          "category": "video",
+          "band": "tier1"
+        },
+        {
+          "name": "3d-underwater-god-rays",
+          "path": "SKILL/video/tier2/3d-underwater-god-rays/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        },
+        {
+          "name": "3d-virtual-tour",
+          "path": "SKILL/video/tier3/3d-virtual-tour/SKILL.md",
+          "category": "video",
+          "band": "tier3"
+        },
+        {
+          "name": "3d-wood-lighting-scorecard",
+          "path": "SKILL/video/tier1/3d-wood-lighting-scorecard/SKILL.md",
+          "category": "video",
+          "band": "tier1"
+        },
+        {
+          "name": "3d-wood-material",
+          "path": "SKILL/video/tier3/3d-wood-material/SKILL.md",
+          "category": "video",
+          "band": "tier3"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-video-edit",
+      "title": "Video editing, repacking, and showreels",
+      "description": "Video editing, repacking, course/film cut-downs, showreels, subtitles, TTS, ffmpeg, briefs, audits, and long-to-short workflows. Use for existing footage or a finished video workflow. Not for code-generated motion graphics (hub-video-code).",
+      "use_when": "The user has footage or a video brief and needs edit, repack, subtitle, voice, or showreel work.",
+      "not_for": "Generating a new 3D scene or a code-driven motion graphic.",
+      "leaf_count": 17,
+      "leaves": [
+        {
+          "name": "bili-talk-repack",
+          "path": "SKILL/video/tier0/bili-talk-repack/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "bili-talk-showreel",
+          "path": "SKILL/video/tier0/bili-talk-showreel/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "bili-video-brief",
+          "path": "SKILL/video/tier0/bili-video-brief/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "bili-video-repack",
+          "path": "SKILL/video/tier1/bili-video-repack/SKILL.md",
+          "category": "video",
+          "band": "tier1"
+        },
+        {
+          "name": "course-repack",
+          "path": "SKILL/video/tier0/course-repack/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "deliberate-practice-talk",
+          "path": "SKILL/video/tier0/deliberate-practice-talk/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "elevenlabs-tts",
+          "path": "SKILL/video/tier2/elevenlabs-tts/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        },
+        {
+          "name": "ffmpeg",
+          "path": "SKILL/video/tier2/ffmpeg/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        },
+        {
+          "name": "film-repack",
+          "path": "SKILL/video/tier0/film-repack/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "layered-landscape-motion",
+          "path": "SKILL/video/tier0/layered-landscape-motion/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "mg-code-to-video",
+          "path": "SKILL/video/tier0/mg-code-to-video/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "motion-visual-feedback",
+          "path": "SKILL/video/tier0/motion-visual-feedback/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "one-take-film-audit",
+          "path": "SKILL/video/tier0/one-take-film-audit/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "onetake",
+          "path": "SKILL/video/tier0/onetake/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "spatial-cut-continuity",
+          "path": "SKILL/video/tier0/spatial-cut-continuity/SKILL.md",
+          "category": "video",
+          "band": "tier0"
+        },
+        {
+          "name": "tygg-ai-film-studio",
+          "path": "SKILL/video/tier1/tygg-ai-film-studio/SKILL.md",
+          "category": "video",
+          "band": "tier1"
+        },
+        {
+          "name": "video-use",
+          "path": "SKILL/video/tier2/video-use/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-game-ue",
+      "title": "Unreal Engine and RenderDoc",
+      "description": "Unreal Engine, UE MCP, RenderDoc capture, UE shaders, engine project setup, and UE specialist roles. Use for UE editor, blueprint/C++, shader, or capture work. Not for H5/Phaser games (hub-game-h5) or Blender asset creation (hub-game-cg).",
+      "use_when": "The project runs in Unreal Engine or needs UE-specific debugging, capture, or production roles.",
+      "not_for": "Web/HTML games, Go servers, or generic Blender modeling.",
+      "leaf_count": 8,
+      "leaves": [
+        {
+          "name": "colleague-ue-app-specialist",
+          "path": "SKILL/agents/tier3/colleague-ue-app-specialist/SKILL.md",
+          "category": "agents",
+          "band": "tier3"
+        },
+        {
+          "name": "colleague-ue-engine-architect",
+          "path": "SKILL/agents/tier3/colleague-ue-engine-architect/SKILL.md",
+          "category": "agents",
+          "band": "tier3"
+        },
+        {
+          "name": "colleague-ue-prod-team-lead",
+          "path": "SKILL/agents/tier3/colleague-ue-prod-team-lead/SKILL.md",
+          "category": "agents",
+          "band": "tier3"
+        },
+        {
+          "name": "colleague-ue-tech-planner",
+          "path": "SKILL/agents/tier3/colleague-ue-tech-planner/SKILL.md",
+          "category": "agents",
+          "band": "tier3"
+        },
+        {
+          "name": "engine-project-agent-v2",
+          "path": "SKILL/game-dev/tier3/engine-project-agent-v2/SKILL.md",
+          "category": "game-dev",
+          "band": "tier3"
+        },
+        {
+          "name": "ue-renderdoc-auto-capture",
+          "path": "SKILL/game-dev/tier0/ue-renderdoc-auto-capture/SKILL.md",
+          "category": "game-dev",
+          "band": "tier0"
+        },
+        {
+          "name": "ue4-shader-debug",
+          "path": "SKILL/game-dev/tier2/ue4-shader-debug/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "unreal-mcp-workbench",
+          "path": "SKILL/game-dev/tier0/unreal-mcp-workbench/SKILL.md",
+          "category": "game-dev",
+          "band": "tier0"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-game-h5",
+      "title": "H5, HTML, and Phaser games",
+      "description": "H5/HTML5 games, Phaser, single-file HTML games, web game prototypes, grid logic, platformer/tower-defense/top-down patterns, and web game testing. Use for browser games. Not for UE (hub-game-ue) or 3D asset production (hub-game-cg).",
+      "use_when": "The game runs in a browser and can be built with HTML, Canvas, Phaser, or a tiny web runtime.",
+      "not_for": "Native engine projects, heavy 3D art pipelines, or backend-only servers.",
+      "leaf_count": 15,
+      "leaves": [
+        {
+          "name": "cat-game-architecture",
+          "path": "SKILL/game-dev/tier2/cat-game-architecture/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "game-archetype-classifier",
+          "path": "SKILL/game-dev/tier4/game-archetype-classifier/SKILL.md",
+          "category": "game-dev",
+          "band": "tier4"
+        },
+        {
+          "name": "game-build-verification",
+          "path": "SKILL/game-dev/tier4/game-build-verification/SKILL.md",
+          "category": "game-dev",
+          "band": "tier4"
+        },
+        {
+          "name": "game-debug",
+          "path": "SKILL/game-dev/tier3/game-debug/SKILL.md",
+          "category": "game-dev",
+          "band": "tier3"
+        },
+        {
+          "name": "game-grid-logic",
+          "path": "SKILL/game-dev/tier3/game-grid-logic/SKILL.md",
+          "category": "game-dev",
+          "band": "tier3"
+        },
+        {
+          "name": "game-platformer",
+          "path": "SKILL/game-dev/tier4/game-platformer/SKILL.md",
+          "category": "game-dev",
+          "band": "tier4"
+        },
+        {
+          "name": "game-proto-validation-v2",
+          "path": "SKILL/game-dev/tier3/game-proto-validation-v2/SKILL.md",
+          "category": "game-dev",
+          "band": "tier3"
+        },
+        {
+          "name": "game-template",
+          "path": "SKILL/game-dev/tier4/game-template/SKILL.md",
+          "category": "game-dev",
+          "band": "tier4"
+        },
+        {
+          "name": "game-template-engineering",
+          "path": "SKILL/game-dev/tier4/game-template-engineering/SKILL.md",
+          "category": "game-dev",
+          "band": "tier4"
+        },
+        {
+          "name": "game-top-down-action",
+          "path": "SKILL/game-dev/tier4/game-top-down-action/SKILL.md",
+          "category": "game-dev",
+          "band": "tier4"
+        },
+        {
+          "name": "game-tower-defense",
+          "path": "SKILL/game-dev/tier3/game-tower-defense/SKILL.md",
+          "category": "game-dev",
+          "band": "tier3"
+        },
+        {
+          "name": "game-ui-heavy-narrative",
+          "path": "SKILL/game-dev/tier4/game-ui-heavy-narrative/SKILL.md",
+          "category": "game-dev",
+          "band": "tier4"
+        },
+        {
+          "name": "phaser-gamedev",
+          "path": "SKILL/game-dev/tier2/phaser-gamedev/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "single-file-html-game",
+          "path": "SKILL/game-dev/tier0/single-file-html-game/SKILL.md",
+          "category": "game-dev",
+          "band": "tier0"
+        },
+        {
+          "name": "webapp-testing",
+          "path": "SKILL/game-dev/tier1/webapp-testing/SKILL.md",
+          "category": "game-dev",
+          "band": "tier1"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-game-cg",
+      "title": "Game CG, Blender, 3D art, and audio",
+      "description": "Game CG, Blender, 3D modeling, game 3D environment, sculpting, rigging, UV, texture, hard-surface, lighting, rendering, VFX, animation, audio, procedural scenes. Use for game art/CG assets. Not for H5 gameplay (hub-game-h5) or GDD/design docs (hub-game-design).",
+      "use_when": "The task is game art, 3D/CG production, animation, VFX, lighting, or audio asset creation.",
+      "not_for": "Gameplay code, GDD/production planning, or marketing video editing.",
+      "leaf_count": 32,
+      "leaves": [
+        {
+          "name": "ai-3d-character-pipeline",
+          "path": "SKILL/game-dev/tier2/ai-3d-character-pipeline/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "ai-3d-scene-pipeline",
+          "path": "SKILL/game-dev/tier2/ai-3d-scene-pipeline/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "animation",
+          "path": "SKILL/game-dev/tier2/animation/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "blender-director",
+          "path": "SKILL/game-dev/tier1/blender-director/SKILL.md",
+          "category": "game-dev",
+          "band": "tier1"
+        },
+        {
+          "name": "blender-game-assets-v2",
+          "path": "SKILL/game-dev/tier2/blender-game-assets-v2/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "blender-modeler",
+          "path": "SKILL/game-dev/tier2/blender-modeler/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "collision-proxy",
+          "path": "SKILL/game-dev/tier2/collision-proxy/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "compositing",
+          "path": "SKILL/game-dev/tier2/compositing/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "environment-artist",
+          "path": "SKILL/game-dev/tier2/environment-artist/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "game-art-director",
+          "path": "SKILL/game-dev/tier3/game-art-director/SKILL.md",
+          "category": "game-dev",
+          "band": "tier3"
+        },
+        {
+          "name": "game-asset-art-direction",
+          "path": "SKILL/game-dev/tier3/game-asset-art-direction/SKILL.md",
+          "category": "game-dev",
+          "band": "tier3"
+        },
+        {
+          "name": "game-audio-director",
+          "path": "SKILL/game-dev/tier2/game-audio-director/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "geometry-nodes",
+          "path": "SKILL/game-dev/tier2/geometry-nodes/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "hair-groom",
+          "path": "SKILL/game-dev/tier2/hair-groom/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "hard-surface",
+          "path": "SKILL/game-dev/tier2/hard-surface/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "horror-style",
+          "path": "SKILL/game-dev/tier2/horror-style/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "lighting",
+          "path": "SKILL/game-dev/tier2/lighting/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "lod-pipeline",
+          "path": "SKILL/game-dev/tier2/lod-pipeline/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "physics-sim",
+          "path": "SKILL/game-dev/tier2/physics-sim/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "procedural-3d-scenes",
+          "path": "SKILL/game-dev/tier2/procedural-3d-scenes/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "prop-artist",
+          "path": "SKILL/game-dev/tier2/prop-artist/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "reference-to-playable-3d",
+          "path": "SKILL/game-dev/tier0/reference-to-playable-3d/SKILL.md",
+          "category": "game-dev",
+          "band": "tier0"
+        },
+        {
+          "name": "rendering",
+          "path": "SKILL/game-dev/tier2/rendering/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "retopology",
+          "path": "SKILL/game-dev/tier2/retopology/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "rigging",
+          "path": "SKILL/game-dev/tier2/rigging/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "scene-assembly",
+          "path": "SKILL/game-dev/tier2/scene-assembly/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "sculpting",
+          "path": "SKILL/game-dev/tier2/sculpting/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "texture-workflow",
+          "path": "SKILL/game-dev/tier2/texture-workflow/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "three-clay-scenes",
+          "path": "SKILL/game-dev/tier2/three-clay-scenes/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "three-procedural-scenes",
+          "path": "SKILL/game-dev/tier2/three-procedural-scenes/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "uv-workflow",
+          "path": "SKILL/game-dev/tier2/uv-workflow/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "vfx-fx",
+          "path": "SKILL/game-dev/tier2/vfx-fx/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-game-design",
+      "title": "Game design, production, QA, and live ops",
+      "description": "Game GDD, one-page GDD, game plan, production plan, design strategy, live ops, QA, release, studio leadership, technical design docs, AI behavior trees. Use for game planning. Not for UE (hub-game-ue), H5 code (hub-game-h5), or CG assets (hub-game-cg).",
+      "use_when": "The user needs game design, production planning, QA, release, or live-ops work.",
+      "not_for": "Hands-on UE/H5 implementation or 3D asset creation.",
+      "leaf_count": 21,
+      "leaves": [
+        {
+          "name": "blockbench-ai-modeling",
+          "path": "SKILL/game-dev/tier0/blockbench-ai-modeling/SKILL.md",
+          "category": "game-dev",
+          "band": "tier0"
+        },
+        {
+          "name": "blockbench-mcp-modeling",
+          "path": "SKILL/game-dev/tier0/blockbench-mcp-modeling/SKILL.md",
+          "category": "game-dev",
+          "band": "tier0"
+        },
+        {
+          "name": "fable52-reproduction",
+          "path": "SKILL/game-dev/tier0/fable52-reproduction/SKILL.md",
+          "category": "game-dev",
+          "band": "tier0"
+        },
+        {
+          "name": "game-ai-behavior-tree-llm",
+          "path": "SKILL/game-dev/tier0/game-ai-behavior-tree-llm/SKILL.md",
+          "category": "game-dev",
+          "band": "tier0"
+        },
+        {
+          "name": "game-design-strategist",
+          "path": "SKILL/game-dev/tier3/game-design-strategist/SKILL.md",
+          "category": "game-dev",
+          "band": "tier3"
+        },
+        {
+          "name": "game-dev-loop",
+          "path": "SKILL/game-dev/tier2/game-dev-loop/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "game-engineering-lead",
+          "path": "SKILL/game-dev/tier3/game-engineering-lead/SKILL.md",
+          "category": "game-dev",
+          "band": "tier3"
+        },
+        {
+          "name": "game-gdd-writing",
+          "path": "SKILL/game-dev/tier3/game-gdd-writing/SKILL.md",
+          "category": "game-dev",
+          "band": "tier3"
+        },
+        {
+          "name": "game-liveops-assist-v2",
+          "path": "SKILL/game-dev/tier2/game-liveops-assist-v2/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "game-production-agent-workflows",
+          "path": "SKILL/game-dev/tier0/game-production-agent-workflows/SKILL.md",
+          "category": "game-dev",
+          "band": "tier0"
+        },
+        {
+          "name": "game-quality-lead",
+          "path": "SKILL/game-dev/tier3/game-quality-lead/SKILL.md",
+          "category": "game-dev",
+          "band": "tier3"
+        },
+        {
+          "name": "game-release-ops-lead",
+          "path": "SKILL/game-dev/tier3/game-release-ops-lead/SKILL.md",
+          "category": "game-dev",
+          "band": "tier3"
+        },
+        {
+          "name": "game-studio-lead",
+          "path": "SKILL/game-dev/tier3/game-studio-lead/SKILL.md",
+          "category": "game-dev",
+          "band": "tier3"
+        },
+        {
+          "name": "gdd-markdown-template",
+          "path": "SKILL/game-dev/tier2/gdd-markdown-template/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "ink-studio-pixel-3d",
+          "path": "SKILL/game-dev/tier0/ink-studio-pixel-3d/SKILL.md",
+          "category": "game-dev",
+          "band": "tier0"
+        },
+        {
+          "name": "one-page-gdd",
+          "path": "SKILL/game-dev/tier0/one-page-gdd/SKILL.md",
+          "category": "game-dev",
+          "band": "tier0"
+        },
+        {
+          "name": "papercraft-diorama-pipeline",
+          "path": "SKILL/game-dev/tier0/papercraft-diorama-pipeline/SKILL.md",
+          "category": "game-dev",
+          "band": "tier0"
+        },
+        {
+          "name": "qa-review",
+          "path": "SKILL/game-dev/tier2/qa-review/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "reference-to-3d-scene",
+          "path": "SKILL/game-dev/tier0/reference-to-3d-scene/SKILL.md",
+          "category": "game-dev",
+          "band": "tier0"
+        },
+        {
+          "name": "technical-design-document",
+          "path": "SKILL/game-dev/tier1/technical-design-document/SKILL.md",
+          "category": "game-dev",
+          "band": "tier1"
+        },
+        {
+          "name": "ysm-ai-model-forge",
+          "path": "SKILL/game-dev/tier0/ysm-ai-model-forge/SKILL.md",
+          "category": "game-dev",
+          "band": "tier0"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-design-ui",
+      "title": "UI/UX, web interfaces, and visual taste",
+      "description": "UI/UX design, web interfaces, Linear-style UI, anti-slop design gates, prototypes, visual feedback, and design systems. Use for product or web UI design. Not for slide decks (hub-design-presentation) or standalone illustrations (hub-design-visual).",
+      "use_when": "The task is interface design, UX critique, prototype polish, or a design system.",
+      "not_for": "Presentation decks, document formats, or generative video.",
+      "leaf_count": 12,
+      "leaves": [
+        {
+          "name": "anti-slop-design-gates",
+          "path": "SKILL/design/tier0/anti-slop-design-gates/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "doubaofeishu_ui-design-system",
+          "path": "SKILL/design/tier2/doubaofeishu_ui-design-system/SKILL.md",
+          "category": "design",
+          "band": "tier2"
+        },
+        {
+          "name": "edithere-visual-feedback",
+          "path": "SKILL/design/tier0/edithere-visual-feedback/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "huashu-design",
+          "path": "SKILL/design/tier0/huashu-design/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "linear-style-ui",
+          "path": "SKILL/design/tier0/linear-style-ui/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "make-interfaces-feel-better",
+          "path": "SKILL/video/tier2/make-interfaces-feel-better/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        },
+        {
+          "name": "taste-redesign",
+          "path": "SKILL/design/tier4/taste-redesign/SKILL.md",
+          "category": "design",
+          "band": "tier4"
+        },
+        {
+          "name": "taste-stitch",
+          "path": "SKILL/design/tier4/taste-stitch/SKILL.md",
+          "category": "design",
+          "band": "tier4"
+        },
+        {
+          "name": "ui-mockups",
+          "path": "SKILL/design/tier3/ui-mockups/SKILL.md",
+          "category": "design",
+          "band": "tier3"
+        },
+        {
+          "name": "uiux-design-contract",
+          "path": "SKILL/design/tier0/uiux-design-contract/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "uiverse-galaxy-ui",
+          "path": "SKILL/design/tier0/uiverse-galaxy-ui/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "web-prototype",
+          "path": "SKILL/design/tier1/web-prototype/SKILL.md",
+          "category": "design",
+          "band": "tier1"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-design-presentation",
+      "title": "Slides, decks, and branded documents",
+      "description": "Slides, PPT/PPTX, HTML decks, pitch decks, presentation design, brand-docx/xlsx/pptx, and kiosk decks. Use for a presentation or deck. Not for general Word/PDF files (hub-content-docs) or UI design (hub-design-ui).",
+      "use_when": "The user needs slides, a pitch deck, a presentation, or a branded document set.",
+      "not_for": "General document conversion, code, or web UI.",
+      "leaf_count": 13,
+      "leaves": [
+        {
+          "name": "booth-kiosk-deck",
+          "path": "SKILL/content/tier1/booth-kiosk-deck/SKILL.md",
+          "category": "content",
+          "band": "tier1"
+        },
+        {
+          "name": "brand-docx",
+          "path": "SKILL/design/tier0/brand-docx/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "brand-pptx",
+          "path": "SKILL/design/tier1/brand-pptx/SKILL.md",
+          "category": "design",
+          "band": "tier1"
+        },
+        {
+          "name": "brand-xlsx",
+          "path": "SKILL/design/tier1/brand-xlsx/SKILL.md",
+          "category": "design",
+          "band": "tier1"
+        },
+        {
+          "name": "hackathon-pitch-pipeline",
+          "path": "SKILL/content/tier2/hackathon-pitch-pipeline/SKILL.md",
+          "category": "content",
+          "band": "tier2"
+        },
+        {
+          "name": "hands-on-deck",
+          "path": "SKILL/design/tier0/hands-on-deck/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "html-ppt",
+          "path": "SKILL/design/tier0/html-ppt/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "opendeck",
+          "path": "SKILL/design/tier0/opendeck/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "pitch-book-creation",
+          "path": "SKILL/management/tier3/pitch-book-creation/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "pptx",
+          "path": "SKILL/content/tier1/pptx/SKILL.md",
+          "category": "content",
+          "band": "tier1"
+        },
+        {
+          "name": "presentation-skill",
+          "path": "SKILL/design/tier1/presentation-skill/SKILL.md",
+          "category": "design",
+          "band": "tier1"
+        },
+        {
+          "name": "slideshow",
+          "path": "SKILL/design/tier2/slideshow/SKILL.md",
+          "category": "design",
+          "band": "tier2"
+        },
+        {
+          "name": "stageshow",
+          "path": "SKILL/design/tier0/stageshow/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-design-visual",
+      "title": "Visual design, illustration, and image direction",
+      "description": "Visual design, anatomy, explainer visuals, visual learning, image direction, brand kits, mockups, and illustration systems. Use for a visual artifact that is not UI or slides. Not for UI/UX (hub-design-ui) or video (hub-video-code).",
+      "use_when": "The deliverable is an illustration, visual explanation, image system, brand kit, or art direction.",
+      "not_for": "Product UI, slide decks, or video editing.",
+      "leaf_count": 15,
+      "leaves": [
+        {
+          "name": "agent-visual-campaign",
+          "path": "SKILL/design/tier0/agent-visual-campaign/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "ai-composer-design",
+          "path": "SKILL/design/tier1/ai-composer-design/SKILL.md",
+          "category": "design",
+          "band": "tier1"
+        },
+        {
+          "name": "anatomy",
+          "path": "SKILL/design/tier0/anatomy/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "cook",
+          "path": "SKILL/design/tier0/cook/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "html-artifacts",
+          "path": "SKILL/design/tier1/html-artifacts/SKILL.md",
+          "category": "design",
+          "band": "tier1"
+        },
+        {
+          "name": "humanize-ppt-team-lead",
+          "path": "SKILL/design/tier0/humanize-ppt-team-lead/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "svg-fluid-shader",
+          "path": "SKILL/design/tier2/svg-fluid-shader/SKILL.md",
+          "category": "design",
+          "band": "tier2"
+        },
+        {
+          "name": "taste-brandkit",
+          "path": "SKILL/design/tier3/taste-brandkit/SKILL.md",
+          "category": "design",
+          "band": "tier3"
+        },
+        {
+          "name": "taste-director",
+          "path": "SKILL/design/tier3/taste-director/SKILL.md",
+          "category": "design",
+          "band": "tier3"
+        },
+        {
+          "name": "taste-imagegen-mobile",
+          "path": "SKILL/design/tier3/taste-imagegen-mobile/SKILL.md",
+          "category": "design",
+          "band": "tier3"
+        },
+        {
+          "name": "taste-imagegen-web",
+          "path": "SKILL/design/tier3/taste-imagegen-web/SKILL.md",
+          "category": "design",
+          "band": "tier3"
+        },
+        {
+          "name": "trimsheet-disguise",
+          "path": "SKILL/design/tier0/trimsheet-disguise/SKILL.md",
+          "category": "design",
+          "band": "tier0"
+        },
+        {
+          "name": "visual-explainer",
+          "path": "SKILL/design/tier1/visual-explainer/SKILL.md",
+          "category": "design",
+          "band": "tier1"
+        },
+        {
+          "name": "visual-learner",
+          "path": "SKILL/design/tier1/visual-learner/SKILL.md",
+          "category": "design",
+          "band": "tier1"
+        },
+        {
+          "name": "xiaoma-studio",
+          "path": "SKILL/design/tier1/xiaoma-studio/SKILL.md",
+          "category": "design",
+          "band": "tier1"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-content-docs",
+      "title": "Documents, PDF, Excel, and office files",
+      "description": "DOCX, PDF, Excel hygiene, office file conversion, Feishu/KDocs documents, spreadsheets, and document QA. Use for document or spreadsheet work. Not for slides (hub-design-presentation) or long-form social writing (hub-content-writing).",
+      "use_when": "The user needs Word/PDF/Excel/Feishu document creation, cleanup, or conversion.",
+      "not_for": "Slides, video, or code tasks.",
+      "leaf_count": 4,
+      "leaves": [
+        {
+          "name": "docx",
+          "path": "SKILL/content/tier0/docx/SKILL.md",
+          "category": "content",
+          "band": "tier0"
+        },
+        {
+          "name": "excel-hygiene",
+          "path": "SKILL/content/tier1/excel-hygiene/SKILL.md",
+          "category": "content",
+          "band": "tier1"
+        },
+        {
+          "name": "feishu-kdocs-cli",
+          "path": "SKILL/devops/tier0/feishu-kdocs-cli/SKILL.md",
+          "category": "devops",
+          "band": "tier0"
+        },
+        {
+          "name": "pdf",
+          "path": "SKILL/content/tier0/pdf/SKILL.md",
+          "category": "content",
+          "band": "tier0"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-content-media",
+      "title": "AI image/video assets and browser capture",
+      "description": "AI image/video asset generation, image controls, browser capture, hyperframes assets, and visual media sourcing. Use for generated media assets. Not for editing footage (hub-video-edit) or building UI (hub-design-ui).",
+      "use_when": "The task is generating or collecting image/video assets for another deliverable.",
+      "not_for": "Full video editing, 3D modeling, or code tasks.",
+      "leaf_count": 6,
+      "leaves": [
+        {
+          "name": "agent-browser",
+          "path": "SKILL/content/tier1/agent-browser/SKILL.md",
+          "category": "content",
+          "band": "tier1"
+        },
+        {
+          "name": "aigc-image-control",
+          "path": "SKILL/content/tier1/aigc-image-control/SKILL.md",
+          "category": "content",
+          "band": "tier1"
+        },
+        {
+          "name": "aigc-video-creation",
+          "path": "SKILL/content/tier1/aigc-video-creation/SKILL.md",
+          "category": "content",
+          "band": "tier1"
+        },
+        {
+          "name": "aura-asset-images",
+          "path": "SKILL/video/tier2/aura-asset-images/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        },
+        {
+          "name": "hyperframes",
+          "path": "SKILL/content/tier1/hyperframes/SKILL.md",
+          "category": "content",
+          "band": "tier1"
+        },
+        {
+          "name": "unsplash-asset-images",
+          "path": "SKILL/video/tier2/unsplash-asset-images/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-content-writing",
+      "title": "Writing, repurposing, and content strategy",
+      "description": "Long-form writing, blog-to-social repurposing, Chinese style craft, technical posts, newsletters, content strategy, and personal writing voice. Use for copy or content. Not for formal office documents (hub-content-docs) or decks (hub-design-presentation).",
+      "use_when": "The user wants an article, post, rewrite, content system, or writing critique.",
+      "not_for": "Word/PDF conversion, slide decks, or code changes.",
+      "leaf_count": 19,
+      "leaves": [
+        {
+          "name": "blog-to-linkedin-post",
+          "path": "SKILL/content/tier1/blog-to-linkedin-post/SKILL.md",
+          "category": "content",
+          "band": "tier1"
+        },
+        {
+          "name": "blog-to-twitter-post",
+          "path": "SKILL/content/tier1/blog-to-twitter-post/SKILL.md",
+          "category": "content",
+          "band": "tier1"
+        },
+        {
+          "name": "ceo-diary",
+          "path": "SKILL/content/tier0/ceo-diary/SKILL.md",
+          "category": "content",
+          "band": "tier0"
+        },
+        {
+          "name": "content-craft",
+          "path": "SKILL/content/tier2/content-craft/SKILL.md",
+          "category": "content",
+          "band": "tier2"
+        },
+        {
+          "name": "creator-odyssey-growth",
+          "path": "SKILL/content/tier0/creator-odyssey-growth/SKILL.md",
+          "category": "content",
+          "band": "tier0"
+        },
+        {
+          "name": "gracker-writing",
+          "path": "SKILL/content/tier1/gracker-writing/SKILL.md",
+          "category": "content",
+          "band": "tier1"
+        },
+        {
+          "name": "html-to-interaction-prompts",
+          "path": "SKILL/video/tier2/html-to-interaction-prompts/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        },
+        {
+          "name": "humanizer-zh",
+          "path": "SKILL/writing/tier1/humanizer-zh/SKILL.md",
+          "category": "writing",
+          "band": "tier1"
+        },
+        {
+          "name": "karpathy-explain-better",
+          "path": "SKILL/writing/tier1/karpathy-explain-better/SKILL.md",
+          "category": "writing",
+          "band": "tier1"
+        },
+        {
+          "name": "long-blog-to-viral-social-posts",
+          "path": "SKILL/content/tier2/long-blog-to-viral-social-posts/SKILL.md",
+          "category": "content",
+          "band": "tier2"
+        },
+        {
+          "name": "notes-on-writing",
+          "path": "SKILL/content/tier3/notes-on-writing/SKILL.md",
+          "category": "content",
+          "band": "tier3"
+        },
+        {
+          "name": "progress-doc-style",
+          "path": "SKILL/content/tier3/progress-doc-style/SKILL.md",
+          "category": "content",
+          "band": "tier3"
+        },
+        {
+          "name": "shuorenhua",
+          "path": "SKILL/content/tier2/shuorenhua/SKILL.md",
+          "category": "content",
+          "band": "tier2"
+        },
+        {
+          "name": "social-push",
+          "path": "SKILL/content/tier3/social-push/SKILL.md",
+          "category": "content",
+          "band": "tier3"
+        },
+        {
+          "name": "style-cn-platform-tutorial",
+          "path": "SKILL/content/tier2/style-cn-platform-tutorial/SKILL.md",
+          "category": "content",
+          "band": "tier2"
+        },
+        {
+          "name": "style-cn-tech-deep-dive",
+          "path": "SKILL/content/tier2/style-cn-tech-deep-dive/SKILL.md",
+          "category": "content",
+          "band": "tier2"
+        },
+        {
+          "name": "tech-design-to-zhihu",
+          "path": "SKILL/content/tier2/tech-design-to-zhihu/SKILL.md",
+          "category": "content",
+          "band": "tier2"
+        },
+        {
+          "name": "truly-anti-ai-flavor",
+          "path": "SKILL/writing/tier1/truly-anti-ai-flavor/SKILL.md",
+          "category": "writing",
+          "band": "tier1"
+        },
+        {
+          "name": "yu-hang-writing-style",
+          "path": "SKILL/content/tier3/yu-hang-writing-style/SKILL.md",
+          "category": "content",
+          "band": "tier3"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-software-core",
+      "title": "Software engineering: code, debug, test, ship",
+      "description": "Coding, debugging, code review, architecture, TDD, implementation, verification, Git worktrees, handoff, shipping. 修复失败测试、代码审查. Use for writing or fixing code. Not for planning/prompt refactors (hub-software-planning) or agent design (hub-agents).",
+      "use_when": "The user wants code implemented, debugged, reviewed, tested, or shipped.",
+      "not_for": "Pure writing, strategy, or prompt/spec planning without code.",
+      "leaf_count": 25,
+      "leaves": [
+        {
+          "name": "ai-coding-pilot-decision",
+          "path": "SKILL/software-development/tier0/ai-coding-pilot-decision/SKILL.md",
+          "category": "software-development",
+          "band": "tier0"
+        },
+        {
+          "name": "apk-ndk-version-check",
+          "path": "SKILL/software-development/tier1/apk-ndk-version-check/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "audit-verify-explain-grade-5",
+          "path": "SKILL/video/tier2/audit-verify-explain-grade-5/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        },
+        {
+          "name": "code-review",
+          "path": "SKILL/software-development/tier2/code-review/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        },
+        {
+          "name": "codebase-design",
+          "path": "SKILL/software-development/tier2/codebase-design/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        },
+        {
+          "name": "deep-learning-experiment-design",
+          "path": "SKILL/software-development/tier0/deep-learning-experiment-design/SKILL.md",
+          "category": "software-development",
+          "band": "tier0"
+        },
+        {
+          "name": "diagnosing-bugs",
+          "path": "SKILL/software-development/tier1/diagnosing-bugs/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "domain-modeling",
+          "path": "SKILL/software-development/tier2/domain-modeling/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        },
+        {
+          "name": "handoff",
+          "path": "SKILL/software-development/tier4/handoff/SKILL.md",
+          "category": "software-development",
+          "band": "tier4"
+        },
+        {
+          "name": "implement",
+          "path": "SKILL/software-development/tier4/implement/SKILL.md",
+          "category": "software-development",
+          "band": "tier4"
+        },
+        {
+          "name": "improve-codebase-architecture",
+          "path": "SKILL/software-development/tier3/improve-codebase-architecture/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "iterate-until-verified",
+          "path": "SKILL/video/tier2/iterate-until-verified/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        },
+        {
+          "name": "journey",
+          "path": "SKILL/software-development/tier3/journey/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "prototype",
+          "path": "SKILL/software-development/tier3/prototype/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "pstack",
+          "path": "SKILL/software-development/tier0/pstack/SKILL.md",
+          "category": "software-development",
+          "band": "tier0"
+        },
+        {
+          "name": "pstack-trust-ladder",
+          "path": "SKILL/software-development/tier0/pstack-trust-ladder/SKILL.md",
+          "category": "software-development",
+          "band": "tier0"
+        },
+        {
+          "name": "receiving-code-review",
+          "path": "SKILL/software-development/tier2/receiving-code-review/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        },
+        {
+          "name": "resolving-merge-conflicts",
+          "path": "SKILL/software-development/tier4/resolving-merge-conflicts/SKILL.md",
+          "category": "software-development",
+          "band": "tier4"
+        },
+        {
+          "name": "software-dev-loop",
+          "path": "SKILL/software-development/tier2/software-dev-loop/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        },
+        {
+          "name": "software-factory-anti-slop",
+          "path": "SKILL/software-development/tier0/software-factory-anti-slop/SKILL.md",
+          "category": "software-development",
+          "band": "tier0"
+        },
+        {
+          "name": "systematic-debugging",
+          "path": "SKILL/software-development/tier1/systematic-debugging/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "tdd",
+          "path": "SKILL/software-development/tier3/tdd/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "technical-research-analysis-doc",
+          "path": "SKILL/software-development/tier2/technical-research-analysis-doc/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        },
+        {
+          "name": "using-git-worktrees",
+          "path": "SKILL/software-development/tier2/using-git-worktrees/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        },
+        {
+          "name": "verification-before-completion",
+          "path": "SKILL/software-development/tier3/verification-before-completion/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-agents",
+      "title": "Agent systems, skills, and orchestration",
+      "description": "Agent loops, guardrails, review capacity, harness slimming, repo governance, skill inspection/distillation, self-improvement, and multi-agent coordination. Use to design or improve agents and skills. Not for app code (hub-software-core).",
+      "use_when": "The task is agent architecture, skill maintenance, orchestration, or agent quality.",
+      "not_for": "Application feature work, game code, or writing tasks.",
+      "leaf_count": 27,
+      "leaves": [
+        {
+          "name": "agent-blast-radius-gate",
+          "path": "SKILL/agents/tier0/agent-blast-radius-gate/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "agent-live-wall",
+          "path": "SKILL/agents/tier0/agent-live-wall/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "agent-loop-guardrails",
+          "path": "SKILL/agents/tier0/agent-loop-guardrails/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "agent-memory-eval",
+          "path": "SKILL/agents/tier2/agent-memory-eval/SKILL.md",
+          "category": "agents",
+          "band": "tier2"
+        },
+        {
+          "name": "agent-review-capacity",
+          "path": "SKILL/agents/tier0/agent-review-capacity/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "ai-coworker-factory",
+          "path": "SKILL/agents/tier0/ai-coworker-factory/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "aris-install-and-run",
+          "path": "SKILL/agents/tier0/aris-install-and-run/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "article-prompts-to-skills",
+          "path": "SKILL/video/tier1/article-prompts-to-skills/SKILL.md",
+          "category": "video",
+          "band": "tier1"
+        },
+        {
+          "name": "colleague-yuhang",
+          "path": "SKILL/agents/tier4/colleague-yuhang/SKILL.md",
+          "category": "agents",
+          "band": "tier4"
+        },
+        {
+          "name": "dsh-delegate",
+          "path": "SKILL/agents/tier0/dsh-delegate/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "expert-team-orchestration",
+          "path": "SKILL/agents/tier0/expert-team-orchestration/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "goal-persistence",
+          "path": "SKILL/agents/tier3/goal-persistence/SKILL.md",
+          "category": "agents",
+          "band": "tier3"
+        },
+        {
+          "name": "harness-evidence-loop",
+          "path": "SKILL/agents/tier0/harness-evidence-loop/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "harness-slimming-eval",
+          "path": "SKILL/agents/tier0/harness-slimming-eval/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "home-repo-workflow",
+          "path": "SKILL/agents/tier0/home-repo-workflow/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "multi-agent-repo-governance",
+          "path": "SKILL/software-development/tier0/multi-agent-repo-governance/SKILL.md",
+          "category": "software-development",
+          "band": "tier0"
+        },
+        {
+          "name": "plugin-capability-brief",
+          "path": "SKILL/software-development/tier3/plugin-capability-brief/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "search-fallback",
+          "path": "SKILL/agents/tier0/search-fallback/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "self-improvement",
+          "path": "SKILL/software-development/tier3/self-improvement/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "skill-ablation-bench",
+          "path": "SKILL/agents/tier0/skill-ablation-bench/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "skill-distill",
+          "path": "SKILL/software-development/tier3/skill-distill/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "skill-inspector",
+          "path": "SKILL/software-development/tier2/skill-inspector/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        },
+        {
+          "name": "skillopt-sleep",
+          "path": "SKILL/software-development/tier2/skillopt-sleep/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        },
+        {
+          "name": "stigmergic-agent-coordination",
+          "path": "SKILL/agents/tier0/stigmergic-agent-coordination/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "system-duo-decision-layer",
+          "path": "SKILL/agents/tier0/system-duo-decision-layer/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "system-prompt-anatomy",
+          "path": "SKILL/agents/tier0/system-prompt-anatomy/SKILL.md",
+          "category": "agents",
+          "band": "tier0"
+        },
+        {
+          "name": "web-technique-to-skill",
+          "path": "SKILL/video/tier2/web-technique-to-skill/SKILL.md",
+          "category": "video",
+          "band": "tier2"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-software-planning",
+      "title": "Specs, prompts, research, and decisions before code",
+      "description": "Spec writing, prompt refactoring, rewrite rough request into executable prompt, prompt-pro, brainstorming, grilling, wayfinding, tickets, triage, truth-seeking research. Use before implementation or when requirements are unclear. Not for direct code changes (hub-software-core).",
+      "use_when": "The user needs a spec, prompt, plan, research note, or structured decision before building.",
+      "not_for": "Already-scoped implementation, debugging, or deployment.",
+      "leaf_count": 55,
+      "leaves": [
+        {
+          "name": "agent-desktop",
+          "path": "SKILL/software-development/tier2/agent-desktop/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        },
+        {
+          "name": "agent-eval-loop",
+          "path": "SKILL/software-development/tier0/agent-eval-loop/SKILL.md",
+          "category": "software-development",
+          "band": "tier0"
+        },
+        {
+          "name": "ask-matt",
+          "path": "SKILL/software-development/tier3/ask-matt/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "brainstorming",
+          "path": "SKILL/software-development/tier2/brainstorming/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        },
+        {
+          "name": "deepseek-stack",
+          "path": "SKILL/software-development/tier1/deepseek-stack/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "distilly",
+          "path": "SKILL/software-development/tier2/distilly/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        },
+        {
+          "name": "ds-adopt",
+          "path": "SKILL/software-development/tier1/ds-adopt/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-best-of-n",
+          "path": "SKILL/software-development/tier1/ds-best-of-n/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-blast-radius",
+          "path": "SKILL/software-development/tier1/ds-blast-radius/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-blueprint",
+          "path": "SKILL/software-development/tier1/ds-blueprint/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-catchup",
+          "path": "SKILL/software-development/tier1/ds-catchup/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-context-reset",
+          "path": "SKILL/software-development/tier1/ds-context-reset/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-design",
+          "path": "SKILL/software-development/tier1/ds-design/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-design-audit",
+          "path": "SKILL/software-development/tier1/ds-design-audit/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-explain",
+          "path": "SKILL/software-development/tier1/ds-explain/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-help",
+          "path": "SKILL/software-development/tier1/ds-help/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-jury",
+          "path": "SKILL/software-development/tier1/ds-jury/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-ledger",
+          "path": "SKILL/software-development/tier1/ds-ledger/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-lessons",
+          "path": "SKILL/software-development/tier1/ds-lessons/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-mode",
+          "path": "SKILL/software-development/tier1/ds-mode/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-plan-loop",
+          "path": "SKILL/software-development/tier1/ds-plan-loop/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-pr",
+          "path": "SKILL/software-development/tier1/ds-pr/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-pr-comments",
+          "path": "SKILL/software-development/tier1/ds-pr-comments/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-principles",
+          "path": "SKILL/software-development/tier1/ds-principles/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-ready",
+          "path": "SKILL/software-development/tier1/ds-ready/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-review-loop",
+          "path": "SKILL/software-development/tier1/ds-review-loop/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-revive",
+          "path": "SKILL/software-development/tier1/ds-revive/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-sharpen",
+          "path": "SKILL/software-development/tier1/ds-sharpen/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-ship",
+          "path": "SKILL/software-development/tier1/ds-ship/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-swarm",
+          "path": "SKILL/software-development/tier1/ds-swarm/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-tdd",
+          "path": "SKILL/software-development/tier1/ds-tdd/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-unslop",
+          "path": "SKILL/software-development/tier1/ds-unslop/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-unstick",
+          "path": "SKILL/software-development/tier1/ds-unstick/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-verify-loop",
+          "path": "SKILL/software-development/tier1/ds-verify-loop/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "ds-watch-pr",
+          "path": "SKILL/software-development/tier1/ds-watch-pr/SKILL.md",
+          "category": "software-development",
+          "band": "tier1"
+        },
+        {
+          "name": "edithere",
+          "path": "SKILL/software-development/tier0/edithere/SKILL.md",
+          "category": "software-development",
+          "band": "tier0"
+        },
+        {
+          "name": "governance-doc-design",
+          "path": "SKILL/software-development/tier3/governance-doc-design/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "grill-me",
+          "path": "SKILL/software-development/tier4/grill-me/SKILL.md",
+          "category": "software-development",
+          "band": "tier4"
+        },
+        {
+          "name": "grill-with-docs",
+          "path": "SKILL/software-development/tier4/grill-with-docs/SKILL.md",
+          "category": "software-development",
+          "band": "tier4"
+        },
+        {
+          "name": "grilling",
+          "path": "SKILL/software-development/tier3/grilling/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "llm-friendly-dsl-verification",
+          "path": "SKILL/software-development/tier3/llm-friendly-dsl-verification/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "long-ai-project",
+          "path": "SKILL/software-development/tier0/long-ai-project/SKILL.md",
+          "category": "software-development",
+          "band": "tier0"
+        },
+        {
+          "name": "next-token-agent-loop",
+          "path": "SKILL/software-development/tier0/next-token-agent-loop/SKILL.md",
+          "category": "software-development",
+          "band": "tier0"
+        },
+        {
+          "name": "prompt-pro",
+          "path": "SKILL/software-development/tier3/prompt-pro/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "quality-first-delivery",
+          "path": "SKILL/software-development/tier0/quality-first-delivery/SKILL.md",
+          "category": "software-development",
+          "band": "tier0"
+        },
+        {
+          "name": "skill-doctor",
+          "path": "SKILL/software-development/tier0/skill-doctor/SKILL.md",
+          "category": "software-development",
+          "band": "tier0"
+        },
+        {
+          "name": "skill-trigger",
+          "path": "SKILL/software-development/tier0/skill-trigger/SKILL.md",
+          "category": "software-development",
+          "band": "tier0"
+        },
+        {
+          "name": "source-anchored-design",
+          "path": "SKILL/software-development/tier3/source-anchored-design/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "testing-workbench",
+          "path": "SKILL/software-development/tier2/testing-workbench/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        },
+        {
+          "name": "to-spec",
+          "path": "SKILL/software-development/tier3/to-spec/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "to-tickets",
+          "path": "SKILL/software-development/tier3/to-tickets/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "triage",
+          "path": "SKILL/software-development/tier2/triage/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        },
+        {
+          "name": "truth-seeking-research",
+          "path": "SKILL/software-development/tier3/truth-seeking-research/SKILL.md",
+          "category": "software-development",
+          "band": "tier3"
+        },
+        {
+          "name": "wayfinder",
+          "path": "SKILL/software-development/tier2/wayfinder/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        },
+        {
+          "name": "wizard",
+          "path": "SKILL/software-development/tier2/wizard/SKILL.md",
+          "category": "software-development",
+          "band": "tier2"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-strategy",
+      "title": "Business strategy, finance, and decision analysis",
+      "description": "Business strategy, finance, valuation, deal structuring, market/sector analysis, executive advisors, company styles, and decision critique. Use for strategy/finance questions. Not for team execution rituals (hub-execution) or personal wellbeing (hub-wellbeing).",
+      "use_when": "The user asks for strategy, valuation, finance, market analysis, or a high-stakes decision.",
+      "not_for": "Weekly reports, meeting notes, or game design.",
+      "leaf_count": 31,
+      "leaves": [
+        {
+          "name": "bezos-advisor",
+          "path": "SKILL/management/tier3/bezos-advisor/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "cofounder-working-trial",
+          "path": "SKILL/management/tier0/cofounder-working-trial/SKILL.md",
+          "category": "management",
+          "band": "tier0"
+        },
+        {
+          "name": "comparable-analysis",
+          "path": "SKILL/management/tier3/comparable-analysis/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "contradiction-analysis",
+          "path": "SKILL/management/tier3/contradiction-analysis/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "criticism-self-criticism",
+          "path": "SKILL/management/tier3/criticism-self-criticism/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "dcf-valuation",
+          "path": "SKILL/management/tier3/dcf-valuation/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "deal-structuring",
+          "path": "SKILL/management/tier3/deal-structuring/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "doubaofeishu_industry-analysis",
+          "path": "SKILL/management/tier2/doubaofeishu_industry-analysis/SKILL.md",
+          "category": "management",
+          "band": "tier2"
+        },
+        {
+          "name": "earnings-models",
+          "path": "SKILL/management/tier3/earnings-models/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "finance-lead",
+          "path": "SKILL/management/tier3/finance-lead/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "hgb-standards",
+          "path": "SKILL/management/tier3/hgb-standards/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "ifrs-standards",
+          "path": "SKILL/management/tier3/ifrs-standards/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "investigation-first",
+          "path": "SKILL/management/tier3/investigation-first/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "lbo-modeling",
+          "path": "SKILL/management/tier3/lbo-modeling/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "lease-accounting",
+          "path": "SKILL/management/tier3/lease-accounting/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "mass-line",
+          "path": "SKILL/management/tier3/mass-line/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "precedent-transactions",
+          "path": "SKILL/management/tier3/precedent-transactions/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "private-club-launch",
+          "path": "SKILL/management/tier0/private-club-launch/SKILL.md",
+          "category": "management",
+          "band": "tier0"
+        },
+        {
+          "name": "protracted-strategy",
+          "path": "SKILL/management/tier3/protracted-strategy/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "renzhengfei-advisor",
+          "path": "SKILL/management/tier3/renzhengfei-advisor/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "revenue-recognition",
+          "path": "SKILL/management/tier3/revenue-recognition/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "sector-analysis",
+          "path": "SKILL/management/tier3/sector-analysis/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "spark-prairie-fire",
+          "path": "SKILL/management/tier3/spark-prairie-fire/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "style-alibaba",
+          "path": "SKILL/management/tier3/style-alibaba/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "style-amazon",
+          "path": "SKILL/management/tier2/style-amazon/SKILL.md",
+          "category": "management",
+          "band": "tier2"
+        },
+        {
+          "name": "style-bytedance",
+          "path": "SKILL/management/tier3/style-bytedance/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "style-google",
+          "path": "SKILL/management/tier2/style-google/SKILL.md",
+          "category": "management",
+          "band": "tier2"
+        },
+        {
+          "name": "style-microsoft",
+          "path": "SKILL/management/tier2/style-microsoft/SKILL.md",
+          "category": "management",
+          "band": "tier2"
+        },
+        {
+          "name": "style-report",
+          "path": "SKILL/management/tier2/style-report/SKILL.md",
+          "category": "management",
+          "band": "tier2"
+        },
+        {
+          "name": "style-tencent",
+          "path": "SKILL/management/tier3/style-tencent/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "zhangyiming-advisor",
+          "path": "SKILL/management/tier3/zhangyiming-advisor/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-wellbeing",
+      "title": "Wellbeing, attention, and learning practice",
+      "description": "Anxiety regulation, compulsion plans, attention and habit design, deliberate practice, identity work, and gamified family learning. Use for personal regulation or learning practice. Not for business strategy (hub-strategy) or game production (hub-game-design).",
+      "use_when": "The user wants help with wellbeing, focus, habits, or learning practice.",
+      "not_for": "Company strategy, code, or game production.",
+      "leaf_count": 6,
+      "leaves": [
+        {
+          "name": "anxiety-regulation-practice",
+          "path": "SKILL/content/tier0/anxiety-regulation-practice/SKILL.md",
+          "category": "content",
+          "band": "tier0"
+        },
+        {
+          "name": "arming-thought",
+          "path": "SKILL/management/tier3/arming-thought/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "deliberate-practice",
+          "path": "SKILL/knowledge-vault/tier0/deliberate-practice/SKILL.md",
+          "category": "knowledge-vault",
+          "band": "tier0"
+        },
+        {
+          "name": "family-edu-gamified-skills",
+          "path": "SKILL/knowledge-vault/tier2/family-edu-gamified-skills/SKILL.md",
+          "category": "knowledge-vault",
+          "band": "tier2"
+        },
+        {
+          "name": "huberman-compulsion-plan",
+          "path": "SKILL/management/tier0/huberman-compulsion-plan/SKILL.md",
+          "category": "management",
+          "band": "tier0"
+        },
+        {
+          "name": "practice-cognition",
+          "path": "SKILL/management/tier3/practice-cognition/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-execution",
+      "title": "Team execution, management, and reports",
+      "description": "Project planning, management loops, one-on-ones, performance reviews, weekly reports, meeting summaries, process design, proposals, and PRDs. Use for team execution. Not for strategy/finance (hub-strategy) or code (hub-software-core).",
+      "use_when": "The user needs planning, reporting, management, process, or team coordination.",
+      "not_for": "Valuation, market strategy, or personal wellbeing.",
+      "leaf_count": 26,
+      "leaves": [
+        {
+          "name": "action-substitution",
+          "path": "SKILL/management/tier4/action-substitution/SKILL.md",
+          "category": "management",
+          "band": "tier4"
+        },
+        {
+          "name": "ai-task-shift-map",
+          "path": "SKILL/management/tier0/ai-task-shift-map/SKILL.md",
+          "category": "management",
+          "band": "tier0"
+        },
+        {
+          "name": "concentrate-forces",
+          "path": "SKILL/management/tier4/concentrate-forces/SKILL.md",
+          "category": "management",
+          "band": "tier4"
+        },
+        {
+          "name": "consolidation",
+          "path": "SKILL/management/tier3/consolidation/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "duo-engineering",
+          "path": "SKILL/management/tier0/duo-engineering/SKILL.md",
+          "category": "management",
+          "band": "tier0"
+        },
+        {
+          "name": "manage-up-core",
+          "path": "SKILL/management/tier2/manage-up-core/SKILL.md",
+          "category": "management",
+          "band": "tier2"
+        },
+        {
+          "name": "management-loop",
+          "path": "SKILL/management/tier2/management-loop/SKILL.md",
+          "category": "management",
+          "band": "tier2"
+        },
+        {
+          "name": "meeting-summary",
+          "path": "SKILL/management/tier3/meeting-summary/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "mgmt-discipline",
+          "path": "SKILL/management/tier3/mgmt-discipline/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "mgmt-individual",
+          "path": "SKILL/management/tier3/mgmt-individual/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "mgmt-org",
+          "path": "SKILL/management/tier3/mgmt-org/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "okr-planner",
+          "path": "SKILL/content/tier3/okr-planner/SKILL.md",
+          "category": "content",
+          "band": "tier3"
+        },
+        {
+          "name": "one-on-one-prep",
+          "path": "SKILL/management/tier3/one-on-one-prep/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "opc-orchestrator",
+          "path": "SKILL/management/tier0/opc-orchestrator/SKILL.md",
+          "category": "management",
+          "band": "tier0"
+        },
+        {
+          "name": "overall-planning",
+          "path": "SKILL/management/tier3/overall-planning/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "performance-review",
+          "path": "SKILL/management/tier3/performance-review/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "prd",
+          "path": "SKILL/management/tier4/prd/SKILL.md",
+          "category": "management",
+          "band": "tier4"
+        },
+        {
+          "name": "process-friction-cut",
+          "path": "SKILL/management/tier3/process-friction-cut/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "process-motivation-design",
+          "path": "SKILL/management/tier3/process-motivation-design/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "process-reward-boost",
+          "path": "SKILL/management/tier3/process-reward-boost/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "project-update",
+          "path": "SKILL/management/tier3/project-update/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "proposal",
+          "path": "SKILL/management/tier2/proposal/SKILL.md",
+          "category": "management",
+          "band": "tier2"
+        },
+        {
+          "name": "quarterly-review",
+          "path": "SKILL/management/tier2/quarterly-review/SKILL.md",
+          "category": "management",
+          "band": "tier2"
+        },
+        {
+          "name": "upward-email",
+          "path": "SKILL/management/tier3/upward-email/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "weekly-report",
+          "path": "SKILL/management/tier3/weekly-report/SKILL.md",
+          "category": "management",
+          "band": "tier3"
+        },
+        {
+          "name": "workflows",
+          "path": "SKILL/management/tier2/workflows/SKILL.md",
+          "category": "management",
+          "band": "tier2"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-devops",
+      "title": "Observability, Grafana, and incident response",
+      "description": "Grafana, Prometheus, Loki, Tempo, Mimir, Alloy, OpenTelemetry, alerting, cardinality, dashboards, profiling, and incident investigations. Use for observability or production monitoring. Not for Feishu docs (hub-content-docs) or code features (hub-software-core).",
+      "use_when": "The task is monitoring, observability, dashboards, alerts, or incident diagnosis.",
+      "not_for": "Application feature code, document conversion, or strategy.",
+      "leaf_count": 16,
+      "leaves": [
+        {
+          "name": "grafana-alerting-irm",
+          "path": "SKILL/devops/tier2/grafana-alerting-irm/SKILL.md",
+          "category": "devops",
+          "band": "tier2"
+        },
+        {
+          "name": "grafana-alloy",
+          "path": "SKILL/devops/tier2/grafana-alloy/SKILL.md",
+          "category": "devops",
+          "band": "tier2"
+        },
+        {
+          "name": "grafana-beyla",
+          "path": "SKILL/devops/tier2/grafana-beyla/SKILL.md",
+          "category": "devops",
+          "band": "tier2"
+        },
+        {
+          "name": "grafana-dashboarding",
+          "path": "SKILL/devops/tier2/grafana-dashboarding/SKILL.md",
+          "category": "devops",
+          "band": "tier2"
+        },
+        {
+          "name": "grafana-loki-label-analyzer",
+          "path": "SKILL/devops/tier1/grafana-loki-label-analyzer/SKILL.md",
+          "category": "devops",
+          "band": "tier1"
+        },
+        {
+          "name": "grafana-mimir",
+          "path": "SKILL/devops/tier2/grafana-mimir/SKILL.md",
+          "category": "devops",
+          "band": "tier2"
+        },
+        {
+          "name": "grafana-opentelemetry",
+          "path": "SKILL/devops/tier2/grafana-opentelemetry/SKILL.md",
+          "category": "devops",
+          "band": "tier2"
+        },
+        {
+          "name": "grafana-oss",
+          "path": "SKILL/devops/tier1/grafana-oss/SKILL.md",
+          "category": "devops",
+          "band": "tier1"
+        },
+        {
+          "name": "grafana-profilecli-insights",
+          "path": "SKILL/devops/tier2/grafana-profilecli-insights/SKILL.md",
+          "category": "devops",
+          "band": "tier2"
+        },
+        {
+          "name": "grafana-prometheus",
+          "path": "SKILL/devops/tier2/grafana-prometheus/SKILL.md",
+          "category": "devops",
+          "band": "tier2"
+        },
+        {
+          "name": "grafana-prometheus-cardinality-troubleshooter",
+          "path": "SKILL/devops/tier2/grafana-prometheus-cardinality-troubleshooter/SKILL.md",
+          "category": "devops",
+          "band": "tier2"
+        },
+        {
+          "name": "grafana-prometheus-label-strategy",
+          "path": "SKILL/devops/tier2/grafana-prometheus-label-strategy/SKILL.md",
+          "category": "devops",
+          "band": "tier2"
+        },
+        {
+          "name": "grafana-promql",
+          "path": "SKILL/devops/tier3/grafana-promql/SKILL.md",
+          "category": "devops",
+          "band": "tier3"
+        },
+        {
+          "name": "grafana-pyroscope",
+          "path": "SKILL/devops/tier3/grafana-pyroscope/SKILL.md",
+          "category": "devops",
+          "band": "tier3"
+        },
+        {
+          "name": "grafana-skill-authoring",
+          "path": "SKILL/devops/tier2/grafana-skill-authoring/SKILL.md",
+          "category": "devops",
+          "band": "tier2"
+        },
+        {
+          "name": "grafana-tempo",
+          "path": "SKILL/devops/tier2/grafana-tempo/SKILL.md",
+          "category": "devops",
+          "band": "tier2"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-knowledge",
+      "title": "Knowledge vaults and research synthesis",
+      "description": "Turning analyses/books/files into durable notes, graph knowledge, growing research wikis, and a filesystem system of record. Use to capture or synthesize knowledge. Not for one-off chat answers or code (hub-software-core).",
+      "use_when": "The user wants durable notes, a knowledge graph, or a research wiki.",
+      "not_for": "Temporary brainstorming or application code.",
+      "leaf_count": 6,
+      "leaves": [
+        {
+          "name": "analysis-to-vault",
+          "path": "SKILL/knowledge-vault/tier0/analysis-to-vault/SKILL.md",
+          "category": "knowledge-vault",
+          "band": "tier0"
+        },
+        {
+          "name": "book-chapter-to-vault",
+          "path": "SKILL/knowledge-vault/tier0/book-chapter-to-vault/SKILL.md",
+          "category": "knowledge-vault",
+          "band": "tier0"
+        },
+        {
+          "name": "domestication-claim-audit",
+          "path": "SKILL/knowledge-vault/tier0/domestication-claim-audit/SKILL.md",
+          "category": "knowledge-vault",
+          "band": "tier0"
+        },
+        {
+          "name": "filesystem-to-system-of-record",
+          "path": "SKILL/knowledge-vault/tier0/filesystem-to-system-of-record/SKILL.md",
+          "category": "knowledge-vault",
+          "band": "tier0"
+        },
+        {
+          "name": "graphify-knowledge-graph",
+          "path": "SKILL/knowledge-vault/tier0/graphify-knowledge-graph/SKILL.md",
+          "category": "knowledge-vault",
+          "band": "tier0"
+        },
+        {
+          "name": "growing-research-wiki",
+          "path": "SKILL/knowledge-vault/tier0/growing-research-wiki/SKILL.md",
+          "category": "knowledge-vault",
+          "band": "tier0"
+        }
+      ],
+      "external_routes": []
+    },
+    {
+      "id": "hub-math-data",
+      "title": "Mathematics, proofs, and data reasoning",
+      "description": "Rigorous proofs, neural-manifold geometry, mathematical modeling, and data reasoning. Use for math or proof-heavy analysis. Not for business finance (hub-strategy) or routine spreadsheet cleanup (hub-content-docs).",
+      "use_when": "The task needs mathematical reasoning, proof checking, or data/model analysis.",
+      "not_for": "Office spreadsheet formatting, valuation, or code implementation.",
+      "leaf_count": 2,
+      "leaves": [
+        {
+          "name": "neural-manifold-geometry",
+          "path": "SKILL/math/tier0/neural-manifold-geometry/SKILL.md",
+          "category": "math",
+          "band": "tier0"
+        },
+        {
+          "name": "rigorous-proof",
+          "path": "SKILL/math/tier2/rigorous-proof/SKILL.md",
+          "category": "math",
+          "band": "tier2"
+        }
+      ],
+      "external_routes": []
+    }
+  ],
+  "gaps": [
+    {
+      "id": "hub-game-server-go",
+      "title": "Game server / Go backend (gap)",
+      "note": "No dedicated Go gameplay-server skill exists in the vault. Route server architecture to hub-software-core until a reviewed game-server-go leaf is added."
+    }
+  ],
+  "category_counts": {
+    "agents": 23,
+    "content": 27,
+    "design": 36,
+    "devops": 17,
+    "game-dev": 72,
+    "knowledge-vault": 8,
+    "management": 60,
+    "math": 2,
+    "software-development": 84,
+    "video": 57,
+    "writing": 3
+  }
+}

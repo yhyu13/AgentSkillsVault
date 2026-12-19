@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-18T00:07:40Z",
+  "export": "C:\\Git-repo-AI\\4_Skill\\AgentSkillsCoarseVault\\exports\\export-offline.json",
+  "coarse_root": "C:\\Git-repo-AI\\4_Skill\\AgentSkillsCoarseVault",
+  "count": 2,
+  "items": [
+    {
+      "name": "code-to-video-skill",
+      "id": "example__code-to-video-skill__code-to-video-skill",
+      "repo": "example/code-to-video-skill",
+      "commit": "local-fixture",
+      "source": "C:\\Git-repo-AI\\4_Skill\\AgentSkillsCoarseVault\\exports\\staged\\code-to-video-skill",
+      "content_hash": "a918c8611939541e01b176d6e8282c98e08c347616b4f8b43ee5c7c0d321dcd7",
+      "description": "Generate short motion-graphics videos from code with Remotion, HTML, and local render verification. Use for code-to-video explainers.",
+      "action": "staged",
+      "staged_at": "docs/coarse-vault/staging/code-to-video-skill"
+    },
+    {
+      "name": "phaser-game-skill",
+      "id": "example__phaser-game-skill__phaser-game-skill",
+      "repo": "example/phaser-game-skill",
+      "commit": "local-fixture",
+      "source": "C:\\Git-repo-AI\\4_Skill\\AgentSkillsCoarseVault\\exports\\staged\\phaser-game-skill",
+      "content_hash": "256dbbc1c2cc9b8ab49a3ff97c4b3071b345bed675909396c75c1e500aa86638",
+      "description": "Build and verify HTML5 browser games with Phaser and Playwright smoke tests. Use for small H5 game prototypes.",
+      "action": "staged",
+      "staged_at": "docs/coarse-vault/staging/phaser-game-skill"
+    }
+  ]
+}

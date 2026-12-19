@@ -1,0 +1,2373 @@
+{
+  "generated_for": "2026-12-18",
+  "vault": "C:\\Git-repo-AI\\4_Skill\\AgentSkillsVault",
+  "store": "C:\\Users\\yuhang\\.agents\\skills",
+  "manifest_active": 120,
+  "manifest_tiers": {
+    "B": 34,
+    "A": 86
+  },
+  "vault_leaves": 320,
+  "vault_categories": {
+    "agents": {
+      "leaves": 13,
+      "manifest": 7,
+      "bands": {
+        "tier0": 6,
+        "tier2": 1,
+        "tier3": 5,
+        "tier4": 1
+      }
+    },
+    "content": {
+      "leaves": 29,
+      "manifest": 17,
+      "bands": {
+        "tier0": 7,
+        "tier1": 10,
+        "tier2": 7,
+        "tier3": 5
+      }
+    },
+    "design": {
+      "leaves": 31,
+      "manifest": 22,
+      "bands": {
+        "tier0": 14,
+        "tier1": 8,
+        "tier2": 2,
+        "tier3": 5,
+        "tier4": 2
+      }
+    },
+    "devops": {
+      "leaves": 17,
+      "manifest": 3,
+      "bands": {
+        "tier0": 1,
+        "tier1": 2,
+        "tier2": 12,
+        "tier3": 2
+      }
+    },
+    "game-dev": {
+      "leaves": 66,
+      "manifest": 11,
+      "bands": {
+        "tier0": 8,
+        "tier1": 3,
+        "tier2": 35,
+        "tier3": 13,
+        "tier4": 7
+      }
+    },
+    "knowledge-vault": {
+      "leaves": 6,
+      "manifest": 6,
+      "bands": {
+        "tier0": 5,
+        "tier2": 1
+      }
+    },
+    "management": {
+      "leaves": 57,
+      "manifest": 13,
+      "bands": {
+        "tier0": 3,
+        "tier2": 10,
+        "tier3": 41,
+        "tier4": 3
+      }
+    },
+    "math": {
+      "leaves": 2,
+      "manifest": 2,
+      "bands": {
+        "tier0": 1,
+        "tier2": 1
+      }
+    },
+    "software-development": {
+      "leaves": 49,
+      "manifest": 12,
+      "bands": {
+        "tier0": 8,
+        "tier1": 3,
+        "tier2": 16,
+        "tier3": 17,
+        "tier4": 5
+      }
+    },
+    "video": {
+      "leaves": 49,
+      "manifest": 17,
+      "bands": {
+        "tier0": 8,
+        "tier1": 9,
+        "tier2": 19,
+        "tier3": 13
+      }
+    },
+    "writing": {
+      "leaves": 1,
+      "manifest": 1,
+      "bands": {
+        "tier1": 1
+      }
+    }
+  },
+  "vault_metadata": {
+    "chars": 112658,
+    "at_3_5_chars_per_token": 32188,
+    "at_4_chars_per_token": 28164
+  },
+  "store_unique_names": 361,
+  "store_files": 362,
+  "store_duplicate_names": {
+    "html-ppt": 2
+  },
+  "store_buckets": {
+    "manifest_A": {
+      "files": 87,
+      "chars": 35998,
+      "at_3_5_chars_per_token": 10285,
+      "at_4_chars_per_token": 9000
+    },
+    "manifest_B": {
+      "files": 34,
+      "chars": 16317,
+      "at_3_5_chars_per_token": 4662,
+      "at_4_chars_per_token": 4079
+    },
+    "holdback": {
+      "files": 84,
+      "chars": 28195,
+      "at_3_5_chars_per_token": 8056,
+      "at_4_chars_per_token": 7049
+    },
+    "other": {
+      "files": 157,
+      "chars": 41230,
+      "at_3_5_chars_per_token": 11780,
+      "at_4_chars_per_token": 10308
+    }
+  },
+  "store_metadata_total": {
+    "chars": 121740,
+    "at_3_5_chars_per_token": 34783,
+    "at_4_chars_per_token": 30435
+  },
+  "store_unique_metadata": {
+    "chars": 120993,
+    "at_3_5_chars_per_token": 34569,
+    "at_4_chars_per_token": 30248
+  },
+  "hub_listing": {
+    "chars": 5752,
+    "at_3_5_chars_per_token": 1643,
+    "at_4_chars_per_token": 1438
+  },
+  "cindy_listing": {
+    "entries": 388,
+    "chars": 26284,
+    "at_3_5_chars_per_token": 7510,
+    "at_4_chars_per_token": 6571,
+    "format": "name + path only (no descriptions)"
+  },
+  "budgets": {
+    "claude_200k_1pct_chars": 7200,
+    "codex_200k_2pct_chars": 14400,
+    "codex_unknown_chars": 8000,
+    "store_vs_claude_budget": 16.91
+  },
+  "ten_turn_math": {
+    "example_listing_tokens": 20000,
+    "uncached_total_input_tokens": 200000,
+    "cached_illustrative_equivalent_tokens": 43000,
+    "measured_store_3_5": {
+      "per_turn": 34783,
+      "uncached_10_turns": 347829,
+      "cached_10_turns_equiv": 74783
+    },
+    "measured_hub_listing_3_5": {
+      "per_turn": 1643,
+      "uncached_10_turns": 16434,
+      "cached_10_turns_equiv": 3533
+    },
+    "note": "Caching depends on provider/harness. 1.25x write and 0.1x read are illustrative; 2.15x is 1.25 + 9*0.1."
+  },
+  "store_rows": [
+    {
+      "name": "imagegen",
+      "bucket": "other",
+      "chars": 582,
+      "path": ".system/imagegen/SKILL.md"
+    },
+    {
+      "name": "openai-docs",
+      "bucket": "other",
+      "chars": 474,
+      "path": ".system/openai-docs/SKILL.md"
+    },
+    {
+      "name": "review-agent",
+      "bucket": "other",
+      "chars": 245,
+      "path": ".system/review-agent/SKILL.md"
+    },
+    {
+      "name": "skill-creator",
+      "bucket": "other",
+      "chars": 123,
+      "path": ".system/skill-creator/SKILL.md"
+    },
+    {
+      "name": "skill-installer",
+      "bucket": "other",
+      "chars": 244,
+      "path": ".system/skill-installer/SKILL.md"
+    },
+    {
+      "name": "3d-ultra-realistic-water",
+      "bucket": "manifest_B",
+      "chars": 668,
+      "path": "3d-ultra-realistic-water/SKILL.md"
+    },
+    {
+      "name": "3d-underwater-god-rays",
+      "bucket": "holdback",
+      "chars": 722,
+      "path": "3d-underwater-god-rays/SKILL.md"
+    },
+    {
+      "name": "3d-wood-lighting-scorecard",
+      "bucket": "manifest_B",
+      "chars": 531,
+      "path": "3d-wood-lighting-scorecard/SKILL.md"
+    },
+    {
+      "name": "lux3d-cn",
+      "bucket": "other",
+      "chars": 266,
+      "path": "@user_97275c6e/lux3d-cn/SKILL.md"
+    },
+    {
+      "name": "aholo-3dgs-reconstruction",
+      "bucket": "other",
+      "chars": 214,
+      "path": "@user_a0383623/aholo-3dgs-reconstruction/SKILL.md"
+    },
+    {
+      "name": "agent-blast-radius-gate",
+      "bucket": "other",
+      "chars": 363,
+      "path": "agent-blast-radius-gate/SKILL.md"
+    },
+    {
+      "name": "agent-browser",
+      "bucket": "manifest_A",
+      "chars": 505,
+      "path": "agent-browser/SKILL.md"
+    },
+    {
+      "name": "bug-repro",
+      "bucket": "other",
+      "chars": 382,
+      "path": "agent-eval-loop/examples/01-bug-repro-skill/SKILL.md"
+    },
+    {
+      "name": "agent-eval-loop",
+      "bucket": "other",
+      "chars": 579,
+      "path": "agent-eval-loop/SKILL.md"
+    },
+    {
+      "name": "agent-live-wall",
+      "bucket": "manifest_A",
+      "chars": 500,
+      "path": "agent-live-wall/SKILL.md"
+    },
+    {
+      "name": "agent-loop-guardrails",
+      "bucket": "manifest_A",
+      "chars": 380,
+      "path": "agent-loop-guardrails/SKILL.md"
+    },
+    {
+      "name": "agent-memory-eval",
+      "bucket": "other",
+      "chars": 163,
+      "path": "agent-memory-eval/SKILL.md"
+    },
+    {
+      "name": "agent-review-capacity",
+      "bucket": "manifest_A",
+      "chars": 186,
+      "path": "agent-review-capacity/SKILL.md"
+    },
+    {
+      "name": "agent-visual-campaign",
+      "bucket": "other",
+      "chars": 218,
+      "path": "agent-visual-campaign/SKILL.md"
+    },
+    {
+      "name": "aholo-lux3d",
+      "bucket": "other",
+      "chars": 204,
+      "path": "aholo-lux3d/SKILL.md"
+    },
+    {
+      "name": "ai-3d-scene-pipeline",
+      "bucket": "holdback",
+      "chars": 267,
+      "path": "ai-3d-scene-pipeline/SKILL.md"
+    },
+    {
+      "name": "ai-coding-pilot-decision",
+      "bucket": "manifest_A",
+      "chars": 180,
+      "path": "ai-coding-pilot-decision/SKILL.md"
+    },
+    {
+      "name": "ai-composer-design",
+      "bucket": "manifest_A",
+      "chars": 253,
+      "path": "ai-composer-design/SKILL.md"
+    },
+    {
+      "name": "ai-coworker-factory",
+      "bucket": "other",
+      "chars": 418,
+      "path": "ai-coworker-factory/SKILL.md"
+    },
+    {
+      "name": "ai-device-memory",
+      "bucket": "other",
+      "chars": 20,
+      "path": "ai-device-memory/SKILL.md"
+    },
+    {
+      "name": "ai-task-shift-map",
+      "bucket": "other",
+      "chars": 334,
+      "path": "ai-task-shift-map/SKILL.md"
+    },
+    {
+      "name": "aigc-image-control",
+      "bucket": "manifest_A",
+      "chars": 550,
+      "path": "aigc-image-control/SKILL.md"
+    },
+    {
+      "name": "aigc-video-creation",
+      "bucket": "manifest_B",
+      "chars": 456,
+      "path": "aigc-video-creation/SKILL.md"
+    },
+    {
+      "name": "algorithmic-art",
+      "bucket": "manifest_B",
+      "chars": 343,
+      "path": "algorithmic-art/SKILL.md"
+    },
+    {
+      "name": "analysis-to-vault",
+      "bucket": "manifest_A",
+      "chars": 606,
+      "path": "analysis-to-vault/SKILL.md"
+    },
+    {
+      "name": "anatomy",
+      "bucket": "manifest_A",
+      "chars": 982,
+      "path": "anatomy/SKILL.md"
+    },
+    {
+      "name": "anidoodle",
+      "bucket": "manifest_B",
+      "chars": 245,
+      "path": "anidoodle/SKILL.md"
+    },
+    {
+      "name": "animation",
+      "bucket": "holdback",
+      "chars": 178,
+      "path": "animation/SKILL.md"
+    },
+    {
+      "name": "anti-slop-design-gates",
+      "bucket": "manifest_A",
+      "chars": 608,
+      "path": "anti-slop-design-gates/SKILL.md"
+    },
+    {
+      "name": "anxiety-regulation-practice",
+      "bucket": "manifest_A",
+      "chars": 247,
+      "path": "anxiety-regulation-practice/SKILL.md"
+    },
+    {
+      "name": "apk-ndk-version-check",
+      "bucket": "manifest_A",
+      "chars": 441,
+      "path": "apk-ndk-version-check/SKILL.md"
+    },
+    {
+      "name": "argument-audit",
+      "bucket": "other",
+      "chars": 128,
+      "path": "argument-audit/SKILL.md"
+    },
+    {
+      "name": "aris-install-and-run",
+      "bucket": "other",
+      "chars": 364,
+      "path": "aris-install-and-run/SKILL.md"
+    },
+    {
+      "name": "arming-thought",
+      "bucket": "holdback",
+      "chars": 350,
+      "path": "arming-thought/SKILL.md"
+    },
+    {
+      "name": "article-prompts-to-skills",
+      "bucket": "manifest_B",
+      "chars": 454,
+      "path": "article-prompts-to-skills/SKILL.md"
+    },
+    {
+      "name": "aura-asset-images",
+      "bucket": "holdback",
+      "chars": 500,
+      "path": "aura-asset-images/SKILL.md"
+    },
+    {
+      "name": "benchmark-checklist",
+      "bucket": "manifest_A",
+      "chars": 245,
+      "path": "benchmark-checklist/SKILL.md"
+    },
+    {
+      "name": "bezos-advisor",
+      "bucket": "holdback",
+      "chars": 241,
+      "path": "bezos-advisor/SKILL.md"
+    },
+    {
+      "name": "bili-talk-repack",
+      "bucket": "other",
+      "chars": 161,
+      "path": "bili-talk-repack/SKILL.md"
+    },
+    {
+      "name": "bili-talk-showreel",
+      "bucket": "other",
+      "chars": 262,
+      "path": "bili-talk-showreel/SKILL.md"
+    },
+    {
+      "name": "bili-video-brief",
+      "bucket": "manifest_A",
+      "chars": 298,
+      "path": "bili-video-brief/SKILL.md"
+    },
+    {
+      "name": "bili-video-repack",
+      "bucket": "manifest_A",
+      "chars": 562,
+      "path": "bili-video-repack/SKILL.md"
+    },
+    {
+      "name": "blender-director",
+      "bucket": "manifest_A",
+      "chars": 294,
+      "path": "blender-director/SKILL.md"
+    },
+    {
+      "name": "blender-game-assets-v2",
+      "bucket": "holdback",
+      "chars": 280,
+      "path": "blender-game-assets-v2/SKILL.md"
+    },
+    {
+      "name": "blender-modeler",
+      "bucket": "holdback",
+      "chars": 250,
+      "path": "blender-modeler/SKILL.md"
+    },
+    {
+      "name": "blockbench-ai-modeling",
+      "bucket": "other",
+      "chars": 315,
+      "path": "blockbench-ai-modeling/SKILL.md"
+    },
+    {
+      "name": "blockbench-mcp-modeling",
+      "bucket": "other",
+      "chars": 253,
+      "path": "blockbench-mcp-modeling/SKILL.md"
+    },
+    {
+      "name": "blog-to-linkedin-post",
+      "bucket": "manifest_A",
+      "chars": 518,
+      "path": "blog-to-linkedin-post/SKILL.md"
+    },
+    {
+      "name": "blog-to-twitter-post",
+      "bucket": "manifest_A",
+      "chars": 497,
+      "path": "blog-to-twitter-post/SKILL.md"
+    },
+    {
+      "name": "book-chapter-to-vault",
+      "bucket": "manifest_A",
+      "chars": 787,
+      "path": "book-chapter-to-vault/SKILL.md"
+    },
+    {
+      "name": "booth-kiosk-deck",
+      "bucket": "manifest_B",
+      "chars": 294,
+      "path": "booth-kiosk-deck/SKILL.md"
+    },
+    {
+      "name": "brand-docx",
+      "bucket": "manifest_A",
+      "chars": 653,
+      "path": "brand-docx/SKILL.md"
+    },
+    {
+      "name": "brand-pptx",
+      "bucket": "manifest_A",
+      "chars": 637,
+      "path": "brand-pptx/SKILL.md"
+    },
+    {
+      "name": "brand-xlsx",
+      "bucket": "manifest_A",
+      "chars": 655,
+      "path": "brand-xlsx/SKILL.md"
+    },
+    {
+      "name": "browser-automation",
+      "bucket": "manifest_B",
+      "chars": 243,
+      "path": "browser-automation/SKILL.md"
+    },
+    {
+      "name": "canvas-design",
+      "bucket": "manifest_A",
+      "chars": 306,
+      "path": "canvas-design/SKILL.md"
+    },
+    {
+      "name": "cat-game-architecture",
+      "bucket": "holdback",
+      "chars": 600,
+      "path": "cat-game-architecture/SKILL.md"
+    },
+    {
+      "name": "ceo-diary",
+      "bucket": "manifest_A",
+      "chars": 149,
+      "path": "ceo-diary/SKILL.md"
+    },
+    {
+      "name": "claude-api",
+      "bucket": "manifest_B",
+      "chars": 1082,
+      "path": "claude-api/SKILL.md"
+    },
+    {
+      "name": "cofounder-working-trial",
+      "bucket": "manifest_A",
+      "chars": 123,
+      "path": "cofounder-working-trial/SKILL.md"
+    },
+    {
+      "name": "colleague-ue-app-specialist",
+      "bucket": "holdback",
+      "chars": 64,
+      "path": "colleague-ue-app-specialist/SKILL.md"
+    },
+    {
+      "name": "colleague-ue-engine-architect",
+      "bucket": "holdback",
+      "chars": 64,
+      "path": "colleague-ue-engine-architect/SKILL.md"
+    },
+    {
+      "name": "colleague-ue-prod-team-lead",
+      "bucket": "holdback",
+      "chars": 66,
+      "path": "colleague-ue-prod-team-lead/SKILL.md"
+    },
+    {
+      "name": "colleague-ue-tech-planner",
+      "bucket": "holdback",
+      "chars": 61,
+      "path": "colleague-ue-tech-planner/SKILL.md"
+    },
+    {
+      "name": "collision-proxy",
+      "bucket": "holdback",
+      "chars": 151,
+      "path": "collision-proxy/SKILL.md"
+    },
+    {
+      "name": "comparable-analysis",
+      "bucket": "holdback",
+      "chars": 66,
+      "path": "comparable-analysis/SKILL.md"
+    },
+    {
+      "name": "compositing",
+      "bucket": "holdback",
+      "chars": 127,
+      "path": "compositing/SKILL.md"
+    },
+    {
+      "name": "computed-picture",
+      "bucket": "other",
+      "chars": 274,
+      "path": "computed-picture/SKILL.md"
+    },
+    {
+      "name": "computer-use-targeting",
+      "bucket": "other",
+      "chars": 260,
+      "path": "computer-use-targeting/SKILL.md"
+    },
+    {
+      "name": "consolidation",
+      "bucket": "holdback",
+      "chars": 92,
+      "path": "consolidation/SKILL.md"
+    },
+    {
+      "name": "contradiction-analysis",
+      "bucket": "holdback",
+      "chars": 343,
+      "path": "contradiction-analysis/SKILL.md"
+    },
+    {
+      "name": "cook",
+      "bucket": "other",
+      "chars": 912,
+      "path": "cook/SKILL.md"
+    },
+    {
+      "name": "course-repack",
+      "bucket": "manifest_A",
+      "chars": 221,
+      "path": "course-repack/SKILL.md"
+    },
+    {
+      "name": "create-verification-skill",
+      "bucket": "manifest_A",
+      "chars": 299,
+      "path": "create-verification-skill/SKILL.md"
+    },
+    {
+      "name": "creator-odyssey-growth",
+      "bucket": "manifest_A",
+      "chars": 407,
+      "path": "creator-odyssey-growth/SKILL.md"
+    },
+    {
+      "name": "criticism-self-criticism",
+      "bucket": "holdback",
+      "chars": 368,
+      "path": "criticism-self-criticism/SKILL.md"
+    },
+    {
+      "name": "dcf-valuation",
+      "bucket": "holdback",
+      "chars": 78,
+      "path": "dcf-valuation/SKILL.md"
+    },
+    {
+      "name": "deal-structuring",
+      "bucket": "holdback",
+      "chars": 87,
+      "path": "deal-structuring/SKILL.md"
+    },
+    {
+      "name": "debug-live",
+      "bucket": "other",
+      "chars": 470,
+      "path": "debug-live/SKILL.md"
+    },
+    {
+      "name": "deep-learning-experiment-design",
+      "bucket": "manifest_A",
+      "chars": 209,
+      "path": "deep-learning-experiment-design/SKILL.md"
+    },
+    {
+      "name": "deep-research",
+      "bucket": "manifest_B",
+      "chars": 718,
+      "path": "deep-research/SKILL.md"
+    },
+    {
+      "name": "deepseek-stack",
+      "bucket": "other",
+      "chars": 332,
+      "path": "deepseek-stack/SKILL.md"
+    },
+    {
+      "name": "deliberate-practice",
+      "bucket": "other",
+      "chars": 158,
+      "path": "deliberate-practice/SKILL.md"
+    },
+    {
+      "name": "deliberate-practice-talk",
+      "bucket": "other",
+      "chars": 153,
+      "path": "deliberate-practice-talk/SKILL.md"
+    },
+    {
+      "name": "diagnosing-bugs",
+      "bucket": "manifest_A",
+      "chars": 175,
+      "path": "diagnosing-bugs/SKILL.md"
+    },
+    {
+      "name": "discernment-nudge",
+      "bucket": "manifest_B",
+      "chars": 1004,
+      "path": "discernment-nudge/SKILL.md"
+    },
+    {
+      "name": "dispatch-to-dsh",
+      "bucket": "other",
+      "chars": 223,
+      "path": "dispatch-to-dsh/SKILL.md"
+    },
+    {
+      "name": "docx",
+      "bucket": "manifest_A",
+      "chars": 901,
+      "path": "docx/SKILL.md"
+    },
+    {
+      "name": "domestication-claim-audit",
+      "bucket": "manifest_A",
+      "chars": 162,
+      "path": "domestication-claim-audit/SKILL.md"
+    },
+    {
+      "name": "doubaofeishu_industry-analysis",
+      "bucket": "manifest_A",
+      "chars": 332,
+      "path": "doubaofeishu_industry-analysis/SKILL.md"
+    },
+    {
+      "name": "ds-adopt",
+      "bucket": "other",
+      "chars": 223,
+      "path": "ds-adopt/SKILL.md"
+    },
+    {
+      "name": "ds-best-of-n",
+      "bucket": "other",
+      "chars": 287,
+      "path": "ds-best-of-n/SKILL.md"
+    },
+    {
+      "name": "ds-blast-radius",
+      "bucket": "other",
+      "chars": 280,
+      "path": "ds-blast-radius/SKILL.md"
+    },
+    {
+      "name": "ds-blueprint",
+      "bucket": "other",
+      "chars": 276,
+      "path": "ds-blueprint/SKILL.md"
+    },
+    {
+      "name": "ds-catchup",
+      "bucket": "other",
+      "chars": 271,
+      "path": "ds-catchup/SKILL.md"
+    },
+    {
+      "name": "ds-context-reset",
+      "bucket": "other",
+      "chars": 369,
+      "path": "ds-context-reset/SKILL.md"
+    },
+    {
+      "name": "ds-design",
+      "bucket": "other",
+      "chars": 206,
+      "path": "ds-design/SKILL.md"
+    },
+    {
+      "name": "ds-design-audit",
+      "bucket": "other",
+      "chars": 236,
+      "path": "ds-design-audit/SKILL.md"
+    },
+    {
+      "name": "ds-explain",
+      "bucket": "other",
+      "chars": 280,
+      "path": "ds-explain/SKILL.md"
+    },
+    {
+      "name": "ds-help",
+      "bucket": "other",
+      "chars": 183,
+      "path": "ds-help/SKILL.md"
+    },
+    {
+      "name": "ds-jury",
+      "bucket": "other",
+      "chars": 223,
+      "path": "ds-jury/SKILL.md"
+    },
+    {
+      "name": "ds-ledger",
+      "bucket": "other",
+      "chars": 272,
+      "path": "ds-ledger/SKILL.md"
+    },
+    {
+      "name": "ds-lessons",
+      "bucket": "other",
+      "chars": 340,
+      "path": "ds-lessons/SKILL.md"
+    },
+    {
+      "name": "ds-mode",
+      "bucket": "other",
+      "chars": 262,
+      "path": "ds-mode/SKILL.md"
+    },
+    {
+      "name": "ds-plan-loop",
+      "bucket": "other",
+      "chars": 287,
+      "path": "ds-plan-loop/SKILL.md"
+    },
+    {
+      "name": "ds-pr",
+      "bucket": "other",
+      "chars": 135,
+      "path": "ds-pr/SKILL.md"
+    },
+    {
+      "name": "ds-pr-comments",
+      "bucket": "other",
+      "chars": 232,
+      "path": "ds-pr-comments/SKILL.md"
+    },
+    {
+      "name": "ds-principles",
+      "bucket": "other",
+      "chars": 239,
+      "path": "ds-principles/SKILL.md"
+    },
+    {
+      "name": "ds-ready",
+      "bucket": "other",
+      "chars": 209,
+      "path": "ds-ready/SKILL.md"
+    },
+    {
+      "name": "ds-review-loop",
+      "bucket": "other",
+      "chars": 288,
+      "path": "ds-review-loop/SKILL.md"
+    },
+    {
+      "name": "ds-revive",
+      "bucket": "other",
+      "chars": 227,
+      "path": "ds-revive/SKILL.md"
+    },
+    {
+      "name": "ds-sharpen",
+      "bucket": "other",
+      "chars": 321,
+      "path": "ds-sharpen/SKILL.md"
+    },
+    {
+      "name": "ds-ship",
+      "bucket": "other",
+      "chars": 244,
+      "path": "ds-ship/SKILL.md"
+    },
+    {
+      "name": "ds-swarm",
+      "bucket": "other",
+      "chars": 301,
+      "path": "ds-swarm/SKILL.md"
+    },
+    {
+      "name": "ds-tdd",
+      "bucket": "other",
+      "chars": 247,
+      "path": "ds-tdd/SKILL.md"
+    },
+    {
+      "name": "ds-unslop",
+      "bucket": "other",
+      "chars": 241,
+      "path": "ds-unslop/SKILL.md"
+    },
+    {
+      "name": "ds-unstick",
+      "bucket": "other",
+      "chars": 336,
+      "path": "ds-unstick/SKILL.md"
+    },
+    {
+      "name": "ds-verify-loop",
+      "bucket": "other",
+      "chars": 278,
+      "path": "ds-verify-loop/SKILL.md"
+    },
+    {
+      "name": "ds-watch-pr",
+      "bucket": "other",
+      "chars": 202,
+      "path": "ds-watch-pr/SKILL.md"
+    },
+    {
+      "name": "dsh-delegate",
+      "bucket": "other",
+      "chars": 449,
+      "path": "dsh-delegate/SKILL.md"
+    },
+    {
+      "name": "duo-engineering",
+      "bucket": "other",
+      "chars": 212,
+      "path": "duo-engineering/SKILL.md"
+    },
+    {
+      "name": "earnings-models",
+      "bucket": "holdback",
+      "chars": 126,
+      "path": "earnings-models/SKILL.md"
+    },
+    {
+      "name": "edithere",
+      "bucket": "other",
+      "chars": 105,
+      "path": "edithere/SKILL.md"
+    },
+    {
+      "name": "edithere-visual-feedback",
+      "bucket": "manifest_A",
+      "chars": 312,
+      "path": "edithere-visual-feedback/SKILL.md"
+    },
+    {
+      "name": "environment-artist",
+      "bucket": "holdback",
+      "chars": 241,
+      "path": "environment-artist/SKILL.md"
+    },
+    {
+      "name": "excel-hygiene",
+      "bucket": "manifest_B",
+      "chars": 590,
+      "path": "excel-hygiene/SKILL.md"
+    },
+    {
+      "name": "expert-team-orchestration",
+      "bucket": "other",
+      "chars": 351,
+      "path": "expert-team-orchestration/SKILL.md"
+    },
+    {
+      "name": "fable52-reproduction",
+      "bucket": "other",
+      "chars": 277,
+      "path": "fable52-reproduction/SKILL.md"
+    },
+    {
+      "name": "family-edu-gamified-skills",
+      "bucket": "manifest_A",
+      "chars": 142,
+      "path": "family-edu-gamified-skills/SKILL.md"
+    },
+    {
+      "name": "feishu-kdocs-cli",
+      "bucket": "manifest_A",
+      "chars": 589,
+      "path": "feishu-kdocs-cli/SKILL.md"
+    },
+    {
+      "name": "filesystem-to-system-of-record",
+      "bucket": "manifest_A",
+      "chars": 586,
+      "path": "filesystem-to-system-of-record/SKILL.md"
+    },
+    {
+      "name": "film-repack",
+      "bucket": "other",
+      "chars": 297,
+      "path": "film-repack/SKILL.md"
+    },
+    {
+      "name": "finance-lead",
+      "bucket": "holdback",
+      "chars": 495,
+      "path": "finance-lead/SKILL.md"
+    },
+    {
+      "name": "find-skills",
+      "bucket": "other",
+      "chars": 318,
+      "path": "find-skills/SKILL.md"
+    },
+    {
+      "name": "game-ai-behavior-tree-llm",
+      "bucket": "manifest_A",
+      "chars": 381,
+      "path": "game-ai-behavior-tree-llm/SKILL.md"
+    },
+    {
+      "name": "game-anything-learning-game",
+      "bucket": "manifest_A",
+      "chars": 221,
+      "path": "game-anything-learning-game/SKILL.md"
+    },
+    {
+      "name": "game-audio-director",
+      "bucket": "holdback",
+      "chars": 181,
+      "path": "game-audio-director/SKILL.md"
+    },
+    {
+      "name": "game-dev-loop",
+      "bucket": "holdback",
+      "chars": 534,
+      "path": "game-dev-loop/SKILL.md"
+    },
+    {
+      "name": "game-liveops-assist-v2",
+      "bucket": "holdback",
+      "chars": 286,
+      "path": "game-liveops-assist-v2/SKILL.md"
+    },
+    {
+      "name": "game-production-agent-workflows",
+      "bucket": "manifest_A",
+      "chars": 113,
+      "path": "game-production-agent-workflows/SKILL.md"
+    },
+    {
+      "name": "gdd-markdown-template",
+      "bucket": "holdback",
+      "chars": 392,
+      "path": "gdd-markdown-template/SKILL.md"
+    },
+    {
+      "name": "goal-persistence",
+      "bucket": "holdback",
+      "chars": 601,
+      "path": "goal-persistence/SKILL.md"
+    },
+    {
+      "name": "gracker-writing",
+      "bucket": "manifest_A",
+      "chars": 94,
+      "path": "gracker-writing/SKILL.md"
+    },
+    {
+      "name": "grafana-alerting-irm",
+      "bucket": "holdback",
+      "chars": 887,
+      "path": "grafana-alerting-irm/SKILL.md"
+    },
+    {
+      "name": "grafana-dashboarding",
+      "bucket": "holdback",
+      "chars": 995,
+      "path": "grafana-dashboarding/SKILL.md"
+    },
+    {
+      "name": "grafana-loki-label-analyzer",
+      "bucket": "manifest_B",
+      "chars": 453,
+      "path": "grafana-loki-label-analyzer/SKILL.md"
+    },
+    {
+      "name": "grafana-mimir",
+      "bucket": "holdback",
+      "chars": 886,
+      "path": "grafana-mimir/SKILL.md"
+    },
+    {
+      "name": "grafana-opentelemetry",
+      "bucket": "holdback",
+      "chars": 940,
+      "path": "grafana-opentelemetry/SKILL.md"
+    },
+    {
+      "name": "grafana-oss",
+      "bucket": "manifest_B",
+      "chars": 936,
+      "path": "grafana-oss/SKILL.md"
+    },
+    {
+      "name": "grafana-prometheus-label-strategy",
+      "bucket": "holdback",
+      "chars": 884,
+      "path": "grafana-prometheus-label-strategy/SKILL.md"
+    },
+    {
+      "name": "grafana-skill-authoring",
+      "bucket": "holdback",
+      "chars": 936,
+      "path": "grafana-skill-authoring/SKILL.md"
+    },
+    {
+      "name": "grafana-tempo",
+      "bucket": "holdback",
+      "chars": 1006,
+      "path": "grafana-tempo/SKILL.md"
+    },
+    {
+      "name": "graphify-knowledge-graph",
+      "bucket": "manifest_A",
+      "chars": 503,
+      "path": "graphify-knowledge-graph/SKILL.md"
+    },
+    {
+      "name": "growing-research-wiki",
+      "bucket": "manifest_A",
+      "chars": 471,
+      "path": "growing-research-wiki/SKILL.md"
+    },
+    {
+      "name": "guizang-product-video-skill",
+      "bucket": "manifest_B",
+      "chars": 179,
+      "path": "guizang-product-video-skill/SKILL.md"
+    },
+    {
+      "name": "h3-seedance-prompt-library",
+      "bucket": "manifest_A",
+      "chars": 506,
+      "path": "h3-seedance-prompt-library/SKILL.md"
+    },
+    {
+      "name": "hackathon-pitch-pipeline",
+      "bucket": "holdback",
+      "chars": 392,
+      "path": "hackathon-pitch-pipeline/SKILL.md"
+    },
+    {
+      "name": "hands-on-deck",
+      "bucket": "manifest_A",
+      "chars": 544,
+      "path": "hands-on-deck/SKILL.md"
+    },
+    {
+      "name": "hard-surface",
+      "bucket": "holdback",
+      "chars": 248,
+      "path": "hard-surface/SKILL.md"
+    },
+    {
+      "name": "harness-evidence-loop",
+      "bucket": "other",
+      "chars": 238,
+      "path": "harness-evidence-loop/SKILL.md"
+    },
+    {
+      "name": "harness-slimming-eval",
+      "bucket": "manifest_A",
+      "chars": 345,
+      "path": "harness-slimming-eval/SKILL.md"
+    },
+    {
+      "name": "hgb-standards",
+      "bucket": "holdback",
+      "chars": 78,
+      "path": "hgb-standards/SKILL.md"
+    },
+    {
+      "name": "home-repo-workflow",
+      "bucket": "manifest_A",
+      "chars": 324,
+      "path": "home-repo-workflow/SKILL.md"
+    },
+    {
+      "name": "horror-style",
+      "bucket": "holdback",
+      "chars": 242,
+      "path": "horror-style/SKILL.md"
+    },
+    {
+      "name": "html-artifacts",
+      "bucket": "manifest_B",
+      "chars": 1180,
+      "path": "html-artifacts/SKILL.md"
+    },
+    {
+      "name": "html-ppt",
+      "bucket": "manifest_A",
+      "chars": 628,
+      "path": "html-ppt/SKILL.md"
+    },
+    {
+      "name": "html-to-interaction-prompts",
+      "bucket": "holdback",
+      "chars": 432,
+      "path": "html-to-interaction-prompts/SKILL.md"
+    },
+    {
+      "name": "huashu-design",
+      "bucket": "manifest_A",
+      "chars": 180,
+      "path": "huashu-design/SKILL.md"
+    },
+    {
+      "name": "huberman-compulsion-plan",
+      "bucket": "manifest_A",
+      "chars": 157,
+      "path": "huberman-compulsion-plan/SKILL.md"
+    },
+    {
+      "name": "humanize-ppt-team-lead",
+      "bucket": "other",
+      "chars": 232,
+      "path": "humanize-ppt-team-lead/SKILL.md"
+    },
+    {
+      "name": "frontend-slides",
+      "bucket": "other",
+      "chars": 330,
+      "path": "humanize-ppt-team-lead/skills/frontend-slides/SKILL.md"
+    },
+    {
+      "name": "guizang-ppt-skill",
+      "bucket": "other",
+      "chars": 223,
+      "path": "humanize-ppt-team-lead/skills/guizang-ppt-skill/SKILL.md"
+    },
+    {
+      "name": "html-ppt",
+      "bucket": "manifest_A",
+      "chars": 747,
+      "path": "humanize-ppt-team-lead/skills/html-ppt/SKILL.md"
+    },
+    {
+      "name": "humanize-ppt",
+      "bucket": "other",
+      "chars": 277,
+      "path": "humanize-ppt-team-lead/skills/humanize-ppt/SKILL.md"
+    },
+    {
+      "name": "remotion-video-toolkit",
+      "bucket": "other",
+      "chars": 345,
+      "path": "humanize-ppt-team-lead/skills/remotion-video-toolkit/SKILL.md"
+    },
+    {
+      "name": "humanizer-zh",
+      "bucket": "other",
+      "chars": 98,
+      "path": "humanizer-zh/SKILL.md"
+    },
+    {
+      "name": "hyperframes",
+      "bucket": "manifest_B",
+      "chars": 303,
+      "path": "hyperframes/SKILL.md"
+    },
+    {
+      "name": "identity-deconstruction",
+      "bucket": "manifest_A",
+      "chars": 215,
+      "path": "identity-deconstruction/SKILL.md"
+    },
+    {
+      "name": "ifrs-standards",
+      "bucket": "holdback",
+      "chars": 69,
+      "path": "ifrs-standards/SKILL.md"
+    },
+    {
+      "name": "ima-copilot",
+      "bucket": "other",
+      "chars": 464,
+      "path": "ima-copilot/SKILL.md"
+    },
+    {
+      "name": "ink-studio-pixel-3d",
+      "bucket": "other",
+      "chars": 325,
+      "path": "ink-studio-pixel-3d/SKILL.md"
+    },
+    {
+      "name": "investigation-first",
+      "bucket": "holdback",
+      "chars": 329,
+      "path": "investigation-first/SKILL.md"
+    },
+    {
+      "name": "investment-masters",
+      "bucket": "manifest_B",
+      "chars": 680,
+      "path": "investment-masters/SKILL.md"
+    },
+    {
+      "name": "kaoyan-199-zhenti",
+      "bucket": "other",
+      "chars": 198,
+      "path": "kaoyan-199-zhenti/SKILL.md"
+    },
+    {
+      "name": "karpathy-explain-better",
+      "bucket": "manifest_B",
+      "chars": 165,
+      "path": "karpathy-explain-better/SKILL.md"
+    },
+    {
+      "name": "kdocs",
+      "bucket": "other",
+      "chars": 350,
+      "path": "kdocs/SKILL.md"
+    },
+    {
+      "name": "kdocs-aippt",
+      "bucket": "other",
+      "chars": 163,
+      "path": "kdocs/skills/kdocs-aippt/SKILL.md"
+    },
+    {
+      "name": "kdocs-ap",
+      "bucket": "other",
+      "chars": 175,
+      "path": "kdocs/skills/kdocs-ap/SKILL.md"
+    },
+    {
+      "name": "kdocs-auto-sheet",
+      "bucket": "other",
+      "chars": 189,
+      "path": "kdocs/skills/kdocs-auto-sheet/SKILL.md"
+    },
+    {
+      "name": "kdocs-db",
+      "bucket": "other",
+      "chars": 184,
+      "path": "kdocs/skills/kdocs-db/SKILL.md"
+    },
+    {
+      "name": "kdocs-drive",
+      "bucket": "other",
+      "chars": 217,
+      "path": "kdocs/skills/kdocs-drive/SKILL.md"
+    },
+    {
+      "name": "kdocs-et",
+      "bucket": "other",
+      "chars": 232,
+      "path": "kdocs/skills/kdocs-et/SKILL.md"
+    },
+    {
+      "name": "kdocs-form",
+      "bucket": "other",
+      "chars": 146,
+      "path": "kdocs/skills/kdocs-form/SKILL.md"
+    },
+    {
+      "name": "kdocs-kwiki",
+      "bucket": "other",
+      "chars": 152,
+      "path": "kdocs/skills/kdocs-kwiki/SKILL.md"
+    },
+    {
+      "name": "kdocs-pdf",
+      "bucket": "other",
+      "chars": 197,
+      "path": "kdocs/skills/kdocs-pdf/SKILL.md"
+    },
+    {
+      "name": "kdocs-wpp",
+      "bucket": "other",
+      "chars": 193,
+      "path": "kdocs/skills/kdocs-wpp/SKILL.md"
+    },
+    {
+      "name": "kdocs-wps",
+      "bucket": "other",
+      "chars": 189,
+      "path": "kdocs/skills/kdocs-wps/SKILL.md"
+    },
+    {
+      "name": "lark-approval",
+      "bucket": "other",
+      "chars": 145,
+      "path": "lark-approval/SKILL.md"
+    },
+    {
+      "name": "lark-apps",
+      "bucket": "other",
+      "chars": 632,
+      "path": "lark-apps/SKILL.md"
+    },
+    {
+      "name": "lark-attendance",
+      "bucket": "other",
+      "chars": 37,
+      "path": "lark-attendance/SKILL.md"
+    },
+    {
+      "name": "lark-base",
+      "bucket": "other",
+      "chars": 254,
+      "path": "lark-base/SKILL.md"
+    },
+    {
+      "name": "lark-calendar",
+      "bucket": "other",
+      "chars": 153,
+      "path": "lark-calendar/SKILL.md"
+    },
+    {
+      "name": "lark-contact",
+      "bucket": "other",
+      "chars": 210,
+      "path": "lark-contact/SKILL.md"
+    },
+    {
+      "name": "lark-doc",
+      "bucket": "other",
+      "chars": 253,
+      "path": "lark-doc/SKILL.md"
+    },
+    {
+      "name": "lark-drive",
+      "bucket": "other",
+      "chars": 433,
+      "path": "lark-drive/SKILL.md"
+    },
+    {
+      "name": "lark-event",
+      "bucket": "other",
+      "chars": 575,
+      "path": "lark-event/SKILL.md"
+    },
+    {
+      "name": "lark-im",
+      "bucket": "other",
+      "chars": 235,
+      "path": "lark-im/SKILL.md"
+    },
+    {
+      "name": "lark-mail",
+      "bucket": "other",
+      "chars": 222,
+      "path": "lark-mail/SKILL.md"
+    },
+    {
+      "name": "lark-markdown",
+      "bucket": "other",
+      "chars": 181,
+      "path": "lark-markdown/SKILL.md"
+    },
+    {
+      "name": "lark-meeting",
+      "bucket": "other",
+      "chars": 225,
+      "path": "lark-meeting/SKILL.md"
+    },
+    {
+      "name": "lark-minutes",
+      "bucket": "other",
+      "chars": 74,
+      "path": "lark-minutes/SKILL.md"
+    },
+    {
+      "name": "lark-note",
+      "bucket": "other",
+      "chars": 68,
+      "path": "lark-note/SKILL.md"
+    },
+    {
+      "name": "lark-okr",
+      "bucket": "other",
+      "chars": 149,
+      "path": "lark-okr/SKILL.md"
+    },
+    {
+      "name": "lark-openapi-explorer",
+      "bucket": "other",
+      "chars": 148,
+      "path": "lark-openapi-explorer/SKILL.md"
+    },
+    {
+      "name": "lark-shared",
+      "bucket": "other",
+      "chars": 229,
+      "path": "lark-shared/SKILL.md"
+    },
+    {
+      "name": "lark-sheets",
+      "bucket": "other",
+      "chars": 479,
+      "path": "lark-sheets/SKILL.md"
+    },
+    {
+      "name": "lark-skill-maker",
+      "bucket": "other",
+      "chars": 93,
+      "path": "lark-skill-maker/SKILL.md"
+    },
+    {
+      "name": "lark-slides",
+      "bucket": "other",
+      "chars": 280,
+      "path": "lark-slides/SKILL.md"
+    },
+    {
+      "name": "lark-task",
+      "bucket": "other",
+      "chars": 191,
+      "path": "lark-task/SKILL.md"
+    },
+    {
+      "name": "lark-vc",
+      "bucket": "other",
+      "chars": 64,
+      "path": "lark-vc/SKILL.md"
+    },
+    {
+      "name": "lark-vc-agent",
+      "bucket": "other",
+      "chars": 76,
+      "path": "lark-vc-agent/SKILL.md"
+    },
+    {
+      "name": "lark-whiteboard",
+      "bucket": "other",
+      "chars": 171,
+      "path": "lark-whiteboard/SKILL.md"
+    },
+    {
+      "name": "lark-wiki",
+      "bucket": "other",
+      "chars": 316,
+      "path": "lark-wiki/SKILL.md"
+    },
+    {
+      "name": "lark-workflow-meeting-summary",
+      "bucket": "other",
+      "chars": 101,
+      "path": "lark-workflow-meeting-summary/SKILL.md"
+    },
+    {
+      "name": "lark-workflow-standup-report",
+      "bucket": "other",
+      "chars": 115,
+      "path": "lark-workflow-standup-report/SKILL.md"
+    },
+    {
+      "name": "layered-landscape-motion",
+      "bucket": "other",
+      "chars": 106,
+      "path": "layered-landscape-motion/SKILL.md"
+    },
+    {
+      "name": "lbo-modeling",
+      "bucket": "holdback",
+      "chars": 80,
+      "path": "lbo-modeling/SKILL.md"
+    },
+    {
+      "name": "lease-accounting",
+      "bucket": "holdback",
+      "chars": 121,
+      "path": "lease-accounting/SKILL.md"
+    },
+    {
+      "name": "linear-style-ui",
+      "bucket": "manifest_A",
+      "chars": 226,
+      "path": "linear-style-ui/SKILL.md"
+    },
+    {
+      "name": "long-ai-project",
+      "bucket": "other",
+      "chars": 143,
+      "path": "long-ai-project/SKILL.md"
+    },
+    {
+      "name": "long-blog-to-viral-social-posts",
+      "bucket": "holdback",
+      "chars": 651,
+      "path": "long-blog-to-viral-social-posts/SKILL.md"
+    },
+    {
+      "name": "make-interfaces-feel-better",
+      "bucket": "holdback",
+      "chars": 588,
+      "path": "make-interfaces-feel-better/SKILL.md"
+    },
+    {
+      "name": "manage-up-core",
+      "bucket": "manifest_A",
+      "chars": 325,
+      "path": "manage-up-core/SKILL.md"
+    },
+    {
+      "name": "management-loop",
+      "bucket": "manifest_B",
+      "chars": 439,
+      "path": "management-loop/SKILL.md"
+    },
+    {
+      "name": "manim-video",
+      "bucket": "manifest_A",
+      "chars": 467,
+      "path": "manim-video/SKILL.md"
+    },
+    {
+      "name": "mass-line",
+      "bucket": "holdback",
+      "chars": 327,
+      "path": "mass-line/SKILL.md"
+    },
+    {
+      "name": "meeting-summary",
+      "bucket": "holdback",
+      "chars": 269,
+      "path": "meeting-summary/SKILL.md"
+    },
+    {
+      "name": "mental-model-writing",
+      "bucket": "other",
+      "chars": 139,
+      "path": "mental-model-writing/SKILL.md"
+    },
+    {
+      "name": "mg-code-to-video",
+      "bucket": "other",
+      "chars": 395,
+      "path": "mg-code-to-video/SKILL.md"
+    },
+    {
+      "name": "mgmt-discipline",
+      "bucket": "holdback",
+      "chars": 222,
+      "path": "mgmt-discipline/SKILL.md"
+    },
+    {
+      "name": "mgmt-individual",
+      "bucket": "holdback",
+      "chars": 248,
+      "path": "mgmt-individual/SKILL.md"
+    },
+    {
+      "name": "mgmt-org",
+      "bucket": "holdback",
+      "chars": 283,
+      "path": "mgmt-org/SKILL.md"
+    },
+    {
+      "name": "motion-showreel",
+      "bucket": "manifest_A",
+      "chars": 168,
+      "path": "motion-showreel/SKILL.md"
+    },
+    {
+      "name": "motion-visual-feedback",
+      "bucket": "other",
+      "chars": 118,
+      "path": "motion-visual-feedback/SKILL.md"
+    },
+    {
+      "name": "multi-agent-repo-governance",
+      "bucket": "manifest_A",
+      "chars": 423,
+      "path": "multi-agent-repo-governance/SKILL.md"
+    },
+    {
+      "name": "neural-manifold-geometry",
+      "bucket": "manifest_A",
+      "chars": 458,
+      "path": "neural-manifold-geometry/SKILL.md"
+    },
+    {
+      "name": "next-token-agent-loop",
+      "bucket": "other",
+      "chars": 256,
+      "path": "next-token-agent-loop/SKILL.md"
+    },
+    {
+      "name": "one-on-one-prep",
+      "bucket": "holdback",
+      "chars": 276,
+      "path": "one-on-one-prep/SKILL.md"
+    },
+    {
+      "name": "one-page-gdd",
+      "bucket": "manifest_A",
+      "chars": 606,
+      "path": "one-page-gdd/SKILL.md"
+    },
+    {
+      "name": "one-take-film-audit",
+      "bucket": "manifest_A",
+      "chars": 167,
+      "path": "one-take-film-audit/SKILL.md"
+    },
+    {
+      "name": "onetake",
+      "bucket": "manifest_A",
+      "chars": 1271,
+      "path": "onetake/SKILL.md"
+    },
+    {
+      "name": "opc-orchestrator",
+      "bucket": "other",
+      "chars": 421,
+      "path": "opc-orchestrator/SKILL.md"
+    },
+    {
+      "name": "opc-asset-ops",
+      "bucket": "other",
+      "chars": 310,
+      "path": "opc-orchestrator/skills/opc-asset-ops/SKILL.md"
+    },
+    {
+      "name": "opc-business-model-design",
+      "bucket": "other",
+      "chars": 375,
+      "path": "opc-orchestrator/skills/opc-business-model-design/SKILL.md"
+    },
+    {
+      "name": "opc-conversion-loop",
+      "bucket": "other",
+      "chars": 323,
+      "path": "opc-orchestrator/skills/opc-conversion-loop/SKILL.md"
+    },
+    {
+      "name": "opc-dashboard-review",
+      "bucket": "other",
+      "chars": 349,
+      "path": "opc-orchestrator/skills/opc-dashboard-review/SKILL.md"
+    },
+    {
+      "name": "opc-mvp-designer",
+      "bucket": "other",
+      "chars": 302,
+      "path": "opc-orchestrator/skills/opc-mvp-designer/SKILL.md"
+    },
+    {
+      "name": "opc-niche-positioning",
+      "bucket": "other",
+      "chars": 365,
+      "path": "opc-orchestrator/skills/opc-niche-positioning/SKILL.md"
+    },
+    {
+      "name": "opc-resource-audit",
+      "bucket": "other",
+      "chars": 599,
+      "path": "opc-orchestrator/skills/opc-resource-audit/SKILL.md"
+    },
+    {
+      "name": "opc-value-proposition",
+      "bucket": "other",
+      "chars": 355,
+      "path": "opc-orchestrator/skills/opc-value-proposition/SKILL.md"
+    },
+    {
+      "name": "opendeck",
+      "bucket": "manifest_A",
+      "chars": 604,
+      "path": "opendeck/SKILL.md"
+    },
+    {
+      "name": "optimize-web-animations",
+      "bucket": "manifest_B",
+      "chars": 593,
+      "path": "optimize-web-animations/SKILL.md"
+    },
+    {
+      "name": "overall-planning",
+      "bucket": "holdback",
+      "chars": 323,
+      "path": "overall-planning/SKILL.md"
+    },
+    {
+      "name": "papercraft-diorama-pipeline",
+      "bucket": "other",
+      "chars": 645,
+      "path": "papercraft-diorama-pipeline/SKILL.md"
+    },
+    {
+      "name": "park-renovation-advisor",
+      "bucket": "other",
+      "chars": 261,
+      "path": "park-renovation-advisor/SKILL.md"
+    },
+    {
+      "name": "pdf",
+      "bucket": "manifest_A",
+      "chars": 495,
+      "path": "pdf/SKILL.md"
+    },
+    {
+      "name": "peak-end-interest",
+      "bucket": "other",
+      "chars": 144,
+      "path": "peak-end-interest/SKILL.md"
+    },
+    {
+      "name": "performance-review",
+      "bucket": "holdback",
+      "chars": 281,
+      "path": "performance-review/SKILL.md"
+    },
+    {
+      "name": "phaser-gamedev",
+      "bucket": "holdback",
+      "chars": 294,
+      "path": "phaser-gamedev/SKILL.md"
+    },
+    {
+      "name": "pitch-book-creation",
+      "bucket": "holdback",
+      "chars": 78,
+      "path": "pitch-book-creation/SKILL.md"
+    },
+    {
+      "name": "playwright-frontend-verification",
+      "bucket": "other",
+      "chars": 359,
+      "path": "playwright-frontend-verification/SKILL.md"
+    },
+    {
+      "name": "ppt-master",
+      "bucket": "other",
+      "chars": 547,
+      "path": "ppt-master/SKILL.md"
+    },
+    {
+      "name": "pptx",
+      "bucket": "manifest_A",
+      "chars": 836,
+      "path": "pptx/SKILL.md"
+    },
+    {
+      "name": "practice-cognition",
+      "bucket": "holdback",
+      "chars": 330,
+      "path": "practice-cognition/SKILL.md"
+    },
+    {
+      "name": "precedent-transactions",
+      "bucket": "holdback",
+      "chars": 74,
+      "path": "precedent-transactions/SKILL.md"
+    },
+    {
+      "name": "presentation-skill",
+      "bucket": "manifest_A",
+      "chars": 336,
+      "path": "presentation-skill/SKILL.md"
+    },
+    {
+      "name": "private-club-launch",
+      "bucket": "manifest_A",
+      "chars": 292,
+      "path": "private-club-launch/SKILL.md"
+    },
+    {
+      "name": "procedural-3d-scenes",
+      "bucket": "holdback",
+      "chars": 454,
+      "path": "procedural-3d-scenes/SKILL.md"
+    },
+    {
+      "name": "process-friction-cut",
+      "bucket": "holdback",
+      "chars": 232,
+      "path": "process-friction-cut/SKILL.md"
+    },
+    {
+      "name": "process-motivation-design",
+      "bucket": "holdback",
+      "chars": 216,
+      "path": "process-motivation-design/SKILL.md"
+    },
+    {
+      "name": "process-reward-boost",
+      "bucket": "holdback",
+      "chars": 215,
+      "path": "process-reward-boost/SKILL.md"
+    },
+    {
+      "name": "project-update",
+      "bucket": "holdback",
+      "chars": 377,
+      "path": "project-update/SKILL.md"
+    },
+    {
+      "name": "prop-artist",
+      "bucket": "holdback",
+      "chars": 208,
+      "path": "prop-artist/SKILL.md"
+    },
+    {
+      "name": "proposal",
+      "bucket": "manifest_B",
+      "chars": 263,
+      "path": "proposal/SKILL.md"
+    },
+    {
+      "name": "prototype",
+      "bucket": "manifest_B",
+      "chars": 200,
+      "path": "prototype/SKILL.md"
+    },
+    {
+      "name": "protracted-strategy",
+      "bucket": "holdback",
+      "chars": 337,
+      "path": "protracted-strategy/SKILL.md"
+    },
+    {
+      "name": "pstack",
+      "bucket": "other",
+      "chars": 398,
+      "path": "pstack/SKILL.md"
+    },
+    {
+      "name": "pstack-trust-ladder",
+      "bucket": "other",
+      "chars": 153,
+      "path": "pstack-trust-ladder/SKILL.md"
+    },
+    {
+      "name": "qa-review",
+      "bucket": "holdback",
+      "chars": 151,
+      "path": "qa-review/SKILL.md"
+    },
+    {
+      "name": "quality-first-delivery",
+      "bucket": "other",
+      "chars": 506,
+      "path": "quality-first-delivery/SKILL.md"
+    },
+    {
+      "name": "quarterly-review",
+      "bucket": "manifest_B",
+      "chars": 269,
+      "path": "quarterly-review/SKILL.md"
+    },
+    {
+      "name": "reference-to-3d-scene",
+      "bucket": "other",
+      "chars": 235,
+      "path": "reference-to-3d-scene/SKILL.md"
+    },
+    {
+      "name": "reference-to-playable-3d",
+      "bucket": "manifest_A",
+      "chars": 295,
+      "path": "reference-to-playable-3d/SKILL.md"
+    },
+    {
+      "name": "remotion-markup",
+      "bucket": "manifest_B",
+      "chars": 64,
+      "path": "remotion-markup/SKILL.md"
+    },
+    {
+      "name": "rendering",
+      "bucket": "holdback",
+      "chars": 205,
+      "path": "rendering/SKILL.md"
+    },
+    {
+      "name": "renzhengfei-advisor",
+      "bucket": "holdback",
+      "chars": 201,
+      "path": "renzhengfei-advisor/SKILL.md"
+    },
+    {
+      "name": "revenue-recognition",
+      "bucket": "holdback",
+      "chars": 77,
+      "path": "revenue-recognition/SKILL.md"
+    },
+    {
+      "name": "rigorous-proof",
+      "bucket": "manifest_B",
+      "chars": 560,
+      "path": "rigorous-proof/SKILL.md"
+    },
+    {
+      "name": "search-fallback",
+      "bucket": "manifest_B",
+      "chars": 419,
+      "path": "search-fallback/SKILL.md"
+    },
+    {
+      "name": "sector-analysis",
+      "bucket": "holdback",
+      "chars": 155,
+      "path": "sector-analysis/SKILL.md"
+    },
+    {
+      "name": "show-me-your-work",
+      "bucket": "manifest_A",
+      "chars": 343,
+      "path": "show-me-your-work/SKILL.md"
+    },
+    {
+      "name": "single-file-html-game",
+      "bucket": "manifest_A",
+      "chars": 504,
+      "path": "single-file-html-game/SKILL.md"
+    },
+    {
+      "name": "skill-ablation-bench",
+      "bucket": "other",
+      "chars": 179,
+      "path": "skill-ablation-bench/SKILL.md"
+    },
+    {
+      "name": "skill-doctor",
+      "bucket": "other",
+      "chars": 253,
+      "path": "skill-doctor/SKILL.md"
+    },
+    {
+      "name": "skill-trigger",
+      "bucket": "other",
+      "chars": 159,
+      "path": "skill-trigger/SKILL.md"
+    },
+    {
+      "name": "slack-gif-creator",
+      "bucket": "manifest_B",
+      "chars": 247,
+      "path": "slack-gif-creator/SKILL.md"
+    },
+    {
+      "name": "software-factory-anti-slop",
+      "bucket": "manifest_A",
+      "chars": 265,
+      "path": "software-factory-anti-slop/SKILL.md"
+    },
+    {
+      "name": "spark-prairie-fire",
+      "bucket": "holdback",
+      "chars": 326,
+      "path": "spark-prairie-fire/SKILL.md"
+    },
+    {
+      "name": "spatial-cut-continuity",
+      "bucket": "other",
+      "chars": 339,
+      "path": "spatial-cut-continuity/SKILL.md"
+    },
+    {
+      "name": "stageshow",
+      "bucket": "manifest_A",
+      "chars": 625,
+      "path": "stageshow/SKILL.md"
+    },
+    {
+      "name": "stigmergic-agent-coordination",
+      "bucket": "manifest_A",
+      "chars": 687,
+      "path": "stigmergic-agent-coordination/SKILL.md"
+    },
+    {
+      "name": "style-alibaba",
+      "bucket": "holdback",
+      "chars": 329,
+      "path": "style-alibaba/SKILL.md"
+    },
+    {
+      "name": "style-amazon",
+      "bucket": "manifest_A",
+      "chars": 367,
+      "path": "style-amazon/SKILL.md"
+    },
+    {
+      "name": "style-bytedance",
+      "bucket": "holdback",
+      "chars": 273,
+      "path": "style-bytedance/SKILL.md"
+    },
+    {
+      "name": "style-google",
+      "bucket": "manifest_A",
+      "chars": 344,
+      "path": "style-google/SKILL.md"
+    },
+    {
+      "name": "style-microsoft",
+      "bucket": "manifest_A",
+      "chars": 363,
+      "path": "style-microsoft/SKILL.md"
+    },
+    {
+      "name": "style-report",
+      "bucket": "manifest_B",
+      "chars": 614,
+      "path": "style-report/SKILL.md"
+    },
+    {
+      "name": "style-tencent",
+      "bucket": "holdback",
+      "chars": 300,
+      "path": "style-tencent/SKILL.md"
+    },
+    {
+      "name": "system-duo-decision-layer",
+      "bucket": "other",
+      "chars": 342,
+      "path": "system-duo-decision-layer/SKILL.md"
+    },
+    {
+      "name": "system-prompt-anatomy",
+      "bucket": "other",
+      "chars": 153,
+      "path": "system-prompt-anatomy/SKILL.md"
+    },
+    {
+      "name": "systematic-debugging",
+      "bucket": "manifest_A",
+      "chars": 115,
+      "path": "systematic-debugging/SKILL.md"
+    },
+    {
+      "name": "systemic-change-design",
+      "bucket": "other",
+      "chars": 142,
+      "path": "systemic-change-design/SKILL.md"
+    },
+    {
+      "name": "talk-repack",
+      "bucket": "other",
+      "chars": 172,
+      "path": "talk-repack/SKILL.md"
+    },
+    {
+      "name": "teach",
+      "bucket": "other",
+      "chars": 70,
+      "path": "teach/SKILL.md"
+    },
+    {
+      "name": "technical-design-document",
+      "bucket": "manifest_B",
+      "chars": 633,
+      "path": "technical-design-document/SKILL.md"
+    },
+    {
+      "name": "testing-workbench",
+      "bucket": "other",
+      "chars": 179,
+      "path": "testing-workbench/SKILL.md"
+    },
+    {
+      "name": "three-clay-scenes",
+      "bucket": "holdback",
+      "chars": 401,
+      "path": "three-clay-scenes/SKILL.md"
+    },
+    {
+      "name": "three-procedural-scenes",
+      "bucket": "holdback",
+      "chars": 468,
+      "path": "three-procedural-scenes/SKILL.md"
+    },
+    {
+      "name": "torchcookpackopt-weekly-report",
+      "bucket": "other",
+      "chars": 200,
+      "path": "torchcookpackopt-weekly-report/SKILL.md"
+    },
+    {
+      "name": "trimsheet-disguise",
+      "bucket": "other",
+      "chars": 188,
+      "path": "trimsheet-disguise/SKILL.md"
+    },
+    {
+      "name": "truly-anti-ai-flavor",
+      "bucket": "other",
+      "chars": 295,
+      "path": "truly-anti-ai-flavor/SKILL.md"
+    },
+    {
+      "name": "tygg-ai-film-studio",
+      "bucket": "manifest_A",
+      "chars": 129,
+      "path": "tygg-ai-film-studio/SKILL.md"
+    },
+    {
+      "name": "ue-renderdoc-auto-capture",
+      "bucket": "manifest_A",
+      "chars": 817,
+      "path": "ue-renderdoc-auto-capture/SKILL.md"
+    },
+    {
+      "name": "ue4-shader-debug",
+      "bucket": "holdback",
+      "chars": 350,
+      "path": "ue4-shader-debug/SKILL.md"
+    },
+    {
+      "name": "uiux-design-contract",
+      "bucket": "manifest_A",
+      "chars": 455,
+      "path": "uiux-design-contract/SKILL.md"
+    },
+    {
+      "name": "uiverse-galaxy-ui",
+      "bucket": "manifest_A",
+      "chars": 275,
+      "path": "uiverse-galaxy-ui/SKILL.md"
+    },
+    {
+      "name": "unified-memory",
+      "bucket": "other",
+      "chars": 100,
+      "path": "unified-memory/SKILL.md"
+    },
+    {
+      "name": "unreal-mcp-workbench",
+      "bucket": "manifest_A",
+      "chars": 238,
+      "path": "unreal-mcp-workbench/SKILL.md"
+    },
+    {
+      "name": "upward-email",
+      "bucket": "holdback",
+      "chars": 314,
+      "path": "upward-email/SKILL.md"
+    },
+    {
+      "name": "uv-workflow",
+      "bucket": "holdback",
+      "chars": 208,
+      "path": "uv-workflow/SKILL.md"
+    },
+    {
+      "name": "video-production",
+      "bucket": "manifest_A",
+      "chars": 314,
+      "path": "video-production/SKILL.md"
+    },
+    {
+      "name": "video-to-deck-reel",
+      "bucket": "manifest_A",
+      "chars": 366,
+      "path": "video-to-deck-reel/SKILL.md"
+    },
+    {
+      "name": "video-to-superprompt",
+      "bucket": "holdback",
+      "chars": 437,
+      "path": "video-to-superprompt/SKILL.md"
+    },
+    {
+      "name": "visual-explainer",
+      "bucket": "manifest_A",
+      "chars": 317,
+      "path": "visual-explainer/SKILL.md"
+    },
+    {
+      "name": "visual-learner",
+      "bucket": "manifest_B",
+      "chars": 542,
+      "path": "visual-learner/SKILL.md"
+    },
+    {
+      "name": "voxel-debris-batch",
+      "bucket": "other",
+      "chars": 372,
+      "path": "voxel-debris-batch/SKILL.md"
+    },
+    {
+      "name": "web-artifacts-builder",
+      "bucket": "manifest_B",
+      "chars": 313,
+      "path": "web-artifacts-builder/SKILL.md"
+    },
+    {
+      "name": "web-prototype",
+      "bucket": "manifest_B",
+      "chars": 286,
+      "path": "web-prototype/SKILL.md"
+    },
+    {
+      "name": "web-technique-to-skill",
+      "bucket": "holdback",
+      "chars": 818,
+      "path": "web-technique-to-skill/SKILL.md"
+    },
+    {
+      "name": "webapp-testing",
+      "bucket": "manifest_A",
+      "chars": 222,
+      "path": "webapp-testing/SKILL.md"
+    },
+    {
+      "name": "weekly-report",
+      "bucket": "holdback",
+      "chars": 345,
+      "path": "weekly-report/SKILL.md"
+    },
+    {
+      "name": "workflows",
+      "bucket": "manifest_B",
+      "chars": 351,
+      "path": "workflows/SKILL.md"
+    },
+    {
+      "name": "writing-for-agents",
+      "bucket": "other",
+      "chars": 125,
+      "path": "writing-for-agents/SKILL.md"
+    },
+    {
+      "name": "xiaoma-studio",
+      "bucket": "manifest_A",
+      "chars": 401,
+      "path": "xiaoma-studio/SKILL.md"
+    },
+    {
+      "name": "xlsx",
+      "bucket": "manifest_A",
+      "chars": 956,
+      "path": "xlsx/SKILL.md"
+    },
+    {
+      "name": "ysm-ai-model-forge",
+      "bucket": "other",
+      "chars": 334,
+      "path": "ysm-ai-model-forge/SKILL.md"
+    },
+    {
+      "name": "zhangyiming-advisor",
+      "bucket": "holdback",
+      "chars": 218,
+      "path": "zhangyiming-advisor/SKILL.md"
+    }
+  ]
+}

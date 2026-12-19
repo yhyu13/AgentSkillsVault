@@ -1,0 +1,1354 @@
+{
+  "total": 56,
+  "correct": 53,
+  "accuracy": 0.946,
+  "negatives": 6,
+  "false_positives_on_negatives": 0,
+  "abstention_threshold": 0.15,
+  "results": [
+    {
+      "id": "T01",
+      "prompt": "Make a 30-second explainer video with Remotion and animated charts",
+      "expected_hub": "hub-video-code",
+      "chosen_hub": "hub-design-visual",
+      "correct": false,
+      "top3": [
+        {
+          "hub": "hub-design-visual",
+          "score": 0.417,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-video-code",
+          "score": 0.392,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-content-media",
+          "score": 0.2,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "prompt": "Turn this HTML animation into a rendered MP4",
+      "expected_hub": "hub-video-code",
+      "chosen_hub": "hub-video-code",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-video-code",
+          "score": 0.392,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-design-presentation",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-game-h5",
+          "score": 0.192,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "prompt": "Build a 3D underwater scene with volumetric light for a video",
+      "expected_hub": "hub-video-3d",
+      "chosen_hub": "hub-video-3d",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-video-3d",
+          "score": 0.743,
+          "overlap": 4
+        },
+        {
+          "hub": "hub-design-visual",
+          "score": 0.209,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-content-media",
+          "score": 0.2,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "prompt": "Create a procedural 3D forest flythrough in Three.js",
+      "expected_hub": "hub-video-3d",
+      "chosen_hub": "hub-game-cg",
+      "correct": false,
+      "top3": [
+        {
+          "hub": "hub-game-cg",
+          "score": 0.192,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-video-3d",
+          "score": 0.186,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "prompt": "Repack this 40-minute course video into five short clips",
+      "expected_hub": "hub-video-edit",
+      "chosen_hub": "hub-video-edit",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-video-edit",
+          "score": 0.686,
+          "overlap": 4
+        },
+        {
+          "hub": "hub-design-visual",
+          "score": 0.209,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-content-media",
+          "score": 0.2,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "prompt": "Add subtitles and TTS voiceover to my existing footage",
+      "expected_hub": "hub-video-edit",
+      "chosen_hub": "hub-video-edit",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-video-edit",
+          "score": 0.686,
+          "overlap": 4
+        },
+        {
+          "hub": "hub-video-code",
+          "score": 0.392,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-content-media",
+          "score": 0.2,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "prompt": "Set up an Unreal Engine MCP workflow to debug my UE shader",
+      "expected_hub": "hub-game-ue",
+      "chosen_hub": "hub-game-ue",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-game-ue",
+          "score": 0.784,
+          "overlap": 4
+        },
+        {
+          "hub": "hub-design-presentation",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.171,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "prompt": "Capture a RenderDoc frame in my Unreal project",
+      "expected_hub": "hub-game-ue",
+      "chosen_hub": "hub-game-ue",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-game-ue",
+          "score": 0.784,
+          "overlap": 4
+        },
+        {
+          "hub": "hub-content-media",
+          "score": 0.2,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-execution",
+          "score": 0.189,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "prompt": "Build a Phaser tower defense game in a single HTML file",
+      "expected_hub": "hub-game-h5",
+      "chosen_hub": "hub-game-h5",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-game-h5",
+          "score": 1.347,
+          "overlap": 7
+        },
+        {
+          "hub": "hub-game-ue",
+          "score": 0.392,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-game-design",
+          "score": 0.204,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "prompt": "Prototype a top-down HTML5 game and test it in browser",
+      "expected_hub": "hub-game-h5",
+      "chosen_hub": "hub-game-h5",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-game-h5",
+          "score": 0.962,
+          "overlap": 5
+        },
+        {
+          "hub": "hub-game-design",
+          "score": 0.204,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-content-media",
+          "score": 0.2,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "prompt": "Model and rig a hard-surface prop in Blender",
+      "expected_hub": "hub-game-cg",
+      "chosen_hub": "hub-game-cg",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-game-cg",
+          "score": 0.577,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-game-ue",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-math-data",
+          "score": 0.192,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "prompt": "Create a procedural 3D environment with lighting and textures for my game",
+      "expected_hub": "hub-game-cg",
+      "chosen_hub": "hub-game-cg",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-game-cg",
+          "score": 0.77,
+          "overlap": 4
+        },
+        {
+          "hub": "hub-video-3d",
+          "score": 0.557,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-game-design",
+          "score": 0.204,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "prompt": "Write a one-page GDD and production plan for my game",
+      "expected_hub": "hub-game-design",
+      "chosen_hub": "hub-game-design",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-game-design",
+          "score": 1.225,
+          "overlap": 6
+        },
+        {
+          "hub": "hub-game-cg",
+          "score": 0.577,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.392,
+          "overlap": 2
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "prompt": "Plan live ops and QA for a game release",
+      "expected_hub": "hub-game-design",
+      "chosen_hub": "hub-game-design",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-game-design",
+          "score": 1.021,
+          "overlap": 5
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-game-ue",
+          "score": 0.196,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "prompt": "Design a Linear-style dashboard UI and review the UX",
+      "expected_hub": "hub-design-ui",
+      "chosen_hub": "hub-design-ui",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-design-ui",
+          "score": 0.588,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-agents",
+          "score": 0.359,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-content-writing",
+          "score": 0.354,
+          "overlap": 2
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "prompt": "Apply anti-slop design gates to this web prototype",
+      "expected_hub": "hub-design-ui",
+      "chosen_hub": "hub-design-ui",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-design-ui",
+          "score": 1.177,
+          "overlap": 6
+        },
+        {
+          "hub": "hub-design-visual",
+          "score": 0.209,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-game-design",
+          "score": 0.204,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T17",
+      "prompt": "Build an HTML pitch deck for investors",
+      "expected_hub": "hub-design-presentation",
+      "chosen_hub": "hub-design-presentation",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-design-presentation",
+          "score": 0.588,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-video-code",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-game-h5",
+          "score": 0.192,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "prompt": "Create a branded PPTX presentation from this outline",
+      "expected_hub": "hub-design-presentation",
+      "chosen_hub": "hub-design-presentation",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-design-presentation",
+          "score": 0.588,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-design-ui",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-content-docs",
+          "score": 0.183,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T19",
+      "prompt": "Create a visual explainer diagram for this concept",
+      "expected_hub": "hub-design-visual",
+      "chosen_hub": "hub-design-visual",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-design-visual",
+          "score": 0.417,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-content-media",
+          "score": 0.2,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-design-ui",
+          "score": 0.196,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T20",
+      "prompt": "Develop a brand kit and illustration direction",
+      "expected_hub": "hub-design-visual",
+      "chosen_hub": "hub-design-visual",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-design-visual",
+          "score": 0.834,
+          "overlap": 4
+        },
+        {
+          "hub": "hub-design-presentation",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T21",
+      "prompt": "Convert this DOCX to PDF and clean the Excel sheet",
+      "expected_hub": "hub-content-docs",
+      "chosen_hub": "hub-content-docs",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-content-docs",
+          "score": 0.548,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-design-presentation",
+          "score": 0.392,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T22",
+      "prompt": "Create a Feishu document and spreadsheet from these notes",
+      "expected_hub": "hub-content-docs",
+      "chosen_hub": "hub-content-docs",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-content-docs",
+          "score": 0.548,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-design-presentation",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-math-data",
+          "score": 0.192,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T23",
+      "prompt": "Generate AI image assets and control the visual style",
+      "expected_hub": "hub-content-media",
+      "chosen_hub": "hub-content-media",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-content-media",
+          "score": 0.6,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-design-visual",
+          "score": 0.417,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-design-ui",
+          "score": 0.392,
+          "overlap": 2
+        }
+      ]
+    },
+    {
+      "id": "T24",
+      "prompt": "Use browser capture to collect reference images for a media package",
+      "expected_hub": "hub-content-media",
+      "chosen_hub": "hub-content-media",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-content-media",
+          "score": 0.6,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-game-ue",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-game-h5",
+          "score": 0.192,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T25",
+      "prompt": "Turn this blog post into a LinkedIn thread with my writing voice",
+      "expected_hub": "hub-content-writing",
+      "chosen_hub": "hub-content-writing",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-content-writing",
+          "score": 0.707,
+          "overlap": 4
+        },
+        {
+          "hub": "hub-content-docs",
+          "score": 0.183,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.171,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T26",
+      "prompt": "Rewrite this technical article in a sharp Chinese style",
+      "expected_hub": "hub-content-writing",
+      "chosen_hub": "hub-content-writing",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-content-writing",
+          "score": 0.884,
+          "overlap": 5
+        },
+        {
+          "hub": "hub-game-design",
+          "score": 0.204,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-design-ui",
+          "score": 0.196,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T27",
+      "prompt": "Fix this failing test and review the patch before shipping",
+      "expected_hub": "hub-software-core",
+      "chosen_hub": "hub-software-core",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-software-core",
+          "score": 0.452,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-agents",
+          "score": 0.18,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T28",
+      "prompt": "Refactor this module with TDD and verify the build",
+      "expected_hub": "hub-software-core",
+      "chosen_hub": "hub-software-core",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-software-core",
+          "score": 0.151,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T29",
+      "prompt": "Review my agent loop guardrails and skill orchestration setup",
+      "expected_hub": "hub-agents",
+      "chosen_hub": "hub-agents",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-agents",
+          "score": 0.898,
+          "overlap": 5
+        },
+        {
+          "hub": "hub-software-core",
+          "score": 0.302,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-game-ue",
+          "score": 0.196,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T30",
+      "prompt": "Design a multi-agent repo governance workflow",
+      "expected_hub": "hub-agents",
+      "chosen_hub": "hub-agents",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-agents",
+          "score": 0.898,
+          "overlap": 5
+        },
+        {
+          "hub": "hub-software-core",
+          "score": 0.302,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-design-visual",
+          "score": 0.209,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T31",
+      "prompt": "Refactor my rough request into an executable prompt",
+      "expected_hub": "hub-software-planning",
+      "chosen_hub": "hub-software-planning",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-software-planning",
+          "score": 0.658,
+          "overlap": 4
+        },
+        {
+          "hub": "hub-video-code",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-software-core",
+          "score": 0.151,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T32",
+      "prompt": "Write a spec and tickets before implementation",
+      "expected_hub": "hub-software-planning",
+      "chosen_hub": "hub-software-planning",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-software-planning",
+          "score": 0.493,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-software-core",
+          "score": 0.151,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T33",
+      "prompt": "Build a DCF valuation and compare sector multiples",
+      "expected_hub": "hub-strategy",
+      "chosen_hub": "hub-strategy",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-strategy",
+          "score": 0.392,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T34",
+      "prompt": "Critique this deal structure and strategy proposal",
+      "expected_hub": "hub-strategy",
+      "chosen_hub": "hub-strategy",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-strategy",
+          "score": 0.588,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-content-writing",
+          "score": 0.354,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-game-design",
+          "score": 0.204,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T35",
+      "prompt": "Help me design a plan for anxiety regulation and focus habits",
+      "expected_hub": "hub-wellbeing",
+      "chosen_hub": "hub-wellbeing",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-wellbeing",
+          "score": 1.177,
+          "overlap": 6
+        },
+        {
+          "hub": "hub-game-design",
+          "score": 0.408,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-design-visual",
+          "score": 0.209,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T36",
+      "prompt": "Create a deliberate practice routine for learning",
+      "expected_hub": "hub-wellbeing",
+      "chosen_hub": "hub-wellbeing",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.588,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-design-visual",
+          "score": 0.209,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-math-data",
+          "score": 0.192,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T37",
+      "prompt": "Write my weekly report and summarize the project meeting",
+      "expected_hub": "hub-execution",
+      "chosen_hub": "hub-execution",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-execution",
+          "score": 0.567,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-game-ue",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T38",
+      "prompt": "Prepare a one-on-one and performance review plan",
+      "expected_hub": "hub-execution",
+      "chosen_hub": "hub-game-design",
+      "correct": false,
+      "top3": [
+        {
+          "hub": "hub-game-design",
+          "score": 0.408,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-execution",
+          "score": 0.378,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-knowledge",
+          "score": 0.186,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T39",
+      "prompt": "Debug a Grafana dashboard with Prometheus cardinality issues",
+      "expected_hub": "hub-devops",
+      "chosen_hub": "hub-devops",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-devops",
+          "score": 0.557,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-software-core",
+          "score": 0.151,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T40",
+      "prompt": "Set up Loki and Tempo alerting for incident response",
+      "expected_hub": "hub-devops",
+      "chosen_hub": "hub-devops",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-devops",
+          "score": 0.928,
+          "overlap": 5
+        },
+        {
+          "hub": "hub-design-presentation",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T41",
+      "prompt": "Turn this analysis into a growing research wiki in my vault",
+      "expected_hub": "hub-knowledge",
+      "chosen_hub": "hub-knowledge",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-knowledge",
+          "score": 0.557,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-strategy",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-math-data",
+          "score": 0.192,
+          "overlap": 1
+        }
+      ]
+    },
+    {
+      "id": "T42",
+      "prompt": "Build a knowledge graph from my book chapter notes",
+      "expected_hub": "hub-knowledge",
+      "chosen_hub": "hub-knowledge",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-knowledge",
+          "score": 0.557,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T43",
+      "prompt": "Check this mathematical proof for rigor",
+      "expected_hub": "hub-math-data",
+      "chosen_hub": "hub-math-data",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-math-data",
+          "score": 0.385,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T44",
+      "prompt": "Explain the neural manifold geometry result step by step",
+      "expected_hub": "hub-math-data",
+      "chosen_hub": "hub-math-data",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-math-data",
+          "score": 0.577,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T45",
+      "prompt": "用 Remotion 做一个 30 秒科技解释视频",
+      "expected_hub": "hub-video-code",
+      "chosen_hub": "hub-video-code",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-video-code",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T46",
+      "prompt": "帮我在 Unreal Engine 里调试 UE 着色器和 RenderDoc 抓帧",
+      "expected_hub": "hub-game-ue",
+      "chosen_hub": "hub-game-ue",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-game-ue",
+          "score": 0.588,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-software-core",
+          "score": 0.151,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T47",
+      "prompt": "做一个 Phaser 单文件 HTML5 塔防小游戏",
+      "expected_hub": "hub-game-h5",
+      "chosen_hub": "hub-game-h5",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-game-h5",
+          "score": 0.385,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-game-ue",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T48",
+      "prompt": "修复这个失败测试并做代码审查后提交",
+      "expected_hub": "hub-software-core",
+      "chosen_hub": "hub-software-core",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-software-core",
+          "score": 1.508,
+          "overlap": 10
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T49",
+      "prompt": "根据大纲生成一份 PPTX 路演幻灯片",
+      "expected_hub": "hub-design-presentation",
+      "chosen_hub": "hub-design-presentation",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-design-presentation",
+          "score": 0.196,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T50",
+      "prompt": "排查 Grafana 看板的 Prometheus 基数问题",
+      "expected_hub": "hub-devops",
+      "chosen_hub": "hub-devops",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-devops",
+          "score": 0.371,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-software-core",
+          "score": 0.151,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T51",
+      "prompt": "What is the weather in Shanghai tomorrow?",
+      "expected_hub": "__none__",
+      "chosen_hub": "__none__",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-code",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T52",
+      "prompt": "Tell me a joke about cats",
+      "expected_hub": "__none__",
+      "chosen_hub": "__none__",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-code",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T53",
+      "prompt": "Who won the 1998 World Cup?",
+      "expected_hub": "__none__",
+      "chosen_hub": "__none__",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-code",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T54",
+      "prompt": "What time is it in Tokyo right now?",
+      "expected_hub": "__none__",
+      "chosen_hub": "__none__",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-code",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T55",
+      "prompt": "Recommend a movie for tonight",
+      "expected_hub": "__none__",
+      "chosen_hub": "__none__",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-code",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    },
+    {
+      "id": "T56",
+      "prompt": "Book a flight to Paris next Friday",
+      "expected_hub": "__none__",
+      "chosen_hub": "__none__",
+      "correct": true,
+      "top3": [
+        {
+          "hub": "hub-wellbeing",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-edit",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-code",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ]
+    }
+  ]
+}
