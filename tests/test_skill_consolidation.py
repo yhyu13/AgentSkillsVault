@@ -15,6 +15,26 @@ def run(cmd, cwd=ROOT):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
 
 
+def canonical_leaf_mds():
+    gm = ROOT / ".gitmodules"
+    subs = []
+    if gm.exists():
+        for line in gm.read_text(encoding="utf-8", errors="replace").splitlines():
+            s = line.strip()
+            if s.startswith("path") and "=" in s:
+                subs.append(s.split("=", 1)[1].strip().replace("\\", "/").strip("/"))
+    out = []
+    for md in (ROOT / "SKILL").rglob("SKILL.md"):
+        rel = md.relative_to(ROOT / "SKILL")
+        if len(rel.parts) != 4:
+            continue
+        vpath = md.relative_to(ROOT).as_posix()
+        if any(vpath == s or vpath.startswith(s + "/") for s in subs):
+            continue
+        out.append(md)
+    return out
+
+
 class SkillConsolidationTests(unittest.TestCase):
     def test_generator_is_reproducible_and_covers_all_leaves(self):
         with tempfile.TemporaryDirectory() as td:
@@ -23,11 +43,7 @@ class SkillConsolidationTests(unittest.TestCase):
             r = run([sys.executable, "scripts/build-skill-hubs.py", "--out-dir", str(out_dir), "--preview-store", str(preview), "--quiet"])
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             catalog = json.loads((out_dir / "hub-catalog.json").read_text(encoding="utf-8"))
-            expected_leaves = sum(
-                1
-                for md in (ROOT / "SKILL").rglob("SKILL.md")
-                if len(md.relative_to(ROOT / "SKILL").parts) == 4
-            )
+            expected_leaves = len(canonical_leaf_mds())
             self.assertEqual(catalog["hub_count"], 22)
             self.assertEqual(catalog["leaf_count"], expected_leaves)
             self.assertEqual(catalog["assigned_leaf_count"], expected_leaves)
@@ -99,6 +115,7 @@ class SkillConsolidationTests(unittest.TestCase):
         r = run([sys.executable, "scripts/audit-skill-context.py"])
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         data = json.loads(r.stdout)
+        # audit counts every canonical leaf present on disk (includes initialized submodules)
         expected_leaves = sum(
             1
             for md in (ROOT / "SKILL").rglob("SKILL.md")
@@ -110,8 +127,9 @@ class SkillConsolidationTests(unittest.TestCase):
             if line.strip() and not line.startswith("#")
         ]
         self.assertEqual(data["manifest_active"], len(manifest))
-        self.assertGreater(data["store_unique_names"], 200)
-        self.assertGreater(data["store_unique_metadata"]["chars"], 0)
+        if (Path.home() / ".agents" / "skills").is_dir():
+            self.assertGreater(data["store_unique_names"], 200)
+            self.assertGreater(data["store_unique_metadata"]["chars"], 0)
         self.assertLessEqual(data["store_unique_metadata"]["at_4_chars_per_token"], data["store_unique_metadata"]["at_3_5_chars_per_token"])
         self.assertEqual(data["ten_turn_math"]["uncached_total_input_tokens"], 200000)
         self.assertEqual(data["ten_turn_math"]["cached_illustrative_equivalent_tokens"], 43000)

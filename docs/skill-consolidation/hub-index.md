@@ -1,13 +1,13 @@
 # Aggregated Skill Hubs
 
 - Hubs: **22**
-- Leaves covered: **389/389**
+- Leaves covered: **388/388**
 - Simulated listing: **5,752 chars ≈ 1,438–1,643 tokens**
 - Max hub description: **278 chars**
 
 - <code>hub-video-code</code> — Code-to-video and motion graphics (17 leaves)
 - <code>hub-video-3d</code> — 3D video scenes and asset looks (16 leaves)
-- <code>hub-video-edit</code> — Video editing, repacking, and showreels (17 leaves)
+- <code>hub-video-edit</code> — Video editing, repacking, and showreels (16 leaves)
 - <code>hub-game-ue</code> — Unreal Engine and RenderDoc (8 leaves)
 - <code>hub-game-h5</code> — H5, HTML, and Phaser games (15 leaves)
 - <code>hub-game-cg</code> — Game CG, Blender, 3D art, and audio (32 leaves)

@@ -15,7 +15,7 @@ Generating a new 3D scene or a code-driven motion graphic.
 ## How to route
 Open at most one leaf skill at a time. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
 
-Leaf count: 17
+Leaf count: 16
 
 | Leaf skill | Vault path | Trigger |
 |---|---|---|
@@ -34,7 +34,6 @@ Leaf count: 17
 | <code>one-take-film-audit</code> | <code>SKILL/video/tier0/one-take-film-audit/SKILL.md</code> | 适用于产品宣传片、UI 演示和 OneTake 同题实测的审片与修订。定位「像翻 PPT」的交接，逐帧追踪跨段对象，区分动作承接、刻意硬切和整幕替换。做工具横评时核验素材、计时、重渲轮数等条件，注明作 |
 | <code>onetake</code> | <code>SKILL/video/tier0/onetake/SKILL.md</code> | Make short product / skill motion videos (10–30 s, narrated feature demos up to ~60 s) the way high- |
 | <code>spatial-cut-continuity</code> | <code>SKILL/video/tier0/spatial-cut-continuity/SKILL.md</code> | Plan, generate, and check a hard cut between independently generated AI video clips in the same scen |
-| <code>tygg-ai-film-studio</code> | <code>SKILL/video/tier1/tygg-ai-film-studio/SKILL.md</code> | 制作独立短片或连续剧情片段：恢复项目故事与偏好，详细共创并同轮展示剧本和分镜，准备人物设定板与场景资产，用可弯曲简化人物和圆滑镜头完成 Blender 预演，分阶段确认后交付参考视频与 Seedanc |
 | <code>video-use</code> | <code>SKILL/video/tier2/video-use/SKILL.md</code> | Edit any video by conversation. |
 
 ## Escalate

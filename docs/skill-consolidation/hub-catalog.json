@@ -1,8 +1,8 @@
 {
   "generated_for": "2026-12-18",
   "hub_count": 22,
-  "leaf_count": 389,
-  "assigned_leaf_count": 389,
+  "leaf_count": 388,
+  "assigned_leaf_count": 388,
   "listing_chars": 5752,
   "listing_tokens_3_5": 1643,
   "listing_tokens_4": 1438,
@@ -240,7 +240,7 @@
       "description": "Video editing, repacking, course/film cut-downs, showreels, subtitles, TTS, ffmpeg, briefs, audits, and long-to-short workflows. Use for existing footage or a finished video workflow. Not for code-generated motion graphics (hub-video-code).",
       "use_when": "The user has footage or a video brief and needs edit, repack, subtitle, voice, or showreel work.",
       "not_for": "Generating a new 3D scene or a code-driven motion graphic.",
-      "leaf_count": 17,
+      "leaf_count": 16,
       "leaves": [
         {
           "name": "bili-talk-repack",
@@ -331,12 +331,6 @@
           "path": "SKILL/video/tier0/spatial-cut-continuity/SKILL.md",
           "category": "video",
           "band": "tier0"
-        },
-        {
-          "name": "tygg-ai-film-studio",
-          "path": "SKILL/video/tier1/tygg-ai-film-studio/SKILL.md",
-          "category": "video",
-          "band": "tier1"
         },
         {
           "name": "video-use",
@@ -2608,7 +2602,7 @@
     "management": 60,
     "math": 2,
     "software-development": 84,
-    "video": 57,
+    "video": 56,
     "writing": 3
   }
 }

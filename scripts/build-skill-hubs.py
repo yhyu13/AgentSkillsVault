@@ -252,9 +252,28 @@ def first_sentence(text: str, limit: int = 100) -> str:
     return sentence[:limit].rstrip()
 
 
+def submodule_paths(vault: Path) -> list[str]:
+    gm = vault / ".gitmodules"
+    if not gm.exists():
+        return []
+    out = []
+    for line in gm.read_text(encoding="utf-8", errors="replace").splitlines():
+        s = line.strip()
+        if s.startswith("path") and "=" in s:
+            out.append(s.split("=", 1)[1].strip().replace("\\", "/").strip("/"))
+    return out
+
+
 def scan_leaves(vault: Path) -> list[dict]:
     leaves = []
+    subs = submodule_paths(vault)
     for md in sorted((vault / "SKILL").rglob("SKILL.md")):
+        vpath = md.relative_to(vault).as_posix()
+        if any(vpath == s or vpath.startswith(s + "/") for s in subs):
+            # A skill directory that is itself a git submodule: CI checkouts do
+            # not initialise submodules, so including it makes the generated
+            # catalog differ between local and CI. Keep hubs deterministic.
+            continue
         rel = md.relative_to(vault / "SKILL")
         tier_idx = next((i for i, part in enumerate(rel.parts) if part.startswith("tier")), None)
         # Only canonical leaves: SKILL/<cat>/tier<N>/<leaf>/SKILL.md. Nested
