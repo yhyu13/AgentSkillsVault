@@ -9,11 +9,11 @@
 | Previous handoff manual found | none in this repo (searched handoff/交接 files; existing analysis dates to 2026-11-13) |
 | Previous progress | 0% for this spec (no spec existed; baseline audit only) |
 | Current progress | **10/14 tasks done (71%)**; 0 in review after final verification (A/B/C PASS); 4 pending (cutover, Go leaf, live eval, telemetry) |
-| Vault | 320 leaves, 11 categories |
-| Manifest | 120 active (86 A / 34 B) |
-| Primary store | 332 top-level dirs / 362 files / 361 unique names; 121,740 chars (all) / 120,993 unique |
-| Target hub surface | 22 hubs, 320/320 leaves, 5,752 chars ≈ 1.44k–1.64k tokens |
-| Tests | python -m unittest tests.test_skill_consolidation -v: **13/13 OK** |
+| Vault | 388 curated leaves, 11 categories |
+| Manifest | 229 active (130 A / 99 B) |
+| Primary store | 322 files / 321 unique names at 2026-12-18 audit snapshot; 109,680 unique chars (historical 320-leaf audit: 361 names / 120,993 unique chars) |
+| Target hub surface | 22 hubs, 388/388 leaves, 5,752 chars ≈ 1.44k–1.64k tokens |
+| Tests | tests.test_skill_consolidation **16/16 OK**, tests.test_skill_bundle **1/1 OK**; full suite 73 tests, 1 skipped (coarse import fixture) |
 | Routing smoke | **53/56 = 94.6%** lexical baseline (50 positive incl. 6 Chinese + 6 negative) |
 | Council | 3 models x 2 rounds + adversarial critic; see docs/skill-consolidation/council-review.md |
 
@@ -35,7 +35,7 @@
 4. **T14 usage telemetry**: record selected hub + opened leaf per turn; use to prune/merge hubs with evidence.
 5. Merge/rename duplicate prototype; import or externalize mg-code-to-video decision.
 
-- Pre-existing check_manifest failure: duplicate curated leaf name prototype (SKILL/software-development/tier0/pstack/prototype and SKILL/software-development/tier3/prototype). Not introduced by this work; route table disambiguates, merge/rename is a follow-up.
+- QA pass (2026-12-20): fixed skill-bundle.py parse_fm NameError + EOL-normalized hashing + INSTRUCTION row matching; .scratch skipped by manifest tools; hub-mode rows accepted by check_manifest.py; rollback restores install-scope.json; build-manifest.ps1 -HoldbackOut honored in skills mode. check_manifest.py passes on main (duplicate prototype resolved upstream).
 
 ## Blocking questions
 - Strict 22-hub target needs archiving the 128 external dirs too (including mg-code-to-video unless imported). Approve strict or partial?
