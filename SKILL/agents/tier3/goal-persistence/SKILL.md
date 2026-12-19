@@ -1,7 +1,8 @@
 ---
 name: goal-persistence
-description: Design or implement a persistent goal: an objective that keeps an agent working across turns, sessions, and restarts until genuinely complete — durable state keyed by thread, an idle self-start loop, and an anti-drift steering prompt that re-injects the full objective every turn (completion audited against real state, blocked only after repeated recurrences). Use when the user wants a goal or objective to "stick" / "persist across turns or days", wants an agent to "keep working until done" without declaring victory early, or asks how a long-running goal / goal feature works.
-version: 1.0.0
+description: >-
+  Design or implement a persistent goal: an objective that keeps an agent working across turns, sessions, and restarts until genuinely complete — durable state keyed by thread, an idle self-start loop, and an anti-drift steering prompt that re-injects the full objective every turn (completion audited against real state, blocked only after repeated recurrences). Use when the user wants a goal or objective to "stick" / "persist across turns or days", wants an agent to "keep working until done" without declaring victory early, or asks how a long-running goal / goal feature works.
+version: 1.0.1
 metadata:
   category: agents
   created_by: agent

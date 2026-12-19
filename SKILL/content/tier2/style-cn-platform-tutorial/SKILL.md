@@ -1,12 +1,13 @@
 ---
 name: style-cn-platform-tutorial
-description: 中文"平台载体式教程 + 审美升格"长文的写作语音包。封装 2026 AI 视频生成全攻略(TapNow 视角)提炼出的 10 个语音指纹:平台锚定式开场、"从 X 到 Y"承诺式提纲、T2V/I2V/TI2V 三形态对照表、"万能量级公式"+ 低效vs高效对比演示、emoji 钩子标(✅❌🎯💡🔍✨🚀🌟📌💡📌🌟)、N 个提示词技巧表、"创作平权时代"使命感收尾诗。Use when writing 中文"以 X 平台/工具为案例"全方位拆解(AI 工具 / 设计工具 / 编程工具 / SaaS)且需要这种"教程 + 审美升格 + 时代宣告"三位一体风格时。Triggers: 平台教程、AI 工具全攻略、TapNow 这种教程、万能量级公式、提示词技巧、创作平权、人人都是 X、按这篇教程风格写。
+description: >-
+  中文"平台载体式教程 + 审美升格"长文的写作语音包。封装 2026 AI 视频生成全攻略(TapNow 视角)提炼出的 10 个语音指纹:平台锚定式开场、"从 X 到 Y"承诺式提纲、T2V/I2V/TI2V 三形态对照表、"万能量级公式"+ 低效vs高效对比演示、emoji 钩子标(✅❌🎯💡🔍✨🚀🌟📌💡📌🌟)、N 个提示词技巧表、"创作平权时代"使命感收尾诗。Use when writing 中文"以 X 平台/工具为案例"全方位拆解(AI 工具 / 设计工具 / 编程工具 / SaaS)且需要这种"教程 + 审美升格 + 时代宣告"三位一体风格时。Triggers: 平台教程、AI 工具全攻略、TapNow 这种教程、万能量级公式、提示词技巧、创作平权、人人都是 X、按这篇教程风格写。
 metadata:
   category: content
   created_by: agent
   source: 2026 AI 视频生成全攻略(TapNow 视角)(2026.md, 2026-05-08)
   related_skills: [aigc-video-creation, content-craft, blog-to-linkedin-post, style-cn-tech-deep-dive]
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # 中文平台载体式教程风格 (style-cn-platform-tutorial)
