@@ -13,7 +13,7 @@ The deliverable is a 3D look, scene, asset, or animation for video.
 Game systems, gameplay logic, or 2D code-to-video edits.
 
 ## How to route
-Open at most one leaf skill at a time. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
+Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
 
 Leaf count: 16
 
@@ -35,6 +35,13 @@ Leaf count: 16
 | <code>3d-virtual-tour</code> | <code>SKILL/video/tier3/3d-virtual-tour/SKILL.md</code> | Build guided and interactive virtual tours through a 3D environment with authored camera paths, room |
 | <code>3d-wood-lighting-scorecard</code> | <code>SKILL/video/tier1/3d-wood-lighting-scorecard/SKILL.md</code> | Light carved wood in a dark room in three.js, with procedural grain and pores, one warm key through |
 | <code>3d-wood-material</code> | <code>SKILL/video/tier3/3d-wood-material/SKILL.md</code> | Build convincing timber for Three.js as one procedural MeshPhysicalMaterial with growth rings, cathe |
+
+### Related leaves (owned by another hub; open only when the task needs them)
+
+| Leaf skill | Vault path | Trigger |
+|---|---|---|
+| <code>three-clay-scenes</code> | <code>SKILL/game-dev/tier2/three-clay-scenes/SKILL.md</code> | Build or refactor fast Three.js white-model, clay, untextured monochrome 3D scenes with procedural g |
+| <code>three-procedural-scenes</code> | <code>SKILL/game-dev/tier2/three-procedural-scenes/SKILL.md</code> | Build or upgrade Three.js scenes whose geometry, lighting environment, materials, and textures are a |
 
 ## Escalate
 If no row matches, return to the user's goal and ask one clarifying question; do not open several sibling leaves hoping one fits.

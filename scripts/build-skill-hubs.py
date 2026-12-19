@@ -220,6 +220,12 @@ EXTERNAL_ROUTES = {
     ]
 }
 
+# Leaf skills that live in another hub's main table but are also valid routes for
+# this hub. Kept as a cross-reference (the leaf stays assigned to its owner hub).
+RELATED_ROUTES = {
+    "hub-video-3d": ["three-procedural-scenes", "three-clay-scenes"],
+}
+
 
 def parse_frontmatter(path: Path) -> tuple[str, str]:
     # Deliberately no PyYAML: CI does not install it, and using it locally but
@@ -316,7 +322,7 @@ def assign_hubs(leaves: list[dict]) -> tuple[dict[str, list[dict]], list[str]]:
     return routes, errors
 
 
-def render_hub(hub: dict, leaves: list[dict]) -> str:
+def render_hub(hub: dict, leaves: list[dict], related: list[dict] | None = None) -> str:
     lines = [
         "---",
         f"name: {hub['id']}",
@@ -333,7 +339,7 @@ def render_hub(hub: dict, leaves: list[dict]) -> str:
         hub["not_for"],
         "",
         "## How to route",
-        "Open at most one leaf skill at a time. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.",
+        "Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.",
         "",
         f"Leaf count: {len(leaves)}",
         "",
@@ -348,6 +354,15 @@ def render_hub(hub: dict, leaves: list[dict]) -> str:
             tail = "/".join(leaf["path"].split("/")[-3:-1])
             display = leaf["name"] + " [" + tail + "]"
         lines.append("| <code>" + display + "</code> | <code>" + leaf["path"] + "</code> | " + trigger + " |")
+    if related:
+        lines.append("")
+        lines.append("### Related leaves (owned by another hub; open only when the task needs them)")
+        lines.append("")
+        lines.append("| Leaf skill | Vault path | Trigger |")
+        lines.append("|---|---|---|")
+        for leaf in sorted(related, key=lambda x: x["name"]):
+            trigger = leaf["trigger"].replace("|", "/").replace("\n", " ")
+            lines.append("| <code>" + leaf["name"] + "</code> | <code>" + leaf["path"] + "</code> | " + trigger + " |")
     ext = EXTERNAL_ROUTES.get(hub["id"], [])
     if ext:
         lines.append("")
@@ -385,6 +400,19 @@ def main() -> int:
 
     leaves = scan_leaves(vault)
     routes, errors = assign_hubs(leaves)
+    by_name: dict[str, list[dict]] = {}
+    for leaf in leaves:
+        by_name.setdefault(leaf["name"], []).append(leaf)
+    related_by_hub: dict[str, list[dict]] = {}
+    for hub in HUBS:
+        items = []
+        for name in RELATED_ROUTES.get(hub["id"], []):
+            matches = by_name.get(name, [])
+            if len(matches) != 1:
+                errors.append(f"related leaf {name}: expected 1 match, found {len(matches)}")
+            else:
+                items.append(matches[0])
+        related_by_hub[hub["id"]] = items
 
     listing_lines = []
     for hub in HUBS:
@@ -409,7 +437,7 @@ def main() -> int:
     for hub in HUBS:
         hub_dir = hubs_dir / hub["id"]
         hub_dir.mkdir(parents=True, exist_ok=True)
-        (hub_dir / "SKILL.md").write_text(render_hub(hub, routes[hub["id"]]), encoding="utf-8")
+        (hub_dir / "SKILL.md").write_text(render_hub(hub, routes[hub["id"]], related_by_hub[hub["id"]]), encoding="utf-8")
 
     if preview_store.exists():
         shutil.rmtree(preview_store)
@@ -438,6 +466,10 @@ def main() -> int:
                 "leaf_count": len(routes[hub["id"]]),
                 "leaves": [{"name": leaf["name"], "path": leaf["path"], "category": leaf["category"], "band": leaf["band"]} for leaf in sorted(routes[hub["id"]], key=lambda x: x["name"])],
                 "external_routes": EXTERNAL_ROUTES.get(hub["id"], []),
+                "related_leaves": [
+                    {"name": leaf["name"], "path": leaf["path"], "category": leaf["category"], "band": leaf["band"]}
+                    for leaf in sorted(related_by_hub[hub["id"]], key=lambda x: x["name"])
+                ],
             }
             for hub in HUBS
         ],

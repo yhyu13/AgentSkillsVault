@@ -125,7 +125,8 @@
           "path": "~/.agents/skills/mg-code-to-video/SKILL.md",
           "trigger": "Code-rendered motion-graphics short film; 15 MG styles, exact text/numbers, deterministic re-render. External skill: route only if installed."
         }
-      ]
+      ],
+      "related_leaves": []
     },
     {
       "id": "hub-video-3d",
@@ -232,7 +233,21 @@
           "band": "tier3"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": [
+        {
+          "name": "three-clay-scenes",
+          "path": "SKILL/game-dev/tier2/three-clay-scenes/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        },
+        {
+          "name": "three-procedural-scenes",
+          "path": "SKILL/game-dev/tier2/three-procedural-scenes/SKILL.md",
+          "category": "game-dev",
+          "band": "tier2"
+        }
+      ]
     },
     {
       "id": "hub-video-edit",
@@ -339,7 +354,8 @@
           "band": "tier2"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-game-ue",
@@ -398,7 +414,8 @@
           "band": "tier0"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-game-h5",
@@ -499,7 +516,8 @@
           "band": "tier1"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-game-cg",
@@ -702,7 +720,8 @@
           "band": "tier2"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-game-design",
@@ -839,7 +858,8 @@
           "band": "tier0"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-design-ui",
@@ -922,7 +942,8 @@
           "band": "tier1"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-design-presentation",
@@ -1011,7 +1032,8 @@
           "band": "tier0"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-design-visual",
@@ -1112,7 +1134,8 @@
           "band": "tier1"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-content-docs",
@@ -1147,7 +1170,8 @@
           "band": "tier0"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-content-media",
@@ -1194,7 +1218,8 @@
           "band": "tier2"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-content-writing",
@@ -1319,7 +1344,8 @@
           "band": "tier3"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-software-core",
@@ -1480,7 +1506,8 @@
           "band": "tier3"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-agents",
@@ -1653,7 +1680,8 @@
           "band": "tier2"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-software-planning",
@@ -1994,7 +2022,8 @@
           "band": "tier2"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-strategy",
@@ -2191,7 +2220,8 @@
           "band": "tier3"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-wellbeing",
@@ -2238,7 +2268,8 @@
           "band": "tier3"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-execution",
@@ -2405,7 +2436,8 @@
           "band": "tier2"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-devops",
@@ -2512,7 +2544,8 @@
           "band": "tier2"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-knowledge",
@@ -2559,7 +2592,8 @@
           "band": "tier0"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     },
     {
       "id": "hub-math-data",
@@ -2582,7 +2616,8 @@
           "band": "tier2"
         }
       ],
-      "external_routes": []
+      "external_routes": [],
+      "related_leaves": []
     }
   ],
   "gaps": [
