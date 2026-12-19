@@ -13,6 +13,7 @@
     "skills-vault"
   ],
   "skills": [
+    "./tier2/3d-metal-material",
     "./tier1/3d-ultra-realistic-water",
     "./tier2/3d-underwater-god-rays",
     "./tier1/3d-wood-lighting-scorecard",
@@ -30,7 +31,6 @@
     "./tier0/h3-seedance-prompt-library",
     "./tier2/html-to-interaction-prompts",
     "./tier0/layered-landscape-motion",
-    "./tier2/make-interfaces-feel-better",
     "./tier0/manim-video",
     "./tier0/mg-code-to-video",
     "./tier0/motion-showreel",
