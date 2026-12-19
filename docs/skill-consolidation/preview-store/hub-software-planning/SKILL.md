@@ -24,7 +24,7 @@ Leaf count: 55
 | <code>ask-matt</code> | <code>SKILL/software-development/tier3/ask-matt/SKILL.md</code> | Ask which skill or flow fits your situation. |
 | <code>brainstorming</code> | <code>SKILL/software-development/tier2/brainstorming/SKILL.md</code> | You MUST use this before any creative work - creating features, building components, adding function |
 | <code>deepseek-stack</code> | <code>SKILL/software-development/tier1/deepseek-stack/SKILL.md</code> | Route a coding task to one of 29 child skills that make a cheaper model plan, check, and stop. |
-| <code>distilly</code> | <code>SKILL/software-development/tier2/distilly/SKILL.md</code> | Set up the owner profile so a personal agent knows who it works for (first-run setup, "get to know m |
+| <code>distilly</code> | <code>SKILL/software-development/tier2/distilly/SKILL.md</code> | Set up the owner profile so a personal agent knows who it works for (first-run setup, \"get to know |
 | <code>ds-adopt</code> | <code>SKILL/software-development/tier1/ds-adopt/SKILL.md</code> | Takes over an existing PR, branch or agent thread and finishes its original goal while keeping credi |
 | <code>ds-best-of-n</code> | <code>SKILL/software-development/tier1/ds-best-of-n/SKILL.md</code> | Run N independent attempts at the same task in parallel, pick the strongest as the base, and graft t |
 | <code>ds-blast-radius</code> | <code>SKILL/software-development/tier1/ds-blast-radius/SKILL.md</code> | Find what a change could break outside its own diff, then prove the key safety fact by running real |

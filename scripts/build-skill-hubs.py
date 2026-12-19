@@ -222,19 +222,11 @@ EXTERNAL_ROUTES = {
 
 
 def parse_frontmatter(path: Path) -> tuple[str, str]:
+    # Deliberately no PyYAML: CI does not install it, and using it locally but
+    # falling back to regex on CI made generated hubs differ between the two.
     text = path.read_text(encoding="utf-8", errors="replace")
     match = re.match(r"^---\s*\n(.*?)\n---", text, re.S)
     frontmatter = match.group(1) if match else ""
-    if yaml is not None and frontmatter:
-        try:
-            data = yaml.safe_load(frontmatter) or {}
-            if isinstance(data, dict):
-                name = str(data.get("name") or path.parent.name).strip()
-                desc = str(data.get("description") or "").strip().strip('"').strip("'")
-                desc = re.sub(r"\s+", " ", desc)
-                return name, desc
-        except Exception:
-            pass
     name_match = re.search(r'^name:\s*["\']?(.+?)["\']?\s*$', frontmatter, re.M)
     desc_match = re.search(r"^description:\s*(.*?)(?=\n[A-Za-z_][A-Za-z0-9_-]*:|\Z)", frontmatter, re.M | re.S)
     name = name_match.group(1).strip() if name_match else path.parent.name
