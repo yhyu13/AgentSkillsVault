@@ -310,13 +310,10 @@ class SkillConsolidationTests(unittest.TestCase):
                 encoding="utf-8")
             scope = Path(td) / "scope.json"
             scope.write_text('{"mode": "skills"}', encoding="utf-8")
-            stub = Path(td) / "ok.ps1"
-            stub.write_text("exit 0" + NL, encoding="utf-8")
             archive = Path(td) / "archive"
             r = run([sys.executable, "scripts/install-skill-hubs.py", "--store", str(store),
                      "--archive", str(archive), "--apply", "--archive-mode", "all",
-                     "--confirm-archive", "--set-hub-mode", "--scope-file", str(scope),
-                     "--build-script", str(stub)])
+                     "--confirm-archive", "--set-hub-mode", "--scope-file", str(scope)])
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertEqual(json.loads(scope.read_text(encoding="utf-8"))["mode"], "hubs")
             r2 = run([sys.executable, "scripts/install-skill-hubs.py", "--store", str(store),
