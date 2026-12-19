@@ -6,7 +6,6 @@
 3d-four-seasons|tier2|video
 3d-high-poly-models|tier2|video
 3d-high-resolution-textures|tier3|video
-3d-metal-material|tier2|video
 3d-orbit-inspect-demo|tier2|video
 3d-paper-material|tier3|video
 3d-retina-resolution|tier3|video
@@ -91,6 +90,7 @@ lemo-opuscar|tier3|video
 lighting|tier2|game-dev
 llm-friendly-dsl-verification|tier3|software-development
 lod-pipeline|tier2|game-dev
+make-interfaces-feel-better|tier2|video
 mass-line|tier3|management
 meeting-summary|tier3|management
 mgmt-discipline|tier3|management
