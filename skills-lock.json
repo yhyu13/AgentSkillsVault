@@ -226,7 +226,7 @@
     "aigc-video-creation": {
       "path": "SKILL/content/tier1/aigc-video-creation",
       "tier": "B",
-      "hash": "e729e4bdf1eacee5cd2fe6861e93aacde234bbfea86cc346d51723cc400e89dd",
+      "hash": "8b8f152b62a35c5316adbfe9b048c44221b1500afef5d1354de5e70d7a5c9ff3",
       "files": 5,
       "origin": {
         "type": "unknown",
@@ -401,7 +401,7 @@
     "blender-director": {
       "path": "SKILL/game-dev/tier1/blender-director",
       "tier": "A",
-      "hash": "12eeeee7d41d8ee9e59d156c20cf5da0e5278ff4ff3e50f88c3acc1017bba3a6",
+      "hash": "6265ff063e50a9de38807bd04c05e9c3de7616dc7c544a7e6a93a9fcee63afd3",
       "files": 11,
       "origin": {
         "type": "repo",
@@ -496,7 +496,7 @@
     "book-chapter-to-vault": {
       "path": "SKILL/knowledge-vault/tier0/book-chapter-to-vault",
       "tier": "A",
-      "hash": "05122f4ab76307eaa843dc114d6658889b64d20cce99215f7fcc4a5dc22077db",
+      "hash": "57addbd2d51d736f3cbca355339eb79611953c9158b1fef1971a3e1f2ece7940",
       "files": 17,
       "origin": {
         "type": "local",
@@ -1426,7 +1426,7 @@
     "gdd-markdown-template": {
       "path": "SKILL/game-dev/tier2/gdd-markdown-template",
       "tier": "B",
-      "hash": "624a6d329bbe30a13e9a649b71e3108fa6e64c756f8595b68463b090b0c3a234",
+      "hash": "a04e82caf8143b90e9e5326eaf53dce738142d6f6cf01917fcb0fc5e78c4b557",
       "files": 31,
       "origin": {
         "type": "repo",
