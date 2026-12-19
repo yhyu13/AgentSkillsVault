@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-18T00:28:48Z",
+  "export": "C:\\Git-repo-AI\\4_Skill\\AgentSkillsCoarseVault\\exports\\export-stream-moderation.json",
+  "coarse_root": "C:\\Git-repo-AI\\4_Skill\\AgentSkillsCoarseVault",
+  "count": 1,
+  "items": [
+    {
+      "name": "stream-moderation",
+      "id": "GetStream__agent-skills__skills__stream-moderation",
+      "repo": "GetStream/agent-skills",
+      "commit": "ff82d2eb541d1bf0d439260fde5e0acc0cc3d567",
+      "source": "C:\\Git-repo-AI\\4_Skill\\AgentSkillsCoarseVault\\exports\\staged\\stream-moderation",
+      "content_hash": "ce2d268c6ddc8e98eea0ae530e5a35f85877bd6a8fac9c2c0e4e640bf3fe9249",
+      "description": "Configure and integrate Stream Moderation across all 7 Server SDKs (Node/TS, Go, Python, Java, Ruby, PHP, .NET) and the getstream CLI. Covers flagging (messages, users, calls, activities), review actions (ban, mute, shadow-ban, delete), automod configs, blocklists, raw-body HMAC-SHA256 webhook signature verification, and CLI flag/queue inspection.",
+      "action": "staged",
+      "staged_at": "docs/coarse-vault/staging/stream-moderation"
+    }
+  ]
+}
