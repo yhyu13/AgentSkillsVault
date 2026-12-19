@@ -37,6 +37,12 @@ Leaf count: 17
 | <code>video-to-deck-reel</code> | <code>SKILL/video/tier0/video-to-deck-reel/SKILL.md</code> | 把一支中文讲解视频做成中文课件、可播放的画布口播网页和 1920×1080 MP4，一条命令跑完取源、转写、口播、时间轴、逐帧渲染、合成与查错。Use when 用户给 b23.tv / bilibi |
 | <code>video-to-superprompt</code> | <code>SKILL/video/tier2/video-to-superprompt/SKILL.md</code> | Turn a reference video into a super detailed recreation or inspiration prompt. |
 
+### Related leaves (owned by another hub; open only when the task needs them)
+
+| Leaf skill | Vault path | Trigger |
+|---|---|---|
+| <code>hyperframes</code> | <code>SKILL/content/tier1/hyperframes/SKILL.md</code> | Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), inc |
+
 ### External routes (optional; present only if installed)
 
 | Leaf skill | Path | Trigger |

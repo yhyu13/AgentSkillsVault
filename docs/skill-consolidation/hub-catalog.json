@@ -126,7 +126,14 @@
           "trigger": "Code-rendered motion-graphics short film; 15 MG styles, exact text/numbers, deterministic re-render. External skill: route only if installed."
         }
       ],
-      "related_leaves": []
+      "related_leaves": [
+        {
+          "name": "hyperframes",
+          "path": "SKILL/content/tier1/hyperframes/SKILL.md",
+          "category": "content",
+          "band": "tier1"
+        }
+      ]
     },
     {
       "id": "hub-video-3d",

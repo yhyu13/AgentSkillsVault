@@ -40,14 +40,14 @@
 <body>
 <main>
   <h1>Skill Context Consolidation</h1>
-  <p class="sub">Workbench · spec 2026-12-18 · 22 hubs / 320 leaves · current progress <b>10/14 done</b> (0 in review, 4 pending)</p>
+  <p class="sub">Workbench · spec 2026-12-18 · 22 hubs / 388 leaves · current progress <b>11/14 done</b> (0 in review, 3 pending)</p>
 
   <section class="grid kpis">
-    <div class="card kpi"><div class="v">320</div><div class="l">vault leaves (11 categories)</div></div>
-    <div class="card kpi"><div class="v">22</div><div class="l">hub front doors (6.9%)</div></div>
+    <div class="card kpi"><div class="v">388</div><div class="l">curated leaves (11 categories)</div></div>
+    <div class="card kpi"><div class="v">22</div><div class="l">hub front doors (5.7% of leaves)</div></div>
     <div class="card kpi"><div class="v">5,752</div><div class="l">listing chars ≈ 1.44k–1.64k tok</div></div>
-    <div class="card kpi"><div class="v">94.6%</div><div class="l">lexical routing 53/56</div></div>
-    <div class="card kpi"><div class="v">95.3%</div><div class="l">metadata chars cut vs 121,740</div></div>
+    <div class="card kpi"><div class="v">100%</div><div class="l">live hub first-hop 56/56</div></div>
+    <div class="card kpi"><div class="v">94.8%</div><div class="l">listing chars cut vs 110,602</div></div>
   </section>
 
   <section class="grid two">
@@ -57,9 +57,9 @@
         <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#64748b"/></marker></defs>
         <g font-family="system-ui,Microsoft YaHei" font-size="12" fill="#17202a">
           <rect x="8" y="24" width="150" height="82" rx="10" fill="#e8f0fe" stroke="#93b4f5"/>
-          <text x="20" y="48" font-weight="700">SKILL/ vault</text><text x="20" y="68">320 leaf SKILL.md</text><text x="20" y="86">11 categories</text>
+          <text x="20" y="48" font-weight="700">SKILL/ vault</text><text x="20" y="68">388 curated SKILL.md</text><text x="20" y="86">11 categories</text>
           <rect x="200" y="24" width="150" height="82" rx="10" fill="#fff4e5" stroke="#f0b56a"/>
-          <text x="212" y="48" font-weight="700">build-skill-hubs.py</text><text x="212" y="68">regex + defaults</text><text x="212" y="86">320/320 coverage</text>
+          <text x="212" y="48" font-weight="700">build-skill-hubs.py</text><text x="212" y="68">regex + defaults</text><text x="212" y="86">388/388 coverage</text>
           <rect x="392" y="24" width="150" height="82" rx="10" fill="#e7f7ef" stroke="#7bd3ad"/>
           <text x="404" y="48" font-weight="700">22 hub SKILL.md</text><text x="404" y="68">description + routes</text><text x="404" y="86">5,752 listing chars</text>
           <rect x="584" y="24" width="160" height="82" rx="10" fill="#f3e8ff" stroke="#c4a1f0"/>
@@ -68,9 +68,9 @@
           <line x1="352" y1="65" x2="388" y2="65" stroke="#64748b" marker-end="url(#a)"/>
           <line x1="544" y1="65" x2="580" y2="65" stroke="#64748b" marker-end="url(#a)"/>
           <rect x="8" y="150" width="170" height="76" rx="10" fill="#eef2f7" stroke="#cbd5e1"/>
-          <text x="20" y="174" font-weight="700">Audit script</text><text x="20" y="192">buckets + token math</text><text x="20" y="210">121,740 chars</text>
+          <text x="20" y="174" font-weight="700">Audit script</text><text x="20" y="192">buckets + token math</text><text x="20" y="210">110,602 chars</text>
           <rect x="200" y="150" width="170" height="76" rx="10" fill="#eef2f7" stroke="#cbd5e1"/>
-          <text x="212" y="174" font-weight="700">Tests (unittest)</text><text x="212" y="192">13/13 OK</text><text x="212" y="210">routing smoke 94.6%</text>
+          <text x="212" y="174" font-weight="700">Tests (unittest)</text><text x="212" y="192">74 tests OK (1 skip)</text><text x="212" y="210">live hub routing 100%</text>
           <rect x="392" y="150" width="170" height="76" rx="10" fill="#eef2f7" stroke="#cbd5e1"/>
           <text x="404" y="174" font-weight="700">Docs / roles</text><text x="404" y="192">product + technical</text><text x="404" y="210">handoff + 4 roles</text>
           <rect x="584" y="150" width="160" height="76" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
@@ -88,13 +88,13 @@
       <svg class="chart" viewBox="0 0 420 230" role="img" aria-label="Token bar chart">
         <g font-family="system-ui" font-size="12" fill="#17202a">
           <text x="8" y="20" fill="#5d6b7a">tokens (3.5 chars/token)</text>
-          <text x="8" y="55">Store full</text><rect x="105" y="42" width="290" height="18" rx="4" fill="#b91c1c"/><text x="402" y="56">34,783</text>
-          <text x="8" y="90">Manifest 120</text><rect x="105" y="77" width="123" height="18" rx="4" fill="#b45309"/><text x="234" y="91">14,947</text>
-          <text x="8" y="125">Cindy listing</text><rect x="105" y="112" width="62" height="18" rx="4" fill="#2563eb"/><text x="173" y="126">7,510</text>
+          <text x="8" y="55">Store full</text><rect x="105" y="42" width="290" height="18" rx="4" fill="#b91c1c"/><text x="402" y="56">31,387</text>
+          <text x="8" y="90">Manifest 229</text><rect x="105" y="77" width="230" height="18" rx="4" fill="#b45309"/><text x="341" y="91">24,920</text>
+          <text x="8" y="125">Cindy listing</text><rect x="105" y="112" width="62" height="18" rx="4" fill="#2563eb"/><text x="173" y="126">6,774</text>
           <text x="8" y="160">22 hubs</text><rect x="105" y="147" width="14" height="18" rx="4" fill="#0f8a5f"/><text x="125" y="161">1,643</text>
           <line x1="105" y1="185" x2="395" y2="185" stroke="#94a3b8" stroke-dasharray="4 3"/>
           <text x="105" y="204" fill="#5d6b7a">Claude 1% budget ≈ 2,000 tok (7,200 chars)</text>
-          <text x="105" y="220" fill="#5d6b7a">22 hubs sit comfortably inside budget; full store is 17x over.</text>
+          <text x="105" y="220" fill="#5d6b7a">22 hubs sit comfortably inside budget; full store is 15.4x over.</text>
         </g>
       </svg>
       <p class="note">10-turn example: 20k × 10 = 200k uncached; cached illustrative ≈43k equivalent. Cache saves cost, not context window.</p>
@@ -103,8 +103,8 @@
 
   <section class="card" style="margin-top:14px">
     <h2>Spec tasks</h2>
-    <div class="bar"><i style="width:71%"></i></div>
-    <p class="note">10/14 done (71%) · previous session 0% (no spec/handoff found) · current 71% · 0 in review · 4 pending</p>
+    <div class="bar"><i style="width:79%"></i></div>
+    <p class="note">11/14 done (79%) · previous session 0% · current 79% · 0 in review · 3 pending</p>
     <table>
       <thead><tr><th>ID</th><th>Task</th><th>Status</th><th>Evidence</th></tr></thead>
       <tbody>
@@ -113,22 +113,22 @@
         <tr><td>T3</td><td>22-hub taxonomy</td><td class="done">done</td><td>hub-catalog.json</td></tr>
         <tr><td>T4</td><td>Generate hub SKILL.md</td><td class="done">done</td><td>hubs/ (22 dirs)</td></tr>
         <tr><td>T5</td><td>Clean preview store</td><td class="done">done</td><td>docs/skill-consolidation/preview-store</td></tr>
-        <tr><td>T6</td><td>Unit tests + routing smoke</td><td class="done">done</td><td>13/13 unittest, 94.6%</td></tr>
+        <tr><td>T6</td><td>Unit tests + routing smoke</td><td class="done">done</td><td>74 tests OK (1 skip), lexical 94.6%</td></tr>
         <tr><td>T7</td><td>Manual / handoff / roles</td><td class="done">done</td><td>docs/skill-consolidation/</td></tr>
         <tr><td>T8</td><td>Mermaid graph + session plan</td><td class="done">done</td><td>dependency-graph.mmd</td></tr>
         <tr><td>T9</td><td>HTML workbench + screenshot</td><td class="done">done</td><td>workbench.html</td></tr>
         <tr><td>T10</td><td>Council reviews (3 models x 2 + adversarial)</td><td class="done">done</td><td>council-review.md</td></tr>
         <tr><td>T11</td><td>Real-store cutover / prune</td><td class="pending">pending</td><td>approval required</td></tr>
         <tr><td>T12</td><td>Go game-server leaf</td><td class="pending">pending</td><td>gap recorded</td></tr>
-        <tr><td>T13</td><td>Live model routing eval</td><td class="pending">pending</td><td>lexical 94.6% baseline</td></tr>
+        <tr><td>T13</td><td>Live model routing eval</td><td class="done">done</td><td>evidence/live-routing-eval-2026-12-20.md (56/56; A/B 8 tasks)</td></tr>
         <tr><td>T14</td><td>Skill usage telemetry</td><td class="pending">pending</td><td>no telemetry yet</td></tr>
       </tbody>
     </table>
   </section>
 
   <section class="cols" style="margin-top:14px">
-    <div class="card"><h3>Done</h3><ul><li>Audit + evidence</li><li>22 hubs / 320 leaves</li><li>Preview store 22 dirs</li><li>13/13 unittest</li><li>Docs, roles, Mermaid, workbench</li></ul></div>
-    <div class="card"><h3>Todo</h3><ul><li>Cutover approval + archive old store</li><li>game-server-go leaf</li><li>Live model routing eval</li><li>Skill usage telemetry</li></ul></div>
+    <div class="card"><h3>Done</h3><ul><li>Audit + evidence</li><li>22 hubs / 388 leaves</li><li>Preview store 22 dirs</li><li>74 tests OK (1 skip)</li><li>Live routing 56/56 + A/B 8 tasks</li></ul></div>
+    <div class="card"><h3>Todo</h3><ul><li>Cutover approval + archive old store</li><li>game-server-go leaf</li><li>Skill usage telemetry</li></ul></div>
     <div class="card"><h3>Blocking questions</h3><ul><li>Strict 22: archive the 128 external dirs too?</li><li>Approve moving vault-owned names out of store?</li><li>Who owns Go game-server content?</li></ul></div>
   </section>
 
