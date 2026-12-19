@@ -4,10 +4,11 @@
   "note": "hash is this tool's own tree hash; it is NOT byte-compatible with Get-TreeHash in scripts/verify-install.ps1 (independent implementations).",
   "counts": {
     "skills": 207,
-    "resolved": 153,
-    "unresolved": 54
+    "resolved": 152,
+    "unresolved": 55
   },
   "unresolved": [
+    "3d-metal-material",
     "3d-ultra-realistic-water",
     "3d-underwater-god-rays",
     "3d-wood-lighting-scorecard",
@@ -64,6 +65,17 @@
     "workflows"
   ],
   "skills": {
+    "3d-metal-material": {
+      "path": "SKILL/video/tier2/3d-metal-material",
+      "tier": "B",
+      "hash": "85d35e896edbe2488c0f8f6e81fda1f681818b0bc088481ff99300e283294fb5",
+      "files": 5,
+      "origin": {
+        "type": "unknown",
+        "evidence": ""
+      },
+      "resolved": false
+    },
     "3d-ultra-realistic-water": {
       "path": "SKILL/video/tier1/3d-ultra-realistic-water",
       "tier": "B",
@@ -1815,20 +1827,6 @@
         "ref": "",
         "vendor": "",
         "evidence": "INSTRUCTION.md:119"
-      },
-      "resolved": true
-    },
-    "make-interfaces-feel-better": {
-      "path": "SKILL/video/tier2/make-interfaces-feel-better",
-      "tier": "B",
-      "hash": "6a47856b62c3f3d40832f81e4abf5fed27deba5326effdf87413edc6ac2647bd",
-      "files": 7,
-      "origin": {
-        "type": "repo",
-        "repo": "jakubkrehel/make-interfaces-feel-better",
-        "ref": "35545ea",
-        "vendor": "",
-        "evidence": "INSTRUCTION.md:562"
       },
       "resolved": true
     },
