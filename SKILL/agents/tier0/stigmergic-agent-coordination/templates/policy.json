@@ -1,0 +1,7 @@
+{
+  "schema": "stigmergic-coordination-policy/v2",
+  "lease_seconds": 300,
+  "task_budget_tokens": 10000,
+  "total_budget_tokens": 100000,
+  "memory_review_days": 30
+}

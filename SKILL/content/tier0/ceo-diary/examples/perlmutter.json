@@ -1,0 +1,251 @@
+{
+  "episode": {
+    "show": "The Diary Of A CEO",
+    "title": "What Are The Five Lifestyle Habits Destroying Your Brain Right Now?",
+    "identity": "verified",
+    "guest": "David Perlmutter",
+    "host": "Steven Bartlett",
+    "publication_date": "2026-11-12"
+  },
+  "sources": {
+    "bili": {
+      "type": "episode",
+      "version": "B 站双语投稿版 BV1rSsp6eEZE",
+      "url": "https://www.bilibili.com/video/BV1rSsp6eEZE",
+      "duration_seconds": 6645
+    },
+    "youtube": {
+      "type": "episode",
+      "version": "The Diary Of A CEO 官方 YouTube · FRoQOzZRcpw",
+      "url": "https://www.youtube.com/watch?v=FRoQOzZRcpw",
+      "duration_seconds": 6945
+    },
+    "feed": {
+      "type": "chapters",
+      "version": "播客发行版章节 · Black Country Radio",
+      "url": "https://www.blackcountryradio.co.uk/podcasts/the-diary-of-a-ceo-with-steven-bartlett/episode/top-neurologist-if-you-drink-even-once-a-week-watch-this-now/"
+    },
+    "lancet": {
+      "type": "commission",
+      "url": "https://doi.org/10.1016/S0140-6736(24)01296-0"
+    },
+    "topiwala": {
+      "type": "study",
+      "url": "https://doi.org/10.1136/bmjebm-2025-113913"
+    },
+    "zheng": {
+      "type": "study",
+      "url": "https://doi.org/10.1016/j.eclinm.2024.102810"
+    },
+    "marino": {
+      "type": "study",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2025.44439"
+    },
+    "kalinin": {
+      "type": "study",
+      "url": "https://doi.org/10.1186/s12974-018-1184-7"
+    },
+    "hajos": {
+      "type": "study",
+      "url": "https://doi.org/10.3389/fneur.2024.1343588"
+    },
+    "philoscript": {
+      "type": "fact_check",
+      "url": "https://stevenbartlett.com/wp-content/uploads/2026/11/Independent-Research-Perlmutter-DOAC-PhiloScript.pdf"
+    },
+    "reclip": {
+      "type": "transcript",
+      "version": "Reclip 英文转录页（用段首词定位）",
+      "url": "https://reclip.me/podcast/the-diary-of-a-ceo/top-neurologist-the-weekend-habit-that-could-raise-your-dementia-risk/transcript"
+    }
+  },
+  "claims": [
+    {
+      "id": "alcohol-chapter",
+      "kind": "chapter_heading",
+      "text": "三版均给出饮酒与脑健康的回看入口。",
+      "limitation": "各入口是对应版本的章节名和开始时间，播放时间随版本变化。",
+      "anchors": [
+        {
+          "source": "bili",
+          "kind": "chapter",
+          "time_seconds": 3742,
+          "locator": "投稿导览：酒精、女性风险与 40 赫兹研究"
+        },
+        {
+          "source": "youtube",
+          "kind": "chapter",
+          "time_seconds": 3903,
+          "locator": "官方章节：Is Any Amount of Alcohol Safe for Your Brain?"
+        },
+        {
+          "source": "feed",
+          "kind": "chapter",
+          "time_seconds": 3913,
+          "locator": "发行章节：Is Any Amount of Alcohol Safe for Your Brain?"
+        }
+      ]
+    },
+    {
+      "id": "alcohol-curve",
+      "kind": "reported",
+      "text": "Perlmutter 讨论早期队列所见的 U 形关联及对少量饮酒保护解释的质疑。",
+      "limitation": "这条记录概述嘉宾观点。每周频率无法说明一次或一周总量。",
+      "anchors": [
+        {
+          "source": "bili",
+          "kind": "timestamp",
+          "time_seconds": 3750,
+          "locator": "嘉宾开始解释 U-shaped curve · 音轨和字幕复核锚点"
+        },
+        {
+          "source": "youtube",
+          "kind": "chapter",
+          "time_seconds": 3903,
+          "locator": "Is Any Amount of Alcohol Safe for Your Brain?"
+        }
+      ]
+    },
+    {
+      "id": "heavy-drinking",
+      "kind": "consensus",
+      "text": "《柳叶刀》委员会把过量饮酒列入 14 个可能可改变的痴呆风险因素。",
+      "limitation": "这是群体风险框架，个人风险还需考虑实际暴露及其他因素。",
+      "anchors": [
+        {
+          "source": "lancet",
+          "kind": "publication",
+          "locator": "Summary, 14 potentially modifiable risk factors"
+        }
+      ]
+    },
+    {
+      "id": "alcohol-inference",
+      "kind": "observational",
+      "text": "较新的研究提醒，旧队列曲线可能受反向因果影响，遗传工具分析也削弱了少量饮酒的保护解释。",
+      "limitation": "遗传工具有识别假设和人群限制，不能推出普通用户单次聚会后的风险。",
+      "anchors": [
+        {
+          "source": "topiwala",
+          "kind": "publication",
+          "locator": "Abstract and Discussion, observational analyses and Mendelian randomisation"
+        },
+        {
+          "source": "zheng",
+          "kind": "publication",
+          "locator": "Abstract, genetic analyses in UK Biobank current drinkers"
+        }
+      ]
+    },
+    {
+      "id": "activity-cohort",
+      "kind": "observational",
+      "text": "Framingham 研究中，中年和晚年较高的活动量与较低的全因痴呆风险有关。",
+      "limitation": "队列中的组间关联无法证明个人干预将实现相同效果。",
+      "anchors": [
+        {
+          "source": "marino",
+          "kind": "publication",
+          "locator": "Abstract, Methods and Results"
+        }
+      ]
+    },
+    {
+      "id": "microglia-exposure",
+      "kind": "experimental",
+      "text": "大鼠来源小胶质细胞在高浓度酒精体外暴露后，摄取 β 淀粉样蛋白的能力下降。",
+      "limitation": "原始论文约 16%，访谈约 15%。结局是细胞摄取能力，人体痴呆发病需用其他数据判断。",
+      "anchors": [
+        {
+          "source": "kalinin",
+          "kind": "publication",
+          "locator": "Results, figure 4e"
+        },
+        {
+          "source": "philoscript",
+          "kind": "publication",
+          "locator": "pp. 114–115, Is Alcohol Toxic to Neurons and Microglia?"
+        }
+      ]
+    },
+    {
+      "id": "five-cards",
+      "kind": "reported",
+      "text": "嘉宾归纳主动管理、久坐、人际连接、恢复性睡眠与食物选择等五项。",
+      "limitation": "清单顺序是嘉宾的判断。无论节目标题怎么变，公共卫生框架可查委员会报告。",
+      "anchors": [
+        {
+          "source": "youtube",
+          "kind": "chapter",
+          "time_seconds": 707,
+          "locator": "The Top 5 Lifestyle Causes of Alzheimer’s"
+        },
+        {
+          "source": "lancet",
+          "kind": "publication",
+          "locator": "Summary, 14 potentially modifiable risk factors"
+        },
+        {
+          "source": "reclip",
+          "kind": "text",
+          "locator": "从 “I have five.” 起的卡片讨论，连同后续人际连接、睡眠与食物段落"
+        }
+      ]
+    },
+    {
+      "id": "sleep-stage",
+      "kind": "reported",
+      "text": "嘉宾概括深睡通常较晚，并举个人经验为例。核查指出深慢波睡眠一般在夜间前段较多。",
+      "limitation": "节目章节涉及睡眠、清除指标和注意力，个体经历不能代表一般睡眠结构。",
+      "anchors": [
+        {
+          "source": "youtube",
+          "kind": "chapter",
+          "time_seconds": 2094,
+          "locator": "How Poor Sleep Damages Your Brain"
+        },
+        {
+          "source": "philoscript",
+          "kind": "publication",
+          "locator": "p. 67, When Does Deep Sleep Happen?"
+        },
+        {
+          "source": "reclip",
+          "kind": "text",
+          "locator": "睡眠段 “typically happens later on in your sleep cycle” 及其后关于个人时间的陈述"
+        }
+      ]
+    },
+    {
+      "id": "gamma-trial",
+      "kind": "experimental",
+      "text": "40 Hz 光声刺激的临床试验仍属早期，已有安全性与耐受性研究。",
+      "limitation": "OVERTURE 试验的主要临床测量未发现显著组间差异，无法据此推广预防或治疗。",
+      "anchors": [
+        {
+          "source": "hajos",
+          "kind": "publication",
+          "locator": "Abstract, Results and Conclusion"
+        },
+        {
+          "source": "philoscript",
+          "kind": "publication",
+          "locator": "pp. 125–126, Does 40 Hz Stimulation Help People with Alzheimer’s?"
+        }
+      ]
+    },
+    {
+      "id": "weekend-action",
+      "kind": "editorial",
+      "text": "周五先选一种可以重复的做法，例如点单时先考虑无酒精饮品，周一复盘执行。",
+      "limitation": "行动卡只观察执行与阻力。有酒精依赖或戒断史时先咨询医护人员再调整饮酒。",
+      "anchors": [
+        {
+          "source": "lancet",
+          "kind": "publication",
+          "locator": "Summary and modifiable risk factor of excessive alcohol consumption"
+        }
+      ]
+    }
+  ]
+}

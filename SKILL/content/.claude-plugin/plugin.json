@@ -1,7 +1,7 @@
 {
   "name": "vault-content",
   "version": "1.0.0",
-  "description": "12 curated skills — Documents, decks, spreadsheets, PDFs and content repurposing.. Provenance resolution status is recorded in skills-lock.json.",
+  "description": "14 curated skills — Documents, decks, spreadsheets, PDFs and content repurposing.. Provenance resolution status is recorded in skills-lock.json.",
   "author": {
     "name": "yhyu13",
     "url": "https://github.com/yhyu13"
@@ -13,12 +13,14 @@
     "skills-vault"
   ],
   "skills": [
-    "./tier1/agent-browser",
     "./tier1/aigc-image-control",
     "./tier1/aigc-video-creation",
+    "./tier0/anxiety-regulation-practice",
     "./tier1/blog-to-linkedin-post",
     "./tier1/blog-to-twitter-post",
     "./tier1/booth-kiosk-deck",
+    "./tier0/ceo-diary",
+    "./tier0/creator-odyssey-growth",
     "./tier0/docx",
     "./tier1/excel-hygiene",
     "./tier2/hackathon-pitch-pipeline",

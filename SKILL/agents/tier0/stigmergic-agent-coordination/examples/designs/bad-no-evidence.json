@@ -1,0 +1,18 @@
+{
+  "title": "有账本但没有验收契约（反面样例）",
+  "goal": "用共享账本并行完成两个任务，但没有定义可执行验收契约，也没有记忆复核规则。",
+  "mode": "stigmergic",
+  "surfaces": {
+    "ledger": {"kind": "sqlite", "path": ".coord/ledger.sqlite", "fields": ["id", "state", "owner", "budget_tokens", "evidence"]},
+    "memory": {"kind": "table", "path": ".coord/ledger.sqlite#memories", "fields": ["key", "status", "source", "verified_by", "review_after"]},
+    "audit_log": {"kind": "table", "path": ".coord/ledger.sqlite#events", "fields": ["seq", "actor", "action"]}
+  },
+  "tasks": [
+    {"id": "T1", "title": "写文档", "done_when": "文档写完", "budget_tokens": 60000},
+    {"id": "T2", "title": "写代码", "done_when": "代码写完", "budget_tokens": 60000, "depends_on": ["T1"]}
+  ],
+  "budget_total_tokens": 100000,
+  "escalation": [
+    {"trigger": "final_acceptance", "to": "负责人", "when": "最后", "decision_record": "口头确认"}
+  ]
+}

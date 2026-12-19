@@ -1,7 +1,7 @@
 {
   "name": "vault-software-development",
   "version": "1.0.0",
-  "description": "43 curated skills — Engineering workflow: specs, review, debugging, skill quality.. Provenance resolution status is recorded in skills-lock.json.",
+  "description": "46 curated skills — Engineering workflow: specs, review, debugging, skill quality.. Provenance resolution status is recorded in skills-lock.json.",
   "author": {
     "name": "yhyu13",
     "url": "https://github.com/yhyu13"
@@ -14,7 +14,9 @@
   ],
   "skills": [
     "./tier0/agent-eval-loop",
+    "./tier0/ai-coding-pilot-decision",
     "./tier1/apk-ndk-version-check",
+    "./tier0/deep-learning-experiment-design",
     "./tier1/deepseek-stack",
     "./tier1/diagnosing-bugs",
     "./tier1/ds-adopt",
@@ -55,6 +57,7 @@
     "./tier0/quality-first-delivery",
     "./tier0/skill-doctor",
     "./tier0/skill-trigger",
+    "./tier0/software-factory-anti-slop",
     "./tier2/testing-workbench"
   ]
 }

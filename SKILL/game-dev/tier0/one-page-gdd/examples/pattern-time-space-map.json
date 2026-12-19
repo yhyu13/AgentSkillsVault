@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "author": "One-Page GDD skill example",
+    "title": "群岛远征 · 时间与空间",
+    "version": "1.0",
+    "date": "2026-12-18",
+    "source": "原创示例"
+  },
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "margin": 44
+  },
+  "palette": {
+    "ink": "#1B1F24",
+    "muted": "#5B6470",
+    "accent": "#B23A26",
+    "line": "#3C4652",
+    "background": "#FFFFFF",
+    "fills": [
+      "#EAF2F7",
+      "#F7EBDD",
+      "#E7F1E4",
+      "#F3E8F0",
+      "#F1F1E6",
+      "#E3EDF2"
+    ]
+  },
+  "title": "群岛远征：一页看懂何时去哪里",
+  "subtitle": "四个阶段与五个区域叠在同一页，路线随阶段推进而打开",
+  "sidebar": {
+    "heading": "节奏原则",
+    "bullets": [
+      "每阶段只开放一个新区域",
+      "阶段之间留出休整",
+      "事件必须改变路线"
+    ]
+  },
+  "description": "上半部分是时间轴：四个阶段与关键事件；下半部分是空间地图：五个区域与主要连接。上下对齐后，团队能一眼看出「什么时候玩家会在哪里」。",
+  "notes": [
+    "时间单位为游戏内天数"
+  ],
+  "legend": [
+    {
+      "label": "阶段",
+      "shape": "square",
+      "fill": "#EAF2F7"
+    },
+    {
+      "label": "区域",
+      "shape": "square",
+      "fill": "#E7F1E4"
+    },
+    {
+      "label": "连接路线",
+      "shape": "arrow",
+      "fill": "#B23A26"
+    }
+  ],
+  "pattern": "time-space-map",
+  "pattern_data": {
+    "phases": [
+      {
+        "id": "p1",
+        "label": "启航",
+        "start": 0,
+        "end": 3
+      },
+      {
+        "id": "p2",
+        "label": "探索",
+        "start": 3,
+        "end": 8
+      },
+      {
+        "id": "p3",
+        "label": "风暴",
+        "start": 8,
+        "end": 12
+      },
+      {
+        "id": "p4",
+        "label": "决战",
+        "start": 12,
+        "end": 16
+      }
+    ],
+    "events": [
+      {
+        "at": 1,
+        "label": "获得船",
+        "phase": "p1"
+      },
+      {
+        "at": 5,
+        "label": "发现遗迹",
+        "phase": "p2"
+      },
+      {
+        "at": 9,
+        "label": "风暴封锁航线",
+        "phase": "p3"
+      },
+      {
+        "at": 14,
+        "label": "灯塔开启",
+        "phase": "p4"
+      }
+    ],
+    "zones": [
+      {
+        "id": "home",
+        "label": "母港",
+        "x": 0.03,
+        "y": 0.42,
+        "w": 0.2,
+        "h": 0.32
+      },
+      {
+        "id": "reef",
+        "label": "珊瑚礁",
+        "x": 0.27,
+        "y": 0.1,
+        "w": 0.24,
+        "h": 0.34
+      },
+      {
+        "id": "ruin",
+        "label": "沉船遗迹",
+        "x": 0.27,
+        "y": 0.55,
+        "w": 0.24,
+        "h": 0.36
+      },
+      {
+        "id": "storm",
+        "label": "风暴眼",
+        "x": 0.56,
+        "y": 0.16,
+        "w": 0.2,
+        "h": 0.34
+      },
+      {
+        "id": "tower",
+        "label": "灯塔岛",
+        "x": 0.79,
+        "y": 0.42,
+        "w": 0.18,
+        "h": 0.32
+      }
+    ],
+    "links": [
+      {
+        "from": "home",
+        "to": "reef",
+        "label": "航线"
+      },
+      {
+        "from": "reef",
+        "to": "ruin",
+        "label": "下潜"
+      },
+      {
+        "from": "ruin",
+        "to": "storm",
+        "label": "穿越"
+      },
+      {
+        "from": "storm",
+        "to": "tower",
+        "label": "终章"
+      }
+    ]
+  }
+}

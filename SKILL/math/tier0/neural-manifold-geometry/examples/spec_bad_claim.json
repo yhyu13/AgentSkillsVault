@@ -1,0 +1,33 @@
+{
+  "name": "bad-demo",
+  "data": "synthetic_population.csv",
+  "permutations": 10,
+  "seed": 1,
+  "contrasts": [
+    {
+      "id": "bad",
+      "type": "dispersion_ratio",
+      "filter": {},
+      "split_field": "fixation",
+      "a": "first",
+      "b": "first",
+      "expected": "up"
+    },
+    {
+      "id": "bad",
+      "type": "correlation",
+      "filter": {},
+      "split_field": "fixation",
+      "a": "first",
+      "b": "refixation",
+      "expected": "lt"
+    }
+  ],
+  "claims": [
+    {
+      "text": "目标压缩导致搜索变快并证明因果机制",
+      "contrast": "missing_id",
+      "strength": "associative"
+    }
+  ]
+}

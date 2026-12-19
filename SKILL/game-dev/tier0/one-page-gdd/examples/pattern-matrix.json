@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "author": "One-Page GDD skill example",
+    "title": "职业 × 阵营矩阵",
+    "version": "1.0",
+    "date": "2026-12-18",
+    "source": "原创示例"
+  },
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "margin": 44
+  },
+  "palette": {
+    "ink": "#1B1F24",
+    "muted": "#5B6470",
+    "accent": "#B23A26",
+    "line": "#3C4652",
+    "background": "#FFFFFF",
+    "fills": [
+      "#EAF2F7",
+      "#F7EBDD",
+      "#E7F1E4",
+      "#F3E8F0",
+      "#F1F1E6",
+      "#E3EDF2"
+    ]
+  },
+  "title": "职业 × 阵营：一页填满组合空间",
+  "subtitle": "每个格子回答一个问题：这个阵营里这个职业靠什么活",
+  "sidebar": {
+    "heading": "填表规则",
+    "bullets": [
+      "空格表示还没设计",
+      "每格只写一个核心能力",
+      "同一列要有差异"
+    ]
+  },
+  "description": "行是阵营，列是职业。格子里的词不是技能名，而是该组合在战斗中的核心职责。空白格子提醒我们还没有回答这个问题。",
+  "notes": [
+    "矩阵来自 Stone Librande 在 Spore 使用的 Character Class 表"
+  ],
+  "legend": [
+    {
+      "label": "已设计组合",
+      "shape": "square",
+      "fill": "#EAF2F7"
+    }
+  ],
+  "pattern": "matrix",
+  "pattern_data": {
+    "rows": [
+      "钢铁军团",
+      "林间议会",
+      "潮汐教团",
+      "沙海商盟"
+    ],
+    "cols": [
+      "战士",
+      "法师",
+      "斥候",
+      "牧师",
+      "工匠"
+    ],
+    "row_axis": "阵营",
+    "col_axis": "职业",
+    "cells": [
+      {
+        "row": 0,
+        "col": 0,
+        "text": "正面推进"
+      },
+      {
+        "row": 0,
+        "col": 1,
+        "text": "战地护盾"
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "text": "侦察陷阱"
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "text": "游击突袭"
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "text": "自然召唤"
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "text": "潜行狙击"
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "text": "持续治疗"
+      },
+      {
+        "row": 2,
+        "col": 1,
+        "text": "潮汐控制"
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "text": "群体护佑"
+      },
+      {
+        "row": 2,
+        "col": 4,
+        "text": "船只修理"
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "text": "雇佣保镖"
+      },
+      {
+        "row": 3,
+        "col": 2,
+        "text": "商路向导"
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "text": "装备交易"
+      }
+    ]
+  }
+}

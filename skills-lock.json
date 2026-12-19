@@ -3,9 +3,9 @@
   "generatedBy": "scripts/skills_lock.py",
   "note": "hash is this tool's own tree hash; it is NOT byte-compatible with Get-TreeHash in scripts/verify-install.ps1 (independent implementations).",
   "counts": {
-    "skills": 207,
-    "resolved": 152,
-    "unresolved": 55
+    "skills": 229,
+    "resolved": 176,
+    "unresolved": 53
   },
   "unresolved": [
     "3d-metal-material",
@@ -47,8 +47,6 @@
     "lease-accounting",
     "one-on-one-prep",
     "optimize-web-animations",
-    "overall-planning",
-    "performance-review",
     "process-reward-boost",
     "project-update",
     "proposal",
@@ -123,20 +121,6 @@
       },
       "resolved": true
     },
-    "agent-browser": {
-      "path": "SKILL/content/tier1/agent-browser",
-      "tier": "A",
-      "hash": "6f6777dca082bb371472f39534736406e7a8bdfed08e322c4fe1e06e03970c8c",
-      "files": 11,
-      "origin": {
-        "type": "repo",
-        "repo": "vercel-labs/agent-browser",
-        "ref": "",
-        "vendor": "",
-        "evidence": "INSTRUCTION.md:127"
-      },
-      "resolved": true
-    },
     "agent-eval-loop": {
       "path": "SKILL/software-development/tier0/agent-eval-loop",
       "tier": "A",
@@ -148,6 +132,48 @@
         "ref": "",
         "vendor": "",
         "evidence": "INSTRUCTION.md:489"
+      },
+      "resolved": true
+    },
+    "agent-live-wall": {
+      "path": "SKILL/agents/tier0/agent-live-wall",
+      "tier": "A",
+      "hash": "702c7938880441f81f6df2734a0510b3f5e93572348d267204d85c226f0ccca0",
+      "files": 17,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1233"
+      },
+      "resolved": true
+    },
+    "agent-loop-guardrails": {
+      "path": "SKILL/agents/tier0/agent-loop-guardrails",
+      "tier": "A",
+      "hash": "06926e3bfd2d599cff4153fb3bea90dc76850673c4441b328698c799a73918c2",
+      "files": 26,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1234"
+      },
+      "resolved": true
+    },
+    "agent-review-capacity": {
+      "path": "SKILL/agents/tier0/agent-review-capacity",
+      "tier": "A",
+      "hash": "27e4ce50a30adec1e9f1b7b0a8898faa680c1d172f048d840127ee86b1ebe104",
+      "files": 6,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1249"
       },
       "resolved": true
     },
@@ -176,6 +202,20 @@
         "ref": "",
         "vendor": "",
         "evidence": "INSTRUCTION.md:347"
+      },
+      "resolved": true
+    },
+    "ai-coding-pilot-decision": {
+      "path": "SKILL/software-development/tier0/ai-coding-pilot-decision",
+      "tier": "A",
+      "hash": "dae750c1fc7107b3bbe20eb5a5065050cdc080b498d741a4155cab4831a5aba4",
+      "files": 7,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1250"
       },
       "resolved": true
     },
@@ -282,17 +322,31 @@
       },
       "resolved": true
     },
-    "animation": {
-      "path": "SKILL/game-dev/tier2/animation",
-      "tier": "B",
-      "hash": "fe5d90e34dab130297e96451ce14cf1f456ea2e9638b3ae7a413a35520cba79e",
-      "files": 3,
+    "anti-slop-design-gates": {
+      "path": "SKILL/design/tier0/anti-slop-design-gates",
+      "tier": "A",
+      "hash": "7da1ef0a40292ff3ce48fb166dce40346507fa9d16236ef39f39892da0adf8c4",
+      "files": 27,
       "origin": {
-        "type": "repo",
-        "repo": "arjun988/blender-skills",
-        "ref": "904f095",
-        "vendor": "vendor/blender-skills",
-        "evidence": "INSTRUCTION.md:307"
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1235"
+      },
+      "resolved": true
+    },
+    "anxiety-regulation-practice": {
+      "path": "SKILL/content/tier0/anxiety-regulation-practice",
+      "tier": "A",
+      "hash": "a7bc47cc29b72f531352ccd14c8fe2c988751978752bf70e02701de478c6430f",
+      "files": 6,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1251"
       },
       "resolved": true
     },
@@ -611,6 +665,20 @@
       },
       "resolved": true
     },
+    "ceo-diary": {
+      "path": "SKILL/content/tier0/ceo-diary",
+      "tier": "A",
+      "hash": "126e9a9c57522d316d47a93ce02b784d406eecdc9bbe06c02209e18f568f26fc",
+      "files": 6,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1252"
+      },
+      "resolved": true
+    },
     "claude-api": {
       "path": "vendor/anthropics-skills/skills/claude-api",
       "tier": "B",
@@ -621,6 +689,20 @@
         "evidence": ""
       },
       "resolved": false
+    },
+    "cofounder-working-trial": {
+      "path": "SKILL/management/tier0/cofounder-working-trial",
+      "tier": "A",
+      "hash": "78cfa5538c027e933d38950c0ed85130b37c130e3934470b4ee1107ff0c87b70",
+      "files": 11,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1253"
+      },
+      "resolved": true
     },
     "colleague-ue-app-specialist": {
       "path": "SKILL/agents/tier3/colleague-ue-app-specialist",
@@ -705,6 +787,34 @@
         "ref": "",
         "vendor": "",
         "evidence": "INSTRUCTION.md:588"
+      },
+      "resolved": true
+    },
+    "creator-odyssey-growth": {
+      "path": "SKILL/content/tier0/creator-odyssey-growth",
+      "tier": "A",
+      "hash": "8c0582fb863b074fa66f5dffe2433b703a3375830c2418c383ec5230a5b29272",
+      "files": 13,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1236"
+      },
+      "resolved": true
+    },
+    "deep-learning-experiment-design": {
+      "path": "SKILL/software-development/tier0/deep-learning-experiment-design",
+      "tier": "A",
+      "hash": "66d6ca5e814801d8ea6d4d68fe51f2b1cfa4b064f4203da0e0fd730f02503e7b",
+      "files": 8,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1248"
       },
       "resolved": true
     },
@@ -1284,6 +1394,20 @@
       },
       "resolved": true
     },
+    "edithere-visual-feedback": {
+      "path": "SKILL/design/tier0/edithere-visual-feedback",
+      "tier": "A",
+      "hash": "9f5512cf4763080727894bf6d65fa5e9274ea84f5770e96a225244f96a2cd93e",
+      "files": 9,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1254"
+      },
+      "resolved": true
+    },
     "environment-artist": {
       "path": "SKILL/game-dev/tier2/environment-artist",
       "tier": "B",
@@ -1368,6 +1492,20 @@
       },
       "resolved": true
     },
+    "filesystem-to-system-of-record": {
+      "path": "SKILL/knowledge-vault/tier0/filesystem-to-system-of-record",
+      "tier": "A",
+      "hash": "e69405c82ab27d524ff7f47cf65fa1fced7383392149876e558ca4f73aad0689",
+      "files": 25,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1237"
+      },
+      "resolved": true
+    },
     "film-repack": {
       "path": "SKILL/video/tier0/film-repack",
       "tier": "A",
@@ -1392,6 +1530,20 @@
         "evidence": ""
       },
       "resolved": false
+    },
+    "game-ai-behavior-tree-llm": {
+      "path": "SKILL/game-dev/tier0/game-ai-behavior-tree-llm",
+      "tier": "A",
+      "hash": "6c57f399751d1c210361fb2763d31e49c25ced7074f0f376bc2e33f0f2dd3cfc",
+      "files": 14,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1238"
+      },
+      "resolved": true
     },
     "game-audio-director": {
       "path": "SKILL/game-dev/tier2/game-audio-director",
@@ -1432,6 +1584,20 @@
         "ref": "",
         "vendor": "",
         "evidence": "INSTRUCTION.md:357"
+      },
+      "resolved": true
+    },
+    "game-production-agent-workflows": {
+      "path": "SKILL/game-dev/tier0/game-production-agent-workflows",
+      "tier": "A",
+      "hash": "846141e19cc272472130b88fb57460589cbfaa87f85d4fbe0fb56ef8e9c01432",
+      "files": 11,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1258"
       },
       "resolved": true
     },
@@ -1537,6 +1703,34 @@
       },
       "resolved": false
     },
+    "graphify-knowledge-graph": {
+      "path": "SKILL/knowledge-vault/tier0/graphify-knowledge-graph",
+      "tier": "A",
+      "hash": "a21b3549ff53974d7a444568d7be8c5a1786f65c95839c10ad33d8e5ff8cbad1",
+      "files": 14,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1255"
+      },
+      "resolved": true
+    },
+    "growing-research-wiki": {
+      "path": "SKILL/knowledge-vault/tier0/growing-research-wiki",
+      "tier": "A",
+      "hash": "d39410b84308936e9f0a1cdda895844240270c9311183cabd4fd756332dd8043",
+      "files": 29,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1239"
+      },
+      "resolved": true
+    },
     "guizang-product-video-skill": {
       "path": "SKILL/video/tier1/guizang-product-video-skill",
       "tier": "B",
@@ -1621,6 +1815,20 @@
       },
       "resolved": true
     },
+    "harness-slimming-eval": {
+      "path": "SKILL/agents/tier0/harness-slimming-eval",
+      "tier": "A",
+      "hash": "51203ceaa6c58c1c16a0638470d8e809446f632d55d40864432cf4573feabb54",
+      "files": 9,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1240"
+      },
+      "resolved": true
+    },
     "home-repo-workflow": {
       "path": "SKILL/agents/tier0/home-repo-workflow",
       "tier": "A",
@@ -1696,6 +1904,20 @@
         "ref": "4fc7bfd",
         "vendor": "",
         "evidence": "INSTRUCTION.md:221"
+      },
+      "resolved": true
+    },
+    "huberman-compulsion-plan": {
+      "path": "SKILL/management/tier0/huberman-compulsion-plan",
+      "tier": "A",
+      "hash": "6c10a49a1dc20bd8c88f68508c1711444cb19b13d4218302142067721cc9214f",
+      "files": 7,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1256"
       },
       "resolved": true
     },
@@ -1801,6 +2023,20 @@
         "evidence": ""
       },
       "resolved": false
+    },
+    "linear-style-ui": {
+      "path": "SKILL/design/tier0/linear-style-ui",
+      "tier": "A",
+      "hash": "c05d4857825b46388c6331be41fc0dfcdf8ec78f0d54fcefb96d984d7a75398a",
+      "files": 24,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1241"
+      },
+      "resolved": true
     },
     "long-ai-project": {
       "path": "SKILL/software-development/tier0/long-ai-project",
@@ -1928,6 +2164,20 @@
       },
       "resolved": true
     },
+    "neural-manifold-geometry": {
+      "path": "SKILL/math/tier0/neural-manifold-geometry",
+      "tier": "A",
+      "hash": "cffab976152798411c07978f81d00a120a01c4bf3fd2be3d2e7b178234ebbe5a",
+      "files": 23,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1242"
+      },
+      "resolved": true
+    },
     "next-token-agent-loop": {
       "path": "SKILL/software-development/tier0/next-token-agent-loop",
       "tier": "A",
@@ -1952,6 +2202,34 @@
         "evidence": ""
       },
       "resolved": false
+    },
+    "one-page-gdd": {
+      "path": "SKILL/game-dev/tier0/one-page-gdd",
+      "tier": "A",
+      "hash": "9e275b85a081c09ddc980fcf7b21a8b581745e2c43cb2d0884d025851e1c459c",
+      "files": 20,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1243"
+      },
+      "resolved": true
+    },
+    "one-take-film-audit": {
+      "path": "SKILL/video/tier0/one-take-film-audit",
+      "tier": "A",
+      "hash": "dea80e447d319d385421acfb94e7baecfa766feb7d2ca3601a142761c1e5afc0",
+      "files": 8,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1257"
+      },
+      "resolved": true
     },
     "onetake": {
       "path": "SKILL/video/tier0/onetake",
@@ -1992,17 +2270,6 @@
       },
       "resolved": false
     },
-    "overall-planning": {
-      "path": "SKILL/management/tier3/overall-planning",
-      "tier": "B",
-      "hash": "e12ebca63207dca16176bc1d143c2f40101f27bc1e26c72edcc82363bd6c6c5d",
-      "files": 2,
-      "origin": {
-        "type": "unknown",
-        "evidence": ""
-      },
-      "resolved": false
-    },
     "papercraft-diorama-pipeline": {
       "path": "SKILL/game-dev/tier0/papercraft-diorama-pipeline",
       "tier": "A",
@@ -2031,17 +2298,6 @@
       },
       "resolved": true
     },
-    "performance-review": {
-      "path": "SKILL/management/tier3/performance-review",
-      "tier": "B",
-      "hash": "16dc589b6ee4234bb4e5ffc6b7a5432a59450c4034912ca952515aa17bf6673d",
-      "files": 2,
-      "origin": {
-        "type": "unknown",
-        "evidence": ""
-      },
-      "resolved": false
-    },
     "phaser-gamedev": {
       "path": "SKILL/game-dev/tier2/phaser-gamedev",
       "tier": "B",
@@ -2053,6 +2309,20 @@
         "ref": "",
         "vendor": "",
         "evidence": "INSTRUCTION.md:319"
+      },
+      "resolved": true
+    },
+    "private-club-launch": {
+      "path": "SKILL/management/tier0/private-club-launch",
+      "tier": "A",
+      "hash": "2777cbf4e450a843ddd95a68947a93187e6a6a3b48298e4728c42783548e2117",
+      "files": 7,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1244"
       },
       "resolved": true
     },
@@ -2348,6 +2618,20 @@
       },
       "resolved": false
     },
+    "software-factory-anti-slop": {
+      "path": "SKILL/software-development/tier0/software-factory-anti-slop",
+      "tier": "A",
+      "hash": "683f5b8c5bc343945223144eceaa51e48e40dd2fc0ce9dca38777a0bd177895d",
+      "files": 9,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1259"
+      },
+      "resolved": true
+    },
     "spatial-cut-continuity": {
       "path": "SKILL/video/tier0/spatial-cut-continuity",
       "tier": "A",
@@ -2373,6 +2657,20 @@
         "ref": "299140f",
         "vendor": "",
         "evidence": "INSTRUCTION.md:179"
+      },
+      "resolved": true
+    },
+    "stigmergic-agent-coordination": {
+      "path": "SKILL/agents/tier0/stigmergic-agent-coordination",
+      "tier": "A",
+      "hash": "bd00224f57b276b02f7e4825149bc022759a1ad54d88954bedd6068e4e096cbb",
+      "files": 17,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1245"
       },
       "resolved": true
     },
@@ -2527,20 +2825,6 @@
       },
       "resolved": true
     },
-    "three-clay-scenes": {
-      "path": "SKILL/game-dev/tier2/three-clay-scenes",
-      "tier": "B",
-      "hash": "ac93d590016fc423c41fb44be9f27416855485daf5a3c6abf04cdd80b8abb1ef",
-      "files": 2,
-      "origin": {
-        "type": "repo",
-        "repo": "yhyu13/opus55-3d-games",
-        "ref": "05966a9",
-        "vendor": "",
-        "evidence": "INSTRUCTION.md:333"
-      },
-      "resolved": true
-    },
     "three-procedural-scenes": {
       "path": "SKILL/game-dev/tier2/three-procedural-scenes",
       "tier": "B",
@@ -2622,6 +2906,34 @@
         "ref": "",
         "vendor": "",
         "evidence": "INSTRUCTION.md:337"
+      },
+      "resolved": true
+    },
+    "uiux-design-contract": {
+      "path": "SKILL/design/tier0/uiux-design-contract",
+      "tier": "A",
+      "hash": "d9b04a393ff4f251cb9107a61dd02b858e4575f584059b3481f47d5ce4524f7b",
+      "files": 27,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1246"
+      },
+      "resolved": true
+    },
+    "uiverse-galaxy-ui": {
+      "path": "SKILL/design/tier0/uiverse-galaxy-ui",
+      "tier": "A",
+      "hash": "cd90461d2895c0db65a7c355d8c57b35e341034bfc9d28b6c99a17251d93f314",
+      "files": 16,
+      "origin": {
+        "type": "local",
+        "repo": "",
+        "ref": "",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1247"
       },
       "resolved": true
     },

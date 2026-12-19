@@ -1,0 +1,36 @@
+{
+  "case_id": "bf-case-202611-auth-refactor",
+  "project": "multiplayer-agent-gateway",
+  "context_attribution": "Practitioner case study derived from HumanLayer production engineering experience (Dex Horthy Keynote). Savings calculated against baseline rework hours on multi-process deadlock debugging.",
+  "problem_description": "将原有的单体 4 进程 Socket/标准 I/O 混合状态机重构为基于事件总线的微服务网关，防止长任务死锁与通信雪崩。",
+  "evaluation": {
+    "probability_factors": {
+      "p_exploratory": 0.6,
+      "p_external_api": 0.4,
+      "aggregated_p_change": 0.76
+    },
+    "cost_factors": {
+      "base_score": 1.0,
+      "multi_process_coupling": 3.0,
+      "state_machine_complexity": 3.0,
+      "rollback_difficulty": 1.5,
+      "total_cost_change": 8.5
+    },
+    "expected_pain": 6.46,
+    "strategy_selected": "HIGH_SPEC_DEPTH"
+  },
+  "actions_taken": [
+    "拒绝直接给 Agent 下发两句模糊 Prompt 进行全局盲目重构",
+    "投入 35 分钟编写严格的事件总线状态转移矩阵与 Protobuf 契约",
+    "使用 HTML 原型可视化展示 4 个进程的生命周期心跳与降级路径",
+    "配置针对 Socket 泄漏和死锁的反向断言检查脚本"
+  ],
+  "outcome_comparison": {
+    "historical_baseline_unplanned_rework_hours": 7.0,
+    "actual_planning_time_minutes": 35,
+    "agent_execution_minutes": 18,
+    "subagent_review_rounds": 2,
+    "post_merge_debug_hours": 0.5,
+    "net_time_saved_hours_estimate": 6.5
+  }
+}

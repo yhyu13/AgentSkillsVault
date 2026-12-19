@@ -1,0 +1,218 @@
+{
+  "tool": "filesystem-to-system-of-record/audit_archive.py",
+  "version": "1.1.0",
+  "generated_at": null,
+  "root": "examples/mini-archive",
+  "root_label": "examples/mini-archive",
+  "parameters": {
+    "min_bytes": 2000,
+    "max_files": 5000,
+    "text_max_bytes": 262144,
+    "near_threshold": 0.55,
+    "near_shingle_words": 5,
+    "excluded_dirs": [
+      ".cache",
+      ".git",
+      ".hg",
+      ".idea",
+      ".next",
+      ".svn",
+      ".venv",
+      ".vscode",
+      "__pycache__",
+      "build",
+      "dist",
+      "node_modules",
+      "target",
+      "venv"
+    ],
+    "num_perm": 32,
+    "bands": 16,
+    "rows": 2
+  },
+  "summary": {
+    "files_scanned": 7,
+    "total_bytes": 20484,
+    "route_counts": {
+      "skip_small": 1,
+      "text_extract": 6
+    },
+    "detected_type_counts": {
+      "text": 7
+    },
+    "extension_mismatches": 0,
+    "extension_top": [
+      [
+        ".txt",
+        5
+      ],
+      [
+        ".md",
+        2
+      ]
+    ],
+    "excluded_dirs_hit": {},
+    "pruned_excluded_dirs": 0,
+    "skipped_symlink_files": 0,
+    "skipped_symlink_dirs": 0,
+    "sensitive_files": 0,
+    "unreadable": 0,
+    "scan_truncated": false,
+    "remaining_unscanned": 0,
+    "unreadable_or_truncated": 0,
+    "exact_duplicate_groups": 1,
+    "exact_duplicate_redundant_files": 1,
+    "exact_duplicate_reclaimable_bytes": 3420,
+    "exact_duplicate_ratio_by_bytes": 0.167,
+    "superseded_candidate_groups": 1,
+    "near_duplicate_pairs": 1,
+    "near_duplicate_scope": "text-like files <= 262144 bytes; 5-word shingles; exact duplicates excluded"
+  },
+  "signals": [
+    {
+      "severity": "medium",
+      "code": "EXACT_DUPLICATES_FOUND",
+      "message": "1 redundant files reclaim 3420 bytes.",
+      "action": "Quarantine after owner approval; keep one canonical path and catalog every copy."
+    },
+    {
+      "severity": "medium",
+      "code": "VERSION_CANDIDATES_FOUND",
+      "message": "1 filename groups look like competing versions.",
+      "action": "Resolve effective version and effective date explicitly before loading rows."
+    },
+    {
+      "severity": "low",
+      "code": "NEAR_DUPLICATES_FOUND",
+      "message": "1 text pairs exceed Jaccard 0.55 on the sampled scope.",
+      "action": "Review merge candidates; do not treat a text score alone as authoritative."
+    },
+    {
+      "severity": "low",
+      "code": "SMALL_FILES_REMAIN",
+      "message": "1 files are below 2000 bytes and routed to skip_small.",
+      "action": "Confirm that small files are boilerplate or metadata, not high-value one-page memos."
+    }
+  ],
+  "next_steps": [
+    "Create a quarantine list from exact_duplicates; keep one canonical copy per hash.",
+    "Ask the archive owner to confirm effective versions for superseded_candidates.",
+    "Route page-level documents through text-layer → OCR → small-VLM triage.",
+    "Attach source_doc, source_page, confidence, and extraction_run to every extracted field.",
+    "Hold gray-band entity merges for human review and write every merge to a reversible log."
+  ],
+  "manifest_sha256": "36aeafe08b2b6b044ebf3e0b55dee6012269f0c003a103fdfc6569bae63de9aa",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 651,
+      "sha256": "45ccb8565d79fef353f39d6510b236b8bbd9d208d659f6a0e25ad6473cb0e9b8",
+      "detected_type": "text",
+      "extension_mismatch": null,
+      "route": "skip_small"
+    },
+    {
+      "path": "cim_acme_copy.txt",
+      "bytes": 3420,
+      "sha256": "8a8729a9b133bb393702c5f330e3d0a10abeb0dc61d2191d77d6c2937698530f",
+      "detected_type": "text",
+      "extension_mismatch": null,
+      "route": "text_extract"
+    },
+    {
+      "path": "cim_acme_v1.txt",
+      "bytes": 3420,
+      "sha256": "8a8729a9b133bb393702c5f330e3d0a10abeb0dc61d2191d77d6c2937698530f",
+      "detected_type": "text",
+      "extension_mismatch": null,
+      "route": "text_extract"
+    },
+    {
+      "path": "cim_acme_v2.txt",
+      "bytes": 4272,
+      "sha256": "ba2920a961b6435be1aa1e4a38aa1b39150693ea6cc4dbf01e432a77de849f81",
+      "detected_type": "text",
+      "extension_mismatch": null,
+      "route": "text_extract"
+    },
+    {
+      "path": "ic_memo_notes.md",
+      "bytes": 3175,
+      "sha256": "d3d10472708e243e509256d8e3af9fab67e4df6b9ebd24b0586909cee411400d",
+      "detected_type": "text",
+      "extension_mismatch": null,
+      "route": "text_extract"
+    },
+    {
+      "path": "ic_note_a.txt",
+      "bytes": 2725,
+      "sha256": "a73f189b7bdbff9eb3e22560d316d8248a33f4ce0ba4327dec23866a324a11ae",
+      "detected_type": "text",
+      "extension_mismatch": null,
+      "route": "text_extract"
+    },
+    {
+      "path": "ic_note_b.txt",
+      "bytes": 2821,
+      "sha256": "42c081b694c24af3f34e3f32d4f0102d75b281cce017524dc2b7236384e3e445",
+      "detected_type": "text",
+      "extension_mismatch": null,
+      "route": "text_extract"
+    }
+  ],
+  "exact_duplicates": [
+    {
+      "sha256": "8a8729a9b133bb393702c5f330e3d0a10abeb0dc61d2191d77d6c2937698530f",
+      "bytes_each": 3420,
+      "count": 2,
+      "reclaimable_bytes": 3420,
+      "files": [
+        "cim_acme_copy.txt",
+        "cim_acme_v1.txt"
+      ]
+    }
+  ],
+  "superseded_candidates": [
+    {
+      "normalized_stem": "cim_acme",
+      "count": 3,
+      "files": [
+        {
+          "path": "cim_acme_copy.txt",
+          "bytes": 3420,
+          "sha256": "8a8729a9b133bb393702c5f330e3d0a10abeb0dc61d2191d77d6c2937698530f"
+        },
+        {
+          "path": "cim_acme_v1.txt",
+          "bytes": 3420,
+          "sha256": "8a8729a9b133bb393702c5f330e3d0a10abeb0dc61d2191d77d6c2937698530f"
+        },
+        {
+          "path": "cim_acme_v2.txt",
+          "bytes": 4272,
+          "sha256": "ba2920a961b6435be1aa1e4a38aa1b39150693ea6cc4dbf01e432a77de849f81"
+        }
+      ]
+    }
+  ],
+  "near_duplicates": [
+    {
+      "score": 0.647,
+      "files": [
+        {
+          "path": "ic_note_a.txt",
+          "bytes": 2725,
+          "sha256": "a73f189b7bdbff9eb3e22560d316d8248a33f4ce0ba4327dec23866a324a11ae"
+        },
+        {
+          "path": "ic_note_b.txt",
+          "bytes": 2821,
+          "sha256": "42c081b694c24af3f34e3f32d4f0102d75b281cce017524dc2b7236384e3e445"
+        }
+      ]
+    }
+  ],
+  "extension_mismatch_files": [],
+  "sensitive_paths": [],
+  "unreadable": []
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "title": "游戏名 · 页面主题",
+    "version": "0.1",
+    "date": "2026-12-18",
+    "author": "Designer"
+  },
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "margin": 44
+  },
+  "palette": {
+    "ink": "#1B1F24",
+    "muted": "#5B6470",
+    "accent": "#B23A26",
+    "line": "#3C4652",
+    "background": "#FFFFFF",
+    "fills": [
+      "#EAF2F7",
+      "#F7EBDD",
+      "#E7F1E4",
+      "#F3E8F0",
+      "#F1F1E6",
+      "#E3EDF2"
+    ]
+  },
+  "title": "一页纸标题：这页回答什么问题",
+  "subtitle": "一句话说明读者是谁、看完能决定什么",
+  "sidebar": {
+    "heading": "设计支柱",
+    "bullets": [
+      "支柱一：一句可判断的话",
+      "支柱二：一句可判断的话",
+      "支柱三：一句可判断的话"
+    ]
+  },
+  "description": "用两到三句话说明这页的主线，以及它不覆盖什么。",
+  "notes": [
+    "版本说明或待确认假设"
+  ],
+  "legend": [
+    {
+      "label": "起点",
+      "shape": "circle",
+      "fill": "#B23A26"
+    },
+    {
+      "label": "流程节点",
+      "shape": "square",
+      "fill": "#EAF2F7"
+    }
+  ],
+  "pattern": "flow-map",
+  "pattern_data": {
+    "stages": [
+      {
+        "id": "s1",
+        "label": "阶段一"
+      },
+      {
+        "id": "s2",
+        "label": "阶段二"
+      },
+      {
+        "id": "s3",
+        "label": "阶段三"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "stage": "s1",
+        "label": "起点",
+        "note": "玩家动机"
+      },
+      {
+        "id": "n2",
+        "stage": "s2",
+        "label": "关键选择",
+        "note": "取舍"
+      },
+      {
+        "id": "n3",
+        "stage": "s3",
+        "label": "结果",
+        "note": "反馈"
+      }
+    ],
+    "edges": [
+      {
+        "from": "n1",
+        "to": "n2"
+      },
+      {
+        "from": "n2",
+        "to": "n3"
+      }
+    ],
+    "start": "n1",
+    "goal": "n3"
+  }
+}

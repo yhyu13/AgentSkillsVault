@@ -1,0 +1,13 @@
+{
+  "id": "astra-blender",
+  "name": "Astra Blender",
+  "status": "blocked",
+  "activity": "Waiting for a free Blender slot before rendering the guard lineup.",
+  "model": "gpt-6.2-sol",
+  "role": "Blender helper",
+  "job": "guard-lineup-render",
+  "updated_at": "2026-12-17T03:39:30Z",
+  "jobs_started": 3,
+  "jobs_finished": 2,
+  "image": null
+}

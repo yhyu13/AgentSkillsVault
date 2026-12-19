@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-16",
+  "upstream_commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+  "catalog_sha256": "dc5771549102c68053d9bceb1a643400a82ae9549eb4d2d6eb653a93aa3312b2",
+  "catalog_bytes": 269571,
+  "upstream_hash_mode": "lf-normalized (CRLF -> LF)",
+  "counts": {
+    "gates": 90,
+    "floor": 39,
+    "reflex": 50,
+    "ledger": 1,
+    "finish_checks": 26,
+    "critique_axes": 6,
+    "themes": 50,
+    "jobs": 10,
+    "genres": 4,
+    "macrostructures": 21,
+    "photos": 755
+  },
+  "upstream_file_sha256": {
+    "skills/hallmark/SKILL.md": "25a1ff92d925b2389e8409f42fb8ad7e033fceca8b5d1f07ed4ca4c28da53dc3",
+    "skills/hallmark/references/gates.md": "63ad234a1acab5e081dfe8ecf2331518a43cbf42760dc5c6ababfb24d7b3e50c",
+    "skills/hallmark/references/anatomy.md": "70f570279d42ac0bef4af809c80b522e550c6dacaaa0a93349a0fff0d5b93500",
+    "skills/hallmark/references/themes/index.json": "df8299332a805b9c8504c10574258a98057fb9e63e87e85a7e8bbb76333fb403",
+    "skills/hallmark/scripts/photos.json": "1ee6836583e8048400876351c0605bc3f08515fecfe68aca3712b9e75498bc65",
+    "skills/hallmark/scripts/sloplint.mjs": "23fb94903ae0e3b709019380443163bdc50390a246911e3423b83695e4bc8037",
+    "skills/hallmark/scripts/theme.mjs": "7c5cd6ea080e47b663967f2cce5c806e38acbc33eb77b6dce7585a9f2ea1a1a6"
+  }
+}

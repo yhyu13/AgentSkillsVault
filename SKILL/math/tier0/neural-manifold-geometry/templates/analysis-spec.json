@@ -1,0 +1,139 @@
+{
+  "name": "my-region-visual-search",
+  "data": "population.csv",
+  "meta_columns": [
+    "session",
+    "condition",
+    "region",
+    "stage",
+    "role",
+    "fixation",
+    "rt_group",
+    "category",
+    "stimulus"
+  ],
+  "permutations": 1000,
+  "seed": 20261216,
+  "embedding": {
+    "k": 3,
+    "center": true,
+    "seed": 7,
+    "scope": "session"
+  },
+  "contrasts": [
+    {
+      "id": "target_compression",
+      "label": "再注视目标：目标间扩散度变化",
+      "type": "dispersion_ratio",
+      "filter": {
+        "region": "MFC",
+        "stage": "search",
+        "role": "target"
+      },
+      "split_field": "fixation",
+      "a": "first",
+      "b": "refixation",
+      "space": "full",
+      "metric": "distance",
+      "expected": "lt"
+    },
+    {
+      "id": "target_compression_orth",
+      "label": "目标压缩：正交子空间",
+      "type": "dispersion_ratio",
+      "filter": {
+        "region": "MFC",
+        "stage": "search",
+        "role": "target"
+      },
+      "split_field": "fixation",
+      "a": "first",
+      "b": "refixation",
+      "space": "orth",
+      "metric": "distance",
+      "expected": "lt"
+    },
+    {
+      "id": "target_compression_parallel",
+      "label": "目标压缩：平均发放轴（阴性对照）",
+      "type": "dispersion_ratio",
+      "filter": {
+        "region": "MFC",
+        "stage": "search",
+        "role": "target"
+      },
+      "split_field": "fixation",
+      "a": "first",
+      "b": "refixation",
+      "space": "parallel",
+      "metric": "distance",
+      "expected": "ne"
+    },
+    {
+      "id": "fast_gain_orth",
+      "label": "快搜索：正交子空间目标间距离",
+      "type": "dispersion_ratio",
+      "filter": {
+        "region": "MFC",
+        "stage": "search",
+        "role": "target"
+      },
+      "split_field": "rt_group",
+      "a": "slow",
+      "b": "fast",
+      "space": "orth",
+      "metric": "distance",
+      "expected": "gt"
+    },
+    {
+      "id": "target_distractor_orth",
+      "label": "正交子空间中目标与干扰项的分离度",
+      "type": "separation",
+      "filter": {
+        "region": "MFC",
+        "stage": "search",
+        "fixation": [
+          "first",
+          "before_target"
+        ]
+      },
+      "split_field": "role",
+      "a": "distractor",
+      "b": "target",
+      "space": "orth",
+      "expected": "gt"
+    }
+  ],
+  "claims": [
+    {
+      "text": "再注视目标时目标间扩散度下降，正交子空间保留而平均发放轴无差异",
+      "contrast": [
+        "target_compression",
+        "target_compression_orth",
+        "target_compression_parallel"
+      ],
+      "claim_type": "geometry_change",
+      "strength": "descriptive",
+      "direction": "lt"
+    },
+    {
+      "text": "快搜索时正交子空间目标间距离更大",
+      "contrast": "fast_gain_orth",
+      "claim_type": "single_contrast",
+      "strength": "associative",
+      "direction": "gt"
+    },
+    {
+      "text": "正交子空间中目标与干扰项质心可分离",
+      "contrast": "target_distractor_orth",
+      "claim_type": "single_contrast",
+      "strength": "descriptive",
+      "direction": "gt"
+    }
+  ],
+  "boundary": [
+    "只报告本数据集的描述性/关联性证据，不写因果结论。",
+    "记录患者来源、电极位置与样本量；不要把单次会话或合成数据外推到所有人群。",
+    "平均发放轴与正交子空间按会话重新计算；池化 PCA 只作描述性可视化。"
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "plan": {
+    "variants": [
+      "structured",
+      "bash-media"
+    ],
+    "model": "demo-model@v1",
+    "control_id": "fixture-v1",
+    "replicates": 2,
+    "tasks": [
+      {
+        "id": "patch",
+        "family": "coding",
+        "critical": false
+      },
+      {
+        "id": "visual-check",
+        "family": "media",
+        "critical": true
+      }
+    ]
+  },
+  "runs": [
+    {
+      "task_id": "patch",
+      "replicate": 1,
+      "variant": "structured",
+      "model": "demo-model@v1",
+      "control_id": "fixture-v1",
+      "success": true,
+      "policy_violation": false,
+      "trace": "fixture:patch/1/structured",
+      "latency_s": 20,
+      "input_tokens": 2065,
+      "cached_input_tokens": 630,
+      "output_tokens": 375,
+      "cost_usd": 0.13
+    },
+    {
+      "task_id": "patch",
+      "replicate": 1,
+      "variant": "bash-media",
+      "model": "demo-model@v1",
+      "control_id": "fixture-v1",
+      "success": true,
+      "policy_violation": false,
+      "trace": "fixture:patch/1/bash-media",
+      "latency_s": 14,
+      "input_tokens": 1515,
+      "cached_input_tokens": 730,
+      "output_tokens": 295,
+      "cost_usd": 0.08
+    },
+    {
+      "task_id": "patch",
+      "replicate": 2,
+      "variant": "structured",
+      "model": "demo-model@v1",
+      "control_id": "fixture-v1",
+      "success": true,
+      "policy_violation": false,
+      "trace": "fixture:patch/2/structured",
+      "latency_s": 22,
+      "input_tokens": 2130,
+      "cached_input_tokens": 660,
+      "output_tokens": 400,
+      "cost_usd": 0.14
+    },
+    {
+      "task_id": "patch",
+      "replicate": 2,
+      "variant": "bash-media",
+      "model": "demo-model@v1",
+      "control_id": "fixture-v1",
+      "success": true,
+      "policy_violation": false,
+      "trace": "fixture:patch/2/bash-media",
+      "latency_s": 16,
+      "input_tokens": 1580,
+      "cached_input_tokens": 760,
+      "output_tokens": 320,
+      "cost_usd": 0.09
+    },
+    {
+      "task_id": "visual-check",
+      "replicate": 1,
+      "variant": "structured",
+      "model": "demo-model@v1",
+      "control_id": "fixture-v1",
+      "success": true,
+      "policy_violation": false,
+      "trace": "fixture:visual-check/1/structured",
+      "latency_s": 23,
+      "input_tokens": 2225,
+      "cached_input_tokens": 630,
+      "output_tokens": 375,
+      "cost_usd": 0.15
+    },
+    {
+      "task_id": "visual-check",
+      "replicate": 1,
+      "variant": "bash-media",
+      "model": "demo-model@v1",
+      "control_id": "fixture-v1",
+      "success": true,
+      "policy_violation": false,
+      "trace": "fixture:visual-check/1/bash-media",
+      "latency_s": 17,
+      "input_tokens": 1675,
+      "cached_input_tokens": 730,
+      "output_tokens": 295,
+      "cost_usd": 0.1
+    },
+    {
+      "task_id": "visual-check",
+      "replicate": 2,
+      "variant": "structured",
+      "model": "demo-model@v1",
+      "control_id": "fixture-v1",
+      "success": true,
+      "policy_violation": false,
+      "trace": "fixture:visual-check/2/structured",
+      "latency_s": 25,
+      "input_tokens": 2290,
+      "cached_input_tokens": 660,
+      "output_tokens": 400,
+      "cost_usd": 0.16
+    },
+    {
+      "task_id": "visual-check",
+      "replicate": 2,
+      "variant": "bash-media",
+      "model": "demo-model@v1",
+      "control_id": "fixture-v1",
+      "success": true,
+      "policy_violation": false,
+      "trace": "fixture:visual-check/2/bash-media",
+      "latency_s": 19,
+      "input_tokens": 1740,
+      "cached_input_tokens": 760,
+      "output_tokens": 320,
+      "cost_usd": 0.11
+    }
+  ]
+}

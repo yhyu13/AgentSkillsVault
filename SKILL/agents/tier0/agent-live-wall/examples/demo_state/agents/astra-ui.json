@@ -1,0 +1,13 @@
+{
+  "id": "astra-ui",
+  "name": "Astra UI",
+  "status": "working",
+  "activity": "Building the live wall page: tile grid, newest screenshot, auto-refresh every 2s.",
+  "model": "gpt-6.3-astra",
+  "role": "UI helper",
+  "job": "live-wall-page",
+  "updated_at": "2026-12-17T03:40:00Z",
+  "jobs_started": 2,
+  "jobs_finished": 1,
+  "image": "demo-thumb.png"
+}

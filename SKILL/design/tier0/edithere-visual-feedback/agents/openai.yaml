@@ -1,0 +1,4 @@
+interface:
+  display_name: "EditHere 视觉反馈"
+  short_description: "按画面批注、布局改动和视频时间戳落实用户修改"
+  default_prompt: "用 $edithere-visual-feedback 读取我已提交的 EditHere 反馈，按页或帧落实已授权的修改，并复核变化。"

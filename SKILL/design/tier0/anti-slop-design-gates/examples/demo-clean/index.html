@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareLoop | book a clinic visit</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Fictional sample: CareLoop, its clinic details, and the /api/appointments action are illustrative placeholders; no backend is included. -->
+  <header class="site-head">
+    <a class="wordmark" href="/">CareLoop</a>
+    <nav aria-label="Primary">
+      <a href="#times">Times</a>
+      <a href="#location">Location</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="lede">Same-week appointments with the clinicians you already know.</p>
+      <h1 id="hero-title">Book the next open clinic time</h1>
+      <div class="actions">
+        <a class="button button--primary" href="#times">See open times</a>
+      </div>
+      <p class="note">If you need urgent help, call your local emergency number.</p>
+      <svg aria-hidden="true" class="glyph" viewBox="0 0 48 48" width="48" height="48"><path d="M8 24h32M24 8v32" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </section>
+    <section id="times" class="section" aria-labelledby="times-title">
+      <h2 id="times-title">Choose a time</h2>
+      <p class="prose">Pick a morning or afternoon slot. A coordinator confirms by phone within one working day.</p>
+      <form class="booking-form" action="/api/appointments" method="post">
+        <label for="email">Email for confirmation</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="slot">Preferred slot</label>
+        <select id="slot" name="slot">
+          <option value="mon-am">Monday morning</option>
+          <option value="tue-pm">Tuesday afternoon</option>
+        </select>
+        <button class="button button--primary" type="submit">Request this time</button>
+      </form>
+    </section>
+    <section id="location" class="section" aria-labelledby="location-title">
+      <h2 id="location-title">Where to find us</h2>
+      <p class="prose">The clinic is on the ground floor with step-free access from the courtyard entrance.</p>
+      <figure>
+        <svg role="img" aria-label="Floor plan showing the clinic entrance from the courtyard" viewBox="0 0 120 60" width="120" height="60"><rect x="2" y="2" width="116" height="56" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 30h40" stroke="currentColor" stroke-width="2"/></svg>
+        <figcaption>Entrance from the courtyard, ground floor.</figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <p>CareLoop Clinic, 18 Willow Court. Open Monday to Friday.</p>
+  </footer>
+</body>
+</html>

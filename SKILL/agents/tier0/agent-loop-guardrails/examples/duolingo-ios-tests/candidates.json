@@ -1,0 +1,9 @@
+[
+  {"path": "Libraries/Feature/Sessions/Sources/SessionVM.swift", "file_type": "ViewModel", "uncovered_lines": 140, "size": 180, "module": "Feature"},
+  {"path": "Libraries/Core/Auth/Sources/TokenRepo.swift", "file_type": "Repository", "uncovered_lines": 90, "size": 150, "module": "Core"},
+  {"path": "Libraries/Legacy/Feed/Sources/FeedDataSource.swift", "file_type": "DataSource", "uncovered_lines": 120, "size": 220, "module": "Legacy"},
+  {"path": "Libraries/Feature/Lessons/Sources/LessonView.swift", "file_type": "View", "uncovered_lines": 300, "size": 400, "module": "Feature"},
+  {"path": "Libraries/Feature/Streak/Sources/StreakVM.swift", "file_type": "ViewModel", "uncovered_lines": 60, "size": 120, "module": "Feature", "has_open_pr": true},
+  {"path": "Libraries/Feature/Profile/Sources/ProfileRepo.swift", "file_type": "Repository", "uncovered_lines": 50, "size": 100, "module": "Feature", "has_test_file": true},
+  {"path": "Libraries/Feature/Quests/Sources/QuestVM.swift", "file_type": "ViewModel", "uncovered_lines": 70, "size": 130, "module": "Feature", "cooldown_until": "2027-01-10"}
+]

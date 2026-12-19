@@ -1,0 +1,4 @@
+interface:
+  display_name: "Growing Research Wiki"
+  short_description: "Build and operate a local compounding research wiki"
+  default_prompt: "Use $growing-research-wiki to build or operate my local research wiki."

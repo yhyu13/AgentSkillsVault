@@ -1225,3 +1225,35 @@ fork 原因：harness 预算不够时先砍 description 尾巴，首行必须自
 | home-repo-workflow | local（2026-12 本地编写） | 多仓库协作的 Home Repo 工作模式：只读盘点、迁移表、路由与身份检查、跨仓验收；附 AGENTS 入口模板、routes 样例与 check_routes.py。机械容量分 9.3；三位独立评审 8.3 / 8.7 / 9.1，均 HIGH。源目录 C:/Git-repo-my/个人成长/home-repo-BV14RyRzFE5v/skill/home-repo-workflow。 |
 | domestication-claim-audit | local（2026-12 本地编写） | 把猪 / 牛 / 羊等驯化叙事拆成可溯源主张表：一条记录只判一件事，按 supported / bounded / unresolved / folklore 出可发布句；附 claims 模板、羊猪示例与结构检查脚本。机械容量分 9.3；三位独立评审 8.5 / 8.7 / 9.2，一位指出示例中同一 DOI 兼作 direct 与 counter 的标注需澄清（已记入 SKILL_CANDIDATES #65）。源目录 C:/Git-repo-my/个人成长/sheep-domestication-study/skill/domestication-claim-audit。 |
 
+
+## 2026-12-19 · 个人成长 第三批同步（27 技能）
+
+| Skill | 来源 | 说明 |
+|---|---|---|
+| agent-live-wall | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/agents/tier0/agent-live-wall（tier0）；hash 6892816c6e76；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| agent-loop-guardrails | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/agents/tier0/agent-loop-guardrails（tier0）；hash 6b1e7000faff；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| anti-slop-design-gates | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/design/tier0/anti-slop-design-gates（tier0）；hash 4f1596125e06；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| creator-odyssey-growth | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/content/tier0/creator-odyssey-growth（tier0）；hash 5d96664aa68f；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| filesystem-to-system-of-record | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/knowledge-vault/tier0/filesystem-to-system-of-record（tier0）；hash bb7a2d91f341；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| game-ai-behavior-tree-llm | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/game-dev/tier0/game-ai-behavior-tree-llm（tier0）；hash ec1c24e96b52；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| growing-research-wiki | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/knowledge-vault/tier0/growing-research-wiki（tier0）；hash 58781067e9bc；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| harness-slimming-eval | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/agents/tier0/harness-slimming-eval（tier0）；hash 775111e312d3；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| linear-style-ui | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/design/tier0/linear-style-ui（tier0）；hash a500afc451a4；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| neural-manifold-geometry | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/math/tier0/neural-manifold-geometry（tier0）；hash d16c08f17991；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| one-page-gdd | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/game-dev/tier0/one-page-gdd（tier0）；hash 0f6ddd946bfc；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| private-club-launch | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/management/tier0/private-club-launch（tier0）；hash c06826366aef；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| stigmergic-agent-coordination | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/agents/tier0/stigmergic-agent-coordination（tier0）；hash 6f376f493cba；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| uiux-design-contract | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/design/tier0/uiux-design-contract（tier0）；hash 180e95bf13f5；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| uiverse-galaxy-ui | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/design/tier0/uiverse-galaxy-ui（tier0）；hash 1c14966b55d6；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| deep-learning-experiment-design | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/software-development/tier0/deep-learning-experiment-design（tier0）；hash 5e3f93137bef；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| agent-review-capacity | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/agents/tier0/agent-review-capacity（tier0）；hash e95b1a328d0e；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| ai-coding-pilot-decision | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/software-development/tier0/ai-coding-pilot-decision（tier0）；hash 0ba747d57d0e；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| anxiety-regulation-practice | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/content/tier0/anxiety-regulation-practice（tier0）；hash ed45654932d7；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| ceo-diary | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/content/tier0/ceo-diary（tier0）；hash 7dd480542e05；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| cofounder-working-trial | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/management/tier0/cofounder-working-trial（tier0）；hash afbe9ec23955；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| edithere-visual-feedback | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/design/tier0/edithere-visual-feedback（tier0）；hash 2fe881e22247；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| graphify-knowledge-graph | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/knowledge-vault/tier0/graphify-knowledge-graph（tier0）；hash 4ab6a4f4ddbe；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| huberman-compulsion-plan | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/management/tier0/huberman-compulsion-plan（tier0）；hash c872ce0d95fb；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| one-take-film-audit | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/video/tier0/one-take-film-audit（tier0）；hash 4c2cfd3be499；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| game-production-agent-workflows | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/game-dev/tier0/game-production-agent-workflows（tier0）；hash 7b93ad9fb8b0；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| software-factory-anti-slop | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/software-development/tier0/software-factory-anti-slop（tier0）；hash 6fd5f0cba120；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |

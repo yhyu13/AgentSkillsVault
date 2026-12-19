@@ -1,0 +1,24 @@
+{
+  "creator_id": "artist_sample_01",
+  "name": "Alex Vance",
+  "age": 29,
+  "fame_start_age": 14,
+  "relational_status": "married_committed",
+  "therapy_engaged": true,
+  "medical_rest_adhered": true,
+  "cash_buffer_verified": true,
+  "artistic_orientation": "introspective_craft",
+  "symptoms": [
+    "chronic_neurological_fatigue",
+    "facial_nerve_paralysis"
+  ],
+  "contracts": {
+    "long_term_manager_bound": false,
+    "catalog_rights_retained": false,
+    "independent_label_formed": true
+  },
+  "past_crises": [
+    "public_social_meltdown",
+    "substance_avoidance"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "source": "https://www.bilibili.com/video/BV1fFkUzREPA/",
+  "source_duration_s": 133.55,
+  "mode": "reported",
+  "controls": {
+    "brief": "unknown",
+    "assets": "unknown",
+    "runtime": "unknown",
+    "output": "unknown",
+    "clock": "unknown",
+    "retry_budget": "unknown"
+  },
+  "runs": [
+    {
+      "tool": "onetake",
+      "elapsed": {
+        "seconds": 660,
+        "qualifier": "approx",
+        "basis": "author",
+        "locator": "02:04",
+        "phase": "unspecified"
+      },
+      "tool_metric": {
+        "metric": "carry",
+        "value": 1,
+        "locator": "02:04"
+      },
+      "handoffs": [
+        {
+          "time": 63.5,
+          "samples": [
+            63.4,
+            63.5,
+            63.55
+          ],
+          "status": "carry",
+          "object": "右侧网页播放器",
+          "before": "播放器在原位待机，左侧终端发出点播指令",
+          "after": "播放器留在原位，标题更新为 ALIVE，可见 PLAYING",
+          "locator": "01:03.40–01:03.55"
+        }
+      ],
+      "verifier_result": {
+        "passed": 8,
+        "total": 8,
+        "scope": "原片未披露检查明细",
+        "locator": "02:04"
+      }
+    },
+    {
+      "tool": "brag",
+      "elapsed": {
+        "seconds": 660,
+        "qualifier": "approx",
+        "basis": "author",
+        "locator": "02:04",
+        "phase": "unspecified"
+      },
+      "tool_metric": null,
+      "handoffs": []
+    },
+    {
+      "tool": "video-shotcraft",
+      "elapsed": {
+        "seconds": 1440,
+        "qualifier": "lower_bound",
+        "basis": "author",
+        "locator": "02:04",
+        "phase": "unspecified"
+      },
+      "tool_metric": null,
+      "handoffs": []
+    }
+  ]
+}
