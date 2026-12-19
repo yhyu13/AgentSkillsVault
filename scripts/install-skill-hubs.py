@@ -13,7 +13,7 @@ def load_hubs(vault: Path):
     catalog = json.loads((vault / "docs" / "skill-consolidation" / "hub-catalog.json").read_text(encoding="utf-8"))
     return [h["id"] for h in catalog["hubs"]]
 
-def rollback(store: Path, archive: Path) -> int:
+def rollback(store: Path, archive: Path, scope_file: str | None = None) -> int:
     manifest_path = archive / "cutover-manifest.json"
     if not manifest_path.exists():
         print(f"ERROR rollback manifest missing: {manifest_path}", file=sys.stderr)
@@ -45,7 +45,30 @@ def rollback(store: Path, archive: Path) -> int:
         if dst.exists():
             shutil.rmtree(dst)
             removed_hubs += 1
-    print(json.dumps({"restored": len(restored), "removed_hubs": removed_hubs, "archive": str(archive)}, indent=2))
+    scope_restored = None
+    scope_info = manifest.get("scope")
+    if scope_info:
+        sp = Path(scope_info["path"])
+        previous = scope_info.get("previous")
+        if previous is None:
+            if sp.exists():
+                sp.unlink()
+        else:
+            sp.parent.mkdir(parents=True, exist_ok=True)
+            sp.write_text(previous, encoding="utf-8")
+        scope_restored = str(sp)
+    elif scope_file:
+        sp = Path(scope_file).expanduser()
+        if sp.exists():
+            try:
+                sc = json.loads(sp.read_text(encoding="utf-8"))
+            except Exception:
+                sc = {}
+            sc["mode"] = "skills"
+            sp.write_text(json.dumps(sc, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
+            scope_restored = str(sp)
+    print(json.dumps({"restored": len(restored), "removed_hubs": removed_hubs,
+                      "scope_restored": scope_restored, "archive": str(archive)}, indent=2))
     return 0
 
 
@@ -66,7 +89,7 @@ def main() -> int:
     store = Path(args.store).expanduser()
     archive = Path(args.archive).expanduser() if args.archive else store.parent / "skills-archive-2026-12-18"
     if args.rollback:
-        return rollback(store, archive)
+        return rollback(store, archive, args.scope_file)
     hubs = load_hubs(vault)
     hub_src = vault / "docs" / "skill-consolidation" / "hubs"
     vault_names = set()
@@ -157,6 +180,11 @@ def main() -> int:
                 print(f"ERROR build-manifest failed (rc={proc.returncode}); scope restored", file=sys.stderr)
                 print(proc.stdout + proc.stderr, file=sys.stderr)
                 return proc.returncode or 1
+        manifest_path = archive / "cutover-manifest.json"
+        if manifest_path.exists():
+            mdata = json.loads(manifest_path.read_text(encoding="utf-8"))
+            mdata["scope"] = {"path": str(scope_path), "previous": original_scope}
+            manifest_path.write_text(json.dumps(mdata, ensure_ascii=False, indent=2) + chr(10), encoding="utf-8")
     return 0
 
 if __name__ == "__main__":

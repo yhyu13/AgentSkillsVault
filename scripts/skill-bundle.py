@@ -15,13 +15,17 @@ from pathlib import Path
 IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store")
 
 
+def normalize_eol(data: bytes) -> bytes:
+    return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
 def tree_hash(path: Path) -> str:
     h = hashlib.sha256()
     for p in sorted(x for x in path.rglob("*") if x.is_file()):
         if "__pycache__" in p.parts or p.suffix == ".pyc":
             continue
         h.update(p.relative_to(path).as_posix().encode("utf-8"))
-        h.update(p.read_bytes())
+        h.update(normalize_eol(p.read_bytes()))
     return h.hexdigest()
 
 
@@ -33,16 +37,30 @@ def find_skill(root: Path, name: str) -> Path | None:
 
 def parse_fm(md: Path):
     text = md.read_text(encoding="utf-8", errors="replace")
-    m = re.match(r"^---" + chr(92)+"s*" + chr(92)+"n(.*?)" + chr(92)+"n---", text, re.S)
+    m = re.match(r"^---\s*\n(.*?)\n---", text, re.S)
     fm = m.group(1) if m else ""
-    q = chr(34) + chr(39)
+    q = "\"'"
     nm = re.search(r"^name:\s*(.+?)\s*$", fm, re.M)
-    ver = re.search("^version:" + BS+BS+"s*[" + q + "]?(.+?)[" + q + "]?" + BS+BS+"s*$", fm, re.M)
-    lic = re.search("^license:" + BS+BS+"s*[" + q + "]?(.+?)[" + q + "]?" + BS+BS+"s*$", fm, re.M)
+    ver = re.search(r"^version:\s*[" + q + r"]?(.+?)[" + q + r"]?\s*$", fm, re.M)
+    lic = re.search(r"^license:\s*[" + q + r"]?(.+?)[" + q + r"]?\s*$", fm, re.M)
     strip = lambda s: s.strip().strip(q)
     return (strip(nm.group(1)) if nm else md.parent.name,
             strip(ver.group(1)) if ver else "",
             strip(lic.group(1)) if lic else "")
+
+
+def instruction_has_skill(text: str, name: str) -> bool:
+    return re.search(r"^\|\s*" + re.escape(name) + r"\s*\|", text, re.M) is not None
+
+
+def new_instruction_lines(bundle_lines: list[str], text: str) -> list[str]:
+    out = []
+    for line in bundle_lines:
+        cells = [c.strip() for c in line.split("|")]
+        name = cells[1] if len(cells) > 2 else ""
+        if name and not instruction_has_skill(text, name):
+            out.append(line)
+    return out
 
 
 def build(args) -> int:
@@ -101,8 +119,8 @@ def apply(args) -> int:
         written.append(m["path"])
     instr = target / "INSTRUCTION.md"
     text = instr.read_text(encoding="utf-8", errors="replace")
-    new_lines = [l for l in (bundle / "instruction-lines.md").read_text(encoding="utf-8").splitlines()
-                 if l.split("|")[1].strip() not in text]
+    new_lines = new_instruction_lines(
+        (bundle / "instruction-lines.md").read_text(encoding="utf-8").splitlines(), text)
     if new_lines:
         block = "\n## 2026-12-19 · 个人成长 第三批同步（27 技能）\n\n| Skill | 来源 | 说明 |\n|---|---|---|\n" + "\n".join(new_lines) + "\n"
         with instr.open("a", encoding="utf-8") as fh:
@@ -127,7 +145,7 @@ def verify(args) -> int:
         if n != m["name"]:
             bad.append({"name": m["name"], "problem": f"frontmatter name {n!r}"})
     instr = (target / "INSTRUCTION.md").read_text(encoding="utf-8", errors="replace")
-    missing_rows = [m["name"] for m in data["skills"] if m["name"] not in instr]
+    missing_rows = [m["name"] for m in data["skills"] if not instruction_has_skill(instr, m["name"])]
     ok = not bad and not missing_rows
     print(json.dumps({"ok": ok, "checked": len(data["skills"]), "bad": bad, "instruction_missing": missing_rows}, ensure_ascii=False, indent=2))
     return 0 if ok else 1
