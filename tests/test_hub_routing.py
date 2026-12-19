@@ -15,6 +15,12 @@ class HubRoutingTests(unittest.TestCase):
         md = (ROOT / "docs" / "skill-consolidation" / "hubs" / "hub-video-3d" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("three-procedural-scenes", md)
         self.assertIn("Related leaves", md)
+        code_hub = next(h for h in catalog["hubs"] if h["id"] == "hub-video-code")
+        code_related = {leaf["name"]: leaf["path"] for leaf in code_hub.get("related_leaves", [])}
+        self.assertIn("hyperframes", code_related)
+        self.assertTrue((ROOT / code_related["hyperframes"]).exists())
+        code_md = (ROOT / "docs" / "skill-consolidation" / "hubs" / "hub-video-code" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("hyperframes", code_md)
         for hub in catalog["hubs"]:
             text = (ROOT / "docs" / "skill-consolidation" / "hubs" / hub["id"] / "SKILL.md").read_text(encoding="utf-8")
             self.assertIn("open the matching leaves in sequence", text)

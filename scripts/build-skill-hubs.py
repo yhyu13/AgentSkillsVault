@@ -224,6 +224,7 @@ EXTERNAL_ROUTES = {
 # this hub. Kept as a cross-reference (the leaf stays assigned to its owner hub).
 RELATED_ROUTES = {
     "hub-video-3d": ["three-procedural-scenes", "three-clay-scenes"],
+    "hub-video-code": ["hyperframes"],
 }
 
 

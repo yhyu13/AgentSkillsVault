@@ -91,7 +91,7 @@
 
 ## 当前完成度与未完成
 
-- 已完成（11/14，79%）：测量、22 hub 生成、388/388 覆盖、预览 store、14 项单元测试、关键词基线 94.6%、真实模型首跳评测（22 hubs 56/56 = 100%；flat name+path 94.6%；flat descriptions 92.9%；tokens ~1.5k vs 10.6k vs 39.7k，见 evidence/live-routing-eval-2026-12-20.md）、安装管线 hub 模式、产品/技术手册、交接文档、角色文件夹、Mermaid 图、HTML 工作台、两轮 council review。
+- 已完成（11/14，79%）：测量、22 hub 生成、388/388 覆盖、预览 store、14 项单元测试、关键词基线 94.6%、真实模型首跳评测（22 hubs 56/56 = 100%；flat name+path 94.6%；flat descriptions 92.9%；tokens ~1.5k vs 10.6k vs 39.7k）、二跳 72/72 有效、8 任务 A/B 基本等效（质量 4.875 vs 5.000，token -42%，见 evidence/live-routing-eval-2026-12-20.md）、安装管线 hub 模式、产品/技术手册、交接文档、角色文件夹、Mermaid 图、HTML 工作台、两轮 council review。
 - 待你批准（1 项）：真实 store 的破坏性 cutover（见 rollout.md）；本轮只做了预览和 dry-run。
 - 待下一会话（2 项）：T12 Go 游戏服务器叶子、T14 调用遥测；另外需要决定外部 128 个目录的所有权（严格 22 hub 需要一并归档，否则约 150 个可见目录）。
 - T13 实测发现两个二跳缺口：T04（three-procedural-scenes 不在 hub-video-3d）与 T21（多叶子任务被“一次一个叶子”限制）——已在 hub-video-3d 增加 related leaves，并把规则改为顺序多叶子；待复测。

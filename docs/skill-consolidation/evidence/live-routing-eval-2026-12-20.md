@@ -31,3 +31,16 @@
 - hub-video-3d now lists three-procedural-scenes and three-clay-scenes as related leaves (cross-hub pointers, still owned by hub-game-cg).
 - Hub routing rule now allows sequential multi-leaf routing for tasks that genuinely span two domains.
 - Re-run this eval on the regenerated hubs to confirm T04 and T21 are closed.
+
+
+## Round 2 — merged main 43907a4 (2026-12-20)
+
+Same 56 prompts, DeepSeek Flash, temperature 0, single-turn per prompt.
+
+- First hop: 22 hubs 56/56 = 100% (50/50 positive, 6/6 negative abstained); flat name+path 53/56 = 94.6%; flat descriptions 52/56 = 92.9%. Avg prompt tokens: 1,488 vs 10,601 vs 39,713.
+- Second hop: 50/50 returned picks, 72/72 picks exist and are in the selected hub or its Related leaves; 0 hallucinated/outside/missing. 20 prompts returned multi-leaf.
+  - T04 PASS: SKILL/game-dev/tier2/three-procedural-scenes/SKILL.md via hub-video-3d Related leaves.
+  - T21 PASS: docx + pdf + excel-hygiene via the sequential multi-leaf rule.
+  - Caveat: in a batched-per-hub run, T04 picked SKILL/video/tier3/3d-virtual-tour/SKILL.md; single-turn passes. Batch-order sensitivity remains to be rechecked.
+- Real-task A/B (8 tasks, 10 hubs, 16 runs): selection 4.125 (flat) vs 4.000 (hub); quality 4.875 vs 5.000; tokens 146,107 vs 84,554 (-42.1%). Verdict: roughly equivalent, hub slightly better output quality but slightly lower selection score.
+  - Remaining route gap: direct hyperframes leaf lived in hub-content-media; hub-video-code only listed hyperframes-video-director. Fixed by adding hyperframes as a related leaf of hub-video-code.
