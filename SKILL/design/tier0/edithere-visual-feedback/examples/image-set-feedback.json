@@ -1,0 +1,106 @@
+{
+  "$schema": "urn:edithere:image-set-feedback:1",
+  "schemaVersion": "image-set-feedback-1",
+  "tool": {
+    "name": "EditHere",
+    "version": "0.14.14"
+  },
+  "exportedAt": "2026-12-07T00:00:00Z",
+  "annotationSpace": "result",
+  "set": {
+    "name": "合成组图",
+    "pageCount": 2,
+    "annotatedPageCount": 1
+  },
+  "pageIndex": [
+    {
+      "id": "home",
+      "name": "首页",
+      "index": 1,
+      "width": 640,
+      "height": 360,
+      "annotated": false
+    },
+    {
+      "id": "settings",
+      "name": "设置",
+      "index": 2,
+      "width": 640,
+      "height": 360,
+      "annotated": true
+    }
+  ],
+  "pages": [
+    {
+      "id": "settings",
+      "name": "设置",
+      "index": 2,
+      "width": 640,
+      "height": 360,
+      "imageFile": "settings-original.png",
+      "annotatedImage": "settings-annotated.png",
+      "feedback": {
+        "schemaVersion": "feedback-minimal-4",
+        "tool": {
+          "name": "EditHere",
+          "version": "0.14.14"
+        },
+        "annotationSpace": "result",
+        "image": {
+          "mode": "none",
+          "mimeType": "image/png",
+          "width": 640,
+          "height": 360,
+          "devicePixelRatio": 1,
+          "sha256": "2fcdc0f2be1f8063e7a112548ae3e81bd1115ed2072077295d0faf4ff315fb7a"
+        },
+        "objects": [
+          {
+            "kind": "region",
+            "source": {
+              "x1": 100,
+              "y1": 130,
+              "x2": 220,
+              "y2": 190
+            },
+            "movement": {
+              "rect": {
+                "x1": 260,
+                "y1": 130,
+                "x2": 500,
+                "y2": 250
+              },
+              "dx": 160,
+              "dy": 0,
+              "scaleX": 2,
+              "scaleY": 2
+            },
+            "children": [
+              {
+                "kind": "region",
+                "source": {
+                  "x1": 280,
+                  "y1": 151,
+                  "x2": 462,
+                  "y2": 194
+                },
+                "annotations": [
+                  {
+                    "number": 1,
+                    "text": "把按钮文案改成保存设置。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "groupNotes": [
+    {
+      "number": 1,
+      "text": "共享按钮保持统一圆角。"
+    }
+  ]
+}

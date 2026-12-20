@@ -1,0 +1,144 @@
+{
+  "title": "支付页回归修复：痕迹协作设计",
+  "goal": "在不召开角色群聊的前提下，用共享账本、已验证记忆和变更日志完成支付页回归修复，任一任务可被独立复核。",
+  "mode": "hybrid",
+  "surfaces": {
+    "ledger": {
+      "kind": "sqlite",
+      "path": ".coord/ledger.sqlite",
+      "fields": ["id", "state", "owner", "lease_until", "budget_tokens", "spent_tokens", "done_when", "evidence"]
+    },
+    "memory": {
+      "kind": "table",
+      "path": ".coord/ledger.sqlite#memories",
+      "fields": ["key", "status", "source", "created_by", "verified_by", "review_after"]
+    },
+    "audit_log": {
+      "kind": "hash_chained_table",
+      "path": ".coord/ledger.sqlite#events",
+      "append_only": true,
+      "fields": ["seq", "ts", "actor", "action", "object_type", "object_id", "detail", "prev_hash", "hash"]
+    }
+  },
+  "memory_rule": {
+    "verified_by": "not_author",
+    "review_after_days": 30
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "冻结支付页接口与错误码契约",
+      "done_when": "contracts/payments.md 提交，且前端、后端、测试各有一个具名确认人",
+      "verification": {
+        "check": "git log --oneline -- contracts/payments.md 与三方确认记录",
+        "evidence": "commit 哈希 + docs/reviews/contract-signoff.md",
+        "reviewer": "qa-lead"
+      },
+      "budget_tokens": 12000,
+      "depends_on": []
+    },
+    {
+      "id": "T2",
+      "title": "按契约修复后端支付回调",
+      "done_when": "pytest tests/payments 退出码 0，commit 记录含测试输出摘要",
+      "verification": {
+        "check": "pytest tests/payments -q（退出码 0）",
+        "evidence": "commit 哈希 + 测试输出摘要",
+        "reviewer": "qa-lead"
+      },
+      "budget_tokens": 28000,
+      "depends_on": ["T1"]
+    },
+    {
+      "id": "T3",
+      "title": "补齐前端支付页错误态与回归用例",
+      "done_when": "新增 3 个错误态用例通过，截图与 commit 写入账本 evidence",
+      "verification": {
+        "check": "npm test -- payments-errors（退出码 0）+ 3 张截图检查",
+        "evidence": "commit 哈希 + 截图目录 + 测试日志",
+        "reviewer": "qa-lead"
+      },
+      "budget_tokens": 22000,
+      "depends_on": ["T1"]
+    },
+    {
+      "id": "T4",
+      "title": "独立复核并更新交接说明",
+      "done_when": "非作者复核人检查 T2/T3 证据并记录结论，docs/payments-handoff.md 更新",
+      "verification": {
+        "check": "逐项比对 T2/T3 的 evidence 与复跑结果，检查交接文档链接",
+        "evidence": "docs/reviews/final-review.md + 账本 T4 evidence",
+        "reviewer": "release-owner"
+      },
+      "budget_tokens": 8000,
+      "depends_on": ["T2", "T3"]
+    }
+  ],
+  "budget_total_tokens": 100000,
+  "one_writer_per": [
+    "contracts/payments.md",
+    "src/server/payments/callback.*",
+    "src/web/payments/*"
+  ],
+  "sensors": [
+    {
+      "name": "ready-queue",
+      "checks": "每 30 秒查询 state=open 且依赖均 done 的任务",
+      "action": "把最短可执行任务暴露给空闲 Agent；不调用模型生成调度意见"
+    },
+    {
+      "name": "lease-reaper",
+      "checks": "检查 claimed/in_progress 且 lease_until 已过期的租约",
+      "action": "执行 ledger.py reap，把任务退回 open 并写入 task.lease_expired"
+    },
+    {
+      "name": "ci-change",
+      "checks": "监听 CI 完成事件与新的 commit 哈希",
+      "action": "把测试结果写入 audit log；只有 done_when 满足时才允许 complete"
+    }
+  ],
+  "escalation": [
+    {
+      "trigger": "ambiguous_goal",
+      "to": "产品负责人",
+      "when": "目标、范围或验收口径出现两种以上合理解释",
+      "decision_record": "docs/decisions/ADR-*.md 与账本 gate.decided 事件"
+    },
+    {
+      "trigger": "tradeoff",
+      "to": "技术负责人",
+      "when": "两个任务需要互相冲突的接口、风格或优先级取舍",
+      "decision_record": "ADR 或契约文件变更 commit"
+    },
+    {
+      "trigger": "budget_overrun",
+      "to": "项目负责人",
+      "when": "任务或总预算将超过上限时",
+      "decision_record": "decide --gate budget_overrun --task <id> --by <approver> --record <ADR> --extra-tokens <N>，记下 decision id；执行方用 --gate-ref <id>（批准人不能是执行方）"
+    },
+    {
+      "trigger": "conflict",
+      "to": "值班负责人",
+      "when": "双写冲突、租约过期或两个 Agent 产出互相矛盾的证据",
+      "decision_record": "账本冲突事件与裁决说明"
+    },
+    {
+      "trigger": "permission",
+      "to": "数据/安全负责人",
+      "when": "需要访问凭据、生产数据或扩大文件/系统权限",
+      "decision_record": "权限审批记录与最小权限说明"
+    },
+    {
+      "trigger": "external_write",
+      "to": "项目负责人",
+      "when": "对外发布、发邮件、推送远程分支或调用付费接口",
+      "decision_record": "操作人、时间、回滚方式"
+    },
+    {
+      "trigger": "final_acceptance",
+      "to": "验收人",
+      "when": "所有任务 done 之后、交付之前",
+      "decision_record": "验收清单与未验证项清单"
+    }
+  ]
+}

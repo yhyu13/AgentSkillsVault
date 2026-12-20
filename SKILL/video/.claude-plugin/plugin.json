@@ -1,7 +1,7 @@
 {
   "name": "vault-video",
   "version": "1.0.0",
-  "description": "28 curated skills — Code-rendered video, motion design and cinema pipelines.. Provenance resolution status is recorded in skills-lock.json.",
+  "description": "29 curated skills — Code-rendered video, motion design and cinema pipelines.. Provenance resolution status is recorded in skills-lock.json.",
   "author": {
     "name": "yhyu13",
     "url": "https://github.com/yhyu13"
@@ -13,6 +13,7 @@
     "skills-vault"
   ],
   "skills": [
+    "./tier2/3d-metal-material",
     "./tier1/3d-ultra-realistic-water",
     "./tier2/3d-underwater-god-rays",
     "./tier1/3d-wood-lighting-scorecard",
@@ -30,11 +31,11 @@
     "./tier0/h3-seedance-prompt-library",
     "./tier2/html-to-interaction-prompts",
     "./tier0/layered-landscape-motion",
-    "./tier2/make-interfaces-feel-better",
     "./tier0/manim-video",
     "./tier0/mg-code-to-video",
     "./tier0/motion-showreel",
     "./tier0/motion-visual-feedback",
+    "./tier0/one-take-film-audit",
     "./tier0/onetake",
     "./tier1/optimize-web-animations",
     "./tier1/remotion-markup",

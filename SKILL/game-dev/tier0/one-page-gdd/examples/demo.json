@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "author": "One-Page GDD skill example",
+    "title": "余烬邮差 · 核心循环",
+    "version": "1.0",
+    "date": "2026-12-18",
+    "source": "原创示例"
+  },
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "margin": 44
+  },
+  "palette": {
+    "ink": "#1B1F24",
+    "muted": "#5B6470",
+    "accent": "#B23A26",
+    "line": "#3C4652",
+    "background": "#FFFFFF",
+    "fills": [
+      "#EAF2F7",
+      "#F7EBDD",
+      "#E7F1E4",
+      "#F3E8F0",
+      "#F1F1E6",
+      "#E3EDF2"
+    ]
+  },
+  "title": "余烬邮差：一页看懂核心循环",
+  "subtitle": "玩家如何在 20 分钟内完成一次「接单—送达—升级」并进入下一轮",
+  "sidebar": {
+    "heading": "设计支柱",
+    "bullets": [
+      "每单都有路线取舍",
+      "危险来自时间与地形",
+      "奖励改变下一单路线"
+    ]
+  },
+  "description": "核心循环用五段流程表达：接单、规划、穿越、送达、结算。任何新增系统都必须挂在其中一段上，否则不进这一页。",
+  "notes": [
+    "数值为示意，不是平衡表",
+    "v1.0 只覆盖单人模式"
+  ],
+  "legend": [
+    {
+      "label": "起点",
+      "shape": "circle",
+      "fill": "#B23A26"
+    },
+    {
+      "label": "流程节点",
+      "shape": "square",
+      "fill": "#EAF2F7"
+    },
+    {
+      "label": "结局",
+      "shape": "diamond",
+      "fill": "#E7F1E4"
+    }
+  ],
+  "pattern": "flow-map",
+  "pattern_data": {
+    "stages": [
+      {
+        "id": "s1",
+        "label": "接单"
+      },
+      {
+        "id": "s2",
+        "label": "规划"
+      },
+      {
+        "id": "s3",
+        "label": "穿越"
+      },
+      {
+        "id": "s4",
+        "label": "送达"
+      },
+      {
+        "id": "s5",
+        "label": "结算"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "stage": "s1",
+        "label": "选择委托",
+        "note": "报酬 / 风险 / 时限"
+      },
+      {
+        "id": "n2",
+        "stage": "s1",
+        "label": "检查装备",
+        "note": "燃料与修理包"
+      },
+      {
+        "id": "n3",
+        "stage": "s2",
+        "label": "标出路线",
+        "note": "安全路 vs 捷径"
+      },
+      {
+        "id": "n4",
+        "stage": "s2",
+        "label": "接受支线",
+        "note": "可选：顺路取件"
+      },
+      {
+        "id": "n5",
+        "stage": "s3",
+        "label": "穿越废土",
+        "note": "天气与掠夺者"
+      },
+      {
+        "id": "n6",
+        "stage": "s3",
+        "label": "途中整备",
+        "note": "消耗资源换时间"
+      },
+      {
+        "id": "n7",
+        "stage": "s4",
+        "label": "交付信件",
+        "note": "核对收件人"
+      },
+      {
+        "id": "n8",
+        "stage": "s4",
+        "label": "处理拒收",
+        "note": "改投或带回"
+      },
+      {
+        "id": "n9",
+        "stage": "s5",
+        "label": "结算报酬",
+        "note": "金币与信誉"
+      },
+      {
+        "id": "n10",
+        "stage": "s5",
+        "label": "升级车辆",
+        "note": "解锁下一区域"
+      }
+    ],
+    "edges": [
+      {
+        "from": "n1",
+        "to": "n2"
+      },
+      {
+        "from": "n2",
+        "to": "n3"
+      },
+      {
+        "from": "n3",
+        "to": "n4"
+      },
+      {
+        "from": "n4",
+        "to": "n5"
+      },
+      {
+        "from": "n5",
+        "to": "n6"
+      },
+      {
+        "from": "n6",
+        "to": "n7"
+      },
+      {
+        "from": "n7",
+        "to": "n8"
+      },
+      {
+        "from": "n8",
+        "to": "n9"
+      },
+      {
+        "from": "n9",
+        "to": "n10"
+      }
+    ],
+    "start": "n1",
+    "goal": "n10",
+    "allow_cycles": false
+  }
+}

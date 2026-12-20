@@ -1,7 +1,7 @@
 {
   "name": "vault-knowledge-vault",
   "version": "1.0.0",
-  "description": "4 curated skills — Notes, knowledge bases and vault upkeep.. Provenance resolution status is recorded in skills-lock.json.",
+  "description": "7 curated skills — Notes, knowledge bases and vault upkeep.. Provenance resolution status is recorded in skills-lock.json.",
   "author": {
     "name": "yhyu13",
     "url": "https://github.com/yhyu13"
@@ -16,6 +16,9 @@
     "./tier0/book-chapter-to-vault",
     "./tier0/deliberate-practice",
     "./tier0/domestication-claim-audit",
-    "./tier2/family-edu-gamified-skills"
+    "./tier2/family-edu-gamified-skills",
+    "./tier0/filesystem-to-system-of-record",
+    "./tier0/graphify-knowledge-graph",
+    "./tier0/growing-research-wiki"
   ]
 }

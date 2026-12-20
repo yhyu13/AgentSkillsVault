@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "author": "One-Page GDD skill example",
+    "title": "小馆经营 · 经济循环",
+    "version": "1.0",
+    "date": "2026-12-18",
+    "source": "原创示例"
+  },
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "margin": 44
+  },
+  "palette": {
+    "ink": "#1B1F24",
+    "muted": "#5B6470",
+    "accent": "#B23A26",
+    "line": "#3C4652",
+    "background": "#FFFFFF",
+    "fills": [
+      "#EAF2F7",
+      "#F7EBDD",
+      "#E7F1E4",
+      "#F3E8F0",
+      "#F1F1E6",
+      "#E3EDF2"
+    ]
+  },
+  "title": "小馆经营：一页看懂资源怎么转",
+  "subtitle": "顾客、菜品、食材、口碑、收入五个模块如何互相喂养",
+  "sidebar": {
+    "heading": "系统约束",
+    "bullets": [
+      "任何模块不能只进不出",
+      "口碑是延迟反馈",
+      "收入必须回流到食材"
+    ]
+  },
+  "description": "顾客带来收入，收入购买食材，食材做成菜品，菜品提升口碑，口碑再带来顾客。装修改变客流上限，是可选加速器。",
+  "notes": [
+    "箭头表示主要流向，不表示具体数值"
+  ],
+  "legend": [
+    {
+      "label": "核心模块",
+      "shape": "square",
+      "fill": "#EAF2F7"
+    },
+    {
+      "label": "资源流",
+      "shape": "arrow",
+      "fill": "#B23A26"
+    }
+  ],
+  "pattern": "system-diagram",
+  "pattern_data": {
+    "modules": [
+      {
+        "id": "guest",
+        "label": "顾客",
+        "note": "客流"
+      },
+      {
+        "id": "dish",
+        "label": "菜品",
+        "note": "满意度"
+      },
+      {
+        "id": "food",
+        "label": "食材",
+        "note": "库存"
+      },
+      {
+        "id": "rep",
+        "label": "口碑",
+        "note": "延迟反馈"
+      },
+      {
+        "id": "coin",
+        "label": "收入",
+        "note": "现金流"
+      },
+      {
+        "id": "decor",
+        "label": "装修",
+        "note": "客流上限"
+      }
+    ],
+    "flows": [
+      {
+        "from": "guest",
+        "to": "coin",
+        "label": "付费"
+      },
+      {
+        "from": "coin",
+        "to": "food",
+        "label": "采购"
+      },
+      {
+        "from": "food",
+        "to": "dish",
+        "label": "烹饪"
+      },
+      {
+        "from": "dish",
+        "to": "rep",
+        "label": "好评"
+      },
+      {
+        "from": "rep",
+        "to": "guest",
+        "label": "引流"
+      },
+      {
+        "from": "coin",
+        "to": "decor",
+        "label": "投资"
+      },
+      {
+        "from": "decor",
+        "to": "guest",
+        "label": "扩容"
+      }
+    ],
+    "hub": "coin"
+  }
+}

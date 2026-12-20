@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareLoop — book a clinic visit</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="hero">
+    <p class="eyebrow">Clinic visits for older adults</p>
+    <h1>Book a clinic visit in three steps</h1>
+    <p>Pick a clinic, choose a time that works, and get a reminder by text.</p>
+    <img src="care-team.svg" width="640" height="320" alt="A care team reviewing a visit schedule with a patient">
+    <button class="icon-btn" aria-label="Print visit summary">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V4h12v5M6 18h12v3H6zM4 9h16v9h-4"/></svg>
+    </button>
+    <a class="cta" href="#book">Book a visit</a>
+  </header>
+  <main id="main">
+    <form id="book">
+      <label for="email">Email address</label>
+      <input id="email" type="email" autocomplete="email">
+      <label>Phone number <input type="tel" autocomplete="tel"></label>
+      <label for="dept">Visit type</label>
+      <select id="dept"><option>General visit</option><option>Follow-up</option></select>
+      <label for="notes">What should the clinic know?</label>
+      <textarea id="notes"></textarea>
+      <button type="submit">Request appointment</button>
+    </form>
+    <iframe title="Clinic location map" src="map.html"></iframe>
+    <button type="button" class="text-button" onclick="openChat()">Chat with the front desk</button>
+    <blockquote>
+      "The reminder text meant I did not miss my follow-up." — Maria L., regular patient
+    </blockquote>
+    <pre><code>outline: none; /* legacy snippet quoted for developers */
+Elevate your workflow, seamlessly.</code></pre>
+  </main>
+</body>
+</html>

@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/bt_schema.json",
+  "title": "Game AI Behavior Tree Document",
+  "description": "game-ai-behavior-tree-llm 的行为树 JSON DSL。节点数与深度上限、参数范围、保留黑板键由 validate_bt.py 强制：默认最多 64 个节点、深度 8。",
+  "type": "object",
+  "required": ["schemaVersion", "id", "root"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_\\-]{2,47}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 80, "pattern": "\\S"},
+    "description": {"type": "string", "maxLength": 500},
+    "created_by": {"type": "string", "enum": ["human", "llm", "rule_compiler", "demo"]},
+    "comment": {"type": "string", "maxLength": 500},
+    "initial_state": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[A-Za-z][A-Za-z0-9_]*$"},
+      "additionalProperties": {"type": ["number", "string", "boolean", "null"]},
+      "properties": {
+        "hp": {"type": "number", "minimum": 0},
+        "max_hp": {"type": "number", "exclusiveMinimum": 0},
+        "target_hp": {"type": "number", "minimum": 0},
+        "target_hp_default": {"type": "number", "minimum": 0},
+        "target": {"type": ["string", "null"], "minLength": 1, "maxLength": 64},
+        "has_type_advantage": {"type": "boolean"},
+        "retreating": {"type": "boolean"}
+      }
+    },
+    "root": {"$ref": "#/$defs/node"}
+  },
+  "$defs": {
+    "nodeName": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "\\S"},
+    "storeKey": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$"},
+    "args": {
+      "type": "object",
+      "additionalProperties": {"type": ["number", "string", "boolean"]}
+    },
+    "option": {"type": "string", "minLength": 1, "maxLength": 48, "pattern": "\\S"},
+    "node": {
+      "oneOf": [
+        {"$ref": "#/$defs/composite"},
+        {"$ref": "#/$defs/decorator"},
+        {"$ref": "#/$defs/condition"},
+        {"$ref": "#/$defs/action"},
+        {"$ref": "#/$defs/noul"},
+        {"$ref": "#/$defs/choice"},
+        {"$ref": "#/$defs/score"}
+      ]
+    },
+    "composite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "children"],
+      "properties": {
+        "type": {"enum": ["sequence", "selector"]},
+        "name": {"$ref": "#/$defs/nodeName"},
+        "comment": {"type": "string", "maxLength": 300},
+        "children": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {"$ref": "#/$defs/node"}
+        }
+      }
+    },
+    "decorator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "child"],
+      "properties": {
+        "type": {"enum": ["inverter", "repeat_forever"]},
+        "name": {"$ref": "#/$defs/nodeName"},
+        "comment": {"type": "string", "maxLength": 300},
+        "child": {"$ref": "#/$defs/node"}
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "tool"],
+      "properties": {
+        "type": {"const": "condition"},
+        "name": {"$ref": "#/$defs/nodeName"},
+        "comment": {"type": "string", "maxLength": 300},
+        "tool": {"type": "string", "minLength": 1, "maxLength": 48},
+        "args": {"$ref": "#/$defs/args"}
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "tool"],
+      "properties": {
+        "type": {"const": "action"},
+        "name": {"$ref": "#/$defs/nodeName"},
+        "comment": {"type": "string", "maxLength": 300},
+        "tool": {"type": "string", "minLength": 1, "maxLength": 48},
+        "args": {"$ref": "#/$defs/args"}
+      }
+    },
+    "noul": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "tool"],
+      "properties": {
+        "type": {"const": "noul"},
+        "name": {"$ref": "#/$defs/nodeName"},
+        "comment": {"type": "string", "maxLength": 300},
+        "tool": {"type": "string", "minLength": 1, "maxLength": 48},
+        "args": {"$ref": "#/$defs/args"},
+        "store_as": {"$ref": "#/$defs/storeKey"}
+      }
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "tool", "options", "store_as"],
+      "properties": {
+        "type": {"const": "choice"},
+        "name": {"$ref": "#/$defs/nodeName"},
+        "comment": {"type": "string", "maxLength": 300},
+        "tool": {"type": "string", "minLength": 1, "maxLength": 48},
+        "args": {"$ref": "#/$defs/args"},
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/option"}
+        },
+        "store_as": {"$ref": "#/$defs/storeKey"}
+      }
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "tool", "options", "store_as"],
+      "properties": {
+        "type": {"const": "score"},
+        "name": {"$ref": "#/$defs/nodeName"},
+        "comment": {"type": "string", "maxLength": 300},
+        "tool": {"type": "string", "minLength": 1, "maxLength": 48},
+        "args": {"$ref": "#/$defs/args"},
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/option"}
+        },
+        "store_as": {"$ref": "#/$defs/storeKey"},
+        "threshold": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    }
+  }
+}

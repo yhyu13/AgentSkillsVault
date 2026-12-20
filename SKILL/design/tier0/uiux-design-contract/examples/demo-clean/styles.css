@@ -1,0 +1,50 @@
+:root {
+  --color-primary: #0891B2;
+  --color-on-primary: #000000;
+  --color-secondary: #22D3EE;
+  --color-on-secondary: #0F172A;
+  --color-accent: #059669;
+  --color-on-accent: #000000;
+  --color-background: #ECFEFF;
+  --color-foreground: #164E63;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #164E63;
+  --color-muted: #E8F1F6;
+  --color-muted-foreground: #475569;
+  --color-border: #A5F3FC;
+  --color-destructive: #DC2626;
+  --color-on-destructive: #FFFFFF;
+  --color-ring: #0891B2;
+}
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: "Noto Sans", sans-serif;
+  line-height: 1.5;
+}
+h1, h2, h3 {
+  font-family: "Figtree", "Noto Sans", sans-serif;
+}
+.skip-link:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 2px;
+}
+button, input, select, textarea {
+  font: inherit;
+  min-height: 44px;
+}
+.cta {
+  color: var(--color-on-primary);
+  background: var(--color-primary);
+  transition: color 150ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none; animation: none; }
+}

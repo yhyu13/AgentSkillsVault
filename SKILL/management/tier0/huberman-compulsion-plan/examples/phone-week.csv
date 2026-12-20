@@ -1,0 +1,10 @@
+date,phase,minutes,episodes,urge,sleep_disrupted
+2026-10-01,baseline,54,3,8,yes
+2026-10-02,baseline,48,2,7,yes
+2026-10-03,baseline,36,2,6,no
+2026-10-04,experiment,12,1,7,no
+2026-10-05,experiment,0,0,5,no
+2026-10-06,experiment,24,2,8,yes
+2026-10-07,experiment,8,1,,no
+2026-10-09,experiment,10,1,5,no
+2026-10-10,experiment,4,1,4,no

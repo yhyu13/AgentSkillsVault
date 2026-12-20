@@ -1,0 +1,30 @@
+{
+  "count": 1,
+  "recommendations": [
+    {
+      "name": "stream-moderation",
+      "source": "C:\\Git-repo-AI\\4_Skill\\AgentSkillsCoarseVault\\exports\\staged\\stream-moderation",
+      "recommended_hub": "hub-software-core",
+      "score": 0.312,
+      "confidence": "low",
+      "alternatives": [
+        {
+          "hub": "hub-agents",
+          "score": 0.312,
+          "overlap": 2
+        },
+        {
+          "hub": "hub-video-code",
+          "score": 0.0,
+          "overlap": 0
+        },
+        {
+          "hub": "hub-video-3d",
+          "score": 0.0,
+          "overlap": 0
+        }
+      ],
+      "note": "Heuristic recommendation; human/agent review still required before promotion."
+    }
+  ]
+}

@@ -22,6 +22,7 @@ SKIP_DIRS = {
     ".out-of-scope",
     ".cindy-worktrees",
     ".worktrees",
+    ".scratch",
     "node_modules",
     "archived",
     "vendor",
@@ -32,6 +33,11 @@ SKIP_DIRS = {
     "examples",
 }
 VALID_TIERS = {"A", "B", "C"}
+HUB_SOURCE_PREFIX = "docs/skill-consolidation/hubs/"
+
+
+def is_hub_source(rel_src: str) -> bool:
+    return rel_src.startswith(HUB_SOURCE_PREFIX) and rel_src.count("/") == 3
 
 # A "lead" skill may carry the team it orchestrates under `skills/`:
 # `SKILL/<category>/tier<N>/<leaf>/skills/<sub>/SKILL.md`. Those sub-skills are
@@ -199,6 +205,16 @@ def check(root: Path) -> list[str]:
         if any(rel_src == s or rel_src.startswith(s + "/") for s in subs):
             # Declared submodule: the gitlink is the source of truth, and CI does
             # not initialise it, so "not in tree" here is expected, not an error.
+            continue
+        if is_hub_source(rel_src):
+            hub_md = root / rel_src / "SKILL.md"
+            if not hub_md.is_file():
+                errors.append(f"manifest hub source not found in tree: {name} ({source})")
+            elif frontmatter_fields(hub_md).get("name") != name:
+                errors.append(f"manifest hub name mismatch for {name}: {source}")
+            expected_tier = tiers.get(name, "A")
+            if tier != expected_tier:
+                errors.append(f"tier mismatch for {name}: {tier} != {expected_tier}")
             continue
         if name not in curated:
             errors.append(f"manifest curated source not found in tree: {name} ({source})")

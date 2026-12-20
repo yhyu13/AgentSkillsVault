@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0",
+  "id": "combat_ai_default",
+  "name": "CombatAI",
+  "description": "原片 CombatAI 的扩展版：低血优先撤退/治疗（撤退后 should_flee 因撤退状态变为否，从而进入治疗，避免死循环）；否则先确认目标存在，再 Score 选目标、select_target 切换并同步各自血量、Choice 选招、AttackPlayer 按 attack_plan 造成差异伤害。",
+  "created_by": "demo",
+  "initial_state": {
+    "hp": 80,
+    "max_hp": 100,
+    "target": "wild_zubat",
+    "target_hp": 50,
+    "target_hp_default": 60,
+    "has_type_advantage": true
+  },
+  "root": {
+    "type": "repeat_forever",
+    "name": "CombatLoop",
+    "child": {
+      "type": "selector",
+      "name": "SurvivalThenCombat",
+      "children": [
+        {
+          "type": "sequence",
+          "name": "SurvivalPlan",
+          "children": [
+            {
+              "type": "condition",
+              "name": "CheckLowHealth",
+              "tool": "is_low_health",
+              "args": {"threshold": 30}
+            },
+            {
+              "type": "selector",
+              "name": "FleeOrHeal",
+              "children": [
+                {
+                  "type": "sequence",
+                  "name": "FleeBranch",
+                  "children": [
+                    {
+                      "type": "noul",
+                      "name": "ShouldFlee",
+                      "tool": "should_flee",
+                      "args": {"flee_threshold": 30},
+                      "store_as": "flee_decision"
+                    },
+                    {
+                      "type": "action",
+                      "name": "Retreat",
+                      "tool": "retreat"
+                    }
+                  ]
+                },
+                {
+                  "type": "action",
+                  "name": "HealSelf",
+                  "tool": "heal_self",
+                  "args": {"amount": 40}
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "name": "CombatPlan",
+          "children": [
+            {
+              "type": "condition",
+              "name": "FindPlayer",
+              "tool": "find_player"
+            },
+            {
+              "type": "score",
+              "name": "ChooseTarget",
+              "tool": "score_target",
+              "options": ["wild_zubat", "rival_trainer"],
+              "store_as": "target_priority",
+              "threshold": 0.5
+            },
+            {
+              "type": "action",
+              "name": "SelectTarget",
+              "tool": "select_target",
+              "args": {"source_key": "target_priority"}
+            },
+            {
+              "type": "choice",
+              "name": "PickAttackPlan",
+              "tool": "pick_attack_plan",
+              "options": ["normal_attack", "quick_attack", "type_advantage_attack"],
+              "store_as": "attack_plan"
+            },
+            {
+              "type": "action",
+              "name": "AttackPlayer",
+              "tool": "attack_player",
+              "args": {"damage": 12, "windup_ticks": 1}
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

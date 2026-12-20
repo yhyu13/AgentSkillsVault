@@ -1,12 +1,13 @@
 ---
 name: gdd-markdown-template
+version: 1.0.1
 description: >-
   Create or scaffold a Game Design Document (GDD) in Markdown using a structured
   13-section template (Overview, Gameplay, Story, Levels, Interface, AI,
   Technical, Art, etc.). This skill should be used when the user asks for a
   game design document, GDD, game design spec, wants to draft a new game
   concept, or needs the standard section structure for documenting a game.
-license: Complete terms in LICENSE.txt (upstream: TheLazyHatGuy/GDDMarkdownTemplate)
+license: "Complete terms in LICENSE.txt (upstream: TheLazyHatGuy/GDDMarkdownTemplate)"
 metadata:
   category: game-design
   source:

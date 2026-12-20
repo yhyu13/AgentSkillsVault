@@ -1,7 +1,8 @@
 ---
 name: book-chapter-to-vault
-description: Convert a book chapter delivered as .docx (one chapter per file) into a personal learning vault — one chapter-summary note per chapter, one consolidated cheatsheet, and (optionally) updates to an existing Kanban board and mindmap. Use when the user says "读 .docx 章节做学习笔记", "把书拆成学习材料", "做一份 X 章的速查卡", "把这几章做成可复习的笔记", or names this skill directly. Also use when the user wants to digest a personal-development book (FDE / PM / engineering-leadership / sales / career) into actionable structure. Do NOT use for: converting books to ePub/PDF (use `pdf` or `docx`), drafting a single Markdown note from prose (use the user's preferred writing skill), summarizing a paper (use a paper skill), or building a study system around a non-textbook source (videos, podcasts).
-version: 1.0.0
+description: >-
+  Convert a book chapter delivered as .docx (one chapter per file) into a personal learning vault — one chapter-summary note per chapter, one consolidated cheatsheet, and (optionally) updates to an existing Kanban board and mindmap. Use when the user says "读 .docx 章节做学习笔记", "把书拆成学习材料", "做一份 X 章的速查卡", "把这几章做成可复习的笔记", or names this skill directly. Also use when the user wants to digest a personal-development book (FDE / PM / engineering-leadership / sales / career) into actionable structure. Do NOT use for: converting books to ePub/PDF (use `pdf` or `docx`), drafting a single Markdown note from prose (use the user's preferred writing skill), summarizing a paper (use a paper skill), or building a study system around a non-textbook source (videos, podcasts).
+version: 1.0.1
 platforms: [linux, macos, windows]
 environments: [claude-code, hermes]
 metadata:

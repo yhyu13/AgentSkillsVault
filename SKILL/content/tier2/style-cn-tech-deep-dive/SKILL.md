@@ -1,12 +1,13 @@
 ---
 name: style-cn-tech-deep-dive
-description: 中文技术深度长文的写作语音包。封装 iTech 博客园《被曝"偷传代码"后,智谱把 ZCode 开源了》提炼出的 10 个语音指纹:戏剧化钩子开场、第 N 层递进披露、"平心而论"公平论反转、逆向工程式精确数字堆、"四条死线"压缩、冒号双行小节标题、明示"证据 vs 解读"的立场标、一句话金句 + 反问 + 实务建议的收尾三段。Use when writing 中文技术深度文(行业爆料 / 争议复盘 / 模型/工具全解析 / 公司产品 deep-dive)且需要这种"既不放过也不冤枉"的中立深度长文风格时。Triggers: 中文深度文、技术爆料文、争议复盘、产品全解析、深度长文、写得中立一点、按 iTech 风格写、按这篇博客园风格写。
+description: >-
+  中文技术深度长文的写作语音包。封装 iTech 博客园《被曝"偷传代码"后,智谱把 ZCode 开源了》提炼出的 10 个语音指纹:戏剧化钩子开场、第 N 层递进披露、"平心而论"公平论反转、逆向工程式精确数字堆、"四条死线"压缩、冒号双行小节标题、明示"证据 vs 解读"的立场标、一句话金句 + 反问 + 实务建议的收尾三段。Use when writing 中文技术深度文(行业爆料 / 争议复盘 / 模型/工具全解析 / 公司产品 deep-dive)且需要这种"既不放过也不冤枉"的中立深度长文风格时。Triggers: 中文深度文、技术爆料文、争议复盘、产品全解析、深度长文、写得中立一点、按 iTech 风格写、按这篇博客园风格写。
 metadata:
   category: content
   created_by: agent
   source: iTech @ cnblogs.com/p/23085057 (2026-09-22) — ZCode controversy article
   related_skills: [content-craft, blog-to-linkedin-post, blog-to-twitter-post, tech-design-to-zhihu]
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # 中文技术深度长文风格 (style-cn-tech-deep-dive)

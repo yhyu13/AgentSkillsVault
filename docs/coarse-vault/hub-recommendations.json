@@ -1,0 +1,55 @@
+{
+  "count": 2,
+  "recommendations": [
+    {
+      "name": "code-to-video-skill",
+      "source": "C:\\Git-repo-AI\\4_Skill\\AgentSkillsCoarseVault\\exports\\staged\\code-to-video-skill",
+      "recommended_hub": "hub-video-code",
+      "score": 1.871,
+      "confidence": "high",
+      "alternatives": [
+        {
+          "hub": "hub-video-edit",
+          "score": 1.336,
+          "overlap": 5
+        },
+        {
+          "hub": "hub-video-3d",
+          "score": 1.069,
+          "overlap": 4
+        },
+        {
+          "hub": "hub-design-visual",
+          "score": 0.535,
+          "overlap": 2
+        }
+      ],
+      "note": "Heuristic recommendation; human/agent review still required before promotion."
+    },
+    {
+      "name": "phaser-game-skill",
+      "source": "C:\\Git-repo-AI\\4_Skill\\AgentSkillsCoarseVault\\exports\\staged\\phaser-game-skill",
+      "recommended_hub": "hub-game-h5",
+      "score": 1.664,
+      "confidence": "high",
+      "alternatives": [
+        {
+          "hub": "hub-game-ue",
+          "score": 0.832,
+          "overlap": 3
+        },
+        {
+          "hub": "hub-video-3d",
+          "score": 0.277,
+          "overlap": 1
+        },
+        {
+          "hub": "hub-game-cg",
+          "score": 0.277,
+          "overlap": 1
+        }
+      ],
+      "note": "Heuristic recommendation; human/agent review still required before promotion."
+    }
+  ]
+}

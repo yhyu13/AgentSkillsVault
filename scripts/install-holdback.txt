@@ -6,7 +6,6 @@
 3d-four-seasons|tier2|video
 3d-high-poly-models|tier2|video
 3d-high-resolution-textures|tier3|video
-3d-metal-material|tier2|video
 3d-orbit-inspect-demo|tier2|video
 3d-paper-material|tier3|video
 3d-retina-resolution|tier3|video
@@ -15,11 +14,13 @@
 3d-virtual-tour|tier3|video
 3d-wood-material|tier3|video
 action-substitution|tier4|management
+agent-browser|tier1|content
 agent-desktop|tier2|software-development
 agent-memory-eval|tier2|agents
 ai-3d-character-pipeline|tier2|game-dev
 ai-video-production|tier2|video
 analysis-to-vault|tier0|knowledge-vault
+animation|tier2|game-dev
 ask-matt|tier3|software-development
 audit-verify-explain-grade-5|tier2|video
 bezos-advisor|tier3|management
@@ -91,6 +92,7 @@ lemo-opuscar|tier3|video
 lighting|tier2|game-dev
 llm-friendly-dsl-verification|tier3|software-development
 lod-pipeline|tier2|game-dev
+make-interfaces-feel-better|tier2|video
 mass-line|tier3|management
 meeting-summary|tier3|management
 mgmt-discipline|tier3|management
@@ -100,6 +102,8 @@ notes-on-writing|tier3|content
 okr-planner|tier3|content
 opendeck|tier0|design
 opus-video-prompts|tier3|video
+overall-planning|tier3|management
+performance-review|tier3|management
 physics-sim|tier2|game-dev
 pitch-book-creation|tier3|management
 plugin-capability-brief|tier3|software-development
@@ -148,6 +152,7 @@ tdd|tier3|software-development
 tech-design-to-zhihu|tier2|content
 technical-research-analysis-doc|tier2|software-development
 texture-workflow|tier2|game-dev
+three-clay-scenes|tier2|game-dev
 to-spec|tier3|software-development
 to-tickets|tier3|software-development
 triage|tier2|software-development

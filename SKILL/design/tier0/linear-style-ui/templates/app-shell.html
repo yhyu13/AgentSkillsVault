@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linear-style app shell</title>
+<style>
+:root{
+  --ls-bg:#08090a;--ls-s1:#0f1011;--ls-s2:#191a1b;--ls-s3:#202122;--ls-s4:#28282c;
+  --ls-line:#23252a;--ls-line-2:#34343a;--ls-line-3:#3e3e44;
+  --ls-text:#f7f8f8;--ls-text-2:#8a8f98;--ls-text-3:#767b84;--ls-text-muted:#62666d;
+  --ls-accent:#5e6ad2;--ls-accent-2:#7170ff;--ls-accent-3:#828fff;
+  --r:8px;--r-lg:12px;--r-xl:16px;--r-2xl:20px;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--ls-bg);color:var(--ls-text);font-size:14px;line-height:1.5;
+  font-family:"Inter Variable","Inter","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;display:grid;place-items:center;overflow:hidden;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:1px solid var(--ls-accent-3);outline-offset:2px;box-shadow:0 0 0 4px rgba(94,106,210,.25)}
+svg{display:block}
+
+/* ---- ambient ---- */
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.aurora{position:absolute;inset:-25%;filter:blur(90px);opacity:.5}
+.aurora span{position:absolute;border-radius:50%;display:block}
+.aurora .a1{width:42%;aspect-ratio:1;left:6%;top:2%;background:radial-gradient(circle at 40% 40%,#5e6ad2,transparent 62%);animation:drift1 20s ease-in-out infinite alternate}
+.aurora .a2{width:34%;aspect-ratio:1;right:8%;top:12%;background:radial-gradient(circle at 55% 45%,#8b5cf6,transparent 62%);animation:drift2 24s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate3d(14%,-10%,0) scale(1.12)}}
+@keyframes drift2{to{transform:translate3d(-12%,8%,0) scale(1.08)}}
+.grain{position:fixed;inset:0;opacity:.035;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---- shell ---- */
+.shell{
+  position:relative;width:min(1300px,calc(100vw - 40px));height:min(760px,calc(100vh - 40px));
+  border-radius:20px;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 18% 0%,rgba(94,106,210,.10),transparent 55%),
+    linear-gradient(180deg,#0d0e10 0%,#090a0b 58%,#0a0b0d 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.10),0 50px 140px rgba(0,0,0,.65);
+  display:grid;grid-template-columns:90px minmax(0,1fr) 420px;
+}
+.shell::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+
+/* ---- left rail ---- */
+.rail-left{
+  display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 0 16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.032),rgba(255,255,255,.012));
+  border-right:1px solid rgba(255,255,255,.09);
+}
+.logo{
+  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px;
+  background:linear-gradient(150deg,#6d5efc,#5e6ad2);color:#fff;font-weight:590;font-size:22px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 0 5px rgba(255,255,255,.04),0 0 26px rgba(94,106,210,.35);
+}
+.nav{display:flex;flex-direction:column;gap:6px;align-items:center}
+.pill{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:var(--ls-text-2);
+  transition:background .12s var(--ease),color .12s var(--ease)}
+.pill:hover{background:rgba(255,255,255,.06);color:#c9ccd1}
+.pill[aria-current="page"]{color:var(--ls-accent-3);background:rgba(255,255,255,.10);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 24px rgba(94,106,210,.18)}
+.pill .dot{position:absolute;margin:-18px 0 0 18px;width:6px;height:6px;border-radius:50%;
+  background:var(--ls-accent-3);box-shadow:0 0 8px rgba(130,143,255,.8)}
+.rail-spacer{flex:1}
+.rail-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(140deg,#f2b94b,#eb5757);
+  display:grid;place-items:center;font-size:12px;font-weight:590;color:#1b1305;
+  box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+
+/* ---- main ---- */
+.main{display:flex;flex-direction:column;min-width:0;position:relative}
+.topbar{height:58px;display:flex;align-items:center;gap:12px;padding:0 26px;
+  border-bottom:1px solid rgba(255,255,255,.06)}
+.crumbs{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ls-text-3)}
+.crumbs b{color:var(--ls-text-2);font-weight:510}
+.topbar .grow{flex:1}
+.kbd{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 8px;border-radius:6px;
+  border:1px solid var(--ls-line);background:rgba(255,255,255,.03);color:var(--ls-text-2);font-size:11px}
+.btn{height:30px;padding:0 12px;border-radius:6px;border:1px solid var(--ls-line-2);
+  background:rgba(255,255,255,.04);font-size:13px;font-weight:510;color:var(--ls-text);
+  transition:background .12s var(--ease),border-color .12s var(--ease)}
+.btn:hover{background:rgba(255,255,255,.07);border-color:var(--ls-line-3)}
+.btn-primary{background:var(--ls-accent);border-color:var(--ls-accent);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.btn-primary:hover{background:var(--ls-accent-2);border-color:var(--ls-accent-2)}
+
+.content{padding:24px 26px 20px;overflow:auto;flex:1}
+.title-row{display:flex;align-items:baseline;gap:10px}
+h1{margin:0;font-size:26px;line-height:1.15;font-weight:590;letter-spacing:-.6px}
+.count{font-size:12px;color:var(--ls-text-3);font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.chip{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--ls-line);
+  background:rgba(255,255,255,.02);color:var(--ls-text-2);font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.chip[data-on="true"]{color:var(--ls-text);border-color:rgba(130,143,255,.35);background:rgba(94,106,210,.12)}
+.chip .k{color:var(--ls-text-3);font-size:11px}
+
+.group{display:flex;align-items:center;gap:8px;margin:22px 0 6px;font-size:12px;color:var(--ls-text-2)}
+.group b{font-weight:510;color:var(--ls-text-2)}
+.group .n{color:var(--ls-text-3);font-variant-numeric:tabular-nums}
+.group .line{flex:1;height:1px;background:rgba(255,255,255,.05)}
+
+.tasks{display:flex;flex-direction:column}
+.task{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;
+  padding:12px 12px;border-radius:12px;border:1px solid transparent;
+  transition:background .12s var(--ease),border-color .12s var(--ease)}
+.task:hover{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.06)}
+.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  font-size:11px;font-weight:590;color:#0b0b0c;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.a1{background:linear-gradient(140deg,#a5b4fc,#6366f1);color:#0b0b1a}
+.a2{background:linear-gradient(140deg,#67e8f9,#22d3ee);color:#04222a}
+.a3{background:linear-gradient(140deg,#fcd34d,#f2b94b);color:#2a1c02}
+.a4{background:linear-gradient(140deg,#86efac,#27a644);color:#04210e}
+.task .body{min-width:0}
+.task .title{font-size:14px;font-weight:510;color:var(--ls-text);letter-spacing:-.1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task .meta{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px;color:var(--ls-text-3)}
+.tag{display:inline-flex;align-items:center;height:22px;padding:1px 8px;border-radius:6px;
+  background:rgba(255,255,255,.06);color:#9aa0a8;font-size:12px}
+.tag[data-tone="design"]{background:rgba(94,106,210,.14);color:#a5b4fc}
+.tag[data-tone="bug"]{background:rgba(235,87,87,.12);color:#f2a0a0}
+.tag[data-tone="product"]{background:rgba(34,211,238,.10);color:#7dd3e8}
+.task .right{display:flex;align-items:center;gap:14px;width:210px}
+.progress{flex:1;display:flex;align-items:center;gap:10px}
+.track{position:relative;flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:var(--p);border-radius:inherit;
+  background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(113,112,255,.35))}
+.track::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px dashed rgba(255,255,255,.30);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000);mask:linear-gradient(90deg,transparent,#000 30%,#000)}
+.pct{font-size:12px;color:var(--ls-text-2);min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+.status{width:7px;height:7px;border-radius:50%;background:var(--ls-text-3)}
+.status[data-s="go"]{background:#27a644;box-shadow:0 0 0 3px rgba(39,166,68,.14)}
+.status[data-s="wait"]{background:#f2b94b;box-shadow:0 0 0 3px rgba(242,185,75,.12)}
+
+/* ---- right rail ---- */
+.rail-right{position:relative;padding:22px 22px 18px;overflow:auto;
+  background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.012));
+  border-left:1px solid rgba(255,255,255,.09)}
+.profile{display:flex;align-items:center;gap:12px}
+.pavatar{width:60px;height:60px;border-radius:50%;flex:none;
+  background:conic-gradient(from 210deg,#7170ff,#22d3ee,#8b5cf6,#7170ff);
+  box-shadow:0 0 0 1px rgba(255,255,255,.22),0 0 0 6px rgba(255,255,255,.03);position:relative}
+.pavatar::after{content:"";position:absolute;inset:3px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#2a2b30,#101113 70%)}
+.pavatar span{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-size:18px;font-weight:590;color:#e8e9ee}
+.pname{font-size:14px;font-weight:590;letter-spacing:-.1px}
+.pmail{font-size:12px;color:var(--ls-text-3);margin-top:2px}
+.bell{margin-left:auto;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;
+  color:var(--ls-text-2);border:1px solid transparent;position:relative;transition:background .12s var(--ease)}
+.bell:hover{background:rgba(255,255,255,.05)}
+.bell i{position:absolute;top:8px;right:8px;width:5px;height:5px;border-radius:50%;background:var(--ls-accent-3)}
+.rule{height:1px;background:rgba(255,255,255,.07);margin:18px 0}
+.stats{display:flex;gap:10px}
+.stat{width:94px;height:110px;border-radius:8px;background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.10);padding:12px;display:flex;flex-direction:column;justify-content:flex-end}
+.stat .num{font-size:20px;font-weight:590;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.stat .label{font-size:11px;color:rgba(255,255,255,.5);margin-top:3px}
+.cal{margin-top:18px;border-radius:20px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.14);padding:16px}
+.cal-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.cal-head b{font-size:13px;font-weight:590}
+.cal-head .sp{flex:1}
+.cal-head button{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;color:var(--ls-text-2)}
+.cal-head button:hover{background:rgba(255,255,255,.06)}
+.wd{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:4px}
+.wd span{font-size:10px;color:var(--ls-text-3);text-align:center;text-transform:uppercase;letter-spacing:.04em}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.day{height:34px;display:grid;place-items:center;font-size:12px;color:#b9bcc2;border-radius:999px;position:relative}
+.day.muted{color:var(--ls-text-3)}
+.day.today::after{content:"";position:absolute;bottom:5px;width:3px;height:3px;border-radius:50%;background:var(--ls-accent-3)}
+.day.sel{background:var(--ls-accent);color:#fff;font-weight:510}
+.day.range{color:#dfe0ff}
+.day.range::before{content:"";position:absolute;inset:3px -1px;background:rgba(94,106,210,.20);z-index:-1}
+.upnext{margin-top:16px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.03);display:flex;gap:10px;align-items:center}
+.upnext .ico{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;
+  background:rgba(94,106,210,.16);color:#a5b4fc;flex:none}
+.upnext .t{font-size:12px;font-weight:510;color:#d9dbe0}
+.upnext .s{font-size:11px;color:var(--ls-text-3);margin-top:1px}
+
+/* narrow */
+@media (max-width:1100px){.task .right{width:150px}.content{padding:20px}}
+@media (max-width:720px){body{overflow:auto}.shell{border-radius:0}.topbar{padding:0 16px}.content{padding:16px}}
+@media (prefers-reduced-motion:reduce){.aurora span{animation:none}}
+
+/* responsive: keep last so it wins over the base rules above */
+@media (max-width:1100px){
+  .shell{grid-template-columns:72px minmax(0,1fr)}
+  .rail-right{display:none}
+}
+@media (max-width:720px){
+  body{display:block;overflow:auto}
+  .shell{width:100%;height:auto;min-height:100vh;border-radius:0;grid-template-columns:1fr}
+  .rail-left{display:none}
+  .topbar{padding:0 16px;height:52px}
+  .topbar .kbd,.topbar .btn:not(.btn-primary){display:none}
+  .topbar .btn-primary{height:44px;padding:0 16px}
+  .bell{width:44px;height:44px}
+  .content{padding:16px 14px 24px}
+  h1{font-size:22px}
+  .task{grid-template-columns:30px minmax(0,1fr);padding:12px 6px}
+  .task .right{grid-column:2;width:100%;margin-top:6px}
+  .task .title{white-space:normal}
+  .cal{margin-top:14px}
+}
+</style>
+</head>
+<body>
+<div class="bg"><div class="aurora"><span class="a1"></span><span class="a2"></span></div></div>
+<div class="grain"></div>
+
+<main class="shell">
+  <aside class="rail-left">
+    <div class="logo">L</div>
+    <nav class="nav" aria-label="Primary">
+      <button class="pill" aria-label="Inbox">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16v12H4z"/><path d="M4 13h4l2 3h4l2-3h4"/></svg>
+      </button>
+      <button class="pill" aria-current="page" aria-label="Issues">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        <span class="dot"></span>
+      </button>
+      <button class="pill" aria-label="Projects">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14M5 12h14M5 17h9"/><circle cx="18" cy="17" r="2"/></svg>
+      </button>
+      <button class="pill" aria-label="Cycles">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="7"/><path d="M12 8v4l3 2"/></svg>
+      </button>
+      <button class="pill" aria-label="Insights">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19V9M12 19V5M19 19v-6"/></svg>
+      </button>
+    </nav>
+    <div class="rail-spacer"></div>
+    <button class="pill" aria-label="Settings">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M17.7 6.3l-1.4 1.4M7.7 16.3l-1.4 1.4"/></svg>
+    </button>
+    <div class="rail-avatar">Y</div>
+  </aside>
+
+  <section class="main">
+    <header class="topbar">
+      <div class="crumbs"><b>Workspace</b><span>/</span><span>Issues</span></div>
+      <div class="grow"></div>
+      <span class="kbd">⌘ K</span>
+      <button class="btn">Filter</button>
+      <button class="btn btn-primary">New issue</button>
+    </header>
+
+    <div class="content">
+      <div class="title-row"><h1>All issues</h1><span class="count">24 open</span></div>
+      <div class="filters">
+        <button class="chip" type="button" data-on="true">Active <span class="k">24</span></button>
+        <button class="chip" type="button">Backlog <span class="k">12</span></button>
+        <button class="chip" type="button">My issues <span class="k">7</span></button>
+      </div>
+
+      <div class="group"><b>In progress</b><span class="n">4</span><span class="line"></span></div>
+      <div class="tasks">
+        <div class="task">
+          <div class="avatar a1">A</div>
+          <div class="body">
+            <div class="title">Refine onboarding empty states</div>
+            <div class="meta"><span class="tag" data-tone="design">Design</span><span>LIN-482</span><span>·</span><span>Updated 2h ago</span></div>
+          </div>
+          <div class="right"><div class="progress" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Task progress"><div class="track"><div class="fill" style="--p:70%"></div></div><span class="pct">70%</span></div><span class="status" data-s="go"></span></div>
+        </div>
+        <div class="task">
+          <div class="avatar a2">M</div>
+          <div class="body">
+            <div class="title">Ship command palette v2</div>
+            <div class="meta"><span class="tag" data-tone="product">Product</span><span>LIN-476</span><span>·</span><span>Updated 4h ago</span></div>
+          </div>
+          <div class="right"><div class="progress" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Task progress"><div class="track"><div class="fill" style="--p:45%"></div></div><span class="pct">45%</span></div><span class="status" data-s="go"></span></div>
+        </div>
+        <div class="task">
+          <div class="avatar a3">J</div>
+          <div class="body">
+            <div class="title">Fix calendar range selection</div>
+            <div class="meta"><span class="tag" data-tone="bug">Bug</span><span>LIN-471</span><span>·</span><span>Updated yesterday</span></div>
+          </div>
+          <div class="right"><div class="progress" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Task progress"><div class="track"><div class="fill" style="--p:90%"></div></div><span class="pct">90%</span></div><span class="status" data-s="go"></span></div>
+        </div>
+        <div class="task">
+          <div class="avatar a4">Y</div>
+          <div class="body">
+            <div class="title">Audit dark surface contrast</div>
+            <div class="meta"><span class="tag" data-tone="design">Design</span><span>LIN-468</span><span>·</span><span>Updated 2d ago</span></div>
+          </div>
+          <div class="right"><div class="progress" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" aria-label="Task progress"><div class="track"><div class="fill" style="--p:30%"></div></div><span class="pct">30%</span></div><span class="status" data-s="wait"></span></div>
+        </div>
+      </div>
+
+      <div class="group"><b>Planned</b><span class="n">6</span><span class="line"></span></div>
+      <div class="tasks">
+        <div class="task">
+          <div class="avatar a2">M</div>
+          <div class="body">
+            <div class="title">Keyboard shortcuts sheet</div>
+            <div class="meta"><span class="tag" data-tone="product">Product</span><span>LIN-459</span><span>·</span><span>Next cycle</span></div>
+          </div>
+          <div class="right"><div class="progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Task progress"><div class="track"><div class="fill" style="--p:0%"></div></div><span class="pct">0%</span></div><span class="status"></span></div>
+        </div>
+        <div class="task">
+          <div class="avatar a1">A</div>
+          <div class="body">
+            <div class="title">Reduce glass layers in settings</div>
+            <div class="meta"><span class="tag" data-tone="design">Design</span><span>LIN-452</span><span>·</span><span>Next cycle</span></div>
+          </div>
+          <div class="right"><div class="progress" role="progressbar" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100" aria-label="Task progress"><div class="track"><div class="fill" style="--p:15%"></div></div><span class="pct">15%</span></div><span class="status"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="rail-right">
+    <div class="profile">
+      <div class="pavatar"><span>Y</span></div>
+      <div><div class="pname">Yuhang</div><div class="pmail">yuhang@workspace.dev</div></div>
+      <button class="bell" aria-label="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5 1.5 5h-15S6 13 6 9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+        <i></i>
+      </button>
+    </div>
+    <div class="rule"></div>
+    <div class="stats">
+      <div class="stat"><div class="num">24</div><div class="label">Active</div></div>
+      <div class="stat"><div class="num">128</div><div class="label">Done</div></div>
+      <div class="stat"><div class="num">6.2d</div><div class="label">Cycle</div></div>
+    </div>
+
+    <div class="cal">
+      <div class="cal-head">
+        <b>December 2026</b><span class="sp"></span>
+        <button aria-label="Previous month"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button aria-label="Next month"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="wd"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="days">
+        <div class="day muted">30</div>
+        <div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day">6</div>
+        <div class="day sel">7</div><div class="day range">8</div><div class="day range">9</div><div class="day sel">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div>
+        <div class="day">14</div><div class="day today">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day">20</div>
+        <div class="day">21</div><div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day">27</div>
+        <div class="day">28</div><div class="day">29</div><div class="day">30</div><div class="day">31</div><div class="day muted">1</div><div class="day muted">2</div><div class="day muted">3</div>
+      </div>
+    </div>
+
+    <div class="upnext">
+      <div class="ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div><div class="t">Design review · 16:00</div><div class="s">Calendar · 45 min</div></div>
+    </div>
+  </aside>
+</main>
+</body>
+</html>

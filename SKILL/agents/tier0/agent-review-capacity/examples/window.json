@@ -1,0 +1,35 @@
+{
+  "window_minutes_left": 60,
+  "reserved_minutes": 20,
+  "items": [
+    {
+      "id": "A",
+      "state": "ready",
+      "review_minutes": 15
+    },
+    {
+      "id": "B",
+      "state": "running",
+      "arrival": "this-window",
+      "review_minutes": 20
+    },
+    {
+      "id": "D",
+      "state": "running",
+      "arrival": "later",
+      "scheduled_window": "明天 09:30 由李审核",
+      "review_minutes": 10
+    }
+  ],
+  "candidate_decisions": [
+    {
+      "id": "C-方向",
+      "review_minutes": 5
+    },
+    {
+      "id": "C-验收",
+      "arrival": "this-window",
+      "review_minutes": 10
+    }
+  ]
+}

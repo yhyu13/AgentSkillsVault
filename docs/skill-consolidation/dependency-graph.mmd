@@ -1,0 +1,18 @@
+flowchart TD
+  T1[T1 Audit surface] --> T2[T2 Token math]
+  T1 --> T3[T3 22-hub taxonomy]
+  T2 --> T4[T4 Generate hubs]
+  T3 --> T4
+  T4 --> T5[T5 Preview store]
+  T4 --> T6[T6 Tests + routing smoke]
+  T5 --> T7[T7 HTML workbench + docs]
+  T6 --> T7
+  T7 --> T8[T8 Council reviews: 3 models, 2 rounds]
+  T8 --> T9{Findings closed?}
+  T9 -->|yes| T10[T10 Handoff + final answer]
+  T9 -->|no| T4
+  T10 --> T11[T11 Cutover approval]
+  T11 -->|approved| T12[T12 Archive old store skills + install 22 hubs]
+  T4 -. gap .-> T12[T12 Add game-server-go leaf]
+  T11 --> T13[T13 Live model routing eval]
+  T12 --> T14[T14 Skill usage telemetry]

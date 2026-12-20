@@ -1,0 +1,56 @@
+{
+  "plan": {
+    "window_days": 10,
+    "max_person_hours": 32,
+    "max_spend": 500,
+    "currency": "CNY",
+    "checkpoint": "2026-12-18",
+    "cohort": "每周手工处理客户工单的独立小型服务团队",
+    "unit": "service_team",
+    "behavior": "试用一次后，在不同值班日自行再次用原型完成工单交接",
+    "minimum_observed": 4,
+    "minimum_hits": 2
+  },
+  "result": {
+    "elapsed_days": 10,
+    "person_hours": 27,
+    "spend": 190,
+    "stop_ref": "",
+    "units": [
+      {
+        "id": "team-a",
+        "outcome": "hit",
+        "ref": "观察 A：6 日和 9 日的脱敏交接日志"
+      },
+      {
+        "id": "team-b",
+        "outcome": "hit",
+        "ref": "观察 B：7 日和 10 日的脱敏交接日志"
+      },
+      {
+        "id": "team-c",
+        "outcome": "miss",
+        "ref": "观察 C：首次试用后仍使用表格，跟进 10 日"
+      },
+      {
+        "id": "team-d",
+        "outcome": "miss",
+        "ref": "观察 D：仅演示，10 日确认无第二次使用"
+      }
+    ],
+    "collaboration": {
+      "handoff": {
+        "status": "pass",
+        "ref": "工单样例和运行录像，现场按文档复现"
+      },
+      "decision": {
+        "status": "pass",
+        "ref": "第 3 天决策记录：保留人工接管，双方按约定执行"
+      },
+      "willingness": {
+        "status": "pass",
+        "ref": "两人各自签收的短期续试意愿"
+      }
+    }
+  }
+}
