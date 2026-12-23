@@ -12,6 +12,8 @@
 # 用法：py -3 docs\skill-capacity-audit\check_refs.py --root SKILL --jobs 12 --self-check --fail-on-broken
 
 # --- 正文措辞 / 模板占位（不是路径）---
+# v2 附件格式为「来源文档 -> 归一化目标」，仅在这份附件内匹配。
+grafana-skill-authoring|references/rubric.md -> references/references/x.md|rubric.md 第 58 行在引号内示范链接格式，X 是占位名。若示范改成实际依赖则移除此条。
 brainstorming|docs/superpowers/specs/YYYY-MM-DD-|正文里的文件名模板，示范命名格式
 brand-docx|scripts/brandkit/|正文用省略号表示"这里放你的脚本"，提取器规范化为目录前缀
 brand-pptx|scripts/brandkit/|同上

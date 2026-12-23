@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Behavioural trigger sweep: which skills does the harness actually pick?
 
-`score_skills.py` scores the shape of a package (frontmatter, body length,
-payload, links, hygiene).  All five dimensions can be perfect on a skill the
-model never chooses.  That is queue item #73 in SKILL_CANDIDATES.md: 292 skills
-carry a static score and almost none carry behavioural evidence.
+`score_skills.py` checks the package and its instructions. This sweep observes
+the harness's routing decisions. Neither establishes a task benefit.
 
 `trigger_test.py` holds 16 hand-written pair-discrimination cases.  This script
 does the other half: one realistic user request per curated tier-A skill, run
@@ -26,7 +24,8 @@ Verdicts
             two descriptions compete for one request)
   ABSTAIN   no skill was invoked at all
   TIMEOUT   the call did not finish inside --timeout
-  ERROR     the harness ran but the transcript could not be parsed
+  ERROR     harness failure or no interpretable assistant response
+  MIXED     observed trials disagree, including timeouts or harness errors
 
 Caveat that must travel with the numbers: the prompts are generated from the
 descriptions the model also reads in the listing, so this measures
@@ -50,11 +49,16 @@ import subprocess
 import sys
 import shutil
 import tempfile
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 VAULT = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+from capacity_v2 import snapshot  # noqa: E402
+from eval_evidence import routing_result  # noqa: E402
+sys.path.pop(0)
 CLI = os.environ.get("TRIGGER_CLI", "claude")
 CUE_MARKERS = ("use when", "use this when", "use this skill", "use for",
                "used when", "when the user", "when someone", "trigger",
@@ -120,9 +124,9 @@ def tier_a_skills() -> list:
     return out
 
 
-def store_visible() -> set:
+def store_visible(store=None) -> set:
     """Skills the harness can see at all (installed in the canonical store)."""
-    store = Path(os.path.expanduser("~/.claude/skills"))
+    store = store or Path(os.path.expanduser("~/.claude/skills"))
     if not store.is_dir():
         return set()
     return {p.name for p in store.iterdir() if (p / "SKILL.md").is_file()}
@@ -242,6 +246,8 @@ def harness_error(stream: str) -> bool:
             rec = json.loads(line)
         except Exception:
             continue
+        if not isinstance(rec, dict):
+            continue
         if rec.get("type") == "error":
             return True
         if rec.get("type") == "result" and rec.get("is_error") is True:
@@ -268,41 +274,59 @@ def run_case(case: dict, timeout: int) -> dict:
         except OSError as exc:
             return {**case, "picked": [], "verdict": "ERROR", "detail": str(exc)}
         out = proc.stdout or ""
-        last_text = ""
+        last_text, picked = "", []
+        observed = False
         for line in out.splitlines():
-            if '"text"' not in line:
-                continue
             try:
                 rec = json.loads(line)
-            except Exception:
+            except ValueError:
                 continue
-            for block in (rec.get("message") or {}).get("content") or []:
-                if isinstance(block, dict) and block.get("type") == "text":
+            if not isinstance(rec, dict) or rec.get("type") != "assistant":
+                continue
+            message = rec.get("message")
+            if not isinstance(message, dict):
+                continue
+            for block in message.get("content") or []:
+                if not isinstance(block, dict):
+                    continue
+                if block.get("type") == "text":
                     last_text = (block.get("text") or "").strip()
-        picked = []
-        for line in out.splitlines():
-            if '"tool_use"' not in line:
-                continue
-            try:
-                rec = json.loads(line)
-            except Exception:
-                continue
-            for block in (rec.get("message") or {}).get("content") or []:
-                if (isinstance(block, dict) and block.get("type") == "tool_use"
-                        and block.get("name") == "Skill"):
-                    arg = (block.get("input") or {}).get("skill")
-                    if arg:
-                        picked.append(arg)
-        if picked:
-            verdict = "PASS" if skill in picked else "WRONG"
-        elif harness_error(out):
+                    observed |= bool(last_text)
+                if block.get("type") == "tool_use":
+                    observed = True
+                    if block.get("name") == "Skill":
+                        arg = (block.get("input") or {}).get("skill")
+                        if arg:
+                            picked.append(arg)
+        if proc.returncode or harness_error(out) or not observed:
             verdict = "ERROR"
+        elif picked:
+            verdict = "PASS" if skill in picked else "WRONG"
         else:
             verdict = "ABSTAIN"
         return {**case, "picked": picked, "verdict": verdict,
                 "exit": proc.returncode, "said": last_text[:240]}
     finally:
         shutil.rmtree(td, ignore_errors=True)
+
+
+def measured_case(case, timeout, store):
+    # A prompt file cannot attest to the copy on disk. Only bind when the
+    # operator has identified the active harness store, before AND after.
+    case = {"skill": case["skill"], "prompt": case["prompt"]}
+    if store is None:
+        return run_case(case, timeout)
+    name = case["skill"]
+    if not name or name in (".", "..") or re.search(r"[/:\\\\]", name):
+        raise ValueError("invalid skill name")
+    target = store / name
+    if not (target / "SKILL.md").is_file():
+        raise ValueError("skill not in declared store")
+    digest = snapshot(target)[0]
+    result = run_case(case, timeout)
+    if not (target / "SKILL.md").is_file() or snapshot(target)[0] != digest:
+        return {**case, "picked": [], "verdict": "ERROR", "detail": "package changed during run"}
+    return {**result, "package_sha256": digest}
 
 
 def cmd_run(args) -> int:
@@ -317,11 +341,14 @@ def cmd_run(args) -> int:
         return 2
     if args.limit:
         cases = cases[:args.limit]
-    if subprocess.run([CLI, "--version"], capture_output=True).returncode != 0:
+    if args.bind_store and not args.bind_store.is_dir():
+        print("declared store is not a directory", file=sys.stderr)
+        return 2
+    if subprocess.run([CLI, "--version"], capture_output=True, timeout=15).returncode != 0:
         print("harness not available: %s" % CLI, file=sys.stderr)
         return 3
 
-    visible = store_visible()
+    visible = store_visible(args.bind_store)
     skipped = [c["skill"] for c in cases if visible and c["skill"] not in visible]
     cases = [c for c in cases if not visible or c["skill"] in visible]
     print("running %d prompts, %d workers, timeout %ds (skipped %d not installed)"
@@ -332,13 +359,14 @@ def cmd_run(args) -> int:
     partial = Path(args.json).with_suffix(".partial.jsonl")
     results = []
     with ThreadPoolExecutor(max_workers=args.workers) as ex, partial.open("w", encoding="utf-8") as sink:
-        futures = {ex.submit(run_case, c, args.timeout): c for c in cases}
+        futures = {ex.submit(measured_case, c, args.timeout, args.bind_store): c for c in cases}
         for fut in as_completed(futures):
             case = futures[fut]
             try:
                 row = fut.result()
             except Exception as exc:                      # noqa: BLE001
-                row = {**case, "picked": [], "verdict": "ERROR", "detail": repr(exc)}
+                row = {"skill": case["skill"], "prompt": case["prompt"], "picked": [],
+                       "verdict": "ERROR", "detail": repr(exc)}
             results.append(row)
             sink.write(json.dumps(row, ensure_ascii=False) + chr(10))
             sink.flush()
@@ -373,7 +401,17 @@ def cmd_run(args) -> int:
     return 0
 
 
-PRECEDENCE = {"PASS": 3, "WRONG": 2, "TIMEOUT": 1, "ABSTAIN": 0, "ERROR": 0}
+def combine_trials(skill, seen):
+    hashes = {(r.get("package_sha256") or "").lower() or None for r in seen}
+    if len(hashes) != 1:
+        raise ValueError(f"{skill}: keep different package versions in separate runs")
+    verdicts = [v for r in seen for v in routing_result(r)[1]]
+    prompts = list(dict.fromkeys(r["prompt"] for r in seen))
+    return {"skill": skill, "prompt": " / ".join(prompts),
+            "package_sha256": hashes.pop(),
+            "picked": sorted({p for r in seen for p in r.get("picked", [])}),
+            "verdict": routing_result({"verdicts": verdicts})[0],
+            "runs": len(verdicts), "verdicts": verdicts}
 
 
 def cmd_merge(args) -> int:
@@ -384,18 +422,13 @@ def cmd_merge(args) -> int:
             print("missing: %s" % f, file=sys.stderr)
             return 2
         for row in json.loads(f.read_text(encoding="utf-8")).get("results", []):
-            runs.setdefault(row["skill"], []).append(
-                {"verdict": row["verdict"], "picked": row.get("picked") or [],
-                 "prompt": row.get("prompt"), "file": f.name})
-    merged, counts = [], {}
-    for skill, seen in sorted(runs.items()):
-        best = max(seen, key=lambda r: PRECEDENCE.get(r["verdict"], 0))
-        verdict = best["verdict"]
-        counts[verdict] = counts.get(verdict, 0) + 1
-        merged.append({"skill": skill, "prompt": best["prompt"],
-                       "picked": best["picked"], "verdict": verdict,
-                       "runs": len(seen),
-                       "verdicts": [r["verdict"] for r in seen]})
+            runs.setdefault(row["skill"], []).append(row)
+    try:
+        merged = [combine_trials(skill, seen) for skill, seen in sorted(runs.items())]
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 2
+    counts = Counter(r["verdict"] for r in merged)
     payload = {"merged_from": [f.name for f in files], "cli": CLI,
                "counts": counts, "results": merged}
     Path(args.out).write_text(json.dumps(payload, indent=2, ensure_ascii=False),
@@ -433,32 +466,29 @@ def cmd_report(args) -> int:
 
 def render_markdown(payload: dict, rerun: dict | None = None,
                     pass2: dict | None = None) -> str:
-    rows = payload["results"]
-    c = payload["counts"]
+    rows = [dict(r, verdict=routing_result(r)[0]) for r in payload["results"]]
+    c = Counter(r["verdict"] for r in rows)
     total = len(rows)
     lines = [
         "# Behavioural trigger sweep",
         "",
-        "`score_skills.py` scores the shape of a package. This run asked the "
-        "harness for real choices: one generated user sentence per curated "
-        "tier-A skill, then read back which skill the model actually invoked.",
+        "This report records the skills selected for the supplied prompts. "
+        "It does not measure whether the skill improved the answer.",
         "",
         "| verdict | n | share |",
         "| --- | --- | --- |",
     ]
-    for k in ("PASS", "WRONG", "ABSTAIN", "TIMEOUT", "ERROR"):
+    for k in ("PASS", "WRONG", "ABSTAIN", "TIMEOUT", "ERROR", "MIXED"):
         n = c.get(k, 0)
         lines.append("| %s | %d | %.0f%% |" % (k, n, 100.0 * n / total if total else 0))
     if payload.get("merged_from"):
-        lines += ["", "上表是**最好证据**：同一条 skill 跑过多轮时取最强的那一轮"
-                  "（PASS > WRONG > TIMEOUT > ABSTAIN），来源 %s。第一轮单跑是 "
-                  "PASS 28 / WRONG 4 / ABSTAIN 31 / TIMEOUT 8。" %
-                  " + ".join("`%s`" % f for f in payload["merged_from"])]
+        lines += ["", "同一技能的多次结果不一致时记为 MIXED。各轮可能使用了不同提示或预算。"]
     lines += ["", "## Every case", "",
               "| verdict | skill | picked | prompt |", "| --- | --- | --- | --- |"]
     for r in rows:
         lines.append("| %s | `%s` | %s | %s |" % (
-            r["verdict"], r["skill"],
+            r["verdict"] + (" (" + ", ".join(r["verdicts"]) + ")" if r.get("verdicts") else ""),
+            r["skill"],
             ", ".join("`%s`" % p for p in r["picked"]) or "-",
             r["prompt"].replace("|", "\\|")))
     wrong = [r for r in rows if r["verdict"] == "WRONG"]
@@ -499,9 +529,7 @@ def render_markdown(payload: dict, rerun: dict | None = None,
             lines.append("| `%s` | ABSTAIN | %s | %s |" % (
                 r["skill"], r["verdict"],
                 ", ".join("`%s`" % x for x in r["picked"]) or "-"))
-        lines += ["", "救回 %d / %d（%.0f%%）：其余仍不触发，说明这些 skill 的失败不是因为"
-                  "缺文件，而是模型宁可自己答也不调它。" % (
-                      len(gained), len(p2), 100.0 * len(gained) / len(p2) if p2 else 0)]
+        lines += ["", "第二轮选中 %d / %d 个。提示词改变后，不能仅凭结果确定变化原因。" % (len(gained), len(p2))]
     lines += [
         "",
         "## How to read this",
@@ -515,8 +543,7 @@ def render_markdown(payload: dict, rerun: dict | None = None,
         "the request, or the generated sentence was too vague to be a "
         "request at all (many mention a document or link that was never "
         "attached, and the model asks for it instead of picking a skill).",
-        "- TIMEOUT means the call ran past the budget, not that it failed: two "
-        "of the eight timeouts passed on a second run with a longer budget.",
+        "- TIMEOUT and ERROR leave the routing result unknown. MIXED retains trials that disagree.",
         "",
         "Reproduce: `python docs/skill-capacity-audit/trigger_sweep.py run "
         "--cases docs/skill-capacity-audit/trigger-cases.json "
@@ -542,7 +569,7 @@ def main(argv=None) -> int:
                    help="comma-separated skill names to regenerate")
     g.set_defaults(func=cmd_generate)
 
-    m = sub.add_parser("merge", help="fold several runs into one best-evidence file")
+    m = sub.add_parser("merge", help="aggregate trials without selecting the best run")
     m.add_argument("--base", required=True)
     m.add_argument("--extra", default="", help="comma-separated extra result files")
     m.add_argument("--out", required=True)
@@ -562,11 +589,15 @@ def main(argv=None) -> int:
     r.add_argument("--md", default=str(HERE / "trigger-report.md"))
     r.add_argument("--workers", type=int, default=6)
     r.add_argument("--timeout", type=int, default=180)
+    r.add_argument("--bind-store", type=Path, help="operator-confirmed active store to fingerprint before and after")
     r.add_argument("--limit", type=int, default=0)
     r.set_defaults(func=cmd_run)
 
     args = ap.parse_args(argv)
-    return args.func(args)
+    try:
+        return args.func(args)
+    except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+        ap.error(str(error))
 
 
 if __name__ == "__main__":
