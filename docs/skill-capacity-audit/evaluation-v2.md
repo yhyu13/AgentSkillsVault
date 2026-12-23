@@ -46,10 +46,11 @@ python -B $eval --out .scratch/eval --date vault --self-check --check-padding
 
 ### 1. 先复核可执行性
 
-只有显式指定 `--run-unittest` 才运行目标包测试。它会用当前账户权限执行代码，Python 的 `-I` 不提供系统沙箱。务必先检查测试及其导入。超时为 60 秒。测试为零、跳过、失败、异常、进程崩溃或测试导致包内容变化都不能当作通过。
+只有显式指定 `--run-unittest` 才运行目标包测试。参数以技能目录为起点。下例运行[萃取器的包内测试](../../SKILL/agents/tier2/expert-thinking-distiller/scripts/test_distiller.py)。它会用当前账户权限执行代码，Python 的 `-I` 不提供系统沙箱。务必先检查测试及其导入。超时为 60 秒。测试为零、跳过、失败、异常、进程崩溃或测试导致包内容变化都不能当作通过。
 
 ```powershell
-python -B $eval --explain expert-thinking-distiller --run-unittest scripts/test_distiller.py --out .scratch/eval --date smoke
+$testFile = Join-Path 'scripts' 'test_distiller.py'
+python -B $eval --explain expert-thinking-distiller --run-unittest $testFile --out .scratch/eval --date smoke
 ```
 
 这是一个已知反例。在 `3e44644` 的分层目录中，盲评工具测试通过，`test_structure_guards` 依赖的同级样本找不到，命令退出 1。把 Vault 内同名技能放到同级，仍缺 11 个配套文件。详见 [候选 84](../../SKILL_CANDIDATES.md)。静态覆盖 10/10 不会清除该失败。
