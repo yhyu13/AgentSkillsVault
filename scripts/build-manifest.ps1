@@ -24,7 +24,8 @@ param(
   [string]$OutFile = '',            # write the manifest here instead (freshness probe)
   [switch]$Quiet,
   [string]$Mode = '',               # 'skills' (default) or 'hubs' (22 aggregated front doors)
-  [string]$HoldbackOut = ''         # write the hold-back list here instead
+  [string]$HoldbackOut = '',        # write the hold-back list here instead
+  [string]$PreviewV2 = ''           # optional NEW directory for a v2 what-if run only
 )
 
 $ErrorActionPreference = 'Continue'
@@ -120,6 +121,7 @@ $HostSkills = @()
 # 通用 `skills`——`SKILL/software-development/mattpocock/skills/...`、
 # `SKILL/video/tier2/video-use/skills/`、pstack 的 `references/upstream/.../skills`
 # 都是真正在用的路径，通用匹配会把它们一起吞掉。
+
 $skipDirs = '[\\/](\.git|\.github|\.changeset|\.claude-plugin|\.out-of-scope|\.cindy-worktrees|\.worktrees|\.scratch|node_modules|archived|vendor|docs|examples|DISTILLED|TEMPLATE[A-Za-z0-9_-]*)[\\/]|[\\/]tier\d[\\/][^\\/]+[\\/]skills[\\/]'
 
 $curated = @{}
@@ -227,6 +229,20 @@ if (-not $NoBandFilter) {
   }
 }
 
+# Keep the published rollout reproducible. Never overwrite the live manifest
+# or holdback when previewing a different rubric.
+$scoreRubric = 'v1'
+if ($PreviewV2) {
+  if ($OutFile -or $HoldbackOut -or $effectiveShare -le 0 -or $scopeMode -ne 'skills') {
+    throw 'PreviewV2 requires relative ranking and owns both output paths.'
+  }
+  $preview = [System.IO.Path]::GetFullPath($PreviewV2)
+  if (Test-Path -LiteralPath $preview) { throw 'PreviewV2 requires a new directory.' }
+  [void](New-Item -Path $preview -ItemType Directory -ErrorAction Stop)
+  $OutFile = Join-Path $preview 'install-manifest.txt'
+  $scoreRubric = 'v2'
+}
+
 $excluded = @{}
 if ($effectiveShare -gt 0) {
   # --- relative ranking inside each category --------------------------------
@@ -234,7 +250,7 @@ if ($effectiveShare -gt 0) {
   $scoresScript = Join-Path $PSScriptRoot 'install_scores.py'
   if (Test-Path -LiteralPath $scoresScript) {
     $py = if ($env:PYTHON) { $env:PYTHON } else { 'python' }
-    $jsonLines = & $py $scoresScript --json 2>$null
+    $jsonLines = & $py $scoresScript --json --rubric $scoreRubric --root (Join-Path $Vault "SKILL") 2>$null
     if ($LASTEXITCODE -ne 0) {
       throw ("install_scores.py failed (exit {0}); install scope cannot be computed. " -f $LASTEXITCODE) +
             'Fix the scorer rather than falling back to a band rule that hides the problem.'
@@ -246,6 +262,15 @@ if ($effectiveShare -gt 0) {
     }
   }
 
+  if ($scores.Count -gt 0 -and $curated.Count -eq 0) {
+    throw 'The evaluator found skills but manifest discovery returned no curated entries.'
+  }
+  if ($PreviewV2) {
+    $missing = @($curated.Keys | Where-Object { -not $scores.ContainsKey($_) })
+    if ($missing.Count -or $scores.Count -ne $curated.Count) {
+      throw 'Preview inventory differs from the curated manifest. Check scoring and discovery.'
+    }
+  }
   $byCat = @{}
   foreach ($r in $winner.Values) {
     if ($r.Kind -ne 'curated') { continue }
@@ -377,6 +402,7 @@ $lines.Add('#   * a skill must appear here to be installed; unlisted skills are 
   $lines.Add('#')
   if ($effectiveShare -gt 0) {
     $lines.Add('# INSTALL SCOPE: per category, the top {0:P0} of curated skills by selection score.' -f $effectiveShare)
+    if ($PreviewV2) { $lines.Add('# PREVIEW v2 only. Static signals plus version-matched evidence.') }
     $lines.Add('# Score = capacity (scripts/install_scores.py) + behavioural/quality evidence;')
     $lines.Add('# a behavioural PASS is always installed. Set keepSharePerCategory to 0 to install everything.')
     $lines.Add('# Skills below the cut are listed as comments at the end of this file, with their score.')

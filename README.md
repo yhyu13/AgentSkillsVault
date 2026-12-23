@@ -391,6 +391,11 @@ python scripts/skills_lock.py --check   # fail on drift, on lost provenance, or 
 58 of 125 installed skills still have no resolvable provenance row (2026-11-13 baseline);
 `--check` fails when that number *grows*, and `--strict` fails while it is non-zero.
 
+### Skill evaluation
+
+Run `python docs/skill-capacity-audit/score_skills.py --explain expert-thinking-distiller` for a review card.
+[Evaluation v2](docs/skill-capacity-audit/evaluation-v2.md) covers instruction checks, local tests, routing history, independent reviews and paired outcomes.
+
 ### Store audit
 
 `scripts/verify-install.ps1` proves each manifest entry is present in the primary store and
