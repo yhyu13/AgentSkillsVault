@@ -244,6 +244,13 @@ if ($PreviewV2) {
 }
 
 $excluded = @{}
+$pinned = @{}
+if ($null -ne $scope -and $null -ne $scope.pinnedSkills) {
+  foreach ($p in @($scope.pinnedSkills)) {
+    $pn = ([string]$p).Trim()
+    if ($pn) { $pinned[$pn] = $true }
+  }
+}
 if ($effectiveShare -gt 0) {
   # --- relative ranking inside each category --------------------------------
   $scores = @{}
@@ -331,6 +338,11 @@ if ($effectiveShare -gt 0) {
       }
     }
   }
+}
+
+# Explicit pins: named skills survive the share cut (install-scope.json -> pinnedSkills).
+foreach ($p in @($pinned.Keys)) {
+  if ($excluded.ContainsKey($p)) { $excluded.Remove($p) }
 }
 
 $out = if ($OutFile) { $OutFile } else { Join-Path $Vault 'scripts\install-manifest.txt' }
