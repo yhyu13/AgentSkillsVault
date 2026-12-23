@@ -15,7 +15,7 @@ Application feature work, game code, or writing tasks.
 ## How to route
 Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
 
-Leaf count: 27
+Leaf count: 28
 
 | Leaf skill | Vault path | Trigger |
 |---|---|---|
@@ -30,6 +30,7 @@ Leaf count: 27
 | <code>colleague-yuhang</code> | <code>SKILL/agents/tier4/colleague-yuhang/SKILL.md</code> | 按俞航（心动 XD 引擎工程师）的方式判断和推进火炬打包效率与渲染链路的活儿：要实测数据、拒绝 mock、先稳定版、授权极简。 |
 | <code>dsh-delegate</code> | <code>SKILL/agents/tier0/dsh-delegate/SKILL.md</code> | Use when a task passes the quantified fit gate for delegating to the local DeepSeek Harness cli-work |
 | <code>expert-team-orchestration</code> | <code>SKILL/agents/tier0/expert-team-orchestration/SKILL.md</code> | 把一件跨领域、要整合交付的活，设计成"团长 + 独立上下文成员 + 阶段闸门"的专家团，并用机检规则验收规格。Use when 用户要搭专家团 / 多智能体团队 / AI 专家团、要复刻某个产品的"召 |
+| <code>expert-thinking-distiller</code> | <code>SKILL/agents/tier2/expert-thinking-distiller/SKILL.md</code> | 从专家技术文、复盘或决策记录萃取可迁移的专业技能。用于逐段拆解、把旧 Skill 改成可取证和人工评审的结构，以及设计同模型匿名对照。普通摘要或单次故障排查不用本技能。 |
 | <code>goal-persistence</code> | <code>SKILL/agents/tier3/goal-persistence/SKILL.md</code> | Design or implement a persistent goal: an objective that keeps an agent working across turns, sessio |
 | <code>harness-evidence-loop</code> | <code>SKILL/agents/tier0/harness-evidence-loop/SKILL.md</code> | 用于改进反复返工的多模态或产物型 Agent harness：从轨迹找出哪里在猜，用可定位的观察工具补证据，把能力做成可开关插件，并在固定模型、输入和盲评口径下做单变量消融。Use when rede |
 | <code>harness-slimming-eval</code> | <code>SKILL/agents/tier0/harness-slimming-eval/SKILL.md</code> | Evaluate whether simplifying an agent harness improves verified task cost without weakening capabili |

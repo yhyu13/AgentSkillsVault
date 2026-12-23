@@ -42,6 +42,7 @@ domain-modeling|tier2|software-development
 doubaofeishu_ui-design-system|tier2|design
 elevenlabs-tts|tier2|video
 engine-project-agent-v2|tier3|game-dev
+expert-thinking-distiller|tier2|agents
 ffmpeg|tier2|video
 game-archetype-classifier|tier4|game-dev
 game-art-director|tier3|game-dev

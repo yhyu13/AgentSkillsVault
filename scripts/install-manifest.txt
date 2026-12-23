@@ -302,6 +302,7 @@ xlsx|vendor/anthropics-skills/skills/xlsx|A
 # doubaofeishu_ui-design-system|SKILL/design/tier2/doubaofeishu_ui-design-system|B|band=tier2|category=design|select=7.3|capacity=7.3|behavioural=-
 # elevenlabs-tts|SKILL/video/tier2/elevenlabs-tts|B|band=tier2|category=video|select=7.5|capacity=7.5|behavioural=-
 # engine-project-agent-v2|SKILL/game-dev/tier3/engine-project-agent-v2|A|band=tier3|category=game-dev|select=6.65|capacity=6.65|behavioural=-
+# expert-thinking-distiller|SKILL/agents/tier2/expert-thinking-distiller|A|band=tier2|category=agents|select=7.15|capacity=7.15|behavioural=-
 # ffmpeg|SKILL/video/tier2/ffmpeg|B|band=tier2|category=video|select=7.0|capacity=7.0|behavioural=-
 # game-archetype-classifier|SKILL/game-dev/tier4/game-archetype-classifier|B|band=tier4|category=game-dev|select=5.5|capacity=5.5|behavioural=-
 # game-art-director|SKILL/game-dev/tier3/game-art-director|B|band=tier3|category=game-dev|select=6.45|capacity=6.45|behavioural=-

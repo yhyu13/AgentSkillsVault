@@ -1113,6 +1113,7 @@ fork 原因：harness 预算不够时先砍 description 尾巴，首行必须自
 
 |---|---|---|
 
+| expert-thinking-distiller | repo (GitLab) | `git.xindong.com/rqs/ai_workflow` @ `05c302e9922ef8b4187ea3804b2ac7f2543de847`，分支 `skill/yuhang-expert-distiller-1223`，目录 `expert-thinking-distiller/`。逐段提炼专家决策方法，含交付契约、结构检查和同模型匿名对照。原样同步 6 个文件。运行上游结构测试须在同级提供同一提交的 `colleague-ue-tech-planner` 样本，日常调用无需该样本。 |
 | agent-memory-eval | local（2026-11-28 本地编写） | 给 agent 记忆系统出可复现成绩单：冻结夹具 → 五类能力出题（抽取/跨会话/更新/时间/弃答）→ 配对条件（A 原话检索、B 加日记注入、C 加整理页）→ 三层指标（Recall@k、上下文成本、正确率与弃答校准）→ SKILL/agents/tier2/agent-memory-eval/scripts/score.mjs 配对 bootstrap 区间。核心纪律含「换条件必须换新会话」（2026-11-28 实测同会话会串历史）、判官与答题模型不同族并抽 <u>10%</u> 人工复核。容量分 7.25，落位 SKILL/agents/tier2/agent-memory-eval；源目录 C:/Git-repo-my/个人成长/skills/agent-memory-eval。 |
 
 
