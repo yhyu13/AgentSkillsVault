@@ -1,8 +1,8 @@
 # 质量评审口径（与容量分并列，不互相替代）
 
-`score_skills.py` 量的是**包的形状**：frontmatter 齐不齐、正文多长、`references/` 在不在、链接断没断。它叫容量分（capacity），最高 10.00。它衡量不了一件事：这个 skill 读了之后**照着做能不能成**。
+[评估 v2](evaluation-v2.md) 把静态覆盖、包内自测、触发记录、人工评审和任务对照分开。`score_skills.py` 输出的 10 分只表示静态清单命中。旧版的篇幅、标题数和载荷数量只在 `--rubric v1` 中计分。
 
-本库此前只有容量分。个人成长那边的 `agent-skill-vote` 账本已经跑了一套质量评审，这里把它接进来，两个数并排显示，不让 10.00 被读成「好」。
+这份口径用于人工评审。请先保留 `--explain` 给出的 `package_sha256`，在同一版本上独立取证。署名、日期、材料来源和具体观察都须来自实际评审。
 
 ## 七个维度
 
@@ -55,7 +55,7 @@ python docs/skill-capacity-audit/score_skills.py --root ~/.agents/skills \
   --out /tmp/audit --date 2026-11-18
 ```
 
-输出多两列：`quality`、`quality_verdict`；没评审过的留空，**不是 0**。`meta.quality` 会单列「容量 ≥9 但评审 <8」的清单——那批 skill 是分层最可疑的地方。
+v2 仅将版本一致的评审写入 `quality` 和 `quality_verdict`。上面的旧台账没有版本指纹，分数保留在 `quality_history`，`quality_state` 为 `unversioned`。已有指纹但内容变动的评审标为 `stale`。禁止用今天的指纹倒填过去的评审。`meta.quality` 中的高静态分与低人工分冲突清单只统计当前版本。
 
 ## 为什么两个数不能合成一个
 

@@ -1,21 +1,7 @@
 #!/usr/bin/env python3
-"""
-Skill capacity / completeness auditor.
-
-Scores every installed skill 0-10 on five objective dimensions and writes
-a full CSV + markdown report.  No vibes: every point is derived from a
-measurable property of the skill package on disk.
-
-Dimensions (max points)
-  A. Contract & metadata   0-3   frontmatter valid, name==dir, description
-                                  has substance + trigger cue, version/license
-  B. Instruction depth     0-2   SKILL.md size, headings, code blocks
-  C. Payload richness      0-2   references/ scripts/ templates|assets|examples
-  D. Link integrity        0-2   every referenced relative path must exist
-  E. Hygiene / executability 0-1 no TODO/placeholder markers, real scripts
-
-Usage:  python score_skills.py --root <skills-dir> [--vault <vault-dir>]
-                                --out <out-dir> [--date YYYY-MM-DD]
+"""Static Skill audit. v2 reports independently verifiable signals and evidence
+states. --rubric v1 reproduces the historical capacity score for distribution.
+See evaluation-v2.md for interpretation, review and paired experiments.
 """
 import argparse
 import csv
@@ -24,10 +10,21 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sys
-from collections import defaultdict
+import tempfile
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
+from statistics import median
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import capacity_v2 as v2  # noqa: E402
+import eval_evidence as evidence  # noqa: E402
+from render_report import render  # noqa: E402
+sys.path.pop(0)
 
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.S)
 PAYLOAD_DIRS = ("references", "scripts", "templates", "assets", "examples",
@@ -202,7 +199,13 @@ def is_allowed(skill: str, ref: str, rules):
     return False
 
 
-def audit(skill_dir: Path, vault_dir: Path = None, vault_rel: str = None, allow=()):
+def audit(skill_dir: Path, vault_dir: Path = None, vault_rel: str = None, allow=(), rubric="v2"):
+    if rubric == "v2":
+        return v2.analyze(skill_dir, parse_frontmatter, collect_refs,
+                          lambda ref: is_allowed(skill_dir.name, ref, allow))
+    if rubric != "v1":
+        raise ValueError("unknown rubric")
+    # v1 is frozen so historical reports, installation and tiering are reproducible.
     skill_md = skill_dir / "SKILL.md"
     raw = read_text(skill_md)
     fm, body = parse_frontmatter(raw)
@@ -315,12 +318,38 @@ def audit(skill_dir: Path, vault_dir: Path = None, vault_rel: str = None, allow=
     }
 
 
+def padding_probe(row, allow):
+    """An unchanged score must survive a real file edit, not a mocked length."""
+    source = Path(row["path"])
+    old = audit(source, allow=allow, rubric="v1")
+    with tempfile.TemporaryDirectory() as directory:
+        target = Path(directory) / source.name
+        shutil.copytree(source, target, symlinks=True, ignore=shutil.ignore_patterns(*v2.NOISE_NAMES))
+        entry = target / "SKILL.md"
+        if entry.is_symlink():
+            raise ValueError("refusing to pad a symlink")
+        padding = "\n\n# A\n## B\n### C\n" + "啊" * 5000 + "\n" + "```\n" * 4
+        with entry.open("ab") as handle:
+            handle.write(padding.encode("utf-8"))
+        padded = audit(target, allow=allow)
+        legacy = audit(target, allow=allow, rubric="v1")
+    axes = sorted({axis for axis, _, _ in v2.CHECKS.values()})
+    return legacy["score"] > old["score"], [axis for axis in axes if padded[axis] != row[axis]]
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", required=True, help="skills dir (canonical store)")
+    ap.add_argument("--root", help="skills directory (default: recursive Vault SKILL/)")
+    ap.add_argument("--rubric", choices=("v1", "v2"), default="v2")
+    ap.add_argument("--explain", metavar="SKILL", help="one v2 review card as JSON on stdout")
+    ap.add_argument("--run-unittest", metavar="PATH",
+                    help="explicitly RUN one trusted package-relative Python test file, unsandboxed (60s)")
+    ap.add_argument("--trial-dir", type=Path, help="paired plan, protocol, trials, evidence and proof objects")
     ap.add_argument("--vault", default="", help="vault dir (to map vault paths)")
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--date", default="2026-01-01")
+    ap.add_argument("--out", help="write CSV + meta here (optional with --explain)")
+    ap.add_argument("--date", default=date.today().isoformat())
+    ap.add_argument("--check-padding", action="store_true",
+                    help="append empty structure to temporary copies and fail on any v2 axis change")
     ap.add_argument("--jobs", type=int, default=min(16, os.cpu_count() or 4),
                     help="parallel workers (1 = serial)")
     ap.add_argument("--serial", action="store_true", help="force one worker")
@@ -340,13 +369,30 @@ def main():
                     help="visibility tiers; tier-B skills are hidden, not untested")
     args = ap.parse_args()
 
-    root = Path(args.root)
+    if not (args.out or args.explain):
+        ap.error("specify --out or --explain")
+    if (args.explain or args.check_padding) and args.rubric != "v2":
+        ap.error("--explain and --check-padding require --rubric v2")
+    if (args.trial_dir or args.run_unittest) and not args.explain:
+        ap.error("--trial-dir and --run-unittest require --explain SKILL")
+    if not re.fullmatch(r"[\w.-]+", args.date):
+        ap.error("--date must be a filename label")
+    root = Path(args.root) if args.root else HERE.parents[1] / "SKILL"
+    if not root.is_dir():
+        ap.error(f"not a skills directory: {root}")
+    if args.rubric == "v2" and root.resolve() == (HERE.parents[1] / "SKILL").resolve():
+        # Show legacy observations as history, never as a measured current version.
+        args.behavioral = args.behavioral or HERE / "2026-11-18-trigger-merged.json"
+        args.quality = args.quality or HERE / "2026-11-18-quality-ledger.json"
     vault = Path(args.vault) if args.vault else None
-    out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
+    out = Path(args.out) if args.out else None
 
     allow = () if args.no_allow else load_allow(args.allow or ALLOW_FILE)
-    if args.recursive:
+    if args.rubric == "v2" and (args.recursive or not args.root):
+        skills = sorted(v2.discover(root), key=lambda p: p.as_posix())
+    elif args.rubric == "v2" and (root / "SKILL.md").is_file():
+        skills = [root.resolve()]
+    elif args.recursive or not args.root:
         skip_parts = {".git", "vendor", "docs", "TEMPLATE", "archived",
                       "node_modules", ".github"}
         skills = sorted({sm.parent for sm in root.rglob("SKILL.md")
@@ -356,6 +402,18 @@ def main():
         skills = sorted([p for p in root.iterdir()
                          if p.is_dir() and (p / "SKILL.md").is_file()],
                         key=lambda p: p.name.lower())
+
+    if args.explain:
+        skills = [p for p in skills if p.name == args.explain]
+    if not skills:
+        ap.error(f"no matching SKILL.md in {root}")
+    if args.rubric == "v2":
+        destination = out.resolve() if out else None
+        if destination and any(destination.is_relative_to(p.resolve()) for p in skills):
+            ap.error("write reports outside the packages under review")
+        duplicate = [k for k, n in Counter(p.name for p in skills).items() if n > 1]
+        if duplicate:
+            ap.error("ambiguous skill names: " + ", ".join(duplicate))
 
     # vault path map (skill name -> category/name)
     vmap = {}
@@ -367,9 +425,9 @@ def main():
 
     def audit_all(jobs):
         if jobs <= 1:
-            return [audit(p, vault, vmap.get(p.name), allow) for p in skills]
+            return [audit(p, vault, vmap.get(p.name), allow, args.rubric) for p in skills]
         with ThreadPoolExecutor(max_workers=jobs) as ex:
-            return list(ex.map(lambda p: audit(p, vault, vmap.get(p.name), allow), skills))
+            return list(ex.map(lambda p: audit(p, vault, vmap.get(p.name), allow, args.rubric), skills))
 
     jobs = 1 if args.serial else max(1, args.jobs)
     rows = audit_all(jobs)
@@ -380,7 +438,16 @@ def main():
             print("SELF-CHECK FAILED: parallel != serial", file=sys.stderr)
             return 1
         print("SELF-CHECK PASS: %d skills, serial == parallel(jobs=%d)"
-              % (len(oracle), jobs))
+              % (len(oracle), jobs), file=sys.stderr)
+    padding = None
+    if args.check_padding:
+        with ThreadPoolExecutor(max_workers=min(jobs, 4)) as pool:
+            probes = list(pool.map(lambda row: padding_probe(row, allow), rows))
+        padding = {"tested": len(rows), "v1_inflated": sum(raised for raised, _ in probes),
+                   "v2_changed": {r["skill"]: axes for r, (_, axes) in zip(rows, probes) if axes}}
+        print(json.dumps(padding, ensure_ascii=False), file=sys.stderr)
+        if padding["v2_changed"]:
+            return 1
     for r in rows:
         r["vault_path"] = str(vmap.get(r["skill"], ""))
 
@@ -393,18 +460,48 @@ def main():
         r["duplicate_of"] = "; ".join(
             x for x in dups.get(r["body_hash"], []) if x != r["skill"])
 
-    # Behavioural tag before the CSV is written, not after: a column that only
-    # shows up in meta.json is invisible to every CSV consumer.
-    beh = load_behavioral(args.behavioral) if args.behavioral else {}
-    tiers = load_tiers(args.tiers) if args.behavioral else {}
-    quality = load_quality(args.quality) if args.quality else {}
-    for r in rows:
-        r["behavioral"] = behavioural_tag(r["skill"], beh, tiers)
-        q = quality.get(r["skill"]) or {}
-        r["quality"] = q.get("quality", "")
-        r["quality_verdict"] = q.get("verdict", "")
+    tiers = load_tiers(args.tiers)
+    status, experiment, tests = 0, None, None
+    if args.rubric == "v1":
+        beh = load_behavioral(args.behavioral)
+        quality = load_quality(args.quality)
+        for r in rows:
+            r["behavioral"] = behavioural_tag(r["skill"], beh, tiers if args.behavioral else {})
+            q = quality.get(r["skill"]) or {}
+            r["quality"] = q.get("quality", "")
+            r["quality_verdict"] = q.get("verdict", "")
+    else:
+        routing = evidence.load_records(args.behavioral, "results")
+        reviews = evidence.load_records(args.quality, "entries")
+        for r in rows:
+            evidence.attach(r, routing, reviews)
+            verdict = r["routing_verdict"]
+            r["behavioral"] = ("mixed" if verdict == "MIXED" else
+                               BEHAVIOURAL_TAGS.get(verdict) or behavioural_tag(r["skill"], {}, tiers))
+        quality = {r["skill"]: r for r in rows if r["quality_state"] == "current"}
+        if args.trial_dir:
+            status, experiment = evidence.paired(args.trial_dir, rows[0]["package_sha256"])
+            rows[0]["task_state"] = experiment["stage"] + "/" + experiment["status"]
+        if args.run_unittest:
+            tests = evidence.run_tests(skills[0], args.run_unittest, rows[0]["package_sha256"], v2.snapshot)
+            rows[0]["test_state"] = tests["state"]
+            if tests["state"] != "passed":
+                status = status or 1
 
     rows.sort(key=lambda r: (r["score"], r["skill"]))
+    if args.explain:
+        row = rows[0]
+        signals = json.loads(row["signals"])
+        card = {**row, "signals": signals,
+                "checks": [{"id": key, "axis": axis, "question": label, "max": pts,
+                            "points": pts if key in signals else 0, "evidence": signals.get(key)}
+                           for key, (axis, pts, label) in v2.CHECKS.items()],
+                "experiment": experiment, "unittest": tests, "padding": padding,
+                "scope": "Static signals only. A missing match needs review. No task gain inferred."}
+        print(json.dumps(card, indent=2, ensure_ascii=False))
+        if out is None:
+            return status
+    out.mkdir(parents=True, exist_ok=True)
     csv_path = out / f"{args.date}-capacity-scores.csv"
     with csv_path.open("w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
@@ -413,10 +510,12 @@ def main():
 
     meta = {
         "date": args.date,
+        "rubric": args.rubric,
         "root": str(root),
         "skills": len(rows),
         "avg": round(sum(r["score"] for r in rows) / len(rows), 2),
-        "median": rows[len(rows) // 2]["score"],
+        "median": (rows[len(rows) // 2]["score"] if args.rubric == "v1"
+                   else median(r["score"] for r in rows)),
         "min": rows[0]["score"],
         "max": rows[-1]["score"],
         "dup_groups": len(dups),
@@ -436,10 +535,31 @@ def main():
                         for k in sorted(set(r["behavioral"] for r in rows))}
                        if args.behavioral else "not measured"),
     }
+    if args.rubric == "v2":
+        meta.update(routing_state=dict(Counter(r["routing_state"] for r in rows)),
+                    quality_state=dict(Counter(r["quality_state"] for r in rows)),
+                    task_state=dict(Counter(r["task_state"] for r in rows)),
+                    test_state=dict(Counter(r["test_state"] for r in rows)),
+                    incomplete=[r["skill"] for r in rows if r["skipped_documents"]])
+        if experiment:
+            meta["experiment"] = experiment
+        if tests:
+            meta["unittest"] = tests
+        if padding:
+            meta["padding"] = padding
     (out / f"{args.date}-capacity-meta.json").write_text(
         json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps(meta, indent=2, ensure_ascii=False))
+    if args.rubric == "v2":
+        report = out / f"{args.date}-capacity-audit.md"
+        report.write_text("\n".join(render(meta, rows)) + "\n", encoding="utf-8")
+    if not args.explain:
+        print(json.dumps(meta, indent=2, ensure_ascii=False))
+    return status
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (ValueError, OSError, RecursionError) as error:
+        print(f"Audit failed: {error}", file=sys.stderr)
+        sys.exit(2)
