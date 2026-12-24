@@ -229,8 +229,6 @@ AgentSkillsVault/
 ├── SKILL/
 │   ├── <category>/tier<N>/<skill>/SKILL.md
 │   └── …                             curated skills, 246 as of 2026-11-11
-├── TEMPLATE/                         agent workflow template (submodule)
-├── TEMPLATE-GOVERNANCE/              template + multi-agent governance (submodule)
 ├── vendor/<repo>/                    upstream submodules, re-add source only
 ├── docs/                             audits, governance docs, reports
 ├── scripts/                          manifest build / sync / verify / policy gate
