@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Static Skill audit. v2 reports independently verifiable signals and evidence
-states. --rubric v1 reproduces the historical capacity score for distribution.
-See evaluation-v2.md for interpretation, review and paired experiments.
+"""Skill Eval v3 reports evidence maturity separately from static coverage.
+See evaluation-v3.md. Use --rubric v2 for static coverage and --rubric v1
+to reproduce the historical distribution score.
 """
 import argparse
 import csv
@@ -24,6 +24,9 @@ sys.path.insert(0, str(HERE))
 import capacity_v2 as v2  # noqa: E402
 import eval_evidence as evidence  # noqa: E402
 from render_report import render  # noqa: E402
+import eval_v3 as v3  # noqa: E402
+import expert_design  # noqa: E402
+import case_inventory  # noqa: E402
 sys.path.pop(0)
 
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.S)
@@ -75,7 +78,12 @@ def parse_frontmatter(text: str):
     return data, body
 
 
-def collect_refs(text: str):
+# Avoid treating the "agents/" suffix in "managed-agents/" as a root path.
+# Preserve the original v1 distribution reader.
+TOKEN_PATH_RE = re.compile(BARE_PATH_RE.pattern.replace(r"[\w/]", r"[\w/-]"))
+
+
+def collect_refs(text: str, *, whole_token=False):
     refs = set()
     for m in MD_LINK_RE.finditer(text):
         t = m.group(1).strip()
@@ -85,7 +93,7 @@ def collect_refs(text: str):
         if "://" in t:          # autolink with angle brackets / bare URL
             continue
         refs.add(t.split("#")[0])
-    for rx in (CODE_PATH_RE, BARE_PATH_RE):
+    for rx in (CODE_PATH_RE, TOKEN_PATH_RE if whole_token else BARE_PATH_RE):
         for m in rx.finditer(text):
             refs.add(m.group(1))
     cleaned = set()
@@ -201,7 +209,7 @@ def is_allowed(skill: str, ref: str, rules):
 
 def audit(skill_dir: Path, vault_dir: Path = None, vault_rel: str = None, allow=(), rubric="v2"):
     if rubric == "v2":
-        return v2.analyze(skill_dir, parse_frontmatter, collect_refs,
+        return v2.analyze(skill_dir, parse_frontmatter, lambda text: collect_refs(text, whole_token=True),
                           lambda ref: is_allowed(skill_dir.name, ref, allow))
     if rubric != "v1":
         raise ValueError("unknown rubric")
@@ -340,8 +348,15 @@ def padding_probe(row, allow):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", help="skills directory (default: recursive Vault SKILL/)")
-    ap.add_argument("--rubric", choices=("v1", "v2"), default="v2")
-    ap.add_argument("--explain", metavar="SKILL", help="one v2 review card as JSON on stdout")
+    ap.add_argument("--rubric", choices=("v1", "v2", "v3"), default="v3")
+    ap.add_argument("--explain", metavar="SKILL", help="one review card as JSON on stdout")
+    ap.add_argument("--with-agent-card", action="store_true",
+                    help="assess the exact package plus its runtime card, never the bare package")
+    ap.add_argument("--vendor-root", type=Path, help="read only manifest-listed external skills from this vendor directory")
+    ap.add_argument("--export-design", action="store_true", help="write author and reviewer cards under --out")
+    ap.add_argument("--evidence-dir", type=Path, help="verify an external, signed trial for --explain")
+    ap.add_argument("--require-level", choices=[f"L{i}" for i in range(1, 6)],
+                    help="fail if blocked or below this evidence level")
     ap.add_argument("--run-unittest", metavar="PATH",
                     help="explicitly RUN one trusted package-relative Python test file, unsandboxed (60s)")
     ap.add_argument("--trial-dir", type=Path, help="paired plan, protocol, trials, evidence and proof objects")
@@ -371,8 +386,23 @@ def main():
 
     if not (args.out or args.explain):
         ap.error("specify --out or --explain")
-    if (args.explain or args.check_padding) and args.rubric != "v2":
-        ap.error("--explain and --check-padding require --rubric v2")
+    modern = args.rubric != "v1"
+    if args.with_agent_card and (args.rubric != "v3" or not args.explain):
+        ap.error("assess one v3 --explain target with its card")
+    if args.vendor_root and (args.rubric != "v3" or args.root):
+        ap.error("--vendor-root supplements the default v3 Vault scan only")
+    if (args.explain or args.check_padding) and not modern:
+        ap.error("--explain and --check-padding require v2 or v3")
+    if (args.evidence_dir or args.require_level or args.export_design) and args.rubric != "v3":
+        ap.error("evidence gates and design exports require --rubric v3")
+    if args.export_design and not args.out:
+        ap.error("--export-design requires --out")
+    if args.evidence_dir and args.out and Path(args.out).resolve().is_relative_to(args.evidence_dir.resolve()):
+        ap.error("write reports outside the private trial directory")
+    if args.evidence_dir and (not args.explain or args.run_unittest or args.allow or args.trial_dir):
+        ap.error("verify one --explain target without local execution, legacy trials or custom exemptions")
+    if args.require_level and args.allow:
+        ap.error("custom exemptions cannot change the evidence gate")
     if (args.trial_dir or args.run_unittest) and not args.explain:
         ap.error("--trial-dir and --run-unittest require --explain SKILL")
     if not re.fullmatch(r"[\w.-]+", args.date):
@@ -380,7 +410,7 @@ def main():
     root = Path(args.root) if args.root else HERE.parents[1] / "SKILL"
     if not root.is_dir():
         ap.error(f"not a skills directory: {root}")
-    if args.rubric == "v2" and root.resolve() == (HERE.parents[1] / "SKILL").resolve():
+    if modern and root.resolve() == (HERE.parents[1] / "SKILL").resolve():
         # Show legacy observations as history, never as a measured current version.
         args.behavioral = args.behavioral or HERE / "2026-11-18-trigger-merged.json"
         args.quality = args.quality or HERE / "2026-11-18-quality-ledger.json"
@@ -388,9 +418,9 @@ def main():
     out = Path(args.out) if args.out else None
 
     allow = () if args.no_allow else load_allow(args.allow or ALLOW_FILE)
-    if args.rubric == "v2" and (args.recursive or not args.root):
+    if modern and (args.recursive or not args.root):
         skills = sorted(v2.discover(root), key=lambda p: p.as_posix())
-    elif args.rubric == "v2" and (root / "SKILL.md").is_file():
+    elif modern and (root / "SKILL.md").is_file():
         skills = [root.resolve()]
     elif args.recursive or not args.root:
         skip_parts = {".git", "vendor", "docs", "TEMPLATE", "archived",
@@ -403,11 +433,13 @@ def main():
                          if p.is_dir() and (p / "SKILL.md").is_file()],
                         key=lambda p: p.name.lower())
 
+    if args.rubric == "v3" and not args.root:
+        skills.extend(case_inventory.vendor_paths(args.vendor_root or HERE.parents[1] / "vendor"))
     if args.explain:
         skills = [p for p in skills if p.name == args.explain]
     if not skills:
         ap.error(f"no matching SKILL.md in {root}")
-    if args.rubric == "v2":
+    if modern:
         destination = out.resolve() if out else None
         if destination and any(destination.is_relative_to(p.resolve()) for p in skills):
             ap.error("write reports outside the packages under review")
@@ -423,11 +455,14 @@ def main():
                 continue
             vmap.setdefault(sm.parent.name, sm.parent.relative_to(vault))
 
+    def audit_one(path):
+        return audit(path, vault, vmap.get(path.name), allow, "v2" if modern else "v1")
+
     def audit_all(jobs):
         if jobs <= 1:
-            return [audit(p, vault, vmap.get(p.name), allow, args.rubric) for p in skills]
+            return [audit_one(p) for p in skills]
         with ThreadPoolExecutor(max_workers=jobs) as ex:
-            return list(ex.map(lambda p: audit(p, vault, vmap.get(p.name), allow, args.rubric), skills))
+            return list(ex.map(audit_one, skills))
 
     jobs = 1 if args.serial else max(1, args.jobs)
     rows = audit_all(jobs)
@@ -483,11 +518,37 @@ def main():
             status, experiment = evidence.paired(args.trial_dir, rows[0]["package_sha256"])
             rows[0]["task_state"] = experiment["stage"] + "/" + experiment["status"]
         if args.run_unittest:
+            runtime = v2.snapshot(skills[0], exact_bytes=True)[0] if args.rubric == "v3" else None
             tests = evidence.run_tests(skills[0], args.run_unittest, rows[0]["package_sha256"], v2.snapshot)
+            if runtime:
+                tests["runtime_sha256"] = runtime
+                if v2.snapshot(skills[0], exact_bytes=True)[0] != runtime:
+                    tests["state"] = "package_changed"
             rows[0]["test_state"] = tests["state"]
             if tests["state"] != "passed":
                 status = status or 1
 
+    maturity, verified, entries = None, None, {}
+    if args.rubric == "v3":
+        entries = expert_design.catalog()
+        for r in rows:
+            control = dict(r) if args.self_check else None
+            trial_code = status if args.trial_dir else 0
+            verified = v3.classify(r, entries, args.evidence_dir, trial_code, args.with_agent_card)
+            if control is not None:
+                again = v3.classify(control, entries, args.evidence_dir, trial_code, args.with_agent_card)
+                if again != verified or r != control:
+                    raise ValueError(f"evidence changed while auditing {r['skill']}")
+        full = not args.explain and (not args.root or (args.recursive and
+                root.resolve() == (HERE.parents[1] / "SKILL").resolve()))
+        _, vendor_entries = case_inventory.manifest()
+        scope = entries if not args.root else {n: e for n, e in entries.items() if n not in vendor_entries}
+        maturity = v3.summary(rows, scope, full)
+        status = status or v3.gate(rows, args.require_level, maturity["unavailable_packages"])
+        if verified and verified["issues"]:
+            status = 3
+        if args.export_design:
+            expert_design.export_cards(out / "design", rows, entries)
     rows.sort(key=lambda r: (r["score"], r["skill"]))
     if args.explain:
         row = rows[0]
@@ -498,10 +559,17 @@ def main():
                            for key, (axis, pts, label) in v2.CHECKS.items()],
                 "experiment": experiment, "unittest": tests, "padding": padding,
                 "scope": "Static signals only. A missing match needs review. No task gain inferred."}
+        if maturity:
+            item = entries.get(row["skill"])
+            card.update(verified=verified, design=expert_design.design(item) if item else None,
+                        scope="Score is v2 static coverage only. Only the evidence level can certify task results.")
         print(json.dumps(card, indent=2, ensure_ascii=False))
         if out is None:
             return status
     out.mkdir(parents=True, exist_ok=True)
+    if maturity:
+        case_inventory.write_inventory(out / f"{args.date}-evidence-inventory.csv", rows,
+                                       maturity["unavailable_packages"])
     csv_path = out / f"{args.date}-capacity-scores.csv"
     with csv_path.open("w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
@@ -535,7 +603,7 @@ def main():
                         for k in sorted(set(r["behavioral"] for r in rows))}
                        if args.behavioral else "not measured"),
     }
-    if args.rubric == "v2":
+    if modern:
         meta.update(routing_state=dict(Counter(r["routing_state"] for r in rows)),
                     quality_state=dict(Counter(r["quality_state"] for r in rows)),
                     task_state=dict(Counter(r["task_state"] for r in rows)),
@@ -547,9 +615,11 @@ def main():
             meta["unittest"] = tests
         if padding:
             meta["padding"] = padding
+    if maturity:
+        meta.update(maturity=maturity, verified=verified)
     (out / f"{args.date}-capacity-meta.json").write_text(
         json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
-    if args.rubric == "v2":
+    if modern:
         report = out / f"{args.date}-capacity-audit.md"
         report.write_text("\n".join(render(meta, rows)) + "\n", encoding="utf-8")
     if not args.explain:
