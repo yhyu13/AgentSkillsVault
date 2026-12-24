@@ -1,8 +1,8 @@
 {
   "generated_for": "2026-12-18",
   "hub_count": 22,
-  "leaf_count": 388,
-  "assigned_leaf_count": 388,
+  "leaf_count": 389,
+  "assigned_leaf_count": 389,
   "listing_chars": 5752,
   "listing_tokens_3_5": 1643,
   "listing_tokens_4": 1438,
@@ -1522,7 +1522,7 @@
       "description": "Agent loops, guardrails, review capacity, harness slimming, repo governance, skill inspection/distillation, self-improvement, and multi-agent coordination. Use to design or improve agents and skills. Not for app code (hub-software-core).",
       "use_when": "The task is agent architecture, skill maintenance, orchestration, or agent quality.",
       "not_for": "Application feature work, game code, or writing tasks.",
-      "leaf_count": 27,
+      "leaf_count": 28,
       "leaves": [
         {
           "name": "agent-blast-radius-gate",
@@ -1589,6 +1589,12 @@
           "path": "SKILL/agents/tier0/expert-team-orchestration/SKILL.md",
           "category": "agents",
           "band": "tier0"
+        },
+        {
+          "name": "expert-thinking-distiller",
+          "path": "SKILL/agents/tier2/expert-thinking-distiller/SKILL.md",
+          "category": "agents",
+          "band": "tier2"
         },
         {
           "name": "goal-persistence",
@@ -2635,7 +2641,7 @@
     }
   ],
   "category_counts": {
-    "agents": 23,
+    "agents": 24,
     "content": 27,
     "design": 36,
     "devops": 17,

@@ -25,7 +25,8 @@ New-Item -ItemType Directory -Force -Path $Out | Out-Null
 
 $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONUTF8 = '1'
-& py -3 $Scorer --root $SkillRoot --recursive --out $Out --date (Get-Date -Format 'yyyy-MM-dd') --jobs $Jobs | Out-Null
+# Tier thresholds were calibrated for the historical v1 capacity score.
+& py -3 $Scorer --rubric v1 --root $SkillRoot --recursive --out $Out --date (Get-Date -Format 'yyyy-MM-dd') --jobs $Jobs | Out-Null
 $csvPath = Join-Path $Out ((Get-Date -Format 'yyyy-MM-dd') + '-capacity-scores.csv')
 if (-not (Test-Path $csvPath)) { Write-Error "score_skills.py produced no CSV in $Out"; exit 1 }
 
