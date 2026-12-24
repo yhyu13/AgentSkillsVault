@@ -99,11 +99,12 @@ def discover(root):
             yield parent
 
 
-def snapshot(root):
+def snapshot(root, *, exact_bytes=False):
     """Lock-compatible fingerprint and local path index. Never follow internal links.
 
     Read the bytes that will be scored, rather than looking up a potentially stale
     lock entry. No silent omissions of unreadable files. Bound retained text.
+    Use exact_bytes for trial identity only, never for the portable lock.
     """
     entries, available, docs = [], set(), {}
     for folder, dirs, files in os.walk(root, onerror=_fail):
@@ -120,7 +121,9 @@ def snapshot(root):
                 continue
             if not path.is_file():
                 raise ValueError(f"{root.name}: not a regular file: {rel}")
-            data = canonical_file_bytes(path.read_bytes())
+            data = path.read_bytes()
+            if not exact_bytes:
+                data = canonical_file_bytes(data)
             digest = hashlib.sha256(data).hexdigest().upper()
             entries.append((rel, len(data), digest))
             if rel.lower().endswith((".md", ".markdown")):

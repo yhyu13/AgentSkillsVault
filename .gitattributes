@@ -1,0 +1,3 @@
+# The replay reader validates the byte hashes of the frozen plan and protocol.
+/SKILL/agents/tier0/skill-ablation-bench/examples/pilot-plan.json text eol=lf
+/SKILL/agents/tier0/skill-ablation-bench/examples/pilot-protocol.md text eol=lf

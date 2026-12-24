@@ -1,5 +1,7 @@
 # Skill 评估 v2
 
+当前默认入口为 [Skill Eval v3](evaluation-v3.md)。本文保留 v2 的静态诊断与历史记录解释。复跑 v2 时显式传入 `--rubric v2`。
+
 一个技能可以写清所有步骤，同时跑不通自测。先看失败和缺失的证据，再看静态覆盖。判断专业能力时，拿一项真实决策做反例和留出题对照。
 
 ## 开始评估
@@ -8,9 +10,9 @@
 
 ```powershell
 $eval = 'docs/skill-capacity-audit/score_skills.py'
-python -B $eval --explain expert-thinking-distiller
-python -B $eval --explain expert-thinking-distiller --out .scratch/eval --date review
-python -B $eval --out .scratch/eval --date vault --self-check --check-padding
+python -B $eval --rubric v2 --explain expert-thinking-distiller
+python -B $eval --rubric v2 --explain expert-thinking-distiller --out .scratch/eval --date review
+python -B $eval --rubric v2 --out .scratch/eval --date vault --self-check --check-padding
 ```
 
 - **Agent** 读取 `--explain` 的 JSON。`checks` 按项给出分值、上限和位置。`evidence: null` 表示机器没有定位到，先核实原文。不要为了命中词表补空话。
@@ -50,7 +52,7 @@ python -B $eval --out .scratch/eval --date vault --self-check --check-padding
 
 ```powershell
 $testFile = Join-Path 'scripts' 'test_distiller.py'
-python -B $eval --explain expert-thinking-distiller --run-unittest $testFile --out .scratch/eval --date smoke
+python -B $eval --rubric v2 --explain expert-thinking-distiller --run-unittest $testFile --out .scratch/eval --date smoke
 ```
 
 这是一个已知反例。在 `3e44644` 的分层目录中，盲评工具测试通过，`test_structure_guards` 依赖的同级样本找不到，命令退出 1。把 Vault 内同名技能放到同级，仍缺 11 个配套文件。详见 [候选 84](../../SKILL_CANDIDATES.md)。静态覆盖 10/10 不会清除该失败。
@@ -60,7 +62,7 @@ python -B $eval --explain expert-thinking-distiller --run-unittest $testFile --o
 ```powershell
 $d = 'docs/skill-capacity-audit'
 python -B "$d/trigger_sweep.py" merge --base "$d/2026-11-18-trigger-results.json" --extra "$d/2026-11-18-trigger-pass2.json" --out .scratch/eval/merged.json
-python -B $eval --behavioral .scratch/eval/merged.json --out .scratch/eval --date replay
+python -B $eval --rubric v2 --behavioral .scratch/eval/merged.json --out .scratch/eval --date replay
 ```
 
 `trigger_sweep.py run` 可用 `--bind-store` 指定已确认是当前宿主实际读取的目录，运行前后核对包指纹。没有确认就保持未绑定。历史记录不会补签。合并保留所有轮次，同一技能的版本不同则拒绝合并。多次结果有分歧记 `MIXED`，包含超时、执行异常或不同题面的情况。分歧本身不能归因于模型。不同轮次请保留原始 JSON。

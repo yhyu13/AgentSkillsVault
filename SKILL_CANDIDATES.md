@@ -114,6 +114,7 @@
 | 82 | **`edithere` 把 macOS 应用路径写死在正文里，在这台机器上等于不可用**：`/Applications/EditHere.app/Contents/MacOS/edithere-cli` 与 `~/Applications/...` 两条绝对路径出现在 SKILL.md 里，`check_selfcontained.py` 判 ABSOLUTE；该 skill 已装在 store 里，但 Windows 上没有那个 app | 2026-11-18 导入五个「只在 store、不在 vault」的 skill 时发现：其余四个 `check_selfcontained` 全 OK，edithere 报 2 处 ABSOLUTE、共 156 refs。已把它撤回，没有入库 | 要么给正文补「找不到 CLI 时停并说明」的退路，要么按平台标成 macOS-only 并从 `scripts/skill-tiers.txt` 里降为 B；在那之前不入 vault——入库等于把一个本地不可执行的 skill 记成可用 | 待审 |
 | 84 | 技能自测应自带最小样本，避免依赖另一个技能恰好在同目录且版本一致 | Vault `3e44644` 的 `expert-thinking-distiller` 两项自测中，`test_structure_guards` 因样本路径报错。将库内同名技能并排放置仍缺 11 份材料，原配样本可通过 2/2 | `expert-thinking-distiller/scripts/test_distiller.py` 在临时目录生成正例，并保留清空词表、评审表的反例 | 待审 |
 | 85 | 发布前核对入口链接到的附件是否还依赖包外资料 | `3e44644` 的 `grafana-oss/references/config.md:71` 指向包外 `sso.md`，`shuorenhua/references/structures.md:37` 指向缺少的 `evals/benchmark-tiers.md`。v2 通过 `unresolved_at` 定位 | 在各自附件补可访问的权威来源，或随包提供所需材料 | 待审 |
+| 86 | 盲评结论须能回到每名评审的打分表，未评任务单列 | ink-studio-pixel-3d 的 references/eval-log.md 保留两轮分数转录，同时说明原始盲评表缺失、第二题未盲评 | 下次对照由独立保管人留存匿名输出、评审表和解盲映射，公开摘要说明能否复算，不补签历史分数 | 待审 |
 > 注：`dispatch-to-dsh` skill 是 2026-11-04 依用户明确要求（「应该把它内化成一个 skill」）**直接创建**的，未走本队列审核；如需回退或改写，改 `C:\Users\yuhang\.claude\skills\dispatch-to-dsh\SKILL.md`（2026-11-06 起四个 store 的唯一真身；`.kilo` / `.codex` / `.agents` 均为指向它的 junction）。
 
 ## 已采纳并落地的（供追溯）

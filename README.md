@@ -394,7 +394,9 @@ python scripts/skills_lock.py --check   # fail on drift, on lost provenance, or 
 ### Skill evaluation
 
 Run `python docs/skill-capacity-audit/score_skills.py --explain expert-thinking-distiller` for a review card.
-[Evaluation v2](docs/skill-capacity-audit/evaluation-v2.md) covers instruction checks, local tests, routing history, independent reviews and paired outcomes.
+[Skill Eval v3](docs/skill-capacity-audit/evaluation-v3.md) separates L0–L5 evidence levels from static coverage. Add `--export-design --out .scratch/v3` to write separate runtime and reviewer cards.
+[Run a public regression](docs/skill-capacity-audit/case-replay-v3.md) or [prepare an independent trial](docs/skill-capacity-audit/private-trials-v3.md). Keep private tasks and signatures outside the repository.
+[Evaluation v2](docs/skill-capacity-audit/evaluation-v2.md) remains available with `--rubric v2`.
 
 ### Store audit
 

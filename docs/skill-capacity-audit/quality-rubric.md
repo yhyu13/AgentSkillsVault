@@ -1,5 +1,7 @@
 # 质量评审口径（与容量分并列，不互相替代）
 
+当前默认入口为 [Skill Eval v3](evaluation-v3.md)。本文保留 v2 的静态诊断与历史记录解释。复跑 v2 时显式传入 `--rubric v2`。
+
 [评估 v2](evaluation-v2.md) 把静态覆盖、包内自测、触发记录、人工评审和任务对照分开。`score_skills.py` 输出的 10 分只表示静态清单命中。旧版的篇幅、标题数和载荷数量只在 `--rubric v1` 中计分。
 
 这份口径用于人工评审。请先保留 `--explain` 给出的 `package_sha256`，在同一版本上独立取证。署名、日期、材料来源和具体观察都须来自实际评审。
@@ -49,7 +51,7 @@ python docs/skill-capacity-audit/import_quality_ledger.py \
   --out docs/skill-capacity-audit/2026-11-18-quality-ledger.json
 
 # 2. 容量 + 行为 + 质量一起看
-python docs/skill-capacity-audit/score_skills.py --root ~/.agents/skills \
+python docs/skill-capacity-audit/score_skills.py --rubric v2 --root ~/.agents/skills \
   --behavioral docs/skill-capacity-audit/2026-11-18-trigger-merged.json \
   --quality   docs/skill-capacity-audit/2026-11-18-quality-ledger.json \
   --out /tmp/audit --date 2026-11-18

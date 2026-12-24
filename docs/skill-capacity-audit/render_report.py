@@ -66,32 +66,84 @@ def review_card(row, experiment, tests):
 
 def render(meta, rows):
     version = meta.get("rubric", "v1")
-    if version not in ("v1", "v2") or not rows or len(rows) != meta["skills"] or any(r.get("rubric", "v1") != version for r in rows):
+    if version not in ("v1", "v2", "v3") or not rows or len(rows) != meta["skills"] or any(r.get("rubric", "v1") != version for r in rows):
         raise ValueError("CSV and audit metadata disagree")
-    single = len(rows) == 1 and version == "v2"
+    single = len(rows) == 1 and version in ("v2", "v3")
     target = cell(rows[0]["skill"]) if single else "Skill audit"
     yield f"# {target} · {version} · {cell(meta['date'])}"
     yield ""
+    if version == "v3":
+        audit = meta["maturity"]
+        yield "## Evidence maturity"
+        if single:
+            yield ""
+            yield f"Subject `{rows[0]['subject']}` · target `{rows[0]['target_sha256']}`"
+        yield ""
+        yield "L0 draft · L1 entry and dependencies · L2 case replay · L3 human review · L4 measured gain · L5 unseen transfer"
+        yield ""
+        yield " / ".join(f"L{i} · {audit['levels'].get(f'L{i}', 0)}" for i in range(6))
+        yield ""
+        yield f"Public practice drafts · {audit['public_prompts']}. These do not count as verified tasks."
+        if single:
+            r = rows[0]
+            yield ""
+            yield f"Public record · {cell(r['source_kind'])} · {cell(r['source_path'])} · {cell(r['source_limit'])}"
+        else:
+            yield ""
+            yield "Public record index · " + ", ".join(f"{k} {n}" for k, n in sorted(audit["sources"].items()))
+        if audit["unavailable_packages"]:
+            yield "Not run (catalogued but unavailable) · " + ", ".join(map(cell, audit["unavailable_packages"]))
+        yield ""
+        yield "| Skill | Level | Design | Verified cases | Human | Gain | Transfer | Next action |"
+        yield "|---|---|---|---:|---|---|---|---|"
+        for r in sorted(rows, key=lambda x: (x["level"], x["skill"])):
+            values = (r[k] for k in ("skill", "level", "design_state", "verified_cases", "human_review",
+                                      "development", "heldout", "next_action"))
+            yield "| " + " | ".join(map(cell, values)) + " |"
+        yield ""
+        verified = meta.get("verified")
+        if verified:
+            yield "### Replayed evidence"
+            yield ""
+            yield f"Frozen plan `{verified['plan_sha256']}` · {verified['trials']} trials · {verified['proofs']} proof objects"
+            if verified["issues"]:
+                yield "- Blockers · " + ", ".join(f"{k} {n}" for k, n in sorted(verified["issues"].items()))
+            for key, counts in sorted(verified["outcomes"].items()):
+                yield f"- {key} · " + ", ".join(f"{k} {n}" for k, n in sorted(counts.items()))
+            for stage in ("development", "heldout"):
+                result = verified.get(stage, {})
+                if result.get("state") == "measured":
+                    yield ""
+                    yield f"{stage} · {result['families']} independent families · {result['domains']} domains"
+                    for name, contrast in result["contrasts"].items():
+                        yield (f"- {name} · wins {contrast['wins']} / ties {contrast['ties']} / losses {contrast['losses']} "
+                               f"· mean {100 * contrast['mean_delta']:+.2f} pp · one-sided p {contrast['p_one_sided']:.5g}")
+                    for arm, cost in result["total_cost"].items():
+                        yield f"- {arm} · {cost['tokens']} tokens · {cost['latency_ms']} ms"
+            yield ""
+        yield "## Static coverage · v2 diagnostics"
+        yield ""
     if single:
         row = rows[0]
         outcome = row["test_state"]
         if outcome not in ("passed", "unmeasured"):
             yield f"**Local tests require attention ({outcome}).** Inspect the test result before relying on the package."
             yield ""
-        yield f"Static coverage {row['score']}/10. Task evidence · {cell(row['task_state'])}."
+        evidence_label = "Legacy paired evidence" if version == "v3" else "Task evidence"
+        yield f"Static coverage {row['score']}/10. {evidence_label} · {cell(row['task_state'])}."
     else:
         yield (f"Packages audited {len(rows)}. Static mean {meta['avg']}, median {meta['median']}, "
                f"range {meta['min']}–{meta['max']} out of 10.")
     yield ""
     yield "Static checks do not establish correctness, actual use or task improvement."
     yield ""
-    if version == "v2":
+    if version in ("v2", "v3"):
         yield "Each axis has a maximum of 2 points. Unmatched signals need inspection. English and Chinese text patterns can miss equivalents or match incidental language."
         yield ""
         yield "| Evidence | Coverage |"
         yield "|---|---|"
         for axis, label in (("test_state", "Local tests"), ("routing_state", "Trigger trials"),
-                            ("quality_state", "Independent review"), ("task_state", "Paired task outcomes")):
+                            ("quality_state", "Legacy review ledger" if version == "v3" else "Independent review"), ("task_state", "Standalone paired outcomes" if version == "v3" else "Paired task outcomes")):
             states = Counter(r[axis] for r in rows)
             coverage = ", ".join(k if single else f"{k} {n}" for k, n in sorted(states.items()))
             yield f"| {label} | {coverage} |"
