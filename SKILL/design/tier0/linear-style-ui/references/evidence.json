@@ -1,0 +1,65 @@
+{
+  "generated_by": "scripts/measure_tokens.py",
+  "source": "templates/tokens.css (cross-checked against references/tokens.md)",
+  "date": "2026-12-15",
+  "formula": "WCAG 2.1 relative luminance; CIE L* from sRGB D65",
+  "background": "#08090A",
+  "surfaces": {
+    "bg": {
+      "hex": "#08090a",
+      "lstar": 2.4291
+    },
+    "s1": {
+      "hex": "#0f1011",
+      "lstar": 4.6304
+    },
+    "s2": {
+      "hex": "#191a1b",
+      "lstar": 9.1947
+    },
+    "s3": {
+      "hex": "#202122",
+      "lstar": 12.6733
+    },
+    "s4": {
+      "hex": "#28282c",
+      "lstar": 16.2583
+    }
+  },
+  "text": {
+    "text": {
+      "hex": "#f7f8f8",
+      "contrast_on_bg": 18.7299
+    },
+    "text-2": {
+      "hex": "#8a8f98",
+      "contrast_on_bg": 6.1332
+    },
+    "text-3": {
+      "hex": "#767b84",
+      "contrast_on_bg": 4.6847
+    },
+    "text-muted": {
+      "hex": "#62666d",
+      "contrast_on_bg": 3.4549
+    },
+    "text-disabled": {
+      "hex": "#4a4d52",
+      "contrast_on_bg": 2.3483
+    }
+  },
+  "accents": {
+    "accent": {
+      "hex": "#5e6ad2",
+      "contrast_on_bg": 4.2401
+    },
+    "accent-2": {
+      "hex": "#7170ff",
+      "contrast_on_bg": 5.185
+    },
+    "accent-3": {
+      "hex": "#828fff",
+      "contrast_on_bg": 6.9484
+    }
+  }
+}

@@ -1,7 +1,8 @@
 ---
 name: analysis-to-vault
-description: Convert a long-form analytical article (行业分析/深度解析/editorial/essay) delivered as .docx (or already extracted .md) into a structured learning note + compressed cheatsheet + Kanban task injection + mindmap extension. Use when the user says "把这篇行业长文做成学习笔记", "分析报告拆解", "深度解析 + 笔记", "做一份 X 文章的论点地图", or names this skill directly. Also use for: 行业研究 / 趋势分析 / 公司研究 / 人物长文 / 任何 thesis-driven 文本. Do NOT use for: book chapters (use `book-chapter-to-vault`), research papers (use a paper-reader skill), short blog posts (just write the note directly), WeChat articles (use `wechat-article-pack`).
-version: 1.0.0
+description: >-
+  Convert a long-form analytical article (行业分析/深度解析/editorial/essay) delivered as .docx (or already extracted .md) into a structured learning note + compressed cheatsheet + Kanban task injection + mindmap extension. Use when the user says "把这篇行业长文做成学习笔记", "分析报告拆解", "深度解析 + 笔记", "做一份 X 文章的论点地图", or names this skill directly. Also use for: 行业研究 / 趋势分析 / 公司研究 / 人物长文 / 任何 thesis-driven 文本. Do NOT use for: book chapters (use `book-chapter-to-vault`), research papers (use a paper-reader skill), short blog posts (just write the note directly), WeChat articles (use `wechat-article-pack`).
+version: 1.0.1
 platforms: [linux, macos, windows]
 environments: [claude-code, hermes]
 metadata:

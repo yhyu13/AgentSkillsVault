@@ -1,0 +1,28 @@
+{
+  "title": "群聊开会式协作（反面样例）",
+  "goal": "让产品、开发、测试、老板在一个群里讨论到实现完成。",
+  "mode": "group_chat",
+  "surfaces": {
+    "ledger": {
+      "kind": "group_chat",
+      "chat_room": "#all-hands",
+      "source_of_truth": "chat"
+    },
+    "memory": {
+      "kind": "slack",
+      "source_of_truth": "messages"
+    },
+    "audit_log": {
+      "kind": "channel",
+      "append_only": false
+    }
+  },
+  "tasks": [
+    {"id": "T1", "title": "讨论需求", "chat_room": "#all-hands"},
+    {"id": "T2", "title": "实现功能", "done_when": "大概做完了", "budget_tokens": 0}
+  ],
+  "budget_total_tokens": 0,
+  "escalation": [
+    {"trigger": "ambiguous_goal", "to": "老板", "when": "群里吵起来的时候"}
+  ]
+}

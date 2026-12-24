@@ -1,0 +1,15 @@
+{
+  "storefront": {
+    "purpose": "Owns the checkout and receipt UI",
+    "path": "commerce/storefront",
+    "origin": "https://example.invalid/demo/storefront.git",
+    "guide": "AGENTS.md"
+  },
+  "payments": {
+    "purpose": "Owns the payments API and its response contract",
+    "path": "commerce/payments",
+    "origin": "git@example.invalid:demo/payments.git",
+    "guide": "AGENTS.md"
+  }
+}
+

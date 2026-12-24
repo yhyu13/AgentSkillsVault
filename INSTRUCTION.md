@@ -86,7 +86,7 @@
 
 |-------|--------|--------|
 
-| goal-persistence | sibling (distilled) | `D:\GitRepo-AI\codex` — goal feature (`codex-rs/ext/goal/`) |
+| goal-persistence | sibling (distilled) | `D:\GitRepo-AI\codex` — goal feature (`codex-rs/ext/goal/`)；2026-12-19 修 frontmatter description 冒号未括起 |
 
 | search-fallback | local (adopted 2026-11-01, reworked 2026-11-14) | adopted from `~/.agents/skills/search-fallback` (previously installed only in the `.agents` store, never vault-tracked); scripts reviewed inline (search ladder: DDG Lite → Baidu via browser → Bing RSS; no exfiltration/injection). 2026-11-14: added the host-plugin provider-switch step (`cindy-web-search` kv semantics), fixed `search.py` (identity ternary, protocol-relative DDG hrefs), aligned the Baidu `word=`/selector payload, moved `agents/tier2` → `agents/tier0` after re-scoring 9.25 |
 
@@ -95,6 +95,8 @@
 | colleague-ue-app-specialist / -engine-architect / -prod-team-lead / -tech-planner (4) | local (imported 2026-11-08) | 源：`E:\XD\P4V\tl_yuhang_preUGS\frontend\trunk\我的SKILL\UE专家团\<name>\`（每目录 SKILL.md + persona/work/meta，`versions/v1..v4` 未入库，只取顶层版本）。原蒸馏自 WorkBuddy experts 插件 `ue-prod-team`：`C:/Users/XINDONG/.workbuddy/plugins/marketplaces/experts/plugins/ue-prod-team/agents/ue-*.md`（该路径不在包内，SKILL.md 正文引用它 → 链接分被扣，见评分表 D 列）；目录名按 frontmatter `name:` 统一为 `colleague-ue-*` |
 
 | aris-install-and-run | local (distilled 2026-11-28) | 从 `C:/Git-repo-my/个人成长/aris-eval-2026-11-28` 的一次真实交付蒸馏：ARIS 更新到上游 `0a6382c`（<u>513 个提交</u>，技能 81→91），装进 Claude Code / ARIS-Code（DeepSeek）/ Kilo 三宿主并跑通「执行 + 跨模型评审 + 渲染」九份产物。沉淀的是可复用部分：rebase 更新流程、`-Exclude` 的 PowerShell 字符串绑定陷阱、Kilo 只认实体目录、`aris` 子命令与 MSYS 路径改写、`--probe` 真调用验收。两个脚本实跑：`verify_aris_env.sh` 真机 12 项 PASS（probe 返回 ARIS_PROBE_OK），`sync_aris_skills_to_kilo.ps1` 在 junction / 同名 / 手改三种情形下都不破坏用户内容。容量分 10.0；六轮独立只读评审 6.85 → 8.35 → 7.75 → 8.25 → 8.35 → 8.45，终轮 HIGH，P0 由 1 修到 0；评审记录在 `C:/Git-repo-my/个人成长/agent-skill-vote/2026-11-28-aris-install-and-run.md` |
+
+| dsh-delegate | local (imported 2026-12-16) | 源：`C:/Users/User/.workbuddy/skills/dsh-delegate/SKILL.md`（单文件 52 行，本机既有副本）；本版重写为宿主中立表述（调用方统称主会话），补齐触发与不适用边界、授权边界（委派不等于写入批准）与返回后验证清单；前置条件按 2026-12-16 本机只读核实重写（dsh 0.2.2-rc.5、cli-worker 默认模型 provider xd / meta/muse-ember-1.1、合成配置含 102 个插件包、模型切换须用文件 patch —— 源稿内联 JSON 的 --patch 写法已实测报 ENOENT）；随包 `references/command-paradigms.md`（命令全表与核实记录）、PowerShell 与 bash 两个只读检查脚本、任务书模板。容量分 9.75（A3.0 B2.0 C1.75 D2.0 E1.0），断链 0，v1.0.0 |
 
 
 
@@ -132,7 +134,7 @@
 
 | hackathon-pitch-pipeline | local (distilled 2026-11-08) | 从 Aholo 黑客松仓 `yhyu13/Hackthon_Aholo_20261107`（2026-11）实战过程蒸馏：idea → 三栏收敛 → 选题大纲 → 正文 → 独立评审回路 → PRD → 交付排期。八个手法每条都带记录位置（`docs/pitch/decisions.md` 决策正本、`docs/review-gate/README.md` 48h Go/No-Go 闸门、`specs/005-hackathon-prd/validate_prd.py` 的反例断言、两轮独立评审的 issue 评论链接）。手法 ↔ 证据逐条映射见 `SKILL/content/tier2/hackathon-pitch-pipeline/references/evidence-map.md`；版本沿革：v1.0.0 初版 6 手法 → v1.1.0 合并并行的第 8 手法版本（手法 7/8 + 单文件交付一节）并修 6 处引用不准 → v1.2.0 样例表补已合入 main 的三个产物 → v1.2.1 修第二轮评审 4 major + 4 minor → v1.2.2 修第三轮评审 3 处引用不准（均为三轮 fresh-context 独立评审所提） |
 
-| style-cn-tech-deep-dive | local (distilled) | iTech @ cnblogs.com/p/23085057 — ZCode 争议 + 开源复盘长文；提炼 10 个指纹（戏剧钩子 / 第 N 层 / 平心而论反转 / 逆向数字 / N 条死线 / 冒号双行标题 / 立场标 / 收尾三段 / 圈层黑话 / 信息差诚实声明）+ 6 节级结构模板 + 句式库。原文全文存 `content/style-cn-tech-deep-dive/references/source-zcode-article.md`（95 行）作为风格 ground truth |
+| style-cn-tech-deep-dive | local (distilled) | iTech @ cnblogs.com/p/23085057 — ZCode 争议 + 开源复盘长文；提炼 10 个指纹（戏剧钩子 / 第 N 层 / 平心而论反转 / 逆向数字 / N 条死线 / 冒号双行标题 / 立场标 / 收尾三段 / 圈层黑话 / 信息差诚实声明）+ 6 节级结构模板 + 句式库。原文全文存 `content/style-cn-tech-deep-dive/references/source-zcode-article.md`（95 行）作为风格 ground truth；2026-12-19 修 frontmatter description 冒号未括起 |
 
 | lieflat-charts (retired) | repo (vendored) | `github.com/larashero3-dotcom/lieflat-charts` — cloned into `content/lieflat-charts`; vendored payload = SKILL.md + catalog.md + report-catalog.md + mono-tokens.js + color-presets.js + templates/ + scripts/ + examples/ + LICENSE. **跳过 `docs/assets/`**（38M README 预览图，可从源码仓库恢复）；PolyForm Noncommercial License. Skill 为「图表品味法典」：数据契约先行选图 + 一张图一个结论 + Lupi/Glance 双阅读速度 + Mono 视觉语法 + 彩色系统 + 12 套中英报告模板 |
 
@@ -272,9 +274,9 @@
 
 |-------|--------|--------|
 
-| book-chapter-to-vault | local | distilled from an FDE book (ch2–4)；模板本身 domain-agnostic，FDE 只是 worked example |
+| book-chapter-to-vault | local | distilled from an FDE book (ch2–4)；模板本身 domain-agnostic，FDE 只是 worked example；2026-12-19 修 frontmatter description 冒号未括起 |
 
-| analysis-to-vault | local | distilled from a deep-analysis FDE article；同上，FDE 语料在 `examples/` |
+| analysis-to-vault | local | distilled from a deep-analysis FDE article；同上，FDE 语料在 `examples/`；2026-12-19 修 frontmatter description 冒号未括起 |
 
 
 
@@ -300,11 +302,11 @@
 
 |-------|--------|--------|
 
-| blender-director + 22（blender-modeler / hard-surface / rendering / uv-workflow / environment-artist / horror-style / prop-artist / animation / collision-proxy / compositing / geometry-nodes / hair-groom / lighting / lod-pipeline / physics-sim / qa-review / retopology / rigging / scene-assembly / texture-workflow / vfx-fx / sculpting） | repo (submodule, 评分筛选) | `github.com/arjun988/blender-skills` @ `904f095`（MIT，2.6k star）— `vendor/blender-skills`；上游 94 个 skill 在 `.claude/skills/`（`.cursor/skills/` 是同一批的镜像）。按 `score_skills.py` 评分取 **>=7.0** 的 23 个（blender-director 8.00 最高，全库无 tier0；未装的 71 个分数 5.5–6.99）。**装库时修了引用**：上游把 9 份共享参考放在 `.claude/skills/references/`，每个 skill 用 `../references/x.md` 指过去——单独安装即断。已把用到的 23 份共享文件复制进各自 `references/` 并改写 33 处路径，另修 1 处跨 skill 引用；`check_selfcontained.py` 23/23 OK。安装前静态审查：无危险命令 / 无凭据 / 无外传（仅文档里的环境变量名） |
+| blender-director + 22（blender-modeler / hard-surface / rendering / uv-workflow / environment-artist / horror-style / prop-artist / animation / collision-proxy / compositing / geometry-nodes / hair-groom / lighting / lod-pipeline / physics-sim / qa-review / retopology / rigging / scene-assembly / texture-workflow / vfx-fx / sculpting） | repo (submodule, 评分筛选) | `github.com/arjun988/blender-skills` @ `904f095`（MIT，2.6k star）— `vendor/blender-skills`；上游 94 个 skill 在 `.claude/skills/`（`.cursor/skills/` 是同一批的镜像）。按 `score_skills.py` 评分取 **>=7.0** 的 23 个（blender-director 8.00 最高，全库无 tier0；未装的 71 个分数 5.5–6.99）。**装库时修了引用**：上游把 9 份共享参考放在 `.claude/skills/references/`，每个 skill 用 `../references/x.md` 指过去——单独安装即断。已把用到的 23 份共享文件复制进各自 `references/` 并改写 33 处路径，另修 1 处跨 skill 引用；`check_selfcontained.py` 23/23 OK。安装前静态审查：无危险命令 / 无凭据 / 无外传（仅文档里的环境变量名）；2026-12-19 修 blender-director frontmatter 重复 role 键（保留 orchestrator） |
 
 | cat-game-architecture | local | distilled from GDC 2026 talk (Hao Yang, Tencent Photon) |
 
-| gdd-markdown-template | repo | `github.com/TheLazyHatGuy/GDDMarkdownTemplate` |
+| gdd-markdown-template | repo | `github.com/TheLazyHatGuy/GDDMarkdownTemplate`；2026-12-19 修 frontmatter license 冒号未括起 |
 
 | guide-from-probes (retired) | local | from a VibeGames project `.claude/skills/` |
 
@@ -529,6 +531,7 @@
 | long-ai-project | local (distilled from a video, imported 2026-11-18) | 只在 store 存在；`metadata.source: oil欧呦 BV1rPWd6nEpP`，vault 与 manifest 都没有。内容：把长期 AI 开发复杂项目的经验收成治理流程——多轮功能迭代、多模型分工、工作区并行、测试分层、文档巡检、缺陷止损、发布回滚。容量分 9.30（A3.0 B1.3 C2.0 D2.0 E1.0），5 refs 自包含 |
 
 | quality-first-delivery | local (imported 2026-11-18) | 只在 store 存在；`metadata.provenance: local`。内容：复杂交互 / 视觉 / 游戏 / 软件产物按证据化的质量线交付，而不是对着功能清单打勾；`references/` + `scripts/` 共 9 个文件。评审史在个人成长账本里：初版 7.0，2026.11.14.5 复核 8.0 HIGH。容量分 9.20（A3.0 B1.7 C1.5 D2.0 E1.0），6 refs 自包含 |
+| testing-workbench | local | written 2026-12-16 — 通用单文件测试 Workbench：先定验收线，再做服务端/构建/真机/边界分层取证，产出脱敏、自包含、离线可打开的 HTML；来自 PBL 测试服 Pad 火山 ASR 验收（issue #332）的沉淀；随包附 HTML 构建脚本与示例 manifest，v1.0.0 |
 
 
 
@@ -1108,6 +1111,7 @@ fork 原因：harness 预算不够时先砍 description 尾巴，首行必须自
 
 |---|---|---|
 
+| expert-thinking-distiller | repo (GitLab) | `git.xindong.com/rqs/ai_workflow` @ `05c302e9922ef8b4187ea3804b2ac7f2543de847`，分支 `skill/yuhang-expert-distiller-1223`，目录 `expert-thinking-distiller/`。逐段提炼专家决策方法，含交付契约、结构检查和同模型匿名对照。原样同步 6 个文件。运行上游结构测试须在同级提供同一提交的 `colleague-ue-tech-planner` 样本，日常调用无需该样本。 |
 | agent-memory-eval | local（2026-11-28 本地编写） | 给 agent 记忆系统出可复现成绩单：冻结夹具 → 五类能力出题（抽取/跨会话/更新/时间/弃答）→ 配对条件（A 原话检索、B 加日记注入、C 加整理页）→ 三层指标（Recall@k、上下文成本、正确率与弃答校准）→ SKILL/agents/tier2/agent-memory-eval/scripts/score.mjs 配对 bootstrap 区间。核心纪律含「换条件必须换新会话」（2026-11-28 实测同会话会串历史）、判官与答题模型不同族并抽 <u>10%</u> 人工复核。容量分 7.25，落位 SKILL/agents/tier2/agent-memory-eval；源目录 C:/Git-repo-my/个人成长/skills/agent-memory-eval。 |
 
 
@@ -1199,3 +1203,56 @@ fork 原因：harness 预算不够时先砍 description 尾巴，首行必须自
 | ds-unstick | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
 | ds-verify-loop | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
 | ds-watch-pr | repo（deepseek-stack 子技能） | 见 deepseek-stack 行；本子技能只补自己的停止条件与误用边界，检查器为 check_child.py。 |
+
+## 2026-12-06 · 同步批次（8）
+
+| skill | 来源 | 说明 |
+|---|---|---|
+| agent-visual-campaign | local（2026-12 本地编写） | 把一个宣传项目的事实、产品参考和视觉基准贯穿到活动提案 / 商品图 / TVC 下游，记录选稿与跨阶段资产复用，避免基线更新后旧产出悄悄过期。源目录 C:/Git-repo-my/个人成长/visual-agent/agent-visual-campaign。 |
+| ai-composer-design | local（2026-12 本地编写） | 设计或审查 AI 聊天输入框：布局、附件与工具控件、模型 / 语音入口、草稿与提交状态，附带 composer 规格与 QA。源目录 C:/Git-repo-my/个人成长/composer/ai-composer-design。 |
+| svg-fluid-shader | local（2026-12 本地编写） | 把域扭曲、流体大理石、翡翠鎏金、墨纹改写成原生 SVG 滤镜或离线单页；不适用于流体物理或逐像素复刻。源目录 C:/Git-repo-my/个人成长/大模型小游戏/skill-build/svg-fluid-shader。 |
+| layered-landscape-motion | local（2026-12 本地编写） | 拆解山水 / 瀑布 / 云雾参考片的分层运动，写可复做提示词，或从单张静帧做无缝循环动景，附抽帧验收脚本。源目录 C:/Git-repo-my/个人成长/yun-ya-tian-pu/layered-landscape-motion。 |
+| motion-visual-feedback | local（2026-12 本地编写） | 审查以时间变化为主的动效讲解与界面演示：开场空窗、主体辨认、口播拥挤、停留不足，交付可验证的时间定位与最小修订。源目录 C:/Git-repo-my/个人成长/fable52-aesthetics/candidate/motion-visual-feedback。 |
+| spatial-cut-continuity | local（2026-12 本地编写） | 规划、生成并检查同一场景两段 AI 视频的硬切：人物位移、地标漂移、视线断裂，要求用上一段尾帧做首帧参考。源目录 C:/Git-repo-my/个人成长/video-blocking/spatial-cut-continuity。 |
+| reference-to-playable-3d | local（2026-12 本地编写） | 把视觉参考转成可走通的灰盒关卡：场景解读、引擎 blockout、并行模块建模、资产交接与试玩验收，覆盖 Blender + UE。源目录 C:/Git-repo-my/个人成长/studio-BV1hf1vzUEbB/candidate/reference-to-playable-3d。 |
+| unreal-mcp-workbench | local（2026-12 本地编写） | 连接、审计并安全操作 UE 5.8/5.9 的 Unreal MCP：点数工具、证明编辑器改动、协调并行 Unreal agent。源目录 C:/Git-repo-my/个人成长/documents/ue-mcp/unreal-mcp-workbench。 |
+
+## 2026-12-06 · 同步第二批（2）
+
+| skill | 来源 | 说明 |
+|---|---|---|
+| home-repo-workflow | local（2026-12 本地编写） | 多仓库协作的 Home Repo 工作模式：只读盘点、迁移表、路由与身份检查、跨仓验收；附 AGENTS 入口模板、routes 样例与 check_routes.py。机械容量分 9.3；三位独立评审 8.3 / 8.7 / 9.1，均 HIGH。源目录 C:/Git-repo-my/个人成长/home-repo-BV14RyRzFE5v/skill/home-repo-workflow。 |
+| domestication-claim-audit | local（2026-12 本地编写） | 把猪 / 牛 / 羊等驯化叙事拆成可溯源主张表：一条记录只判一件事，按 supported / bounded / unresolved / folklore 出可发布句；附 claims 模板、羊猪示例与结构检查脚本。机械容量分 9.3；三位独立评审 8.5 / 8.7 / 9.2，一位指出示例中同一 DOI 兼作 direct 与 counter 的标注需澄清（已记入 SKILL_CANDIDATES #65）。源目录 C:/Git-repo-my/个人成长/sheep-domestication-study/skill/domestication-claim-audit。 |
+
+
+## 2026-12-19 · 个人成长 第三批同步（27 技能）
+
+| Skill | 来源 | 说明 |
+|---|---|---|
+| agent-live-wall | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/agents/tier0/agent-live-wall（tier0）；hash 6892816c6e76；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| agent-loop-guardrails | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/agents/tier0/agent-loop-guardrails（tier0）；hash 6b1e7000faff；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| anti-slop-design-gates | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/design/tier0/anti-slop-design-gates（tier0）；hash 4f1596125e06；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| creator-odyssey-growth | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/content/tier0/creator-odyssey-growth（tier0）；hash 5d96664aa68f；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| filesystem-to-system-of-record | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/knowledge-vault/tier0/filesystem-to-system-of-record（tier0）；hash bb7a2d91f341；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| game-ai-behavior-tree-llm | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/game-dev/tier0/game-ai-behavior-tree-llm（tier0）；hash ec1c24e96b52；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| growing-research-wiki | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/knowledge-vault/tier0/growing-research-wiki（tier0）；hash 58781067e9bc；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| harness-slimming-eval | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/agents/tier0/harness-slimming-eval（tier0）；hash 775111e312d3；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| linear-style-ui | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/design/tier0/linear-style-ui（tier0）；hash a500afc451a4；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| neural-manifold-geometry | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/math/tier0/neural-manifold-geometry（tier0）；hash d16c08f17991；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| one-page-gdd | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/game-dev/tier0/one-page-gdd（tier0）；hash 0f6ddd946bfc；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| private-club-launch | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/management/tier0/private-club-launch（tier0）；hash c06826366aef；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| stigmergic-agent-coordination | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/agents/tier0/stigmergic-agent-coordination（tier0）；hash 6f376f493cba；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| uiux-design-contract | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/design/tier0/uiux-design-contract（tier0）；hash 180e95bf13f5；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| uiverse-galaxy-ui | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/design/tier0/uiverse-galaxy-ui（tier0）；hash 1c14966b55d6；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| deep-learning-experiment-design | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/software-development/tier0/deep-learning-experiment-design（tier0）；hash 5e3f93137bef；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| agent-review-capacity | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/agents/tier0/agent-review-capacity（tier0）；hash e95b1a328d0e；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| ai-coding-pilot-decision | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/software-development/tier0/ai-coding-pilot-decision（tier0）；hash 0ba747d57d0e；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| anxiety-regulation-practice | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/content/tier0/anxiety-regulation-practice（tier0）；hash ed45654932d7；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| ceo-diary | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/content/tier0/ceo-diary（tier0）；hash 7dd480542e05；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| cofounder-working-trial | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/management/tier0/cofounder-working-trial（tier0）；hash afbe9ec23955；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| edithere-visual-feedback | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/design/tier0/edithere-visual-feedback（tier0）；hash 2fe881e22247；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| graphify-knowledge-graph | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/knowledge-vault/tier0/graphify-knowledge-graph（tier0）；hash 4ab6a4f4ddbe；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| huberman-compulsion-plan | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/management/tier0/huberman-compulsion-plan（tier0）；hash c872ce0d95fb；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| one-take-film-audit | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/video/tier0/one-take-film-audit（tier0）；hash 4c2cfd3be499；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| game-production-agent-workflows | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/game-dev/tier0/game-production-agent-workflows（tier0）；hash 7b93ad9fb8b0；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |
+| software-factory-anti-slop | local (personal-growth sync 2026-12-19) | 从个人成长目录同步入库；落位 SKILL/software-development/tier0/software-factory-anti-slop（tier0）；hash 6fd5f0cba120；check_refs 0 断链；来源为本机已安装并经三评审的个人成长技能。 |

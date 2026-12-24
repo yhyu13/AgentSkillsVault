@@ -1,0 +1,11 @@
+# Asset Notes
+
+The Markdown templates in this directory are used by `scripts/init_wiki.py`:
+
+- `SCHEMA.template.md` defines the human-owned policy layer.
+- `index.template.md` starts the content catalog.
+- `log.template.md` starts the append-only operation log.
+- `page.template.md` is a starting point for a compiled wiki page.
+- `raw-sidecar.template.md` records source metadata and extraction confidence.
+
+Keep templates free of credentials and private source content.

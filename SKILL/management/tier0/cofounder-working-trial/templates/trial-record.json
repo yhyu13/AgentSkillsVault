@@ -1,0 +1,35 @@
+{
+  "plan": {
+    "window_days": 10,
+    "max_person_hours": 32,
+    "max_spend": 500,
+    "currency": "CNY",
+    "checkpoint": "",
+    "cohort": "",
+    "unit": "",
+    "behavior": "",
+    "minimum_observed": 4,
+    "minimum_hits": 2
+  },
+  "result": {
+    "elapsed_days": 0,
+    "person_hours": 0,
+    "spend": 0,
+    "stop_ref": "",
+    "units": [],
+    "collaboration": {
+      "handoff": {
+        "status": "unknown",
+        "ref": ""
+      },
+      "decision": {
+        "status": "unknown",
+        "ref": ""
+      },
+      "willingness": {
+        "status": "unknown",
+        "ref": ""
+      }
+    }
+  }
+}

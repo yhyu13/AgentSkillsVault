@@ -1,0 +1,1353 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "anti-slop-design-gates",
+    "version": "1.0.0"
+  },
+  "brief": "clinic appointment booking for seniors, calm and trustworthy",
+  "project": "CareLoop",
+  "snapshot": {
+    "repository": "https://github.com/Nutlope/hallmark",
+    "upstream_version": "2.0.0",
+    "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+    "snapshot_date": "2026-12-16",
+    "license": "MIT"
+  },
+  "job": {
+    "slug": "book",
+    "title": "book (a restaurant, a class, a clinic, a studio)",
+    "action": "a booking picker (party, date, time) opened from the nav and the hero, or the next free times as buttons; repeated beside the menu or the classes, never only at the foot.",
+    "sections": "the room or the food as a photograph with little or no head; the menu (a Switcher by lunch and dinner, or rows with prices); for classes the timetable as a Schedule; how to find it; hours and address as a section of their own.",
+    "ends": "hours, address and the booking again. A fine room may have almost nothing: one photograph, the menu, the booking.",
+    "ref": "anatomy.md#book",
+    "inferred": false,
+    "inference_score": null,
+    "matched_keywords": []
+  },
+  "direction": {
+    "mode": "selected",
+    "seed": "0",
+    "genre_filter": null,
+    "excluded": [],
+    "match_mode": "matched",
+    "custom_allowed": true,
+    "custom_note": "Pass --pick custom to drop themes: no theme recipe, only the Floor, gates and a direction drawn from the brief.",
+    "shortlist": [
+      {
+        "name": "Dose",
+        "slug": "dose",
+        "genre": "modern-minimal",
+        "posture": "committed",
+        "display": {
+          "class": "grotesk-sans",
+          "face": "Schibsted Grotesk"
+        },
+        "paper": {
+          "band": "light",
+          "L": 97.6,
+          "hue": 88
+        },
+        "accent": {
+          "band": "chromatic-green",
+          "hue": 160
+        },
+        "material": "warm morning paper with a fibre grain and window light, translucent tinted plastic, green-black ink, Schibsted Grotesk over Instrument Sans with DM Mono pharmacy labels, moulded controls, one pharmacy green",
+        "photo": "natural sat=-15 con=-6",
+        "pictured": "Care Register, Organiser hero",
+        "ref": "themes/index.json#dose",
+        "score": 2,
+        "matched_keywords": [
+          "clinic",
+          "calm"
+        ],
+        "rank": 1
+      },
+      {
+        "name": "Ribbon",
+        "slug": "ribbon",
+        "genre": "atmospheric",
+        "posture": "committed",
+        "display": {
+          "class": "grotesk-sans",
+          "face": "Instrument Sans"
+        },
+        "paper": {
+          "band": "light",
+          "L": 98.5,
+          "hue": 85
+        },
+        "accent": {
+          "band": "chromatic-teal",
+          "hue": 190
+        },
+        "material": "warm off-white or blue-black night, Instrument Sans at a quiet weight over Figtree, machined parts lit from above, the hour drawn as light on a generated canvas, one signal",
+        "photo": "muted sepia=14",
+        "pictured": "Night Notes, Stage hero, in the two-in-the-morning colourway",
+        "ref": "themes/index.json#ribbon",
+        "score": 1,
+        "matched_keywords": [
+          "calm"
+        ],
+        "rank": 2
+      },
+      {
+        "name": "Midnight",
+        "slug": "midnight",
+        "genre": "atmospheric",
+        "posture": "committed",
+        "display": {
+          "class": "grotesk-sans",
+          "face": "Mona Sans"
+        },
+        "paper": {
+          "band": "dark",
+          "L": 14,
+          "hue": 264
+        },
+        "accent": {
+          "band": "cool",
+          "hue": 230
+        },
+        "material": "midnight-blue ground to every edge, cool white ink, Mona Sans expanded at 300 over its normal width, square-cut surfaces in lightness steps, photographs as moonlight, one azure signal",
+        "photo": "duotone paper ink-2",
+        "pictured": "Narrative Workflow, Settled hero",
+        "ref": "themes/index.json#midnight",
+        "score": 1,
+        "matched_keywords": [
+          "calm"
+        ],
+        "rank": 3
+      }
+    ],
+    "selected_theme": {
+      "name": "Cobalt",
+      "slug": "cobalt",
+      "genre": "modern-minimal",
+      "posture": "restrained",
+      "display": {
+        "class": "grotesk-sans",
+        "face": "Familjen Grotesk"
+      },
+      "paper": {
+        "band": "light",
+        "L": 98.5,
+        "hue": 250
+      },
+      "accent": {
+        "band": "cool",
+        "hue": 256
+      },
+      "material": "cool near-white paper, blue-grey ink and hairlines, Familjen Grotesk over IBM Plex Sans, a generated ASCII field on an 8 by 16 cell, keycaps and cut-corner panels, JetBrains Mono on graphite, one electric cobalt signal",
+      "photo": "duotone graphite paper",
+      "pictured": "Feature Ledger, Field hero",
+      "ref": "themes/index.json#cobalt",
+      "score": 0,
+      "matched_keywords": [],
+      "rank": null,
+      "keywords": [
+        "api",
+        "sdk",
+        "cli",
+        "dev tool",
+        "developer platform",
+        "docs",
+        "documentation",
+        "infrastructure",
+        "backend",
+        "database",
+        "observability",
+        "webhooks",
+        "events",
+        "type-safe",
+        "open source",
+        "ship",
+        "deploy",
+        "developer experience",
+        "technical"
+      ],
+      "tokens_css": ":root {\n  --color-paper: oklch(98.6% 0.005 250); --color-paper-2: oklch(96.2% 0.008 252); --color-paper-3: oklch(93% 0.011 252);\n  --color-ink: oklch(21% 0.028 262); --color-ink-2: oklch(36% 0.022 260); --color-muted: oklch(50% 0.018 258);\n  --color-rule: oklch(90% 0.009 252); --color-rule-2: oklch(83% 0.012 252);\n  --color-graphite: oklch(21% 0.024 262); --color-graphite-2: oklch(26.5% 0.026 262); --color-graphite-ink: oklch(93% 0.010 250); --color-graphite-muted: oklch(69% 0.022 256);\n  --color-accent: oklch(52% 0.19 258); --color-accent-2: oklch(76% 0.13 254); --color-accent-wash: oklch(95% 0.028 256); --color-accent-ink: oklch(98.6% 0.005 250); --color-focus: oklch(52% 0.19 258);\n  --color-accent-deep: oklch(43% 0.2 262); --color-accent-edge: oklch(39% 0.16 260);\n  --color-glyph-1: oklch(89% 0.025 254); --color-glyph-2: oklch(81% 0.045 255); --color-glyph-3: oklch(70% 0.085 256); --color-glyph-4: oklch(60% 0.13 257);\n  --color-graphite-glyph-1: oklch(33% 0.03 262); --color-graphite-glyph-2: oklch(41% 0.05 260); --color-graphite-glyph-3: oklch(53% 0.1 258);\n  --color-key-face: oklch(99.4% 0.003 250); --color-key-edge: oklch(80% 0.016 254);\n  --font-display: \"Familjen Grotesk\", system-ui, sans-serif; --font-body: \"IBM Plex Sans\", system-ui, sans-serif;\n  --font-outlier: \"JetBrains Mono\", ui-monospace, monospace;\n  --radius-card: 8px; --radius-input: 6px; --radius-pill: 999px;\n  --cell-w: 8px; --cell-h: 16px; --cut: 8px; --cut-l: 16px;\n  --rule-hair: 1px; --shadow-card: 0 1px 2px oklch(21% 0.028 262 / 0.06);\n  --shadow-key: 0 3px 0 0 var(--color-key-edge), 0 6px 8px -4px oklch(21% 0.028 262 / 0.28), inset 0 1px 0 oklch(100% 0 0 / 0.9);\n  --shadow-key-accent: 0 3px 0 0 var(--color-accent-edge), 0 6px 8px -4px oklch(30% 0.12 260 / 0.45), inset 0 1px 0 oklch(100% 0 0 / 0.22);\n  --shadow-key-press: inset 0 1px 2px oklch(21% 0.028 262 / 0.14);\n  --tracking-display: -0.028em; --display-weight: 600;\n}",
+      "do_nots": "- Never a warm accent, a pill or a gradient button.\n- Never noise for its own sake: the field maps traffic or state the product has, and no type sits on its densest cells.\n- Never fake code: a snippet compiles or returns; with no host in the prompt, call `example.com`.",
+      "build_hint": "```html\n<link href=\"https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap\" rel=\"stylesheet\">\n```\n\n```css\nh1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: var(--tracking-display); color: var(--color-ink); } h3 { font-weight: 500; }\n.key { border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-input); padding: 0 var(--space-lg); min-height: 48px; background: var(--color-key-face); color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-display); box-shadow: var(--shadow-key); transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }\n.key:hover { transform: translateY(-1px); } .key:active { transform: translateY(3px); box-shadow: var(--shadow-key-press); }\n.key--primary { background: var(--color-accent); border-color: var(--color-accent-edge); color: var(--color-accent-ink); box-shadow: var(--shadow-key-accent); }\n.cut { border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); }\n@supports (corner-shape: bevel) { .cut { border-radius: var(--cut-l) 4px var(--cut-l) 4px; corner-shape: bevel round bevel round; } }\n.graphite { background: var(--color-graphite); color: var(--color-graphite-ink); } .graphite .token { color: var(--color-accent-2); }\na { text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; } a:hover { text-decoration-color: var(--color-accent); }\n```"
+    }
+  },
+  "ask_once": [
+    {
+      "id": "material",
+      "question": "What real material can you supply: photos, product screenshots, real numbers, logos, copy?",
+      "answer": null,
+      "rule": "Nothing is invented. Missing content is built as a sample slot and marked in the handoff."
+    },
+    {
+      "id": "audience",
+      "question": "Who reads this page, and what do they already know?",
+      "answer": "older adults and caregivers",
+      "rule": "Audience shapes register and specificity, not decoration."
+    },
+    {
+      "id": "use",
+      "question": "What must the visitor do, and is this job (book) the right one?",
+      "answer": "job:book",
+      "rule": "The page is built around the job and ends on it."
+    },
+    {
+      "id": "tone",
+      "question": "Any tone words or references the page must follow?",
+      "answer": "calm, plain-spoken",
+      "rule": "If none are given, the selected theme's material or the custom direction sets the register."
+    }
+  ],
+  "preflight": [
+    {
+      "id": "read-project-design",
+      "prompt": "Read design.md / DESIGN.md / .hallmark/brand-spec.md if present; inherit locked decisions."
+    },
+    {
+      "id": "inventory-project",
+      "prompt": "Inventory the framework, fonts, palette tokens and existing components before adding any new token."
+    },
+    {
+      "id": "real-material",
+      "prompt": "Capture the product from a URL or dev server when available; use real supplied numbers, not demo metrics."
+    },
+    {
+      "id": "photo-policy",
+      "prompt": "The upstream library lists 755 openly licensed photos (Wikimedia Commons). Credit each used photo with author, licence and page link; no photo binaries ship with this skill."
+    },
+    {
+      "id": "missing-facts",
+      "prompt": "If content is missing, build a visible sample slot marked in the handoff; never state a price, date, person, count, review or client as fact."
+    },
+    {
+      "id": "repeat-memory",
+      "prompt": "If the project already has earlier builds or review notes, choose a different composition or note the delta in the stamp; this package does not read or write .hallmark/log.json."
+    }
+  ],
+  "shape_reference": {
+    "instruction": "Write the page first, then name its shape from these 21 macrostructures; do not pick a shape before writing.",
+    "macrostructures": [
+      {
+        "slug": "01-bento-grid",
+        "title": "01 · Bento Grid",
+        "summary": "Modular blocks of varying sizes laid out as an irregular grid. Each block is a feature, a figure the user gave, an image or a supplied quote. Rhythm comes from size variation, not card uniformity. Reach for it when the prompt is \"many small things to show\": a",
+        "ref": "macrostructures/01-bento-grid.md"
+      },
+      {
+        "slug": "02-long-document",
+        "title": "02 · Long Document",
+        "summary": "Reads like a memo, a letter or a journal entry. No marketing structure. Continuous prose with inline section heads. The page is literature about the product. Reach for it for case studies, founder posts, mission pages, products whose sale is philosophical. The",
+        "ref": "macrostructures/02-long-document.md"
+      },
+      {
+        "slug": "03-marquee-hero",
+        "title": "03 · Marquee Hero",
+        "summary": "The hero is the page above the fold. A single statement or visual fills the viewport. Below the fold the page becomes something else (a list, a grid, prose). Reach for it when the brand or the person is the message: designer and director portfolios, indie prod",
+        "ref": "macrostructures/03-marquee-hero.md"
+      },
+      {
+        "slug": "04-stat-led",
+        "title": "04 · Stat-Led",
+        "summary": "The hero is a figure the user gave, with the line that says what it means. Everything that follows supports or qualifies it. Data is the narrative. Reach for it when the prompt says \"we have proof in numbers\": enterprise and B2B, fundraising, climate and impac",
+        "ref": "macrostructures/04-stat-led.md"
+      },
+      {
+        "slug": "05-workbench",
+        "title": "05 · Workbench",
+        "summary": "Real product captures are the primary content. The page is a guided tour of the app in use, with short captions in place of marketing copy. Reach for it for SaaS, developer tools, editor extensions, anywhere seeing the product in use is the sale. Avoid when th",
+        "ref": "macrostructures/05-workbench.md"
+      },
+      {
+        "slug": "06-conversational-faq",
+        "title": "06 · Conversational FAQ",
+        "summary": "Bold questions, prompt answers. The page reads like an honest interview with the product. Each pair may be a disclosure. Reach for it near pricing, for products that meet scepticism, for regulated or educational fields. As the primary page it opens with a hero",
+        "ref": "macrostructures/06-conversational-faq.md"
+      },
+      {
+        "slug": "07-manifesto",
+        "title": "07 · Manifesto",
+        "summary": "Polemical large type. The page tells the reader what to believe before it tells them what to buy. Often a poster's posture. Reach for it for repositioning announcements, mission-led indie products, a studio's beliefs page. Avoid for checkout, pricing or a prod",
+        "ref": "macrostructures/07-manifesto.md"
+      },
+      {
+        "slug": "08-photographic",
+        "title": "08 · Photographic",
+        "summary": "Huge photographs lead the page. Text is small annotation, not headline. The design says look before it says read. Reach for it for fashion, hospitality, photography portfolios, lifestyle commerce, any brand whose product is a feeling. Avoid when the subject ha",
+        "ref": "macrostructures/08-photographic.md"
+      },
+      {
+        "slug": "09-quote-led",
+        "title": "09 · Quote-Led",
+        "summary": "The hero is a quote the user supplied, with its attribution. The headline is someone else's voice. Reach for it for B2B products with strong customer voices, agency case-study pages, fundraising sites, anywhere \"people like me use this\" is the unlock. Avoid wh",
+        "ref": "macrostructures/09-quote-led.md"
+      },
+      {
+        "slug": "10-specimen",
+        "title": "10 · Specimen",
+        "summary": "Large serif display, asymmetric column spans, hairline rules, a typographic CTA, generous whitespace. The voice of a foundry, a journal or a press. Reach for it when the prompt is about type, publishing or writing (a foundry, a journal, a press, a specimen she",
+        "ref": "macrostructures/10-specimen.md"
+      },
+      {
+        "slug": "11-catalogue",
+        "title": "11 · Catalogue",
+        "summary": "Uniform grid of variations of the same thing: typefaces, palettes, SKUs. The page is a visual index of inventory. Reach for it for foundries, palette tools, font shops, colour systems, capsule collections. Avoid for narrative brands. Catalogue treats every ite",
+        "ref": "macrostructures/11-catalogue.md"
+      },
+      {
+        "slug": "12-letter",
+        "title": "12 · Letter",
+        "summary": "First-person, written, intimate. Opens with a greeting. Reads as a personal note from the founder. Reach for it for personal brands, indie founder announcements, sabbatical or pivot pages, donation appeals. Avoid for transactional commerce. Letter is intimate;",
+        "ref": "macrostructures/12-letter.md"
+      },
+      {
+        "slug": "13-index-first",
+        "title": "13 · Index-First",
+        "summary": "The page is a list of links. No hero image, no narrative flow. Navigation as design. Reach for it for documentation hubs, knowledge bases, archive front pages, design-system entries, link pages with substance. Avoid for a hard sell (a launch, a checkout). Inde",
+        "ref": "macrostructures/13-index-first.md"
+      },
+      {
+        "slug": "14-narrative-workflow",
+        "title": "14 · Narrative Workflow",
+        "summary": "Numbered stages tell the story of how the user uses the product over time. Each section is a phase; the page is a process timeline. Reach for it for products with explicit workflows: project management, design-to-dev pipelines, writing tools. Avoid for tools t",
+        "ref": "macrostructures/14-narrative-workflow.md"
+      },
+      {
+        "slug": "15-split-studio",
+        "title": "15 · Split Studio",
+        "summary": "Diptych. Every major block divides the screen, text on one side, proof on the other, and the proof keeps its side down the page (one mirror at most, never a zigzag, `layout.md` § 7). Reach for it for SaaS feature pages, developer tools that pair explanation wi",
+        "ref": "macrostructures/15-split-studio.md"
+      },
+      {
+        "slug": "16-feature-stack",
+        "title": "16 · Feature Stack",
+        "summary": "Sticky left pane holding the heading, scroll-synced right pane cycling through related captures. Paced like film. Reach for it for premium products, complex feature stories, anywhere the pacing should be controlled as the visitor scrolls. Avoid for mobile-firs",
+        "ref": "macrostructures/16-feature-stack.md"
+      },
+      {
+        "slug": "17-type-specimen",
+        "title": "17 · Type Specimen",
+        "summary": "The typeface is the design. Foundry pages and design systems where a custom face is the proof. Reach for it for type foundries, design systems where a custom face is the differentiator, font product pages. Avoid when the brand uses an off-the-shelf face. Type",
+        "ref": "macrostructures/17-type-specimen.md"
+      },
+      {
+        "slug": "18-portfolio-grid",
+        "title": "18 · Portfolio Grid",
+        "summary": "Filterable cards of projects. Studio and designer homepages where the work is the product. Reach for it for design studios, agencies, photographer portfolios, any creative business where the work is the pitch. Avoid for products. Portfolio Grid is a service-bu",
+        "ref": "macrostructures/18-portfolio-grid.md"
+      },
+      {
+        "slug": "19-map-diagram",
+        "title": "19 · Map / Diagram",
+        "summary": "A single large spatial diagram organises the page: flowchart, floor plan, network graph, system map. Information is laid out spatially, not linearly. Reach for it for system overviews, ecosystem maps, process diagrams, organisation charts. Avoid as a substitut",
+        "ref": "macrostructures/19-map-diagram.md"
+      },
+      {
+        "slug": "20-ecosystem-index",
+        "title": "20 · Ecosystem Index",
+        "summary": "Multiple discovery surfaces: featured, latest, by category, by people. The platform's value is browsing, not declaration. Reach for it for community platforms, content marketplaces, asset stores, any curated catalogue front page. Avoid for single-product pages",
+        "ref": "macrostructures/20-ecosystem-index.md"
+      },
+      {
+        "slug": "21-component-playground",
+        "title": "21 · Component Playground",
+        "summary": "Interactive code-and-preview blocks are the page's primary content. Each block previews a thing and shows how to copy it. Reach for it for design systems, component libraries, snippet sites, framework documentation. Avoid for marketing pages. Playground is uti",
+        "ref": "macrostructures/21-component-playground.md"
+      }
+    ]
+  },
+  "gates": {
+    "floor": [
+      {
+        "id": "2a",
+        "section": "Colour and surface",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "Purple-to-blue, purple-to-pink or cyan-on-dark gradient anywhere, `background-clip: text` included",
+        "fix": "one anchor hue, solid ink",
+        "ref": "gates.md#2a"
+      },
+      {
+        "id": "7a",
+        "section": "Colour and surface",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "`#000`, `#fff`, `oklch(0% …)` or `oklch(100% …)` as a colour outside the token block",
+        "fix": "tint toward the anchor hue, chroma 0.005 or more",
+        "ref": "gates.md#7a"
+      },
+      {
+        "id": "38i",
+        "section": "Type",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "One italic word inside an otherwise roman heading",
+        "fix": "a line break, or the whole head set one way",
+        "ref": "gates.md#38i"
+      },
+      {
+        "id": "55a",
+        "section": "Type",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "An uppercase display head that can wrap with `line-height` under 1.0",
+        "fix": "1.0 at least, 1.02 to 1.08 recommended",
+        "ref": "gates.md#55a"
+      },
+      {
+        "id": "67",
+        "section": "Type",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "The tracked-caps label: a label, caption, table head, nav link, tag, chip or any text at 15px or under set uppercase or in small caps, or letter-spaced past 0.03em. House rule. Legal: a wordmark; a control on a page whose display is itself uppercase, tracked 0.04em or less",
+        "fix": "the body face, a step smaller, sentence case, untracked",
+        "ref": "gates.md#67"
+      },
+      {
+        "id": "4",
+        "section": "Structure and layout",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "A card inside a card",
+        "fix": "one containment layer",
+        "ref": "gates.md#4"
+      },
+      {
+        "id": "6a",
+        "section": "Structure and layout",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "A hero sized in `vh`",
+        "fix": "`dvh` or `svh`",
+        "ref": "gates.md#6a"
+      },
+      {
+        "id": "24a",
+        "section": "Structure and layout",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "A raw `padding`, `margin` or `gap` length where a `--space-*` token exists",
+        "fix": "the token",
+        "ref": "gates.md#24a"
+      },
+      {
+        "id": "34",
+        "section": "Structure and layout",
+        "tier": "Floor",
+        "class": "M/R",
+        "tell": "Horizontal scroll at any width 320 to 1920; `overflow-x` missing on `html` and `body`; `100vw` widths",
+        "fix": "`overflow-x: clip` on both, `width: 100%`",
+        "ref": "gates.md#34"
+      },
+      {
+        "id": "44b",
+        "section": "Structure and layout",
+        "tier": "Floor",
+        "class": "R/J",
+        "tell": "Headline, lede, primary action and the visual's focal point not all visible at 1280 x 800 without scrolling",
+        "fix": "pull the display clamp down, tighten leading, a two-line lede, trim padding",
+        "ref": "gates.md#44b"
+      },
+      {
+        "id": "44d",
+        "section": "Structure and layout",
+        "tier": "Floor",
+        "class": "M/R",
+        "tell": "At 1920 x 1080 the container has no `max-width`, gutters under 120px, a grid gains columns, or the hero no longer fits",
+        "fix": "cap 1360 to 1520 and centre; hold column counts; cap `vw` visuals",
+        "ref": "gates.md#44d"
+      },
+      {
+        "id": "50",
+        "section": "Structure and layout",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "An image-bearing grid track on bare `1fr`; a display head without `overflow-wrap: break-word; min-width: 0`",
+        "fix": "`minmax(0, 1fr)`; `break-word`, never `anywhere`",
+        "ref": "gates.md#50"
+      },
+      {
+        "id": "53",
+        "section": "Structure and layout",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "CSS-only radio tabs at `position: absolute; top: 0` with no JS guard (the page jumps on every click)",
+        "fix": "radios in flow at zero size, or a handler with `preventScroll`",
+        "ref": "gates.md#53"
+      },
+      {
+        "id": "56",
+        "section": "Structure and layout",
+        "tier": "Floor",
+        "class": "M/R",
+        "tell": "Two `position: sticky; top: 0` elements (a section head sliding under the nav)",
+        "fix": "`top: var(--banner-height)` on the second; `--z-sticky-nav` above `--z-sticky`",
+        "ref": "gates.md#56"
+      },
+      {
+        "id": "58",
+        "section": "Structure and layout",
+        "tier": "Floor",
+        "class": "M/R",
+        "tell": "More than about 80 words in any 900px window at 1440, or a hero with more than two text blocks before its actions. House rule",
+        "fix": "headline, one sentence, actions; a section is a head block, then its composition (`layout.md` § 4)",
+        "ref": "gates.md#58"
+      },
+      {
+        "id": "19",
+        "section": "Chrome and copy",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "Copy tells: placeholder names (Jane Doe), startup clichés (Acme, Nexus), buzzwords (seamless, robust, empower, supercharge, elevate, effortless, unlock, unleash, next-generation, world-class, best-in-class, industry-leading, mission-critical, future-proof), the rebuttal cadence three or more times (\"Not a feature. A platform.\"), \"quietly trusted by\", em or en dashes, filler openers (\"Built for the modern team\", \"In today's landscape\"), a stock second action beside the primary (*Learn more*, *Get started*, *Book a demo*). A stock footer line (*All rights reserved*) is a `WARN`; the page's own name is never a cliché",
+        "fix": "say what the product does, in its own nouns",
+        "ref": "gates.md#19"
+      },
+      {
+        "id": "20",
+        "section": "Chrome and copy",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "The Hallmark stamp missing from the first lines of CSS (build form or checked form)",
+        "fix": "write it",
+        "ref": "gates.md#20"
+      },
+      {
+        "id": "46a",
+        "section": "Chrome and copy",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "An invented metric, testimonial, logo wall or case-study count",
+        "fix": "the user's number, a text slot (`craft.md` § 8), or nothing",
+        "ref": "gates.md#46a"
+      },
+      {
+        "id": "47a",
+        "section": "Chrome and copy",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "A hand-drawn browser bar (traffic lights, URL pill) or OS window title bar",
+        "fix": "a real screenshot in a `<figure>`, or no chrome",
+        "ref": "gates.md#47a"
+      },
+      {
+        "id": "54",
+        "section": "Chrome and copy",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "The eyebrow: short inert type before a heading that announces it, in any geometry (stacked, beside, pill, ordinal, category tag over a card, `TRUSTED BY` over logos). House rule. Legal: `<figcaption>`, `<th>`, `<label>`, a nav or tab label, a byline or `<time>`, a unit after its figure, a real filename, a live `role=\"status\"` chip, one linked announcement going somewhere real",
+        "fix": "open the section another way (`craft.md` § Opening a section)",
+        "ref": "gates.md#54"
+      },
+      {
+        "id": "63",
+        "section": "Chrome and copy",
+        "tier": "Floor",
+        "class": "M/J",
+        "tell": "Template punctuation: meta strings joined with middle dots (`A · B · C`), an arrow glued to link or button text (`Learn more →`), decorative status dots before labels, `WORD - fragment` labels. House rule. Legal: one dot in a byline, a caption or a live state, a marquee's repeating separator. The script fires from two dots; one dot is judged",
+        "fix": "line breaks, columns, hairlines; a verb as the label",
+        "ref": "gates.md#63"
+      },
+      {
+        "id": "70",
+        "section": "Chrome and copy",
+        "tier": "Floor",
+        "class": "M/J",
+        "tell": "The fake send: a form or control that prints success (\"Sent\", \"Reserved\", \"You're on the list\", \"Thanks\") with no request behind it, or confirms something the prompt never offered",
+        "fix": "an empty `data-endpoint` and no success state until the form is wired; the handoff names the endpoint",
+        "ref": "gates.md#70"
+      },
+      {
+        "id": "10a",
+        "section": "Motion and interaction",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "`transition: all`; animating `width`, `height`, `top` or `left`",
+        "fix": "list the properties; `transform` and `opacity`",
+        "ref": "gates.md#10a"
+      },
+      {
+        "id": "15",
+        "section": "Motion and interaction",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "A focus ring that fades in",
+        "fix": "instant",
+        "ref": "gates.md#15"
+      },
+      {
+        "id": "17",
+        "section": "Motion and interaction",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "Tooltip focus delay equal to hover delay",
+        "fix": "hover 800 to 1000ms, focus 0",
+        "ref": "gates.md#17"
+      },
+      {
+        "id": "18",
+        "section": "Motion and interaction",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "Auto-rotating content with no pause on hover and focus",
+        "fix": "pause on hover and focus, and a visible pause control on anything moving past 5 seconds",
+        "ref": "gates.md#18"
+      },
+      {
+        "id": "26a",
+        "section": "Motion and interaction",
+        "tier": "Floor",
+        "class": "M/R",
+        "tell": "An interactive element with no `:focus-visible`, a ring under 3:1 against what it is drawn over, or an outline removed with nothing in its place",
+        "fix": "a ring at 3:1 or better, instant",
+        "ref": "gates.md#26a"
+      },
+      {
+        "id": "27",
+        "section": "Motion and interaction",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "A keyframe or transform transition without a `prefers-reduced-motion: reduce` fallback (`transition: all` over a hover transform counts)",
+        "fix": "add it",
+        "ref": "gates.md#27"
+      },
+      {
+        "id": "28a",
+        "section": "Motion and interaction",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "A video autoplaying without `muted`; `loading=\"lazy\"` on the LCP element",
+        "fix": "`autoplay muted loop playsinline`; `fetchpriority=\"high\"` on an LCP image, a preloaded poster for an LCP video",
+        "ref": "gates.md#28a"
+      },
+      {
+        "id": "39a",
+        "section": "Motion and interaction",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "Input states that break: border width shifting between states, a focus ring built from `border`, an input taller or shorter than its adjacent button, disabled by opacity alone",
+        "fix": "constant border, `outline`, shared height, three disabled channels (opacity, `cursor: not-allowed`, the native attribute)",
+        "ref": "gates.md#39a"
+      },
+      {
+        "id": "62",
+        "section": "Motion and interaction",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "Content hidden at rest: a reveal class setting `opacity: 0` or `visibility: hidden` that depends on JavaScript to show it, with no `.js` scoping, no self-running CSS animation and no `@starting-style`, so the page ships blank when a script fails",
+        "fix": "visible by default; hide only under a `.js` class, or animate from visible with `@starting-style`",
+        "ref": "gates.md#62"
+      },
+      {
+        "id": "30a",
+        "section": "Assets and access",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "An emoji standing in for an icon",
+        "fix": "one icon library, custom SVG, or typography",
+        "ref": "gates.md#30a"
+      },
+      {
+        "id": "33",
+        "section": "Assets and access",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "A decorative `<svg>`, `<canvas>` or CSS-art element with neither `aria-hidden=\"true\"` nor a label",
+        "fix": "hide it or name it",
+        "ref": "gates.md#33"
+      },
+      {
+        "id": "76",
+        "section": "Assets and access",
+        "tier": "Floor",
+        "class": "M/R",
+        "tell": "A broken image: an `<img>` with no source or one that does not load; a library photo with no credit on the page; a paid stock photo (a free stock hotlink is a WARN)",
+        "fix": "the real file, or a library photo credited in the footer (`imagery.md` § 2)",
+        "ref": "gates.md#76"
+      },
+      {
+        "id": "73",
+        "section": "Assets and access",
+        "tier": "Floor",
+        "class": "R",
+        "tell": "Text painted under another element: an opaque box, an image or another run of text covers a line of it (sticky and fixed chrome excepted)",
+        "fix": "give the text its own space, or its own surface above the cover",
+        "ref": "gates.md#73"
+      },
+      {
+        "id": "40",
+        "section": "Assets and access",
+        "tier": "Floor",
+        "class": "M/R",
+        "tell": "Text, icon, focus ring or a field's edge under its contrast threshold against its computed background (body 4.5:1 or APCA Lc 60; large text, icons, rings and field edges 3:1 or Lc 45)",
+        "fix": "fix the pair; a field edge takes `--color-muted`",
+        "ref": "gates.md#40"
+      },
+      {
+        "id": "41",
+        "section": "Assets and access",
+        "tier": "Floor",
+        "class": "M/R",
+        "tell": "Button text within 5% L and 0.05 chroma of its fill; `--color-accent-ink` missing where the accent carries text; a dark panel that does not swap its text colour; grey text on a coloured surface",
+        "fix": "the paired ink token",
+        "ref": "gates.md#41"
+      },
+      {
+        "id": "48",
+        "section": "Assets and access",
+        "tier": "Floor",
+        "class": "M",
+        "tell": "A colour or `font-family` literal outside the token block",
+        "fix": "lift it into the tokens",
+        "ref": "gates.md#48"
+      },
+      {
+        "id": "49a",
+        "section": "Assets and access",
+        "tier": "Floor",
+        "class": "M/R",
+        "tell": "A button label or primary nav link wrapping at any width 320 to 1920",
+        "fix": "shorten it; `white-space: nowrap`",
+        "ref": "gates.md#49a"
+      }
+    ],
+    "reflex": [
+      {
+        "id": "2b",
+        "section": "Colour and surface",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "Gradient text in any other hue. Guard: a single-hue ramp (stops within 40°), both stops tokens, 40 and 41 pass",
+        "fix": "solid ink; weight or a display face",
+        "ref": "gates.md#2b"
+      },
+      {
+        "id": "7b",
+        "section": "Colour and surface",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "A surface token that resolves to a pure absolute. Guard: stamp says `surface: absolute`, 40 and 41 pass. mm allows `#fff` paper",
+        "fix": "tint the paper",
+        "ref": "gates.md#7b"
+      },
+      {
+        "id": "22",
+        "section": "Colour and surface",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "Zero-chroma neutrals on a page with an anchor hue. mm exempt",
+        "fix": "chroma 0.005 or more",
+        "ref": "gates.md#22"
+      },
+      {
+        "id": "23",
+        "section": "Colour and surface",
+        "tier": "Reflex",
+        "class": "M/R",
+        "tell": "Accent past ~5% of any viewport without a declared posture; the render tier fails past 8% (at 30%). A declared surface colour under a stated posture is not accent",
+        "fix": "retreat, or declare the posture in the stamp",
+        "ref": "gates.md#23"
+      },
+      {
+        "id": "29",
+        "section": "Colour and surface",
+        "tier": "Reflex",
+        "class": "M/J",
+        "tell": "Glow and wash: aurora or mesh blobs behind text, floating blurred orbs, a chromatic radial halo or spotlight, a coloured zero-offset glow shadow on dark. at allows two fixed radial blooms, each 20 to 30% of the canvas, never animated",
+        "fix": "a solid or grained surface; elevation by lightness, shadows with offset and blur",
+        "ref": "gates.md#29"
+      },
+      {
+        "id": "65",
+        "section": "Colour and surface",
+        "tier": "Reflex",
+        "class": "M/J",
+        "tell": "The named look on a custom or unthemed build: cream paper (L 90 or over, hue 55 to 105), a high-contrast serif display and a terracotta or clay accent (hue 15 to 55). A catalog theme carrying it is dealt only on its keywords. Guard: the prompt pins it",
+        "fix": "move one axis: the accent first, the paper second, the display last",
+        "ref": "gates.md#65"
+      },
+      {
+        "id": "74",
+        "section": "Colour and surface",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "The stock swatch: a framework's default palette (Tailwind's indigo-500, violet-600, slate-900 and kin) as a token or utility. Guard: the pre-flight found it in the project",
+        "fix": "a colour mixed for the page in OKLCH",
+        "ref": "gates.md#74"
+      },
+      {
+        "id": "1",
+        "section": "Type",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "Inter, Roboto, Open Sans, Poppins, Lato or a system face as the display",
+        "fix": "a display face from the theme or `fonts.md`",
+        "ref": "gates.md#1"
+      },
+      {
+        "id": "25",
+        "section": "Type",
+        "tier": "Reflex",
+        "class": "M/R",
+        "tell": "Running prose `max-width` outside 45 to 75ch, or rendered lines of about 88 characters or more over three lines; a lede or caption of two sentences or fewer may sit from 28ch",
+        "fix": "`max-width: 65ch`",
+        "ref": "gates.md#25"
+      },
+      {
+        "id": "37",
+        "section": "Type",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "More than three font families. Guard: a font slot (`craft.md` § 8) with its stand-in waived on the record",
+        "fix": "display, body, one outlier",
+        "ref": "gates.md#37"
+      },
+      {
+        "id": "38ii",
+        "section": "Type",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "An italic display system. Guard: declared on `--font-display`, on every head at that level, true italic with `font-synthesis: none`",
+        "fix": "roman display",
+        "ref": "gates.md#38ii"
+      },
+      {
+        "id": "38iii",
+        "section": "Type",
+        "tier": "Reflex",
+        "class": "M/J",
+        "tell": "The accented word: one word or phrase in a heading set apart by colour, weight, a highlight or an underline. Guard: the theme names it as its signature and it appears once, in the hero",
+        "fix": "the whole head one way; a line break; a second line at a second size",
+        "ref": "gates.md#38iii"
+      },
+      {
+        "id": "55b",
+        "section": "Type",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "A single-line caps lockup under 1.02. Guard: it cannot wrap at 320px",
+        "fix": "leave it",
+        "ref": "gates.md#55b"
+      },
+      {
+        "id": "64",
+        "section": "Type",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "Mono as costume: monospace on labels, captions, meta rows, table heads or small type when neither display nor body is mono and the content is not code, a figure or a measurement. Guard: the theme's material is mono, or the text is code",
+        "fix": "labels in the body face, a step smaller, normal case",
+        "ref": "gates.md#64"
+      },
+      {
+        "id": "75",
+        "section": "Type",
+        "tier": "Reflex",
+        "class": "R",
+        "tell": "Text that strains: running text under 12px, functional text under 11px, multi-line prose leaded under 1.3",
+        "fix": "body 16px at 1.5 to 1.65; labels one step smaller",
+        "ref": "gates.md#75"
+      },
+      {
+        "id": "3",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "M/R",
+        "tell": "Card tells: three equal columns of icon-above-heading tiles, an icon in a rounded tile above a heading, a thick coloured side stripe on a card",
+        "fix": "vary widths and heights, inline icons, hairline or no border",
+        "ref": "gates.md#3"
+      },
+      {
+        "id": "6b",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "J",
+        "tell": "A hero 92dvh or taller with no stamped `hero:` posture, or title, lede, action and mark all on one centred axis. Guard: 44b passes. at and pl reach the centred canvas as their normal answer",
+        "fix": "at most two centred elements; break one alignment",
+        "ref": "gates.md#6b"
+      },
+      {
+        "id": "8",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "J",
+        "tell": "The AI template (hero, three features, call to action, footer), or the same shape as one of the last three logged builds",
+        "fix": "build differently; read `.hallmark/log.json`",
+        "ref": "gates.md#8"
+      },
+      {
+        "id": "9",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "J",
+        "tell": "Every section separated the same way with the same gap",
+        "fix": "climb different rungs of the surface ladder in different places",
+        "ref": "gates.md#9"
+      },
+      {
+        "id": "24b",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "Off-scale spacing. Guard: three at most, each an optical nudge",
+        "fix": "the scale",
+        "ref": "gates.md#24b"
+      },
+      {
+        "id": "44a",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "R/J",
+        "tell": "Hero content off centre for its posture, measured on what is painted (nav to first content, against last content to the next section): Settled, Banner, Corridor and Stage want the second 1.0 to 1.5 times the first; Ledge inverts; Poster waives when anchored; a custom hero is free",
+        "fix": "centre the content in its screen (`layout.md` § 6)",
+        "ref": "gates.md#44a"
+      },
+      {
+        "id": "44c",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "R/J",
+        "tell": "At 1440 x 900 the next section starts above y 760 or below y 900, or the hero visual's centre is more than 60px from the text block's, or it stands more than 120px from the text or is pinned to the viewport edge. Guard: a Poster, Ledge or Banner posture, a Stage visual bleeding off the outer edge (the edge clause only), or a custom run",
+        "fix": "the visual beside the text; the hero fills its screen and only its screen",
+        "ref": "gates.md#44c"
+      },
+      {
+        "id": "59",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "M/R",
+        "tell": "A gap under 120px between sections at 1440 (64px where the paper changes), or every gap the same. Guard: a dense macrostructure that separates with rules and colour",
+        "fix": "120px at least, varied",
+        "ref": "gates.md#59"
+      },
+      {
+        "id": "71",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "R",
+        "tell": "The crowded head: two or more h2 to h4 nearer what precedes them than what they head (the space above under 0.75 times the space below and 12px or more short). Heads in a box under 200px tall are exempt",
+        "fix": "at least twice the space above a head as below it",
+        "ref": "gates.md#71"
+      },
+      {
+        "id": "72",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "R",
+        "tell": "The cramped box: text in a filled or side-bordered box over 100 x 30px closer than max(8px, 0.5em) to its sides or max(4px, 0.3em) to its top and bottom (the em part capped at 24 and 12px), or running text within 8px of a phone's edge",
+        "fix": "pad the box; a 16px gutter",
+        "ref": "gates.md#72"
+      },
+      {
+        "id": "77",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "R",
+        "tell": "The thin section: below the hero, a body spanning under three quarters of the container at 1440 that is not a statement, or a section with no mass (no visual 300px tall, no set of three across, no list or table of three rows, no statement at the section size). Guard: a band of one line and an action, once a page",
+        "fix": "widen the body to ten columns, add a visual, set a statement, or merge the section (`layout.md` § 4)",
+        "ref": "gates.md#77"
+      },
+      {
+        "id": "78",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "R",
+        "tell": "Section heads too small: the median `h2` below the hero renders under 40px at 1440. Guard: a Long Document, Letter or Photographic shape, whose heads are inline or annotation",
+        "fix": "`h2` at `--text-section`, item titles at `--text-title` (`layout.md` § 2)",
+        "ref": "gates.md#78"
+      },
+      {
+        "id": "79",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "R",
+        "tell": "The dead band: at 1440 x 900, more than 160px of nothing between the hero's lowest content and the fold or the hero's foot, whichever comes first. Guard: a Ledge or Poster posture",
+        "fix": "centre the content and grow the visual or the head; never fill with copy",
+        "ref": "gates.md#79"
+      },
+      {
+        "id": "80",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "R/J",
+        "tell": "The drawn illustration: an inline SVG or CSS figure of an object, plant, animal, person, product, building, landscape or scene past icon size (the render tier flags an SVG of 120px or more with three curves or three fills and no text). Guard: a chart, map or diagram of real data or a real system, named as one (`class` or `aria-label`), or the user's logo",
+        "fix": "a photograph from the library or the user, the product built, or type at scale (`imagery.md`)",
+        "ref": "gates.md#80"
+      },
+      {
+        "id": "81",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "R",
+        "tell": "The empty picture: a `data-slot`, or a gradient block 300 x 200px or larger, showing nothing but its wash: no image, video or built sample",
+        "fix": "the user's image, a library photograph (`theme.mjs photos`) or the product at full fidelity (`imagery.md` § 3)",
+        "ref": "gates.md#81"
+      },
+      {
+        "id": "82",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "R",
+        "tell": "The counting device: 24 or more identical marks (ticks, dots, bars, squares) standing for a quantity, one for each bottle, identity or day. Guard: a chart whose marks differ in value or colour",
+        "fix": "set the number in type",
+        "ref": "gates.md#82"
+      },
+      {
+        "id": "83",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "R",
+        "tell": "The photo wall: below the hero, photographs cover more than about a third of the page at 1440 (45% on a Photographic or Portfolio Grid shape), so it reads as a stock gallery. Guard: a gallery or portfolio of the user's own work",
+        "fix": "keep the strongest pictures, set big; carry the rest in the theme's material: type, figures, the product, a table (`imagery.md` § 5)",
+        "ref": "gates.md#83"
+      },
+      {
+        "id": "84",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "J",
+        "tell": "The fake product: the page shows a built mock of a product that exists and could be reached (a URL, a running dev server, a project in the folder, an app on the machine), or a drawn interface where a screenshot belonged. Guard: the product does not run yet, or capturing it would show private data",
+        "fix": "run it, put it in a telling state and capture it with `scripts/capture.mjs` or the OS; frame the captures in the theme (`imagery.md` § 4)",
+        "ref": "gates.md#84"
+      },
+      {
+        "id": "85",
+        "section": "Structure and layout",
+        "tier": "Reflex",
+        "class": "R",
+        "tell": "The stock close: the last section before the footer, or the footer, is an email sign-up (a form of one or two fields, one an email) on a page whose job is not one where a mailing list is native (subscribe, join, attend, listen, visit), or whose stamp names no `job:`. Guard: the user asked for a sign-up; a form whose button books, enquires, orders or starts the product",
+        "fix": "end on what the visitor came to do, in the form the job takes (the booking, the buy box, the download, the next date and the address, the latest issue), or on the last strong section (`anatomy.md`)",
+        "ref": "gates.md#85"
+      },
+      {
+        "id": "42",
+        "section": "Chrome and copy",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "Chrome by reflex: the AI nav (wordmark left, inline links, button right, hairline under) or the AI footer (four link columns, social row, copyright) without the stamp naming it",
+        "fix": "decide it and name it (`nav:`, `footer:`), or build another shape",
+        "ref": "gates.md#42"
+      },
+      {
+        "id": "46b",
+        "section": "Chrome and copy",
+        "tier": "Reflex",
+        "class": "J",
+        "tell": "A bare figure as the hero's only headline. Guard: user-supplied and labelled",
+        "fix": "pair it with the line that says what it means",
+        "ref": "gates.md#46b"
+      },
+      {
+        "id": "47b",
+        "section": "Chrome and copy",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "A phone, laptop, terminal or editor frame. Guard: one frame, real content inside",
+        "fix": "one frame or none",
+        "ref": "gates.md#47b"
+      },
+      {
+        "id": "47c",
+        "section": "Chrome and copy",
+        "tier": "Reflex",
+        "class": "J",
+        "tell": "Imitation material: a hero \"product UI\" of styled divs outside a `data-slot`, a many-vertex `clip-path` standing in for a photo's edge, CSS bevels or embossing faking a physical object, a decorative grid or stripe background with nothing under it. Guard: the theme's material is geometry and the drawn thing is geometry, not a picture",
+        "fix": "the product built inside a slot, a real asset, or nothing",
+        "ref": "gates.md#47c"
+      },
+      {
+        "id": "66",
+        "section": "Chrome and copy",
+        "tier": "Reflex",
+        "class": "J",
+        "tell": "Decoration text: rotated vertical text with nothing to say, scroll cues, a version badge or `BETA` pill in the hero, a weather or locale strip, a mono-caps strip under the hero, credit captions under stand-ins, a `01 / 4` count on tiles. Guard: the prompt is a launch, a venue or a distributed studio and the text is a fact",
+        "fix": "delete it; a lost fact becomes a caption or a footer line",
+        "ref": "gates.md#66"
+      },
+      {
+        "id": "68",
+        "section": "Chrome and copy",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "The wireframe page: more than five empty `data-slot`s on one page (a slot holding an image or a built sample is not empty), or four or more in one row (a team of blank portraits, a range of blank bottles). Guard: the user asked for that many slots and named them",
+        "fix": "set the set in type (names, roles, facts in a list or table); a slot that stays holds a library photo or the product (`imagery.md` § 3)",
+        "ref": "gates.md#68"
+      },
+      {
+        "id": "69",
+        "section": "Chrome and copy",
+        "tier": "Reflex",
+        "class": "M/J",
+        "tell": "The echo: one fact (a price, a time, a date, a count) printed in four or more sections (repeats inside one section count once), or a section's last line restating its heading. Guard: a ledger or table whose rows repeat a value by nature",
+        "fix": "say each fact once, where it does work",
+        "ref": "gates.md#69"
+      },
+      {
+        "id": "10b",
+        "section": "Motion and interaction",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "Transitioning `margin` or `padding`. Guard: a morph whose outer height is invariant (the scroll-morphing nav)",
+        "fix": "`transform`",
+        "ref": "gates.md#10b"
+      },
+      {
+        "id": "11",
+        "section": "Motion and interaction",
+        "tier": "Reflex",
+        "class": "M/J",
+        "tell": "Hover effects: the same lift or scale on every card, more than one effect on one element, an image scaling or rotating on hover, a hover state on a non-interactive element",
+        "fix": "one signal per element, on the container, not the image",
+        "ref": "gates.md#11"
+      },
+      {
+        "id": "12",
+        "section": "Motion and interaction",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "Bounce or overshoot easing on UI state. pl with a declared spring posture may use it on the primary action and one character moment",
+        "fix": "exponential ease-out",
+        "ref": "gates.md#12"
+      },
+      {
+        "id": "16",
+        "section": "Motion and interaction",
+        "tier": "Reflex",
+        "class": "J",
+        "tell": "A celebratory toast for an effect the user already sees",
+        "fix": "silent success",
+        "ref": "gates.md#16"
+      },
+      {
+        "id": "26b",
+        "section": "Motion and interaction",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "Missing `:active` or `:disabled`. Guard: not a form control, no `aria-disabled` anywhere",
+        "fix": "all eight states",
+        "ref": "gates.md#26b"
+      },
+      {
+        "id": "28b",
+        "section": "Motion and interaction",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "Video without `poster` or a priority hint. Guard: below the fold and not the LCP",
+        "fix": "add them",
+        "ref": "gates.md#28b"
+      },
+      {
+        "id": "39b",
+        "section": "Motion and interaction",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "Control height outside 44 to 52px on a marketing page. Guard: app UI at 32 to 40px with the hit-target expansion",
+        "fix": "the number",
+        "ref": "gates.md#39b"
+      },
+      {
+        "id": "30b",
+        "section": "Assets and access",
+        "tier": "Reflex",
+        "class": "M",
+        "tell": "Two icon libraries on one page. Guard: the second is a brand or platform mark in two slots at most",
+        "fix": "one library",
+        "ref": "gates.md#30b"
+      },
+      {
+        "id": "49b",
+        "section": "Assets and access",
+        "tier": "Reflex",
+        "class": "M/R",
+        "tell": "A footer link, tab or breadcrumb wrapping. Guard: a real phrase that cannot shorten, two lines at most",
+        "fix": "shorten it",
+        "ref": "gates.md#49b"
+      }
+    ],
+    "ledger": [
+      {
+        "id": "32",
+        "section": "Assets and access",
+        "tier": "Ledger",
+        "class": "J",
+        "tell": "The same section compositions in the same order as a logged build; a fingerprint sharing more than three of six axes with a logged entry",
+        "fix": "change a composition or the order; say the delta in the stamp",
+        "ref": "gates.md#32"
+      }
+    ],
+    "finish_checks": [
+      {
+        "id": "F1",
+        "text": "straight quotes in prose"
+      },
+      {
+        "id": "F2",
+        "text": "`...` for an ellipsis"
+      },
+      {
+        "id": "F3",
+        "text": "no `text-wrap: balance` on display heads"
+      },
+      {
+        "id": "F4",
+        "text": "more than one filled-primary button recipe on a page (dialogs count as their own page), or two filled buttons side by side"
+      },
+      {
+        "id": "F5",
+        "text": "an icon in a coloured coin"
+      },
+      {
+        "id": "F6",
+        "text": "display-size figures without tabular numerals"
+      },
+      {
+        "id": "F7",
+        "text": "one container recipe stamped on six or more selectors, or the pill radius on five or more selectors that are not controls, tags or badges"
+      },
+      {
+        "id": "F8",
+        "text": "more than one scroll-choreography pattern"
+      },
+      {
+        "id": "F9",
+        "text": "fake-human avatar hotlinks (this half is a FAIL) or person-keyword stock URLs"
+      },
+      {
+        "id": "F10",
+        "text": "a Lottie where CSS or SVG would do"
+      },
+      {
+        "id": "F11",
+        "text": "a highlighter band at the baseline instead of behind the x-height, or an underline thicker than 2px or offset more than 0.25em"
+      },
+      {
+        "id": "F12",
+        "text": "a flex row of unequal heights without `align-items: center`"
+      },
+      {
+        "id": "F13",
+        "text": "the outlier face carrying more than one role"
+      },
+      {
+        "id": "F14",
+        "text": "a helper-text slot with no reserved `min-height: 1lh`"
+      },
+      {
+        "id": "F15",
+        "text": "page invariants broken: more than one primary button style, container width, column gap below the hero or radius per nesting level, or more centred heading groups than left-aligned ones"
+      },
+      {
+        "id": "F16",
+        "text": "browser surfaces unthemed: no `::selection`, `caret-color` or `scrollbar-color` on a page with a committed palette"
+      },
+      {
+        "id": "F17",
+        "text": "a text block squeezed into a sliver at 1440 (under about 16 characters wide over four lines or more) (render)"
+      },
+      {
+        "id": "F18",
+        "text": "a `data-slot` rendering under 40px in either dimension at 1440, or a page with slots and no `hallmarkSlots` script (render)"
+      },
+      {
+        "id": "F19",
+        "text": "more than three font weights in running use, display and body together (render)"
+      },
+      {
+        "id": "F20",
+        "text": "a grid or wrapping row leaving one item alone on its last row under a fuller row (render)"
+      },
+      {
+        "id": "F21",
+        "text": "a heading level skipped"
+      },
+      {
+        "id": "F22",
+        "text": "justified text without `hyphens: auto`"
+      },
+      {
+        "id": "F23",
+        "text": "a document without `lang`, a `<title>` or a meta description"
+      },
+      {
+        "id": "F24",
+        "text": "a hairline border under a wide soft shadow (24px or more of blur after a negative spread) on one surface"
+      },
+      {
+        "id": "F25",
+        "text": "content a phone never gets: about 40 words or more shown at 1440 and hidden at 375, navigation aside, or a table opening with two or more columns off-screen (render)."
+      },
+      {
+        "id": "F26",
+        "text": "a paragraph that leaves one word on its last line, or a head of two or three lines ending on a stub, at 375 or 1280 (balance the head, `pretty` the copy, or rewrite)"
+      }
+    ],
+    "critique_axes": [
+      {
+        "id": "P",
+        "name": "Philosophy",
+        "score3": "has a tone",
+        "score5": "has an argument a reader could disagree with"
+      },
+      {
+        "id": "H",
+        "name": "Hierarchy",
+        "score3": "needs a second look",
+        "score5": "survives the squint test"
+      },
+      {
+        "id": "E",
+        "name": "Execution",
+        "score3": "two or three loose details",
+        "score5": "would pass the gates first time"
+      },
+      {
+        "id": "S",
+        "name": "Specificity",
+        "score3": "fits the category",
+        "score5": "could belong to no other product"
+      },
+      {
+        "id": "R",
+        "name": "Restraint",
+        "score3": "keeps one decoration too many",
+        "score5": "lost something you liked"
+      },
+      {
+        "id": "V",
+        "name": "Variety",
+        "score3": "differs from the log on three of six structural axes",
+        "score5": "shares almost nothing with the last three runs"
+      }
+    ],
+    "stamp": {
+      "required": true,
+      "first_non_empty_css_line": true,
+      "charset_allowed_before": true,
+      "template": "/* Hallmark · pre-emit critique: P# H# E# S# R# V# · weakest: <axis>, <fix taken> */",
+      "rules": [
+        "Write a /* Hallmark ... */ comment as the first non-empty CSS line (only @charset may precede it); score the planned page 1 to 5 on P, H, E, S, R and V before the sweep, and revise anything under 3 first.",
+        "Name the weakest axis and the fix taken; straight 5s name what was cut to earn them.",
+        "Waive a Reflex gate only below the critique line, on the record; more than three waivers reads as a house style.",
+        "Floor gates are never waived. Finish checks are answered and never block."
+      ]
+    },
+    "ref": "gates.md snapshots mirrored in data/catalog.json"
+  },
+  "next_steps": [
+    "Run the pre-flight checks and ask the four questions once.",
+    "If direction mode is shortlist_awaiting_pick, choose a candidate slug or custom, then re-run with --pick.",
+    "Build the hero first and make headline, lede, primary action and the visual focal point visible at 1280x800 without scrolling.",
+    "Write a /* Hallmark ... */ comment as the first non-empty CSS line (only @charset may precede it) and keep colors, fonts and spacing in tokens.",
+    "Run the static audit: python scripts/audit.py <page-dir> --strict. Fix every Floor finding; waive Reflex only on the record.",
+    "Run render-dependent checks (contrast, 320-1920 wrapping, 900px density, hero fold, sloplint --render) in a real browser before shipping.",
+    "Send the result to a fresh-context reviewer for the hero review and the finish review."
+  ],
+  "audit_hint": "python scripts/audit.py <path> --strict",
+  "warnings": [
+    {
+      "code": "pick-outside-shortlist",
+      "message": "picked theme 'cobalt' is not among the 3 dealt candidates; it is still a valid catalog theme"
+    }
+  ],
+  "limits": [
+    "This plan is a grounded checklist, not a finished page and not an official Hallmark artifact.",
+    "The 50 themes are material recipes: tokens, do-nots and build hints. The upstream screenshot per theme is not bundled.",
+    "The 755 photo records are metadata only; no images are bundled and attribution stays the builder's duty.",
+    "Static audit cannot judge contrast, rendered line length, fold visibility or inventiveness; those stay render/reviewer work."
+  ]
+}

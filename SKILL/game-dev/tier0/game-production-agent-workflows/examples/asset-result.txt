@@ -1,0 +1,1 @@
+Simulated asset validation. Candidate rc42@184:android. ui_button_a.png width=128, limit=512. Result: pass.

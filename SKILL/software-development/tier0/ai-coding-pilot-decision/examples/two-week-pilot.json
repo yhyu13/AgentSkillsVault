@@ -1,0 +1,98 @@
+{
+  "study": {
+    "endpoint": "验收通过，双方统一计等待",
+    "observation_days": 7,
+    "comparable": true,
+    "complete_task_coverage": true,
+    "release_cohort_closed": true,
+    "unaccepted": {
+      "baseline": 0,
+      "pilot": 0
+    }
+  },
+  "thresholds": {
+    "min_pairs": 4,
+    "min_mature_per_arm": 4,
+    "min_elapsed_gain_pct": 15,
+    "max_human_delta_pct": 5,
+    "max_failure_delta_pp": 0,
+    "max_pilot_failure_pct": 10
+  },
+  "pairs": [
+    {
+      "id": "maintenance-1",
+      "baseline": {
+        "elapsed_min": 240,
+        "implementation_min": 50,
+        "review_min": 15,
+        "rework_min": 5
+      },
+      "pilot": {
+        "elapsed_min": 160,
+        "implementation_min": 30,
+        "review_min": 35,
+        "rework_min": 12
+      }
+    },
+    {
+      "id": "maintenance-2",
+      "baseline": {
+        "elapsed_min": 200,
+        "implementation_min": 42,
+        "review_min": 16,
+        "rework_min": 2
+      },
+      "pilot": {
+        "elapsed_min": 150,
+        "implementation_min": 25,
+        "review_min": 34,
+        "rework_min": 8
+      }
+    },
+    {
+      "id": "maintenance-3",
+      "baseline": {
+        "elapsed_min": 260,
+        "implementation_min": 56,
+        "review_min": 14,
+        "rework_min": 10
+      },
+      "pilot": {
+        "elapsed_min": 190,
+        "implementation_min": 33,
+        "review_min": 38,
+        "rework_min": 17
+      }
+    },
+    {
+      "id": "maintenance-4",
+      "baseline": {
+        "elapsed_min": 220,
+        "implementation_min": 48,
+        "review_min": 14,
+        "rework_min": 3
+      },
+      "pilot": {
+        "elapsed_min": 165,
+        "implementation_min": 27,
+        "review_min": 34,
+        "rework_min": 12
+      }
+    }
+  ],
+  "releases": {
+    "baseline": {
+      "mature": 4,
+      "failed": 0,
+      "pending": 0,
+      "pending_failed": 0
+    },
+    "pilot": {
+      "mature": 4,
+      "failed": 0,
+      "pending": 0,
+      "pending_failed": 0
+    }
+  },
+  "severe_events": []
+}

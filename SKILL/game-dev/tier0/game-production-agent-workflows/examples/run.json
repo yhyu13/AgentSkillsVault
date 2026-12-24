@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "run_id": "rc42-try1",
+  "snapshot": "rc42@184:android",
+  "checks": [
+    {
+      "id": "asset",
+      "status": "pass",
+      "evidence": [
+        {
+          "file": "asset-result.txt",
+          "sha256": "782165c7fedfd910a3a39b057486d7623c41ca9d9eb9e4f0c5820001d2edb9ef"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "status": "pass",
+      "evidence": [
+        {
+          "file": "build-result.txt",
+          "sha256": "f636a9ada6fbd6fa3b5a3b56d4241054676bb38f2fce7aea33f550cfa06c2db3"
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "status": "unknown",
+      "evidence": []
+    }
+  ],
+  "verdict": "needs_evidence"
+}

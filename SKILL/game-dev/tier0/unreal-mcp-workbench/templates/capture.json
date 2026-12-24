@@ -1,0 +1,13 @@
+{
+  "engine": "5.8.0",
+  "build": "replace-with-target-changelist",
+  "environment": "editor",
+  "profile": "replace-with-documented-profile-id",
+  "protocol": "2025-03-26",
+  "captured_at": "2026-12-04T10:00:00+08:00",
+  "instance_ref": "fixture-editor",
+  "initialize_file": null,
+  "provenance": "fixture",
+  "mode": "flat",
+  "pages": [{"file": "sample-page.json", "cursor": null}]
+}

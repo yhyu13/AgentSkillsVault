@@ -22,10 +22,25 @@ param(
   [int]$TopBandsPerCategory = -1,   # -1 = use scripts/install-scope.json, 0 = no limit
   [switch]$NoBandFilter,
   [string]$OutFile = '',            # write the manifest here instead (freshness probe)
-  [switch]$Quiet
+  [switch]$Quiet,
+  [string]$Mode = '',               # 'skills' (default) or 'hubs' (22 aggregated front doors)
+  [string]$HoldbackOut = '',        # write the hold-back list here instead
+  [string]$PreviewV2 = ''           # optional NEW directory for a v2 what-if run only
 )
 
 $ErrorActionPreference = 'Continue'
+# Scope mode: 'skills' = curated leaves under the policy in install-scope.json;
+# 'hubs' = only the 22 aggregated front doors under docs/skill-consolidation/hubs.
+$scopeMode = 'skills'
+$scopeCfgPath = Join-Path $Vault 'scripts\install-scope.json'
+if (Test-Path -LiteralPath $scopeCfgPath) {
+  try {
+    $scopeCfg = Get-Content -LiteralPath $scopeCfgPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($scopeCfg.mode) { $scopeMode = [string]$scopeCfg.mode }
+  } catch { }
+}
+if ($Mode) { $scopeMode = $Mode }
+
 
 # Tier assignment: which skills stay in the harness's always-visible listing.
 # scripts/skill-tiers.txt is the hand-edited source of truth; this file is
@@ -102,7 +117,8 @@ $HostSkills = @()
 # 通用 `skills`——`SKILL/software-development/mattpocock/skills/...`、
 # `SKILL/video/tier2/video-use/skills/`、pstack 的 `references/upstream/.../skills`
 # 都是真正在用的路径，通用匹配会把它们一起吞掉。
-$skipDirs = '[\\/](\.git|\.github|\.changeset|\.claude-plugin|\.out-of-scope|\.cindy-worktrees|\.worktrees|node_modules|archived|vendor|docs|examples|DISTILLED|TEMPLATE[A-Za-z0-9_-]*)[\\/]|[\\/]tier\d[\\/][^\\/]+[\\/]skills[\\/]'
+
+$skipDirs = '[\\/](\.git|\.github|\.changeset|\.claude-plugin|\.out-of-scope|\.cindy-worktrees|\.worktrees|\.scratch|node_modules|archived|vendor|docs|examples|DISTILLED|TEMPLATE[A-Za-z0-9_-]*)[\\/]|[\\/]tier\d[\\/][^\\/]+[\\/]skills[\\/]'
 
 $curated = @{}
 Get-ChildItem -LiteralPath $Vault -Recurse -Directory -ErrorAction SilentlyContinue |
@@ -209,14 +225,35 @@ if (-not $NoBandFilter) {
   }
 }
 
+# Keep the published rollout reproducible. Never overwrite the live manifest
+# or holdback when previewing a different rubric.
+$scoreRubric = 'v1'
+if ($PreviewV2) {
+  if ($OutFile -or $HoldbackOut -or $effectiveShare -le 0 -or $scopeMode -ne 'skills') {
+    throw 'PreviewV2 requires relative ranking and owns both output paths.'
+  }
+  $preview = [System.IO.Path]::GetFullPath($PreviewV2)
+  if (Test-Path -LiteralPath $preview) { throw 'PreviewV2 requires a new directory.' }
+  [void](New-Item -Path $preview -ItemType Directory -ErrorAction Stop)
+  $OutFile = Join-Path $preview 'install-manifest.txt'
+  $scoreRubric = 'v2'
+}
+
 $excluded = @{}
+$pinned = @{}
+if ($null -ne $scope -and $null -ne $scope.pinnedSkills) {
+  foreach ($p in @($scope.pinnedSkills)) {
+    $pn = ([string]$p).Trim()
+    if ($pn) { $pinned[$pn] = $true }
+  }
+}
 if ($effectiveShare -gt 0) {
   # --- relative ranking inside each category --------------------------------
   $scores = @{}
   $scoresScript = Join-Path $PSScriptRoot 'install_scores.py'
   if (Test-Path -LiteralPath $scoresScript) {
     $py = if ($env:PYTHON) { $env:PYTHON } else { 'python' }
-    $jsonLines = & $py $scoresScript --json 2>$null
+    $jsonLines = & $py $scoresScript --json --rubric $scoreRubric --root (Join-Path $Vault "SKILL") 2>$null
     if ($LASTEXITCODE -ne 0) {
       throw ("install_scores.py failed (exit {0}); install scope cannot be computed. " -f $LASTEXITCODE) +
             'Fix the scorer rather than falling back to a band rule that hides the problem.'
@@ -228,6 +265,15 @@ if ($effectiveShare -gt 0) {
     }
   }
 
+  if ($scores.Count -gt 0 -and $curated.Count -eq 0) {
+    throw 'The evaluator found skills but manifest discovery returned no curated entries.'
+  }
+  if ($PreviewV2) {
+    $missing = @($curated.Keys | Where-Object { -not $scores.ContainsKey($_) })
+    if ($missing.Count -or $scores.Count -ne $curated.Count) {
+      throw 'Preview inventory differs from the curated manifest. Check scoring and discovery.'
+    }
+  }
   $byCat = @{}
   foreach ($r in $winner.Values) {
     if ($r.Kind -ne 'curated') { continue }
@@ -290,11 +336,56 @@ if ($effectiveShare -gt 0) {
   }
 }
 
+# Explicit pins: named skills survive the share cut (install-scope.json -> pinnedSkills).
+foreach ($p in @($pinned.Keys)) {
+  if ($excluded.ContainsKey($p)) { $excluded.Remove($p) }
+}
+
 $out = if ($OutFile) { $OutFile } else { Join-Path $Vault 'scripts\install-manifest.txt' }
 # Held-back skills get their own file so the CI gate can tell "deliberately not
 # installed" apart from "forgotten". check_manifest.py reads it.
 # When emitting a probe manifest elsewhere, the hold-back list follows it.
 $holdOut = Join-Path (Split-Path $out -Parent) 'install-holdback.txt'
+if (-not $NoBandFilter -and $scopeMode -eq 'hubs') {
+  $catalogPath = Join-Path $Vault 'docs\skill-consolidation\hub-catalog.json'
+  if (-not (Test-Path -LiteralPath $catalogPath)) {
+    Write-Error ("hub mode requires hub-catalog.json: {0}" -f $catalogPath)
+    exit 1
+  }
+  $catalog = Get-Content -LiteralPath $catalogPath -Raw -Encoding UTF8 | ConvertFrom-Json
+  $hubLines = New-Object System.Collections.Generic.List[string]
+  $hubLines.Add('# Install manifest - HUB MODE (22 aggregated front doors).')
+  $hubLines.Add('# Generated by scripts/build-manifest.ps1 with install-scope.json mode=hubs.')
+  $hubLines.Add('# Format: <hub-id>|<vault-relative-path>|A')
+  $hubLines.Add('# All curated/vendor leaves are listed in install-holdback.txt and are pruned by -FullReinstall -Yes.')
+  $hubLines.Add('')
+  foreach ($hub in ($catalog.hubs | Sort-Object id)) {
+    $hubLines.Add(('{0}|docs/skill-consolidation/hubs/{0}|A' -f $hub.id))
+  }
+  $holdLines = New-Object System.Collections.Generic.List[string]
+  $holdLines.Add('# Skills held back in hub mode (vault leaves live on demand under SKILL/).')
+  $holdLines.Add('# Format: <skill-name>|<band>|<category>')
+  foreach ($name in ($curated.Keys | Sort-Object)) {
+    $src = $curated[$name]
+    if ($src -match '^SKILL/([^/]+)/(tier[0-9])/') {
+      $holdLines.Add(('{0}|{1}|{2}' -f $name, $Matches[2], $Matches[1]))
+    } else {
+      $holdLines.Add(('{0}|unknown|curated' -f $name))
+    }
+  }
+  foreach ($v in $VendorSkills) {
+    $vp = $v -split '\|', 2
+    $holdLines.Add(('{0}|vendor|vendor' -f $vp[0]))
+  }
+  [System.IO.File]::WriteAllLines($out, $hubLines, (New-Object System.Text.UTF8Encoding($false)))
+  $holdTarget = if ($HoldbackOut) { $HoldbackOut } else { $holdOut }
+  [System.IO.File]::WriteAllLines($holdTarget, $holdLines, (New-Object System.Text.UTF8Encoding($false)))
+  if (-not $Quiet) {
+    Write-Host ("hub manifest written: {0} hubs; holdback {1} leaves -> {2}" -f $catalog.hub_count, ($holdLines.Count - 2), $out)
+  }
+  exit 0
+}
+
 $lines = New-Object System.Collections.Generic.List[string]
 $lines.Add('# Install manifest — the authoritative list of user-level skills and their vault source.')
 $lines.Add('#')
@@ -319,6 +410,7 @@ $lines.Add('#   * a skill must appear here to be installed; unlisted skills are 
   $lines.Add('#')
   if ($effectiveShare -gt 0) {
     $lines.Add('# INSTALL SCOPE: per category, the top {0:P0} of curated skills by selection score.' -f $effectiveShare)
+    if ($PreviewV2) { $lines.Add('# PREVIEW v2 only. Static signals plus version-matched evidence.') }
     $lines.Add('# Score = capacity (scripts/install_scores.py) + behavioural/quality evidence;')
     $lines.Add('# a behavioural PASS is always installed. Set keepSharePerCategory to 0 to install everything.')
     $lines.Add('# Skills below the cut are listed as comments at the end of this file, with their score.')
@@ -377,7 +469,8 @@ foreach ($name in ($excluded.Keys | Sort-Object)) {
   $e = $excluded[$name]
   $holdLines.Add(('{0}|{1}|{2}' -f $name, $e.Band, $e.Category))
 }
-[System.IO.File]::WriteAllLines($holdOut, $holdLines, (New-Object System.Text.UTF8Encoding($false)))
+$holdTarget = if ($HoldbackOut) { $HoldbackOut } else { $holdOut }
+[System.IO.File]::WriteAllLines($holdTarget, $holdLines, (New-Object System.Text.UTF8Encoding($false)))
 if (-not $Quiet) {
   Write-Host ("manifest written: {0} skills installed ({1} held back), {2}" -f ($winner.Count - $excluded.Count), $excluded.Count, $out)
 }

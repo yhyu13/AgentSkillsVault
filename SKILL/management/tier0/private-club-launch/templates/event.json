@@ -1,0 +1,61 @@
+{
+  "event_name": "Local craft and collecting salon",
+  "event_date": null,
+  "event_end": null,
+  "rsvp_cutoff": null,
+  "currency": "CNY",
+  "seat_cap": 12,
+  "minimum_to_run": 6,
+  "host_capacity": null,
+  "registrations": {
+    "confirmed": 0,
+    "for_event_date": null,
+    "counted_at": null,
+    "evidence": null
+  },
+  "fixed_cost_minor": 85000,
+  "cost_per_guest_minor": 4200,
+  "committed_funding_minor": 0,
+  "hard_gross_spend_cap_minor": 150000,
+  "max_exposure_minor": 150000,
+  "venue": {
+    "status": "pending",
+    "evidence": "",
+    "for_event_date": null,
+    "verified_at": null,
+    "expires_at": null,
+    "max_seats": null
+  },
+  "guest": {
+    "status": "pending",
+    "evidence": "",
+    "for_event_date": null,
+    "verified_at": null,
+    "expires_at": null
+  },
+  "permission": {
+    "status": "pending",
+    "evidence": "",
+    "for_event_date": null,
+    "verified_at": null,
+    "expires_at": null
+  },
+  "funding": {
+    "status": "pending",
+    "evidence": "",
+    "for_event_date": null,
+    "verified_at": null,
+    "expires_at": null
+  },
+  "owners": {
+    "host": "Pilot host",
+    "partner_liaison": "Partner liaison",
+    "operations": "RSVP and consent lead"
+  },
+  "metrics": {
+    "min_observed": 6,
+    "attendance_target_pct": 75,
+    "completion_target_pct": 70,
+    "return_target_pct": 50
+  }
+}

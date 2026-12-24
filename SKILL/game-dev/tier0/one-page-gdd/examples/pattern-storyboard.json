@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "author": "One-Page GDD skill example",
+    "title": "首局 90 秒体验板",
+    "version": "1.0",
+    "date": "2026-12-18",
+    "source": "原创示例"
+  },
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "margin": 44
+  },
+  "palette": {
+    "ink": "#1B1F24",
+    "muted": "#5B6470",
+    "accent": "#B23A26",
+    "line": "#3C4652",
+    "background": "#FFFFFF",
+    "fills": [
+      "#EAF2F7",
+      "#F7EBDD",
+      "#E7F1E4",
+      "#F3E8F0",
+      "#F1F1E6",
+      "#E3EDF2"
+    ]
+  },
+  "title": "首局 90 秒：一页看懂玩家经历什么",
+  "subtitle": "用六个画面回答：玩家看到什么、做什么、得到什么反馈",
+  "sidebar": {
+    "heading": "分镜规则",
+    "bullets": [
+      "每格只讲一个变化",
+      "顺序就是玩家时间",
+      "最后一格必须回到起点"
+    ]
+  },
+  "description": "六格故事板覆盖首次进入、第一次选择、第一次失败、第一次成功、奖励与回流。它不描述界面细节，只描述体验顺序。",
+  "notes": [
+    "故事板用于对齐体验，不替代线框图"
+  ],
+  "legend": [
+    {
+      "label": "体验节点",
+      "shape": "circle",
+      "fill": "#EAF2F7"
+    }
+  ],
+  "pattern": "storyboard",
+  "pattern_data": {
+    "panels": [
+      {
+        "title": "醒来",
+        "caption": "玩家在营地醒来，看到远处灯塔的光。",
+        "sketch": "spark"
+      },
+      {
+        "title": "接单",
+        "caption": "从两块委托板里选一份，奖励与风险一眼可见。",
+        "sketch": "branch"
+      },
+      {
+        "title": "出发",
+        "caption": "在地图上画路线：安全路更慢，捷径更危险。",
+        "sketch": "wave"
+      },
+      {
+        "title": "遇阻",
+        "caption": "天气恶化，玩家用燃料换时间或改道。",
+        "sketch": "rise"
+      },
+      {
+        "title": "送达",
+        "caption": "把信交给收件人，听到一句具体的感谢。",
+        "sketch": "box"
+      },
+      {
+        "title": "回流",
+        "caption": "带着报酬回营地，升级车辆并解锁新区域。",
+        "sketch": "loop"
+      }
+    ]
+  }
+}

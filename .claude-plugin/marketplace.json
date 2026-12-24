@@ -5,14 +5,14 @@
     "url": "https://github.com/yhyu13"
   },
   "metadata": {
-    "description": "AgentSkillsVault — 189 curated agent skills across 11 categories, one plugin per category. Curated skills are generated from the install manifest; skills-lock.json records source-resolution status.",
+    "description": "AgentSkillsVault — 220 curated agent skills across 11 categories, one plugin per category. Curated skills are generated from the install manifest; skills-lock.json records source-resolution status.",
     "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "vault-agents",
       "source": "./SKILL/agents",
-      "description": "13 skills — Agent behaviour, self-review loops and problem-solving methods.",
+      "description": "21 skills — Agent behaviour, self-review loops and problem-solving methods.",
       "version": "1.0.0",
       "category": "agents",
       "tags": [
@@ -23,7 +23,7 @@
     {
       "name": "vault-content",
       "source": "./SKILL/content",
-      "description": "12 skills — Documents, decks, spreadsheets, PDFs and content repurposing.",
+      "description": "14 skills — Documents, decks, spreadsheets, PDFs and content repurposing.",
       "version": "1.0.0",
       "category": "content",
       "tags": [
@@ -34,7 +34,7 @@
     {
       "name": "vault-design",
       "source": "./SKILL/design",
-      "description": "16 skills — HTML/visual design, slides, decks, diagrams and explainers.",
+      "description": "23 skills — HTML/visual design, slides, decks, diagrams and explainers.",
       "version": "1.0.0",
       "category": "design",
       "tags": [
@@ -56,7 +56,7 @@
     {
       "name": "vault-game-dev",
       "source": "./SKILL/game-dev",
-      "description": "34 skills — Godot/Phaser/Blender/UE game production and rendering.",
+      "description": "36 skills — Godot/Phaser/Blender/UE game production and rendering.",
       "version": "1.0.0",
       "category": "game-dev",
       "tags": [
@@ -67,7 +67,7 @@
     {
       "name": "vault-knowledge-vault",
       "source": "./SKILL/knowledge-vault",
-      "description": "3 skills — Notes, knowledge bases and vault upkeep.",
+      "description": "7 skills — Notes, knowledge bases and vault upkeep.",
       "version": "1.0.0",
       "category": "knowledge-vault",
       "tags": [
@@ -78,7 +78,7 @@
     {
       "name": "vault-management",
       "source": "./SKILL/management",
-      "description": "29 skills — Reports, OKRs, strategy frameworks, PM and finance models.",
+      "description": "30 skills — Reports, OKRs, strategy frameworks, PM and finance models.",
       "version": "1.0.0",
       "category": "management",
       "tags": [
@@ -89,7 +89,7 @@
     {
       "name": "vault-math",
       "source": "./SKILL/math",
-      "description": "1 skills — Mathematical proof and rigour.",
+      "description": "2 skills — Mathematical proof and rigour.",
       "version": "1.0.0",
       "category": "math",
       "tags": [
@@ -100,7 +100,7 @@
     {
       "name": "vault-software-development",
       "source": "./SKILL/software-development",
-      "description": "42 skills — Engineering workflow: specs, review, debugging, skill quality.",
+      "description": "46 skills — Engineering workflow: specs, review, debugging, skill quality.",
       "version": "1.0.0",
       "category": "software-development",
       "tags": [
@@ -111,7 +111,7 @@
     {
       "name": "vault-video",
       "source": "./SKILL/video",
-      "description": "27 skills — Code-rendered video, motion design and cinema pipelines.",
+      "description": "29 skills — Code-rendered video, motion design and cinema pipelines.",
       "version": "1.0.0",
       "category": "video",
       "tags": [

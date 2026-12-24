@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Import the quality ledger that lives OUTSIDE the vault.
 
-`score_skills.py` measures structure: frontmatter, body length, payload dirs,
-links, placeholders.  The number it prints is a capacity score, and the audit
-docs say so every time — but nothing else in this repo records whether a skill
-is any *good*, so a 10.00 reads as "good".
+This is a historical importer. v2 reports unversioned votes as history.
+Never backfill package fingerprints from the current checkout.
+See evaluation-v2.md for the versioned input contract.
 
 `C:/Git-repo-my/个人成长/agent-skill-vote` already does the other half:
 

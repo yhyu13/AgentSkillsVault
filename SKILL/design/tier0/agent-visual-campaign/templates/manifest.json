@@ -1,0 +1,65 @@
+{
+  "project": "项目名称",
+  "targets": [
+    "deck",
+    "image",
+    "cut"
+  ],
+  "inputs": {
+    "brief": "brief.md",
+    "identity": "identity.md",
+    "style": "style.md"
+  },
+  "stages": {
+    "concept": {
+      "state": "draft",
+      "artifact": "",
+      "checks": []
+    },
+    "venue": {
+      "state": "draft",
+      "artifact": "",
+      "checks": []
+    },
+    "deck": {
+      "state": "draft",
+      "artifact": "",
+      "checks": []
+    },
+    "art-direction": {
+      "state": "draft",
+      "artifact": "",
+      "checks": []
+    },
+    "image": {
+      "state": "draft",
+      "artifact": "",
+      "checks": []
+    },
+    "script": {
+      "state": "draft",
+      "artifact": "",
+      "checks": []
+    },
+    "assets": {
+      "state": "draft",
+      "artifact": "",
+      "checks": []
+    },
+    "storyboard": {
+      "state": "draft",
+      "artifact": "",
+      "checks": []
+    },
+    "test-shot": {
+      "state": "draft",
+      "artifact": "",
+      "checks": []
+    },
+    "cut": {
+      "state": "draft",
+      "artifact": "",
+      "checks": []
+    }
+  }
+}

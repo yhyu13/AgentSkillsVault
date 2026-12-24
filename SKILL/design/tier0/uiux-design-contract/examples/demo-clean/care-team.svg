@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title desc">
+  <title id="title">Care team reviewing a visit schedule</title>
+  <desc id="desc">Two clinicians sit at a desk with a calendar showing three appointments.</desc>
+  <rect width="640" height="320" fill="#ECFEFF"/>
+  <rect x="40" y="34" width="250" height="140" rx="16" fill="#FFFFFF" stroke="#A5F3FC" stroke-width="4"/>
+  <rect x="62" y="58" width="60" height="48" rx="8" fill="#22D3EE"/>
+  <rect x="134" y="58" width="60" height="48" rx="8" fill="#A5F3FC"/>
+  <rect x="206" y="58" width="60" height="48" rx="8" fill="#A5F3FC"/>
+  <rect x="62" y="118" width="204" height="12" rx="6" fill="#E8F1F6"/>
+  <rect x="62" y="140" width="150" height="12" rx="6" fill="#E8F1F6"/>
+  <circle cx="410" cy="112" r="34" fill="#0891B2"/>
+  <path d="M350 246c8-50 36-76 60-76s52 26 60 76z" fill="#0891B2"/>
+  <circle cx="520" cy="128" r="28" fill="#059669"/>
+  <path d="M472 246c6-42 28-64 48-64s42 22 48 64z" fill="#059669"/>
+  <rect x="60" y="246" width="520" height="18" rx="9" fill="#164E63"/>
+  <rect x="290" y="196" width="90" height="52" rx="10" fill="#FFFFFF" stroke="#164E63" stroke-width="4"/>
+</svg>

@@ -1,0 +1,52 @@
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, use the clinic's own intake wording in the next pass */
+:root {
+  --color-paper: oklch(98.5% 0.006 250);
+  --color-paper-2: oklch(95.5% 0.01 252);
+  --color-ink: oklch(22% 0.028 262);
+  --color-ink-2: oklch(38% 0.022 260);
+  --color-muted: oklch(50% 0.018 258);
+  --color-rule: oklch(88% 0.012 252);
+  --color-accent: oklch(52% 0.16 250);
+  --color-accent-ink: oklch(98.5% 0.004 250);
+  --color-focus: oklch(52% 0.19 252);
+  --font-display: "Familjen Grotesk", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-input: 6px;
+  --radius-card: 8px;
+  --shadow-card: 0 1px 2px oklch(22% 0.028 262 / 0.08);
+  --dur: 160ms;
+}
+html, body { overflow-x: clip; }
+html { background: var(--color-paper); }
+body { margin: 0; font-family: var(--font-body); font-size: 16px; line-height: 1.55; color: var(--color-ink); background: var(--color-paper); }
+.site-head { display: flex; align-items: center; gap: var(--space-6); padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-rule); }
+.wordmark { font-family: var(--font-display); font-weight: 600; color: var(--color-ink); text-decoration: none; }
+nav { display: flex; gap: var(--space-4); }
+nav a { color: var(--color-ink-2); }
+.hero, .section, .site-foot { padding: var(--space-8) var(--space-6); }
+.hero { min-height: 72svh; display: grid; align-content: end; gap: var(--space-4); background: var(--color-paper-2); }
+.lede { max-width: 48ch; margin: 0; font-size: 18px; color: var(--color-ink-2); }
+h1, h2 { margin: 0; font-family: var(--font-display); color: var(--color-ink); overflow-wrap: break-word; min-width: 0; }
+h1 { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.05; max-width: 18ch; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; }
+.prose { max-width: 65ch; color: var(--color-ink-2); }
+.actions { display: flex; gap: var(--space-4); }
+.button { display: inline-flex; align-items: center; padding: var(--space-2) var(--space-4); border: 1px solid var(--color-rule); border-radius: var(--radius-input); font-family: var(--font-body); font-size: 15px; line-height: 1.2; text-decoration: none; cursor: pointer; transition: transform var(--dur) ease; }
+.button--primary { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+.button:hover { transform: translateY(-1px); }
+.button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.note { margin: 0; font-size: 14px; color: var(--color-muted); }
+.glyph { color: var(--color-accent); }
+.booking-form { display: grid; gap: var(--space-2); max-width: 36rem; padding: var(--space-6); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); box-shadow: var(--shadow-card); }
+label { font-size: 14px; color: var(--color-ink-2); }
+input, select { padding: var(--space-2) var(--space-4); border: 1px solid var(--color-rule); border-radius: var(--radius-input); font-family: var(--font-body); font-size: 16px; color: var(--color-ink); background: var(--color-paper); }
+figure { margin: var(--space-6) 0 0; padding: var(--space-4); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); }
+figcaption { margin-top: var(--space-2); font-size: 14px; color: var(--color-muted); }
+.site-foot { border-top: 1px solid var(--color-rule); font-size: 14px; color: var(--color-muted); }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } .button:hover { transform: none; } }

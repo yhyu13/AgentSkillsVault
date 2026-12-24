@@ -1,0 +1,14 @@
+{
+  "name": "stream-moderation",
+  "category": "software-development",
+  "tier": "tier2",
+  "staged_source": "docs/coarse-vault/staging/stream-moderation",
+  "target": "SKILL/software-development/tier2/stream-moderation",
+  "receipt": "C:\\Git-repo-AI\\4_Skill\\AgentSkillsCoarseVault\\receipts\\GetStream__agent-skills__skills__stream-moderation.json",
+  "approved_by": "YuHang (2026-12-18 chat)",
+  "approval_note": "reference-only moderation skill; static verification receipt; requires GetStream CLI/credentials for runtime",
+  "source_url": "https://github.com/GetStream/agent-skills/tree/ff82d2eb541d1bf0d439260fde5e0acc0cc3d567/skills/stream-moderation",
+  "commit": "ff82d2eb541d1bf0d439260fde5e0acc0cc3d567",
+  "allow_static": true,
+  "promoted_at": "2026-12-18T00:29:13Z"
+}

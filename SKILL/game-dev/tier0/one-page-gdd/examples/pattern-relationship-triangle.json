@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "author": "One-Page GDD skill example",
+    "title": "敌人原型三角",
+    "version": "1.0",
+    "date": "2026-12-18",
+    "source": "原创示例"
+  },
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "margin": 44
+  },
+  "palette": {
+    "ink": "#1B1F24",
+    "muted": "#5B6470",
+    "accent": "#B23A26",
+    "line": "#3C4652",
+    "background": "#FFFFFF",
+    "fills": [
+      "#EAF2F7",
+      "#F7EBDD",
+      "#E7F1E4",
+      "#F3E8F0",
+      "#F1F1E6",
+      "#E3EDF2"
+    ]
+  },
+  "title": "敌人原型：一页看懂五种敌人的差异",
+  "subtitle": "用攻、守、速三条轴定位敌人，任何新敌人都必须落在三角内并说明取舍",
+  "sidebar": {
+    "heading": "设计规则",
+    "bullets": [
+      "没有全能敌人",
+      "每个原型有明确反制",
+      "新敌人先画点再写数值"
+    ]
+  },
+  "description": "三角的三条轴分别是攻击、防御与速度，分数 0–10 表示倾向。点的位置由三项分数的重心决定，靠近某个顶点表示更偏向该特质。",
+  "notes": [
+    "分数为设计意图，不是最终数值"
+  ],
+  "legend": [
+    {
+      "label": "敌人原型",
+      "shape": "circle",
+      "fill": "#F7EBDD"
+    }
+  ],
+  "pattern": "relationship-triangle",
+  "pattern_data": {
+    "axes": [
+      {
+        "label": "攻击",
+        "low": "低威胁",
+        "high": "高爆发"
+      },
+      {
+        "label": "防御",
+        "low": "脆皮",
+        "high": "重甲"
+      },
+      {
+        "label": "速度",
+        "low": "迟缓",
+        "high": "迅捷"
+      }
+    ],
+    "items": [
+      {
+        "id": "e1",
+        "label": "重甲兵",
+        "scores": [
+          5,
+          9,
+          2
+        ]
+      },
+      {
+        "id": "e2",
+        "label": "游击手",
+        "scores": [
+          6,
+          3,
+          9
+        ]
+      },
+      {
+        "id": "e3",
+        "label": "狙击手",
+        "scores": [
+          9,
+          2,
+          4
+        ]
+      },
+      {
+        "id": "e4",
+        "label": "盾卫",
+        "scores": [
+          3,
+          8,
+          3
+        ]
+      },
+      {
+        "id": "e5",
+        "label": "斥候",
+        "scores": [
+          4,
+          4,
+          8
+        ]
+      }
+    ]
+  }
+}

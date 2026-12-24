@@ -1,0 +1,1 @@
+{"ci": "red", "retries": 2, "reviewer": "alice", "pre_commit": "ok", "age_days": 3}

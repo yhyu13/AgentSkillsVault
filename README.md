@@ -391,6 +391,13 @@ python scripts/skills_lock.py --check   # fail on drift, on lost provenance, or 
 58 of 125 installed skills still have no resolvable provenance row (2026-11-13 baseline);
 `--check` fails when that number *grows*, and `--strict` fails while it is non-zero.
 
+### Skill evaluation
+
+Run `python docs/skill-capacity-audit/score_skills.py --explain expert-thinking-distiller` for a review card.
+[Skill Eval v3](docs/skill-capacity-audit/evaluation-v3.md) separates L0–L5 evidence levels from static coverage. Add `--export-design --out .scratch/v3` to write separate runtime and reviewer cards.
+[Run a public regression](docs/skill-capacity-audit/case-replay-v3.md) or [prepare an independent trial](docs/skill-capacity-audit/private-trials-v3.md). Keep private tasks and signatures outside the repository.
+[Evaluation v2](docs/skill-capacity-audit/evaluation-v2.md) remains available with `--rubric v2`.
+
 ### Store audit
 
 `scripts/verify-install.ps1` proves each manifest entry is present in the primary store and

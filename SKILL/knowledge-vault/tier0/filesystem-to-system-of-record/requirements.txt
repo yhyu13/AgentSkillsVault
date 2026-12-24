@@ -1,0 +1,4 @@
+# Local checks and PostgreSQL smoke runner dependencies
+PyYAML>=6.0
+pydantic>=2.7
+# Docker image used by run_pg_smoke.py: postgres:18-alpine

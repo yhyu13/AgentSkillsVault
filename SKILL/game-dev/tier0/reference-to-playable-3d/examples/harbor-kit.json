@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "units": "m",
+  "tolerance_m": 0.01,
+  "slots": {
+    "wall_segment": {
+      "dimensions_m": [
+        4,
+        0.25,
+        3
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    "roof_segment": {
+      "dimensions_m": [
+        4.4,
+        4.4,
+        1.35
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "modules": [
+    {
+      "id": "wall_stone_v1",
+      "slot": "wall_segment",
+      "path": "exports/wall_stone_v1.fbx",
+      "dimensions_m": [
+        4,
+        0.25,
+        3
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "wall_window_v1",
+      "slot": "wall_segment",
+      "path": "exports/wall_window_v1.fbx",
+      "dimensions_m": [
+        4,
+        0.25,
+        3
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "roof_clay_v1",
+      "slot": "roof_segment",
+      "path": "exports/roof_clay_v1.fbx",
+      "dimensions_m": [
+        4.4,
+        4.4,
+        1.35
+      ],
+      "pivot_m": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

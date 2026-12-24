@@ -1,7 +1,7 @@
 {
   "name": "vault-math",
   "version": "1.0.0",
-  "description": "1 curated skills — Mathematical proof and rigour.. Provenance resolution status is recorded in skills-lock.json.",
+  "description": "2 curated skills — Mathematical proof and rigour.. Provenance resolution status is recorded in skills-lock.json.",
   "author": {
     "name": "yhyu13",
     "url": "https://github.com/yhyu13"
@@ -13,6 +13,7 @@
     "skills-vault"
   ],
   "skills": [
+    "./tier0/neural-manifold-geometry",
     "./tier2/rigorous-proof"
   ]
 }

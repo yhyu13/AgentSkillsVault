@@ -1,0 +1,23 @@
+body {
+  font-family: Inter, sans-serif;
+  color: #123456;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+.hero h1 {
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+button:focus {
+  outline: none;
+}
+.spinner {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.card {
+  border-color: #ff00aa;
+}

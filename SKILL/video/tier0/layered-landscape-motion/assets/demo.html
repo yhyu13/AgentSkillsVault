@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分层山水动效 · Canvas 示意</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #192420; }
+  canvas { display: block; width: min(100vw, 177.777vh); height: auto; }
+  nav { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 8px; }
+  button { background: #203831; color: #e7eede; border: 1px solid #91a798; padding: 7px 11px; font-size: 15px; }
+  button[aria-pressed="false"] { opacity: .62; }
+  body[data-export] nav { display: none; }
+</style>
+<canvas id="stage" width="960" height="540" aria-label="瀑布、云雾和飞鸟各自运动的原创山水示意"></canvas>
+<nav aria-label="独立动层">
+  <button type="button" data-layer="water" aria-pressed="true">水</button>
+  <button type="button" data-layer="fog" aria-pressed="true">雾</button>
+  <button type="button" data-layer="birds" aria-pressed="true">飞鸟</button>
+  <button type="button" id="pause" aria-pressed="false">暂停</button>
+</nav>
+<script>
+'use strict';
+const ctx = document.getElementById('stage').getContext('2d');
+const width = 960, height = 540, period = 12;
+const active = {water: true, fog: true, birds: true};
+const wrap = (value, span) => (value % span + span) % span;
+const gradient = (x, y, endX, endY, stops) => {
+  const g = ctx.createLinearGradient(x, y, endX, endY);
+  stops.forEach(([offset, color]) => g.addColorStop(offset, color));
+  return g;
+};
+function polygon(points, fill) {
+  ctx.beginPath();
+  points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+function cloud(x, y, rx, ry, opacity) {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.scale(rx,ry);
+  const g = ctx.createRadialGradient(0,0,0,0,0,1);
+  g.addColorStop(0, 'rgba(220,230,219,' + opacity + ')');
+  g.addColorStop(1, 'rgba(220,230,219,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(-1,-1,2,2);
+  ctx.restore();
+}
+const contours = [
+  [[32,402],[132,292],[177,230],[195,253],[229,201],[260,246],[310,283],[354,413]],
+  [[561,397],[674,237],[727,251],[754,191],[776,220],[808,243],[938,420]],
+  [[243,453],[316,389],[360,280],[407,260],[449,187],[482,196],[529,132],[573,151],[615,100],[667,140],[702,209],[747,244],[784,352],[842,432],[685,505],[356,506]]
+];
+function mountains() {
+  polygon(contours[0], gradient(0,219,0,450,[[0,'#5b7c76'],[1,'#415e58']]));
+  polygon(contours[1], gradient(0,196,0,468,[[0,'#557874'],[1,'#324c49']]));
+  polygon(contours[2], gradient(0,105,0,475,[[0,'#a0a591'],[.4,'#4e6553'],[1,'#1e3833']]));
+  polygon([[615,100],[667,140],[701,208],[658,199],[636,168],[596,166],[566,180]],
+          gradient(605,100,681,221,[[0,'#c4b39b'],[1,'#6f8270']]));
+  polygon([[567,180],[614,180],[579,246],[546,250],[514,321],[457,375],[367,406],[410,331],[445,298],[479,230]],
+          gradient(570,180,460,430,[[0,'#67806a'],[1,'#294238']]));
+  polygon([[627,196],[682,214],[705,251],[748,256],[775,358],[771,425],[680,448],[656,362],[616,300],[605,237]],'#415a4e');
+  polygon([[481,274],[506,251],[560,253],[590,267],[626,328],[609,360],[571,369],[544,418],[502,429],[503,383],[456,369]],'#203b35');
+  polygon([[499,266],[560,253],[590,266],[570,286],[528,295],[482,284]],'#6f8e7c');
+  polygon([[487,352],[531,339],[574,341],[610,360],[559,372],[513,368]],'#557964');
+  ctx.save();
+  polygon(contours[2], 'rgba(0,0,0,0)');
+  ctx.clip();
+  let seed = 5921;
+  const next = () => {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  for (let i = 0; i < 1600; i++) {
+    const x = 259 + next() * 559, y = 134 + next() * 337;
+    const lightSlope = x > 584 && y < 228;
+    const colors = lightSlope ? ['#d1bea3','#858d75','#a09d84'] : ['#183832','#658877','#a4895e','#344c3d'];
+    ctx.fillStyle = colors[Math.floor(next() * colors.length)];
+    ctx.globalAlpha = .11 + next() * .23;
+    ctx.fillRect(x, y, 1 + next() * 8, 1 + next() * 3);
+  }
+  ctx.restore();
+  ctx.beginPath();
+  ctx.ellipse(532, 443, 95, 22, -.02, 0, Math.PI * 2);
+  ctx.fillStyle = '#417b78';
+  ctx.fill();
+}
+function stream(path, t, width, phase) {
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#92d1c6';
+  ctx.lineWidth = width;
+  ctx.stroke(path);
+  ctx.strokeStyle = '#f4ffea';
+  ctx.lineWidth = width * .5;
+  ctx.setLineDash([6, 8]);
+  ctx.lineDashOffset = -t * 42 + phase;
+  ctx.stroke(path);
+  ctx.setLineDash([]);
+}
+function water(t) {
+  stream(new Path2D('M523 272 Q529 300 522 345'), t, 12, 0);
+  stream(new Path2D('M545 270 Q553 301 546 345'), t, 8, 8);
+  stream(new Path2D('M535 358 Q546 381 531 438'), t, 11, 4);
+  for (let i = 0; i < 3; i++) {
+    const f = wrap(t * .5 + i / 3, 1);
+    ctx.beginPath();
+    ctx.ellipse(531,439,8 + f * 42,2 + f * 9,0,0,Math.PI * 2);
+    ctx.strokeStyle = 'rgba(221,252,234,' + (.52 * Math.sin(Math.PI * f) ** 2) + ')';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+  }
+}
+function birds(t) {
+  for (let i = 0; i < 5; i++) {
+    const angle = t * Math.PI * 2 / period + i * .19;
+    const x = 326 + 140 * Math.sin(angle);
+    const y = 196 + 37 * Math.cos(angle) + i * 4;
+    const flap = Math.sin(t * Math.PI * 4 + i) * 2;
+    ctx.beginPath();
+    ctx.moveTo(x - 4, y + flap);
+    ctx.quadraticCurveTo(x - 2, y - 2, x, y + 1);
+    ctx.quadraticCurveTo(x + 2, y - 2, x + 4, y + flap);
+    ctx.strokeStyle = '#293d36';
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+  }
+}
+let external = false, paused = false, current = 0, stamp = 0;
+function draw(seconds) {
+  const t = wrap(seconds, period);
+  const phase = t * Math.PI * 2 / period;
+  ctx.fillStyle = gradient(0,0,0,height,[[0,'#6e7180'],[.39,'#c2a292'],[.69,'#d9ccae'],[1,'#718e86']]);
+  ctx.fillRect(0,0,width,height);
+  if (active.fog) cloud(289,318,370,153,.6);
+  mountains();
+  if (active.water) water(t);
+  if (active.fog) {
+    cloud(192 + 58 * Math.sin(phase),375,305,87,.64);
+    cloud(810 + 70 * Math.cos(phase),417,290,75,.68);
+    cloud(480 + 88 * Math.sin(phase + 1),515,518,121,.83);
+  }
+  if (active.birds) birds(t);
+}
+function freezeForExport() {
+  external = true;
+  document.body.dataset.export = 'true';
+}
+window.render = seconds => { freezeForExport(); current = seconds; draw(current); };
+window.DUR = period;
+if (new URLSearchParams(location.search).has('still')) freezeForExport();
+draw(0);
+window.READY = true;
+function animate(now) {
+  if (!external && !paused && stamp) {
+    current += Math.min((now - stamp) / 1000, .1);
+    draw(current);
+  }
+  stamp = now;
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+const buttons = new Map(Array.from(document.querySelectorAll('[data-layer]'),
+                                   button => [button.dataset.layer, button]));
+function toggleLayer(layer) {
+  active[layer] = !active[layer];
+  buttons.get(layer).setAttribute('aria-pressed', String(active[layer]));
+  draw(current);
+}
+function togglePause() {
+  paused = !paused;
+  document.getElementById('pause').setAttribute('aria-pressed', String(paused));
+}
+for (const [layer, button] of buttons) button.addEventListener('click', () => toggleLayer(layer));
+document.getElementById('pause').addEventListener('click', togglePause);
+document.addEventListener('keydown', event => {
+  if (event.code === 'Space' && event.target.tagName !== 'BUTTON') { event.preventDefault(); togglePause(); }
+  const layer = {Digit1: 'water', Digit2: 'fog', Digit3: 'birds'}[event.code];
+  if (layer) toggleLayer(layer);
+});
+</script>
