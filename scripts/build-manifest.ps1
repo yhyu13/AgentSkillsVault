@@ -8,7 +8,8 @@
 # Curated wins over vendor when both provide the same skill name.
 # Host-local skills are never overwritten by this script.
 #
-# Usage: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-manifest.ps1
+# Usage: pwsh -NoProfile -File scripts/build-manifest.ps1               (macOS/Linux)
+#        powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-manifest.ps1
 #        powershell ... -File scripts/build-manifest.ps1 -TopBandsPerCategory 2
 #        powershell ... -File scripts/build-manifest.ps1 -NoBandFilter
 #
@@ -29,10 +30,13 @@ param(
 )
 
 $ErrorActionPreference = 'Continue'
+# `$IsWindows` only exists on PowerShell 6+; 5.1 ($null) means Windows.
+$script:OnWindows = if ($null -ne $IsWindows) { $IsWindows } else { $true }
+
 # Scope mode: 'skills' = curated leaves under the policy in install-scope.json;
 # 'hubs' = only the 22 aggregated front doors under docs/skill-consolidation/hubs.
 $scopeMode = 'skills'
-$scopeCfgPath = Join-Path $Vault 'scripts\install-scope.json'
+$scopeCfgPath = Join-Path (Join-Path $Vault 'scripts') 'install-scope.json'
 if (Test-Path -LiteralPath $scopeCfgPath) {
   try {
     $scopeCfg = Get-Content -LiteralPath $scopeCfgPath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -42,10 +46,11 @@ if (Test-Path -LiteralPath $scopeCfgPath) {
 if ($Mode) { $scopeMode = $Mode }
 
 
+
 # Tier assignment: which skills stay in the harness's always-visible listing.
 # scripts/skill-tiers.txt is the hand-edited source of truth; this file is
 # regenerated from it, so never hand-edit install-manifest.txt.
-$TierFile = Join-Path $Vault 'scripts\skill-tiers.txt'
+$TierFile = Join-Path (Join-Path $Vault 'scripts') 'skill-tiers.txt'
 $tiers = @{}
 if (Test-Path -LiteralPath $TierFile) {
   foreach ($line in (Get-Content -LiteralPath $TierFile -Encoding UTF8)) {
@@ -207,7 +212,7 @@ if (-not $NoBandFilter) {
   if ($TopBandsPerCategory -ge 0) {
     $effectiveTop = $TopBandsPerCategory
   } else {
-    $scopeFile = Join-Path $Vault 'scripts\install-scope.json'
+    $scopeFile = Join-Path (Join-Path $Vault 'scripts') 'install-scope.json'
     if (Test-Path -LiteralPath $scopeFile) {
       try {
         $scope = Get-Content -LiteralPath $scopeFile -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -252,7 +257,7 @@ if ($effectiveShare -gt 0) {
   $scores = @{}
   $scoresScript = Join-Path $PSScriptRoot 'install_scores.py'
   if (Test-Path -LiteralPath $scoresScript) {
-    $py = if ($env:PYTHON) { $env:PYTHON } else { 'python' }
+    $py = if ($env:PYTHON) { $env:PYTHON } elseif ($script:OnWindows) { 'python' } else { 'python3' }
     $jsonLines = & $py $scoresScript --json --rubric $scoreRubric --root (Join-Path $Vault "SKILL") 2>$null
     if ($LASTEXITCODE -ne 0) {
       throw ("install_scores.py failed (exit {0}); install scope cannot be computed. " -f $LASTEXITCODE) +
@@ -341,13 +346,13 @@ foreach ($p in @($pinned.Keys)) {
   if ($excluded.ContainsKey($p)) { $excluded.Remove($p) }
 }
 
-$out = if ($OutFile) { $OutFile } else { Join-Path $Vault 'scripts\install-manifest.txt' }
+$out = if ($OutFile) { $OutFile } else { Join-Path (Join-Path $Vault 'scripts') 'install-manifest.txt' }
 # Held-back skills get their own file so the CI gate can tell "deliberately not
 # installed" apart from "forgotten". check_manifest.py reads it.
 # When emitting a probe manifest elsewhere, the hold-back list follows it.
 $holdOut = Join-Path (Split-Path $out -Parent) 'install-holdback.txt'
 if (-not $NoBandFilter -and $scopeMode -eq 'hubs') {
-  $catalogPath = Join-Path $Vault 'docs\skill-consolidation\hub-catalog.json'
+  $catalogPath = Join-Path (Join-Path (Join-Path $Vault 'docs') 'skill-consolidation') 'hub-catalog.json'
   if (-not (Test-Path -LiteralPath $catalogPath)) {
     Write-Error ("hub mode requires hub-catalog.json: {0}" -f $catalogPath)
     exit 1
@@ -448,7 +453,9 @@ if ($excluded.Count -gt 0) {
     $e = $excluded[$name]
     if ($effectiveShare -gt 0) {
       $lines.Add(('# {0}|{1}|{2}|band={3}|category={4}|select={5}|capacity={6}|behavioural={7}' -f
-        $name, $e.Source, (Get-Tier $name), $e.Band, $e.Category, $e.Select, $e.Capacity,
+        $name, $e.Source, (Get-Tier $name), $e.Band, $e.Category,
+        ([double]$e.Select).ToString('0.0', [System.Globalization.CultureInfo]::InvariantCulture),
+        ([double]$e.Capacity).ToString('0.0', [System.Globalization.CultureInfo]::InvariantCulture),
         $(if ($e.Behavioral) { $e.Behavioral } else { '-' })))
     } else {
       $lines.Add(('# {0}|{1}|{2}|band={3}|category={4}' -f $name, $e.Source, (Get-Tier $name), $e.Band, $e.Category))
