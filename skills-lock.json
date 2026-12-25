@@ -3,8 +3,8 @@
   "generatedBy": "scripts/skills_lock.py",
   "note": "hash is this tool's own tree hash; it is NOT byte-compatible with Get-TreeHash in scripts/verify-install.ps1 (independent implementations).",
   "counts": {
-    "skills": 229,
-    "resolved": 176,
+    "skills": 230,
+    "resolved": 177,
     "unresolved": 53
   },
   "unresolved": [
@@ -117,7 +117,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1161"
+        "evidence": "INSTRUCTION.md:1162"
       },
       "resolved": true
     },
@@ -145,7 +145,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1233"
+        "evidence": "INSTRUCTION.md:1234"
       },
       "resolved": true
     },
@@ -159,7 +159,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1234"
+        "evidence": "INSTRUCTION.md:1235"
       },
       "resolved": true
     },
@@ -173,7 +173,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1249"
+        "evidence": "INSTRUCTION.md:1250"
       },
       "resolved": true
     },
@@ -187,7 +187,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1212"
+        "evidence": "INSTRUCTION.md:1213"
       },
       "resolved": true
     },
@@ -215,7 +215,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1250"
+        "evidence": "INSTRUCTION.md:1251"
       },
       "resolved": true
     },
@@ -229,7 +229,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1213"
+        "evidence": "INSTRUCTION.md:1214"
       },
       "resolved": true
     },
@@ -243,7 +243,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1120"
+        "evidence": "INSTRUCTION.md:1121"
       },
       "resolved": true
     },
@@ -257,7 +257,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1163"
+        "evidence": "INSTRUCTION.md:1164"
       },
       "resolved": true
     },
@@ -332,7 +332,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1235"
+        "evidence": "INSTRUCTION.md:1236"
       },
       "resolved": true
     },
@@ -346,7 +346,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1251"
+        "evidence": "INSTRUCTION.md:1252"
       },
       "resolved": true
     },
@@ -418,7 +418,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1124"
+        "evidence": "INSTRUCTION.md:1125"
       },
       "resolved": true
     },
@@ -513,7 +513,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1128"
+        "evidence": "INSTRUCTION.md:1129"
       },
       "resolved": true
     },
@@ -527,7 +527,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1165"
+        "evidence": "INSTRUCTION.md:1166"
       },
       "resolved": true
     },
@@ -675,7 +675,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1252"
+        "evidence": "INSTRUCTION.md:1253"
       },
       "resolved": true
     },
@@ -700,7 +700,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1253"
+        "evidence": "INSTRUCTION.md:1254"
       },
       "resolved": true
     },
@@ -800,7 +800,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1236"
+        "evidence": "INSTRUCTION.md:1237"
       },
       "resolved": true
     },
@@ -814,7 +814,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1248"
+        "evidence": "INSTRUCTION.md:1249"
       },
       "resolved": true
     },
@@ -839,7 +839,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1167"
+        "evidence": "INSTRUCTION.md:1168"
       },
       "resolved": true
     },
@@ -917,7 +917,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1226"
+        "evidence": "INSTRUCTION.md:1227"
       },
       "resolved": true
     },
@@ -945,7 +945,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1178"
+        "evidence": "INSTRUCTION.md:1179"
       },
       "resolved": true
     },
@@ -959,7 +959,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1179"
+        "evidence": "INSTRUCTION.md:1180"
       },
       "resolved": true
     },
@@ -973,7 +973,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1180"
+        "evidence": "INSTRUCTION.md:1181"
       },
       "resolved": true
     },
@@ -987,7 +987,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1181"
+        "evidence": "INSTRUCTION.md:1182"
       },
       "resolved": true
     },
@@ -1001,7 +1001,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1182"
+        "evidence": "INSTRUCTION.md:1183"
       },
       "resolved": true
     },
@@ -1015,7 +1015,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1183"
+        "evidence": "INSTRUCTION.md:1184"
       },
       "resolved": true
     },
@@ -1029,7 +1029,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1184"
+        "evidence": "INSTRUCTION.md:1185"
       },
       "resolved": true
     },
@@ -1043,7 +1043,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1185"
+        "evidence": "INSTRUCTION.md:1186"
       },
       "resolved": true
     },
@@ -1057,7 +1057,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1186"
+        "evidence": "INSTRUCTION.md:1187"
       },
       "resolved": true
     },
@@ -1071,7 +1071,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1187"
+        "evidence": "INSTRUCTION.md:1188"
       },
       "resolved": true
     },
@@ -1085,7 +1085,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1188"
+        "evidence": "INSTRUCTION.md:1189"
       },
       "resolved": true
     },
@@ -1099,7 +1099,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1189"
+        "evidence": "INSTRUCTION.md:1190"
       },
       "resolved": true
     },
@@ -1113,7 +1113,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1190"
+        "evidence": "INSTRUCTION.md:1191"
       },
       "resolved": true
     },
@@ -1127,7 +1127,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1191"
+        "evidence": "INSTRUCTION.md:1192"
       },
       "resolved": true
     },
@@ -1141,7 +1141,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1192"
+        "evidence": "INSTRUCTION.md:1193"
       },
       "resolved": true
     },
@@ -1155,7 +1155,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1193"
+        "evidence": "INSTRUCTION.md:1194"
       },
       "resolved": true
     },
@@ -1169,7 +1169,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1194"
+        "evidence": "INSTRUCTION.md:1195"
       },
       "resolved": true
     },
@@ -1183,7 +1183,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1195"
+        "evidence": "INSTRUCTION.md:1196"
       },
       "resolved": true
     },
@@ -1197,7 +1197,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1196"
+        "evidence": "INSTRUCTION.md:1197"
       },
       "resolved": true
     },
@@ -1211,7 +1211,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1197"
+        "evidence": "INSTRUCTION.md:1198"
       },
       "resolved": true
     },
@@ -1225,7 +1225,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1198"
+        "evidence": "INSTRUCTION.md:1199"
       },
       "resolved": true
     },
@@ -1239,7 +1239,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1199"
+        "evidence": "INSTRUCTION.md:1200"
       },
       "resolved": true
     },
@@ -1253,7 +1253,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1200"
+        "evidence": "INSTRUCTION.md:1201"
       },
       "resolved": true
     },
@@ -1267,7 +1267,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1201"
+        "evidence": "INSTRUCTION.md:1202"
       },
       "resolved": true
     },
@@ -1281,7 +1281,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1202"
+        "evidence": "INSTRUCTION.md:1203"
       },
       "resolved": true
     },
@@ -1295,7 +1295,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1203"
+        "evidence": "INSTRUCTION.md:1204"
       },
       "resolved": true
     },
@@ -1309,7 +1309,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1204"
+        "evidence": "INSTRUCTION.md:1205"
       },
       "resolved": true
     },
@@ -1323,7 +1323,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1205"
+        "evidence": "INSTRUCTION.md:1206"
       },
       "resolved": true
     },
@@ -1337,7 +1337,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1206"
+        "evidence": "INSTRUCTION.md:1207"
       },
       "resolved": true
     },
@@ -1365,7 +1365,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1169"
+        "evidence": "INSTRUCTION.md:1170"
       },
       "resolved": true
     },
@@ -1390,7 +1390,7 @@
         "repo": "Inginnng/EditHere",
         "ref": "5b7fb78797af81f79e6f99c1f37d5ae3ac5e33ef",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1132"
+        "evidence": "INSTRUCTION.md:1133"
       },
       "resolved": true
     },
@@ -1404,7 +1404,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1254"
+        "evidence": "INSTRUCTION.md:1255"
       },
       "resolved": true
     },
@@ -1446,7 +1446,21 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1171"
+        "evidence": "INSTRUCTION.md:1172"
+      },
+      "resolved": true
+    },
+    "expert-thinking-distiller": {
+      "path": "SKILL/agents/tier2/expert-thinking-distiller",
+      "tier": "A",
+      "hash": "204f92f7508a07f4e054163bb3fceaf45b74d654c26527b37e561d0dc53d71d7",
+      "files": 6,
+      "origin": {
+        "type": "repo",
+        "repo": "",
+        "ref": "05c302e9922ef8b4187ea3804b2ac7f2543de847",
+        "vendor": "",
+        "evidence": "INSTRUCTION.md:1116"
       },
       "resolved": true
     },
@@ -1502,7 +1516,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1237"
+        "evidence": "INSTRUCTION.md:1238"
       },
       "resolved": true
     },
@@ -1541,7 +1555,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1238"
+        "evidence": "INSTRUCTION.md:1239"
       },
       "resolved": true
     },
@@ -1597,7 +1611,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1258"
+        "evidence": "INSTRUCTION.md:1259"
       },
       "resolved": true
     },
@@ -1713,7 +1727,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1255"
+        "evidence": "INSTRUCTION.md:1256"
       },
       "resolved": true
     },
@@ -1727,7 +1741,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1239"
+        "evidence": "INSTRUCTION.md:1240"
       },
       "resolved": true
     },
@@ -1811,7 +1825,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1136"
+        "evidence": "INSTRUCTION.md:1137"
       },
       "resolved": true
     },
@@ -1825,7 +1839,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1240"
+        "evidence": "INSTRUCTION.md:1241"
       },
       "resolved": true
     },
@@ -1839,7 +1853,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1225"
+        "evidence": "INSTRUCTION.md:1226"
       },
       "resolved": true
     },
@@ -1917,7 +1931,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1256"
+        "evidence": "INSTRUCTION.md:1257"
       },
       "resolved": true
     },
@@ -1945,7 +1959,7 @@
         "repo": "op7418/Humanizer-zh",
         "ref": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1140"
+        "evidence": "INSTRUCTION.md:1141"
       },
       "resolved": true
     },
@@ -2009,7 +2023,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1215"
+        "evidence": "INSTRUCTION.md:1216"
       },
       "resolved": true
     },
@@ -2034,7 +2048,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1241"
+        "evidence": "INSTRUCTION.md:1242"
       },
       "resolved": true
     },
@@ -2118,7 +2132,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1144"
+        "evidence": "INSTRUCTION.md:1145"
       },
       "resolved": true
     },
@@ -2146,7 +2160,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1216"
+        "evidence": "INSTRUCTION.md:1217"
       },
       "resolved": true
     },
@@ -2174,7 +2188,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1242"
+        "evidence": "INSTRUCTION.md:1243"
       },
       "resolved": true
     },
@@ -2213,7 +2227,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1243"
+        "evidence": "INSTRUCTION.md:1244"
       },
       "resolved": true
     },
@@ -2227,7 +2241,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1257"
+        "evidence": "INSTRUCTION.md:1258"
       },
       "resolved": true
     },
@@ -2280,7 +2294,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1148"
+        "evidence": "INSTRUCTION.md:1149"
       },
       "resolved": true
     },
@@ -2322,7 +2336,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1244"
+        "evidence": "INSTRUCTION.md:1245"
       },
       "resolved": true
     },
@@ -2478,7 +2492,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1173"
+        "evidence": "INSTRUCTION.md:1174"
       },
       "resolved": true
     },
@@ -2492,7 +2506,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1218"
+        "evidence": "INSTRUCTION.md:1219"
       },
       "resolved": true
     },
@@ -2628,7 +2642,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1259"
+        "evidence": "INSTRUCTION.md:1260"
       },
       "resolved": true
     },
@@ -2642,7 +2656,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1217"
+        "evidence": "INSTRUCTION.md:1218"
       },
       "resolved": true
     },
@@ -2670,7 +2684,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1245"
+        "evidence": "INSTRUCTION.md:1246"
       },
       "resolved": true
     },
@@ -2779,7 +2793,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1175"
+        "evidence": "INSTRUCTION.md:1176"
       },
       "resolved": true
     },
@@ -2793,7 +2807,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1159"
+        "evidence": "INSTRUCTION.md:1160"
       },
       "resolved": true
     },
@@ -2919,7 +2933,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1246"
+        "evidence": "INSTRUCTION.md:1247"
       },
       "resolved": true
     },
@@ -2933,7 +2947,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1247"
+        "evidence": "INSTRUCTION.md:1248"
       },
       "resolved": true
     },
@@ -2947,7 +2961,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1219"
+        "evidence": "INSTRUCTION.md:1220"
       },
       "resolved": true
     },
@@ -3106,7 +3120,7 @@
         "repo": "",
         "ref": "",
         "vendor": "",
-        "evidence": "INSTRUCTION.md:1177"
+        "evidence": "INSTRUCTION.md:1178"
       },
       "resolved": true
     }

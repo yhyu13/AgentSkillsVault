@@ -1,44 +1,11 @@
 #!/usr/bin/env python3
-"""Per-skill selection score for the install-scope decision.
+"""Preview per-category install ranking. Selection is not a quality score.
 
-Why this exists
----------------
-`docs/skill-capacity-audit/score_skills.py` measures the *shape* of a package:
-frontmatter, body length, whether `references/` and `scripts/` exist, link
-integrity. Its own rubric (`quality-rubric.md`) says so. Two consequences make
-it unfit as the only input to "should this skill be installed":
-
-  * 3 of the 10 points are structurally unreachable for a docs-only skill —
-    C_payload needs payload dirs (2.0) and E_hygiene needs >=1 real script (0.5).
-    Ceiling = A 3.0 + B 2.0 + C 0 + D 2.0 + E 0.5 = **7.5**, i.e. tier2 at best.
-    On 2026-11-20 that capped 99 of 312 curated skills; 242 have no script at all.
-  * The install gate then kept "the top N bands per category" using that
-    absolute number, so a category full of methodology docs (management) had
-    its whole top band dropped the moment one higher-band skill arrived, while
-    a category full of tool skills (game-dev) kept 4 of 37. Retention ranged
-    11%..94% across categories — that is the band rule talking, not quality.
-
-This script produces the number the gate now ranks on:
-
-    select = capacity
-             + 1.0   if a behavioural trigger test PASSed   (direct evidence)
-             - 1.0   if it ABSTAINed                        (real defect)
-             + clamp(quality - 8.0, -1, +1)                  if a quality review exists
-
-Capacity stays the base because it is the only signal that covers all 312
-skills; behavioural/quality adjust it where evidence exists. Neither is
-invented here: `--behavioral` reads the trigger run, `--quality` reads the
-quality ledger.
-
-Usage
------
-    python scripts/install_scores.py                       # human table
-    python scripts/install_scores.py --json                # one JSON object per line
-    python scripts/install_scores.py --out scores.csv
-
-`build-manifest.ps1` calls this with --json and ranks each category on `select`.
-Exit code 0 always unless the vault cannot be scanned; a missing evidence file
-is a warning, never a silent zero.
+v2 uses the static checklist plus the existing policy adjustments only for
+version-matched evidence. MIXED, errors, timeouts and missing data are neutral.
+The live manifest explicitly requests v1 until the migration is reviewed.
+Use --rubric v1 to reproduce historical decisions, including name-only joins.
+For decision traces and paired outcomes see docs/skill-capacity-audit/evaluation-v2.md.
 """
 from __future__ import annotations
 
@@ -49,6 +16,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+from check_manifest import is_nested_payload
 
 HERE = Path(__file__).resolve().parent
 VAULT = HERE.parent
@@ -66,13 +35,16 @@ QUALITY_PIVOT = 8.0
 QUALITY_CLAMP = 1.0
 
 
-def run_capacity_scorer(root: Path) -> list[dict]:
+def run_capacity_scorer(root: Path, args) -> list[dict]:
     """Run the capacity scorer and return its rows."""
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "scores"
+        cmd = [sys.executable, str(SCORER), "--root", str(root), "--recursive",
+               "--out", str(out), "--date", "install-scores", "--rubric", args.rubric]
+        if args.rubric == "v2":
+            cmd.extend(["--behavioral", args.behavioral, "--quality", args.quality])
         proc = subprocess.run(
-            [sys.executable, str(SCORER), "--root", str(root), "--recursive",
-             "--out", str(out), "--date", "install-scores"],
+            cmd, timeout=180,
             capture_output=True, text=True, encoding="utf-8", errors="replace",
         )
         if proc.returncode != 0:
@@ -108,20 +80,6 @@ def _parts(rel_path: str) -> list[str]:
     return [p for p in rel_path.replace("\\", "/").split("/") if p]
 
 
-def is_nested_payload(rel_path: str) -> bool:
-    """`SKILL/<cat>/tier<N>/<leaf>/skills/<sub>` is payload of a lead skill.
-
-    Same rule build-manifest.ps1 and check_manifest.py apply, so the ranking
-    set is exactly the installable set.
-    """
-    parts = _parts(rel_path)
-    for i, p in enumerate(parts):
-        if p == "skills" and i >= 2 and parts[i - 2].startswith("tier") \
-                and parts[i - 2][4:].isdigit():
-            return True
-    return False
-
-
 def band_of(rel_path: str) -> str:
     for p in _parts(rel_path):
         if p.startswith("tier") and p[4:].isdigit():
@@ -145,6 +103,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=str(VAULT / "SKILL"),
                     help="tree to score (default: SKILL/)")
+    ap.add_argument("--rubric", choices=("v1", "v2"), default="v2")
     ap.add_argument("--behavioral", default=str(BEHAVIORAL))
     ap.add_argument("--quality", default=str(QUALITY))
     ap.add_argument("--json", action="store_true", help="emit JSON lines")
@@ -155,22 +114,26 @@ def main() -> int:
     if not root.is_dir():
         raise SystemExit(f"error: {root} is not a directory")
 
-    rows = run_capacity_scorer(root)
-    names = {r["skill"] for r in rows}
-    behavioral = load_evidence(Path(args.behavioral), names, "behavioural")
-    quality = load_evidence(Path(args.quality), names, "quality")
+    rows = run_capacity_scorer(root, args)
+    if args.rubric == "v1":
+        names = {r["skill"] for r in rows}
+        behavioral = load_evidence(Path(args.behavioral), names, "behavioural")
+        quality = load_evidence(Path(args.quality), names, "quality")
 
     out_rows = []
     for r in rows:
         name = r["skill"]
         rel = Path(r["path"]).as_posix()
-        if is_nested_payload(r["path"]):
+        local = Path(r["path"]).relative_to(root).as_posix()
+        if is_nested_payload(local) or "examples" in _parts(local):
             continue
-        capacity = float(r["score"] or 0)
-        beh = behavioral.get(name, {})
-        verdict = (beh.get("verdict") or "").upper()
-        qrow = quality.get(name, {})
-        qval = qrow.get("quality")
+        capacity = float(r["score"])
+        if args.rubric == "v1":
+            verdict = (behavioral.get(name, {}).get("verdict") or "").upper()
+            qval = quality.get(name, {}).get("quality")
+        else:
+            verdict = r["routing_verdict"]
+            qval = r["quality"] or None
         try:
             qval = float(qval) if qval is not None else None
         except (TypeError, ValueError):
@@ -186,6 +149,10 @@ def main() -> int:
 
         out_rows.append({
             "skill": name,
+            "rubric": args.rubric,
+            "routing_state": r.get("routing_state", "legacy"),
+            "quality_state": r.get("quality_state", "legacy"),
+            "package_sha256": r.get("package_sha256", ""),
             "category": category_of(rel),
             "band": band_of(rel),
             "path": rel,
@@ -195,6 +162,8 @@ def main() -> int:
             "select": round(select, 2),
         })
 
+    if not out_rows:
+        ap.error("no installable skills")
     out_rows.sort(key=lambda r: (r["category"], -r["select"], r["skill"]))
 
     if args.out:
@@ -210,10 +179,11 @@ def main() -> int:
             print(json.dumps(r, ensure_ascii=False))
         return 0
 
+    print(f"Selection preview ({args.rubric}). See score_skills.py --explain for evidence.")
     print(f"{'category':<22}{'skill':<34}{'band':>6}{'cap':>7}{'beh':>9}{'q':>6}{'select':>8}")
     for r in out_rows:
         print(f"{r['category']:<22}{r['skill']:<34}{r['band']:>6}{r['capacity']:>7}"
-              f"{r['behavioral'] or '-':>9}{r['quality'] or '-':>6}{r['select']:>8}")
+              f"{r['behavioral'] or '-':>9}{r['quality'] if r['quality'] != '' else '-':>6}{r['select']:>8}")
     return 0
 
 

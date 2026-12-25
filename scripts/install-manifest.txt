@@ -123,6 +123,7 @@ edithere-visual-feedback|SKILL/design/tier0/edithere-visual-feedback|A
 environment-artist|SKILL/game-dev/tier2/environment-artist|B
 excel-hygiene|SKILL/content/tier1/excel-hygiene|B
 expert-team-orchestration|SKILL/agents/tier0/expert-team-orchestration|A
+expert-thinking-distiller|SKILL/agents/tier2/expert-thinking-distiller|A
 fable52-reproduction|SKILL/game-dev/tier0/fable52-reproduction|A
 family-edu-gamified-skills|SKILL/knowledge-vault/tier2/family-edu-gamified-skills|A
 feishu-kdocs-cli|SKILL/devops/tier0/feishu-kdocs-cli|A
