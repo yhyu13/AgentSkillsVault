@@ -15,7 +15,7 @@ license: MIT
 
 ```bash
 S=/path/to/ai-coworker-factory                   # bash / git-bash：改成你的实际目录
-# PowerShell: $S = "$HOME" + '\.agents\skills\ai-coworker-factory'
+# PowerShell: $S = Join-Path $env:YH_KB_SKILLS "SKILL\agents\tier0\ai-coworker-factory"
 ```
 
 ## 什么时候用，什么时候不要用

@@ -54,7 +54,7 @@ window.READY = true;           // 字体与资源就绪
 先把模板放进去：`cp "$SKILL/assets/reel/index.html" "$SKILL/assets/reel/stage.js" reel/`。
 
 ```bash
-node ~/.agents/skills/motion-showreel/scripts/render.mjs reel \
+node $YH_KB_SKILLS/SKILL/video/tier0/motion-showreel/scripts/render.mjs reel \
   --fps 30 --size 1920x1080 --out reel/out/video.mp4 --workers 6
 python "$SKILL/scripts/mux_audio.py" --project .
 ```

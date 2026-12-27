@@ -73,7 +73,7 @@ if ($kdocs) {
 }
 
 # --- Skills on disk -------------------------------------------------------
-$skills = Join-Path $HOME ".agents\skills"
+$skills = Join-Path $HOME ".agents\skills"; $arch = Get-ChildItem -Path (Join-Path $HOME ".agents") -Filter "skills-archive-*" -Directory -ErrorAction SilentlyContinue | Sort-Object Name -Descending | Select-Object -First 1; if ($arch -and -not (Test-Path (Join-Path $skills "kdocs"))) { $skills = $arch.FullName }
 foreach ($name in @("kdocs", "lark-doc", "lark-im")) {
     if (Test-Path (Join-Path $skills $name)) {
         Line "OK" ("skill " + $name) (Join-Path $skills $name)

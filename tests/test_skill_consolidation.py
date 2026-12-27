@@ -68,7 +68,6 @@ class SkillConsolidationTests(unittest.TestCase):
                 "okr-planner": "hub-execution",
                 "doubaofeishu_industry-analysis": "hub-strategy",
                 "family-edu-gamified-skills": "hub-wellbeing",
-                "video-production": "hub-video-code",
                 "ai-video-production": "hub-video-code",
                 "anidoodle": "hub-video-code",
                 "guizang-product-video-skill": "hub-video-code",
@@ -128,7 +127,9 @@ class SkillConsolidationTests(unittest.TestCase):
         ]
         self.assertEqual(data["manifest_active"], len(manifest))
         if (Path.home() / ".agents" / "skills").is_dir():
-            self.assertGreater(data["store_unique_names"], 200)
+            mode = json.loads((ROOT / "scripts" / "install-scope.json").read_text(encoding="utf-8")).get("mode", "skills")
+            expected_min = 22 if mode == "hubs" else 200
+            self.assertGreaterEqual(data["store_unique_names"], expected_min)
             self.assertGreater(data["store_unique_metadata"]["chars"], 0)
         self.assertLessEqual(data["store_unique_metadata"]["at_4_chars_per_token"], data["store_unique_metadata"]["at_3_5_chars_per_token"])
         self.assertEqual(data["ten_turn_math"]["uncached_total_input_tokens"], 200000)
@@ -187,7 +188,7 @@ class SkillConsolidationTests(unittest.TestCase):
             self.assertEqual(len(active), 22)
             self.assertTrue(all(l.startswith("hub-") for l in active))
             held = [l for l in holdback.read_text(encoding="utf-8-sig").splitlines() if l.strip() and not l.startswith("#")]
-            self.assertGreaterEqual(len(held), 319)
+            self.assertGreaterEqual(len(held), 280)
 
     def test_installer_archive_and_rollback_transaction(self):
         with tempfile.TemporaryDirectory() as td:

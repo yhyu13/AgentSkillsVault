@@ -7,21 +7,19 @@ version: 1.0.0
 # Team execution, management, and reports
 
 ## Use when
-The user needs planning, reporting, management, process, or team coordination.
+The user needs a one-on-one, performance review plan, weekly report, project planning, management process, or team coordination.
 
 ## Do not use for
 Valuation, market strategy, or personal wellbeing.
 
 ## How to route
-Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
+MANDATORY TWO-HOP RULE: This hub is a router, never the skill itself — do NOT act from the trigger summary alone; immediately read_file the matched leaf SKILL.md in the same turn (or run `kb skill <keyword>`). Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
 
-Leaf count: 26
+Leaf count: 23
 
 | Leaf skill | Vault path | Trigger |
 |---|---|---|
-| <code>action-substitution</code> | <code>SKILL/management/tier4/action-substitution/SKILL.md</code> | 当用户「明知不该做还在做 / 禁令总被违背 / 戒手机戒不掉 / 说不刷短视频还是刷了两小时」这类「停不下」问题时，用「行动替换」代替「删除动作」来处理——因为不做一个动作会留下行动空档，而空档一定被 |
 | <code>ai-task-shift-map</code> | <code>SKILL/management/tier0/ai-task-shift-map/SKILL.md</code> | 把一份职业或生意拆成任务清单，按「可接手度 × 需求弹性」两个独立机制判定每个任务是被整块拿走、被压缩、被放大还是仍有护城河，产出带证据的任务地图与四季度动作表。Use when 用户问「AI 会不会 |
-| <code>concentrate-forces</code> | <code>SKILL/management/tier4/concentrate-forces/SKILL.md</code> | 触发：当多个任务同时争夺时间、注意力、算力或预算，必须确定主攻方向并停止分散用力时调用；常见信号包括优先级过多、资源紧张、推进分散、需要决定先做什么。 |
 | <code>consolidation</code> | <code>SKILL/management/tier3/consolidation/SKILL.md</code> | Group consolidation — IFRS 10, intercompany elimination, minority interests |
 | <code>duo-engineering</code> | <code>SKILL/management/tier0/duo-engineering/SKILL.md</code> | 把两个人的深度结对做成可运行的工程制度：同一现场、互补分工、停止协议、重复即原语、长期节律。Use when 用户要「两个人一起做核心系统」「结对编程怎么才有效」「双人搭档怎么分工」「为什么结对变成一 |
 | <code>manage-up-core</code> | <code>SKILL/management/tier2/manage-up-core/SKILL.md</code> | ManageUp 核心方法论：将大模型的空洞报告改造为数据驱动、结论先行的高质量职场报告。Use when writing any workplace report, status update, o |
@@ -36,7 +34,6 @@ Leaf count: 26
 | <code>overall-planning</code> | <code>SKILL/management/tier3/overall-planning/SKILL.md</code> | 触发：当你需要在多个目标、利益方或相互制约的指标之间做动态平衡时调用；常见信号包括 trade-offs、目标冲突、系统性约束、优化一项会伤害另一项。 |
 | <code>performance-review</code> | <code>SKILL/management/tier3/performance-review/SKILL.md</code> | 生成数据驱动的绩效自评报告，用量化成果证明你的价值。Use when writing performance self-assessments, annual reviews, or career d |
 | <code>prd</code> | <code>SKILL/management/tier4/prd/SKILL.md</code> | Gated PRD generation — interrogates problem, user, and metric before drafting; refuses to draft on u |
-| <code>process-friction-cut</code> | <code>SKILL/management/tier3/process-friction-cut/SKILL.md</code> | 当用户「一想到就烦 / 拖了三天打不开文件 / 一上手就畏难焦虑 / 做事像上刑」这类阻碍型问题时，按情绪、难度、能力三条路径削掉过程阻碍动力，并给出正确优先级（先安排难度，别急着提能力）。是 pro |
 | <code>process-motivation-design</code> | <code>SKILL/management/tier3/process-motivation-design/SKILL.md</code> | 当用户说「坚持不下去 / 计划总落空 / 拖了三周 / 只能靠意志力硬撑 / 做一个月摆烂一个月」这类「想做而做不到」的问题时，用过程动力诊断把目标从「更想要结果」改成「重新设计过程」，并路由到三个子 |
 | <code>process-reward-boost</code> | <code>SKILL/management/tier3/process-reward-boost/SKILL.md</code> | 当用户「能开始但很快无聊 / 做事像上刑但没到痛苦 / 想给一件事加乐趣 / 问怎么让学习或工作变得想做」时，用三步递进（觉察 → 记录 → 找出自己的乐趣规律）给具体活动加过程促进动力。是 proc |
 | <code>project-update</code> | <code>SKILL/management/tier3/project-update/SKILL.md</code> | One-off project status report, not a recurring cadence. |

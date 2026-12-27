@@ -101,3 +101,4 @@ node scripts/render_frames.mjs <project> --stills 6,105,212 --out reel/stills
 | 成片 P 帧几乎全跳过 | 帧目录残留旧图 | 先 `check_frames.py`，再合成 |
 | `check_frames.py` 报 FROZEN | 画面只有字幕在动 | 加镜头推进/视锥漂移/扫描层，不降阈值；静态排版则传 `--timeline` 按段判 |
 | 加了缩放后墙体出画 | 缩放中心不在平面图中心 | 以平面图中心做 `translate`，幅度不超过 2% |
+| 每段衔接处闪一下空白 | 间隙里 `segmentAt` 已经返回下一段，它的进度 p=0 | 间隙保持上一段（先判 `t < segs[i].start`），下一段在自己的 start 淡入 |

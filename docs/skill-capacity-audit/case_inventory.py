@@ -41,7 +41,6 @@ SOURCES = {
     "harness-slimming-eval": ("synthetic", "examples/critical-regression.json", "构造的严重回归样本。"),
     "agent-review-capacity": ("worked_example", "references/worked-cases.md", "审阅预算手算案例。"),
     "cofounder-working-trial": ("worked_example", "examples/insufficient-sample.json", "证据不足示例。"),
-    "systematic-debugging": ("prompt_set", "test-pressure-*.md", "压力测试题，未核实结果。"),
     "trimsheet-disguise": ("worked_example", "references/failure-cases.md", "四种常见表现及处置。"),
     "expert-thinking-distiller": ("checker_fixture", "scripts/test_distiller.py",
                                   "盲评构造测试与依赖相邻技能的结构测试，分开记录结果。"),
@@ -65,8 +64,6 @@ SOURCES = {
                              "该条工程机器人记录明确为格式示意。其他日志需逐条核实。"),
     "aigc-video-creation": ("worked_example", "references/case-studies.md",
                              "基于既有材料逆向分析提示方法，未核实重新生成。"),
-    "analysis-to-vault": ("worked_example", "examples/deep-analysis-fde/README.md",
-                           "列出原文、派生笔记与参考结构，未独立重做。"),
     "anti-slop-design-gates": ("checker_fixture", "examples/README.md",
                                 "正反页面可用于检查器回归，作者自测记录与本次执行分开。"),
     "anxiety-regulation-practice": ("worked_example", "examples/practice-log.csv",
@@ -85,8 +82,6 @@ SOURCES = {
                           "明确标作虚构视频的摘要，专供检查器演练。"),
     "blockbench-ai-modeling": ("checker_fixture", "examples/README.md",
                                 "随包灯笼模型和评分卡由样例脚本构造。"),
-    "book-chapter-to-vault": ("worked_example", "examples/fde-ai-pm-ch2-4/README.md",
-                               "多章目录与笔记成品示例，未验证新书迁移。"),
     "brand-docx": ("worked_example", "examples/intermediate-document.example.json",
                     "中间文档数据示例，未核实最终 Word 版面。"),
     "cat-game-architecture": ("worked_example", "references/worked-example.md",
@@ -99,8 +94,6 @@ SOURCES = {
                                    "实验计划示例，未取得模型执行结果。"),
     "deliberate-practice": ("worked_example", "examples/*-card.md",
                              "完整与不合格练习卡对照，不含训练成效测量。"),
-    "deliberate-practice-talk": ("checker_fixture", "examples/bad-number.json",
-                                  "故意改错数字且声明期望退出码，需运行后另记结果。"),
     "domestication-claim-audit": ("worked_example", "examples/sheep.json",
                                    "含出处与范围的主张清单，逐条结论待查原件。"),
     "dsh-delegate": ("template", "examples/delegation-prompt-template.md",
@@ -153,8 +146,6 @@ SOURCES = {
                                  "优化结果是预期说明，没有相同设备和页面的测量对照。"),
     "opus-video-prompts": ("worked_example", "cases.json",
                             "案例与方法汇编，文中成本不是独立对照结果。"),
-    "presentation-skill": ("template", "references/benchmark_protocol.md",
-                            "规范离线对比的方法，协议本身没有提供实测结果。"),
     "private-club-launch": ("worked_example", "references/paris-case.md",
                              "来源视频的观察记录，未验证活动实际运营结果。"),
     "procedural-3d-scenes": ("delivery_note", "references/project-evidence.md",
@@ -187,8 +178,6 @@ SOURCES = {
                               "离线分页样本与检查步骤，无法证明已连接实际编辑器。"),
     "unsplash-asset-images": ("prompt_set", "demo/PROMPT.md",
                                "公开提示及预览示例，未核实独立任务。"),
-    "video-production": ("worked_example", "examples/demo/README.md",
-                          "三页微型项目演示输入格式，未核实成片质量。"),
     "video-to-superprompt": ("worked_example", "demo/expected-output.md",
                               "输出结构示范，未对照新片源核实镜头判断。"),
     "video-use": ("checker_fixture", "tests/test_render_*.py",
@@ -217,6 +206,11 @@ def manifest():
             vendor[name] = rel
         elif path.startswith("SKILL/"):
             selected.add(name)
+    if not vendor and (VAULT / "scripts/build-manifest.ps1").is_file():
+        bm = (VAULT / "scripts/build-manifest.ps1").read_text(encoding="utf-8-sig")
+        for m in re.finditer(r"'([a-z0-9][a-z0-9_-]*)\|(vendor/[^']+)'", bm):
+            vname, vpath = m.group(1), m.group(2)
+            vendor[vname] = PurePosixPath(vpath).relative_to("vendor")
     return selected, vendor
 
 

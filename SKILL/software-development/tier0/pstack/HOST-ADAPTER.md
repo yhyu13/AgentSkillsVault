@@ -92,7 +92,7 @@ pstack 上游默认跑在 Cursor 和 Claude Code 的插件运行时里。这套 
 
 ### Cindy
 
-- 技能从 `~/.agents/skills/pstack` 加载，junction 到各宿主。
+- 技能从 `$YH_KB_SKILLS/SKILL/software-development/tier0/pstack` 加载，junction 到各宿主。
 - 有子代理时用子代理，没有时按 `roles.md` 顺序执行。
 - 用文件工具读写 `.pstack/tasks/<id>/`。
 - 用 shell 跑 `node scripts/pstack.mjs check`。
@@ -100,7 +100,7 @@ pstack 上游默认跑在 Cursor 和 Claude Code 的插件运行时里。这套 
 
 ### Claude Code
 
-- 可以把套件放在 `~/.claude/skills/pstack` 或项目 `.claude/skills/pstack`。
+- 可以把套件放在 `$YH_KB_SKILLS/SKILL/software-development/tier0/pstack` 或项目 `.claude/skills/pstack`。
 - 有 `Agent` 工具时，用 `general-purpose` 或只读子代理。
 - 没有插件市场也能用，不需要 `/plugin install`。
 - 用 `gh` 处理 PR 和评审线程。

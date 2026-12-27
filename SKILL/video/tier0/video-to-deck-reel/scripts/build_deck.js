@@ -110,6 +110,7 @@ function footer(slide, page, kicker) {
 function notes(slide, s) {
   const bits = [];
   if (s.source) bits.push("原片 " + s.source);
+  if (s.cite) bits.push("仓库 " + s.cite);
   if (s.caveat) bits.push("口径：" + s.caveat);
   if (s.note) bits.push(s.note);
   slide.addNotes(bits.join(" ｜ "));
@@ -342,16 +343,22 @@ spec.slides.forEach((s, i) => {
   // Two boxes, deliberately: the first is pure provenance (so the checker can
   // exempt it), the second carries the caveat sentence and stays checked like
   // body copy. Merging them let an unchecked caveat ride in on a footer line.
-  if (s.source) {
+  // A slide that shows a repo fact must cite repo/file#line @commit. A short
+  // promo does not say its own star count, so "原片 mm:ss" alone would either
+  // drop the figure or invent it; the cite is the third option and check_deck
+  // verifies the commit against evidence/facts.json.
+  const trace = s.cite ? "仓库 " + s.cite : (s.source ? "原片 " + s.source : "");
+  if (trace) {
     // objectName is the contract with check_deck.py (pptxgenjs: objectName, not shapeName): "provenance" is exempt from
     // the number gate, "caveat" is not. Content sniffing was too easy to fool.
-    text(slide, "原片 " + s.source, {
-      x: M, y: H - 1.02, w: 4.6, h: 0.32,
+    text(slide, trace, {
+      x: M, y: H - 1.02, w: s.cite ? 7.4 : 4.6, h: 0.32,
       fontSize: 10, color: C.faint || C.dim, charSpacing: 0.4, objectName: "provenance",
     });
     if (s.caveat) {
       text(slide, "口径：" + s.caveat, {
-        x: M + 4.7, y: H - 1.02, w: W - M * 2 - 4.7, h: 0.32,
+        x: M + (s.cite ? 7.5 : 4.7), y: H - 1.02,
+        w: W - M * 2 - (s.cite ? 7.5 : 4.7), h: 0.32,
         fontSize: 10, color: C.faint || C.dim, charSpacing: 0.4, align: "right",
         objectName: "caveat",
       });

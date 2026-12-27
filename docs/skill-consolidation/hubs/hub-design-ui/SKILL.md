@@ -13,9 +13,9 @@ The task is interface design, UX critique, prototype polish, or a design system.
 Presentation decks, document formats, or generative video.
 
 ## How to route
-Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
+MANDATORY TWO-HOP RULE: This hub is a router, never the skill itself — do NOT act from the trigger summary alone; immediately read_file the matched leaf SKILL.md in the same turn (or run `kb skill <keyword>`). Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
 
-Leaf count: 12
+Leaf count: 10
 
 | Leaf skill | Vault path | Trigger |
 |---|---|---|
@@ -25,8 +25,6 @@ Leaf count: 12
 | <code>huashu-design</code> | <code>SKILL/design/tier0/huashu-design/SKILL.md</code> | 花叔Design——用HTML做高保真原型、幻灯片、动画、可视化与专家评审。任何新设计100%先出三个方向初稿给用户选（指定风格/品牌也不豁免），选定后才执行。触发词：做原型、PPT、幻灯片、动画、设 |
 | <code>linear-style-ui</code> | <code>SKILL/design/tier0/linear-style-ui/SKILL.md</code> | 构建 Linear 风格的暗色 B 端界面（产品 UI 与极光玻璃两种方言）：设计令牌、90/1fr/420 应用外壳、渐变描边、磨砂面板、流光背景、进度条与微交互，并含 MasterGo/Figma |
 | <code>make-interfaces-feel-better</code> | <code>SKILL/video/tier2/make-interfaces-feel-better/SKILL.md</code> | Design engineering principles for making interfaces feel polished. |
-| <code>taste-redesign</code> | <code>SKILL/design/tier4/taste-redesign/SKILL.md</code> | Upgrades existing websites and apps to premium quality. |
-| <code>taste-stitch</code> | <code>SKILL/design/tier4/taste-stitch/SKILL.md</code> | Semantic Design System Skill for Google Stitch. |
 | <code>ui-mockups</code> | <code>SKILL/design/tier3/ui-mockups/SKILL.md</code> | Generate clean, realistic app-UI mockups as self-contained HTML — browser/app windows, dashboards, e |
 | <code>uiux-design-contract</code> | <code>SKILL/design/tier0/uiux-design-contract/SKILL.md</code> | 把产品 brief 落成可追溯、可验收的 UI 设计合同，并对 HTML/CSS/React/Vue/Svelte/Astro 页面做静态验收：基于 UI UX Pro Max 快照（80 种可搜索风 |
 | <code>uiverse-galaxy-ui</code> | <code>SKILL/design/tier0/uiverse-galaxy-ui/SKILL.md</code> | 从 Uiverse Galaxy 开源 UI 组件库（3800+ 按钮、卡片、加载动画、表单、开关与提示）中离线检索、审计并集成组件到 HTML/CSS、Tailwind、React 或 Vue 项目 |

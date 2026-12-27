@@ -32,7 +32,16 @@ def main() -> int:
         return 1
     all_top_dirs = sorted(p.name for p in store.iterdir() if p.is_dir())
     hidden_dirs = [n for n in all_top_dirs if n.startswith(".")]
-    top_dirs = [n for n in all_top_dirs if not n.startswith(".")]
+    acl_locked_dirs = []
+    top_dirs = []
+    for n in all_top_dirs:
+        if n.startswith("."):
+            continue
+        try:
+            _ = list((store / n).iterdir())
+            top_dirs.append(n)
+        except OSError:
+            acl_locked_dirs.append(n)
     present_hubs = [n for n in top_dirs if n in hub_defs]
     non_hubs = [n for n in top_dirs if n not in hub_defs]
     missing_hubs = sorted(set(hub_defs) - set(present_hubs))
@@ -59,11 +68,19 @@ def main() -> int:
                 invalid_hubs.append({"hub": hub_id, "reason": "vault-root.txt target missing"})
     chars = 0
     entries = 0
-    for md in sorted(store.rglob("SKILL.md")):
+    import os
+    for root_dir, dirnames, filenames in os.walk(store, onerror=lambda _e: None):
+        dirnames[:] = sorted(d for d in dirnames if not d.startswith("."))
+        if "SKILL.md" not in filenames:
+            continue
+        md = Path(root_dir) / "SKILL.md"
         rel = md.relative_to(store)
         if rel.parts and rel.parts[0].startswith("."):
             continue
-        name, desc = parse_frontmatter(md)
+        try:
+            name, desc = parse_frontmatter(md)
+        except OSError:
+            continue
         chars += len(name) + len(desc) + 4
         entries += 1
     ok = not missing_hubs and not invalid_hubs and (not args.strict or not non_hubs)
@@ -71,6 +88,7 @@ def main() -> int:
         "store": str(store), "hubs_expected": len(hub_defs), "hubs_present": len(present_hubs),
         "missing_hubs": missing_hubs, "invalid_hubs": invalid_hubs,
         "non_hub_dirs": len(non_hubs), "non_hub_sample": non_hubs[:20],
+        "acl_locked_dirs": acl_locked_dirs,
         "hidden_dirs": hidden_dirs,
         "entries_measured": entries, "chars": chars, "tokens_3_5": round(chars/3.5), "tokens_4": round(chars/4),
         "strict_ok": ok,

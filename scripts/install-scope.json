@@ -11,7 +11,7 @@
     ".claude"
   ],
   "hostProjectedNote": "Stores whose views are created by the HOST, not by this vault. Cindy re-projects ~/.agents/skills into ~/.claude/skills on every start; sync must not lift those junctions, or the harness loses ~200 skills until the next app restart (SKILL_CANDIDATES.md #81).",
-  "mode": "skills",
+  "mode": "hubs",
   "modeNote": "skills = curated leaves (default policy above); hubs = install only the 22 aggregated hubs in docs/skill-consolidation/hubs and hold back all leaves. Set hubs only during an approved cutover.",
   "pinnedSkills": [
     "expert-thinking-distiller"

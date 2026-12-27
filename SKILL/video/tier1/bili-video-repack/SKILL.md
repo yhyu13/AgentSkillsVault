@@ -30,7 +30,7 @@ description: |
 
 ```powershell
 # <本 skill 目录> 就是这个 SKILL.md 所在目录，可能在不同 harness 的 store 里，
-# 例如 ~/.claude/skills/bili-video-repack 或 ~/.minimax/skills/bili-video-repack。
+# 例如 $YH_KB_SKILLS/SKILL/video/tier1/bili-video-repack 或 ~/.minimax/skills/bili-video-repack。
 Copy-Item "<本 skill 目录>\scripts\*.py" "<slug>\scripts\"
 ```
 

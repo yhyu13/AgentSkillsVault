@@ -7,15 +7,15 @@ version: 1.0.0
 # Code-to-video and motion graphics
 
 ## Use when
-The user wants a video generated from code, HTML, prompts, slides, or motion-graphics data.
+The user wants an explainer video, animated charts, or video generated from Remotion, code, HTML, prompts, or slides.
 
 ## Do not use for
 Editing existing footage, repacking long videos, or building 3D asset scenes.
 
 ## How to route
-Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
+MANDATORY TWO-HOP RULE: This hub is a router, never the skill itself — do NOT act from the trigger summary alone; immediately read_file the matched leaf SKILL.md in the same turn (or run `kb skill <keyword>`). Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
 
-Leaf count: 17
+Leaf count: 16
 
 | Leaf skill | Vault path | Trigger |
 |---|---|---|
@@ -33,8 +33,7 @@ Leaf count: 17
 | <code>remotion-interactivity</code> | <code>SKILL/video/tier2/remotion-interactivity/SKILL.md</code> | Structure Remotion markup for interactivity |
 | <code>remotion-markup</code> | <code>SKILL/video/tier1/remotion-markup/SKILL.md</code> | Content, animation and effects best practices |
 | <code>remotion-video-engineering-distilled</code> | <code>SKILL/video/tier3/remotion-video-engineering-distilled/SKILL.md</code> | Remotion 视频工程技能应在使用 React 制作视频、设计帧级动画、处理字幕与音效、接入特效或字体、排查 Studio 与渲染问题、配置编码、嵌入 Player、规划云端分片、集成 AI 生成 |
-| <code>video-production</code> | <code>SKILL/design/tier0/video-production/SKILL.md</code> | AI educational video production pipeline. |
-| <code>video-to-deck-reel</code> | <code>SKILL/video/tier0/video-to-deck-reel/SKILL.md</code> | 把一支中文讲解视频做成中文课件、可播放的画布口播网页和 1920×1080 MP4，一条命令跑完取源、转写、口播、时间轴、逐帧渲染、合成与查错。Use when 用户给 b23.tv / bilibi |
+| <code>video-to-deck-reel</code> | <code>SKILL/video/tier0/video-to-deck-reel/SKILL.md</code> | 把一支中文讲解视频做成中文课件、可播放的画布口播网页和 1920×1080 MP4，一条命令跑完取源、转写、取证、口播、时间轴、逐帧渲染、合成与查错。Use when 用户给 b23.tv / bil |
 | <code>video-to-superprompt</code> | <code>SKILL/video/tier2/video-to-superprompt/SKILL.md</code> | Turn a reference video into a super detailed recreation or inspiration prompt. |
 
 ### Related leaves (owned by another hub; open only when the task needs them)

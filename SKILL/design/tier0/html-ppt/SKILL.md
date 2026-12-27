@@ -20,7 +20,7 @@ One command, no build. Pure static HTML/CSS/JS with only CDN webfonts.
 
 No network on the target machine? Point the CLI at a local copy
 (`npx skills add ./html-ppt-skill`), or just copy this folder into your agent's
-skills directory (`<home>/.claude/skills/html-ppt/` for Claude Code). Decks render
+skills directory (`$YH_KB_SKILLS/SKILL/design/tier0/html-ppt/` for Claude Code). Decks render
 offline; only the webfonts fall back to the system stack. See
 [README.md](README.md#offline--manual-install).
 

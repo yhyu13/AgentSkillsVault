@@ -109,5 +109,5 @@ python references/scripts/webvideo.py scene.html --work work/ --out out.mp4
 - **揭示动画比句子慢**:逐字公式写到 `p*1.4` 就是“句子说完了还没打完”,取 `p*3.0`,让它在 p≤0.4 就位。
 - **逐帧渲染别用 `-vf zoompan`**:整数裁剪会"冻一帧跳一格",改逐帧亚像素。
 - **先存旧版再改**:成片 + md5 + 症状清单,否则无法对比 before/after。
-- **Skill 工具报 unknown skill**:Cindy 从 `~/.claude/skills/` 加载,新 skill 必须落到那里。
+- **Skill 工具报 unknown skill**:新 skill 走特性分支合入 `$YH_KB_SKILLS` (`AgentSkillsVault`) 并由 22 个 `hub-*` 路由或 `kb skill` 按需调取，不要手塞到宿主常驻目录。
 - 字体、emoji、`U+FE0F`、ffprobe 缺失等渲染细节见 `references/form4-video-delivery.md`。

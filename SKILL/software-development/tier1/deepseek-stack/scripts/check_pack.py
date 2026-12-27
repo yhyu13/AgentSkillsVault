@@ -13,11 +13,17 @@ INDEX = ROOT / "references" / "children.md"
 
 
 def skill_dirs():
-    if CHILDREN.is_dir() and any((p / "SKILL.md").is_file() for p in CHILDREN.iterdir()):
-        return [p for p in sorted(CHILDREN.iterdir()) if (p / "SKILL.md").is_file()]
-    # Flat install: children sit beside this parent, not inside it.
-    return [p for p in sorted(ROOT.parent.iterdir())
-            if p.is_dir() and p.name.startswith("ds-") and (p / "SKILL.md").is_file()]
+    by_name = {}
+    for folder in (CHILDREN, ROOT / "skills"):
+        if folder.is_dir():
+            for p in sorted(folder.iterdir()):
+                if p.is_dir() and p.name.startswith("ds-") and (p / "SKILL.md").is_file():
+                    by_name[p.name] = p
+    # Union standalone high-leverage ds-* siblings beside this parent
+    for p in sorted(ROOT.parent.iterdir()):
+        if p.is_dir() and p.name.startswith("ds-") and (p / "SKILL.md").is_file():
+            by_name[p.name] = p
+    return [by_name[k] for k in sorted(by_name)]
 
 
 def names_on_disk():

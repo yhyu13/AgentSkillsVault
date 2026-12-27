@@ -10,7 +10,7 @@ description: |
   Do NOT use it for: pure Q&A with no state change, single trivial actions ("打开这个文件",
   "跑一下这条命令"), or when the user already supplied a precise spec with checkable
   acceptance criteria — rewriting those wastes tokens and can drop detail they cared about.
-version: 1.1.0
+version: 1.2.0
 descriptions:
   zh-Hans: "把用户的粗略请求改写成可执行提纲，再照提纲执行。任务开头就加载。"
 displayNames:
@@ -42,7 +42,7 @@ displayNames:
    | 验收 | **可判定**：退出码、字节数、逐位相等、勾选项。「好看」「差不多」不合格 |
    | 范围 | 动什么 + **不动什么**。「不动什么」比「动什么」更常被漏 |
    | 约束 | 禁止项、硬红线、必须走的通路 |
-   | 输出 | 交付形态：文件 / 提交 / 消息；要不要 PR、要不要确认 |
+   | 输出 | 交付形态锁：若目录含 `package.json`/`apps/`/`src/`/`pyproject.toml` 等正式工程，强制标 `[Mode: Repo-Code]`（改动进源码树走分支+PR，**严禁**在仓外或子目录新建独立单页 `.html` 替代合入）；仅汇报、看板、问卷才标 `[Mode: Decision-Studio]` 产单文件内联 HTML。验收断言须与执行代码分离（禁 B/E 同源自己出卷）。 |
 
    审计类任务额外加一条：**该说的没说**——文档写得比事实更保守，也算错。
    人和模型都天然只找「说过头」的错，这条必须显式写出来。

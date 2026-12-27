@@ -104,7 +104,7 @@ bash scripts/update.sh          # 或双击 update.cmd
 
 三件事一起做：
 
-1. **同步** —— 把 src/ 镜像到 `C:\Users\Intel\.claude\skills\h3-seedance-prompt-library`（Cindy 实际加载的目录）
+1. **同步** —— 把 src/ 镜像到 `$YH_KB_SKILLS\SKILL\video\tier0\h3-seedance-prompt-library`（Cindy 实际加载的目录）
 2. **索引** —— 重建 `library/index.md`
 3. **情报** —— 抓 MiniMax 官方仓库与火山引擎文档原件，跟上次快照比对，产出 `library/intel/CHANGES-<时间戳>.md`
 

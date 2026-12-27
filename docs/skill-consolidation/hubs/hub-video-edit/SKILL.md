@@ -13,9 +13,9 @@ The user has footage or a video brief and needs edit, repack, subtitle, voice, o
 Generating a new 3D scene or a code-driven motion graphic.
 
 ## How to route
-Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
+MANDATORY TWO-HOP RULE: This hub is a router, never the skill itself — do NOT act from the trigger summary alone; immediately read_file the matched leaf SKILL.md in the same turn (or run `kb skill <keyword>`). Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
 
-Leaf count: 16
+Leaf count: 15
 
 | Leaf skill | Vault path | Trigger |
 |---|---|---|
@@ -24,7 +24,6 @@ Leaf count: 16
 | <code>bili-video-brief</code> | <code>SKILL/video/tier0/bili-video-brief/SKILL.md</code> | 摘要优先：把一支讲解视频做成可核对的中文摘要（每条要点回溯到逐字稿时间戳）和一版能讲的课件，之后再按需交给 motion-showreel 出 HTS 口播片。用户给出 b23.tv、bilibili |
 | <code>bili-video-repack</code> | <code>SKILL/video/tier1/bili-video-repack/SKILL.md</code> | 把一支 B 站视频重做成三件套：中文 PPT 课件、可播放的口播动效网页、导出的 MP4。 |
 | <code>course-repack</code> | <code>SKILL/video/tier0/course-repack/SKILL.md</code> | 把一整门多集网课（B 站或 Coursera 搬运课，几十到上百节）重做成可交付的中文课程包：分集演讲版 PPTX、口播成片、内嵌字幕与 SRT，并配机器验收闸。Use when 用户给出一个合集链接 |
-| <code>deliberate-practice-talk</code> | <code>SKILL/video/tier0/deliberate-practice-talk/SKILL.md</code> | 把一支讲解刻意练习、复盘或变强方法的视频，做成可核对的中文总结、课件和口播成片。Use when 用户给出视频链接，并说“总结这个视频”“做成 PPT”“做口播”或“导出 MP4”。不用于只下载视频、 |
 | <code>elevenlabs-tts</code> | <code>SKILL/video/tier2/elevenlabs-tts/SKILL.md</code> | Generate ElevenLabs text-to-speech audio from scripts or inline text using local voice profiles. |
 | <code>ffmpeg</code> | <code>SKILL/video/tier2/ffmpeg/SKILL.md</code> | Video and audio processing with FFmpeg. |
 | <code>film-repack</code> | <code>SKILL/video/tier0/film-repack/SKILL.md</code> | 适用于把一支 30 分钟以上的纪录片、访谈或长演讲（B 站 b23.tv/BV、YouTube、本地 MP4，含英文等非中文原声）重做成三件套：带原片时间码的逐字稿、可核对的中文压缩总结、带原片静帧的 |
