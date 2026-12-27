@@ -5,7 +5,7 @@ metadata:
   version: 1.0.1
   category: 3d-rendering
   source-project: opus55-3d-games
-  source-of-truth: .claude/skills/procedural-3d-scenes
+  source-of-truth: $YH_KB_SKILLS/SKILL/game-dev/tier2/procedural-3d-scenes
 ---
 
 # Procedural 3D Scenes

@@ -203,3 +203,11 @@ effectively invisible.
 Upstream kept at `vendor/opendeck` (MIT, The OpenDeck Authors @ `d0dbe02`).
 No store still receives `opendeck`: it is out of `scripts/install-manifest.txt`,
 and a sync leaves an existing copy untouched (prune is opt-in).
+
+## Retired & Folded 2026-12-26 - Skill Eval v4 (45 leaves pruned/folded under 22-Hub architecture)
+
+- **Folded into `deepseek-stack/skills/` payload (20):** `ds-adopt`, `ds-blueprint`, `ds-catchup`, `ds-design`, `ds-explain`, `ds-help`, `ds-ledger`, `ds-lessons`, `ds-mode`, `ds-plan-loop`, `ds-pr`, `ds-pr-comments`, `ds-principles`, `ds-ready`, `ds-review-loop`, `ds-revive`, `ds-ship`, `ds-swarm`, `ds-tdd`, `ds-watch-pr` (retained 9 standalone high-leverage `ds-*` skills).
+- **Folded into `growing-research-wiki/references/intake-templates-eval4.md` (2):** `analysis-to-vault`, `book-chapter-to-vault`.
+- **Moved out of public `SKILL/` to `docs/references/colleague-yuhang/` (1):** `colleague-yuhang`.
+- **Retired (`WRONG` behavioral trigger, `tier4` thin wrappers, host duplicates, and superseded siblings — 22):** `xiaoma-studio`, `deliberate-practice-talk`, `opendeck`, `systematic-debugging`, `using-git-worktrees`, `grill-me`, `grill-with-docs`, `handoff`, `implement`, `resolving-merge-conflicts`, `taste-redesign`, `taste-stitch`, `concentrate-forces`, `action-substitution`, `game-template`, `game-template-engineering`, `presentation-skill`, `slideshow`, `humanize-ppt-team-lead`, `process-friction-cut`, `video-production`, `single-file-html-game`.
+- Full snapshot preserved at `C:\Git-repo-AI\4_Skill\_vault_cleanup_archive_20261226\retired-eval4\`.

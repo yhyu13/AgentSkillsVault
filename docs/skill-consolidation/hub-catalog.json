@@ -1,8 +1,8 @@
 {
   "generated_for": "2026-12-18",
   "hub_count": 22,
-  "leaf_count": 389,
-  "assigned_leaf_count": 389,
+  "leaf_count": 344,
+  "assigned_leaf_count": 344,
   "listing_chars": 5752,
   "listing_tokens_3_5": 1643,
   "listing_tokens_4": 1438,
@@ -12,9 +12,9 @@
       "id": "hub-video-code",
       "title": "Code-to-video and motion graphics",
       "description": "Code-to-video, motion graphics, explainers, Remotion, Manim, HyperFrames, HTML/CSS animation, prompt-to-video. Use for programmable or generated video. Not for editing existing footage (hub-video-edit) or 3D asset scenes (hub-video-3d).",
-      "use_when": "The user wants a video generated from code, HTML, prompts, slides, or motion-graphics data.",
+      "use_when": "The user wants an explainer video, animated charts, or video generated from Remotion, code, HTML, prompts, or slides.",
       "not_for": "Editing existing footage, repacking long videos, or building 3D asset scenes.",
-      "leaf_count": 17,
+      "leaf_count": 16,
       "leaves": [
         {
           "name": "ai-video-production",
@@ -101,12 +101,6 @@
           "band": "tier3"
         },
         {
-          "name": "video-production",
-          "path": "SKILL/design/tier0/video-production/SKILL.md",
-          "category": "design",
-          "band": "tier0"
-        },
-        {
           "name": "video-to-deck-reel",
           "path": "SKILL/video/tier0/video-to-deck-reel/SKILL.md",
           "category": "video",
@@ -139,7 +133,7 @@
       "id": "hub-video-3d",
       "title": "3D video scenes and asset looks",
       "description": "3D video scenes, underwater/sky/terrain worlds, volumetric lighting, materials, water, sky, textures, camera tours, Three.js/Blender looks. Use for a 3D visual built for video. Not for game 3D assets (hub-game-cg) or 2D motion graphics (hub-video-code).",
-      "use_when": "The deliverable is a 3D look, scene, asset, or animation for video.",
+      "use_when": "The deliverable is a procedural 3D flythrough, Three.js forest/terrain tour, scene, material look, or animation for video.",
       "not_for": "Game systems, gameplay logic, or 2D code-to-video edits.",
       "leaf_count": 16,
       "leaves": [
@@ -262,7 +256,7 @@
       "description": "Video editing, repacking, course/film cut-downs, showreels, subtitles, TTS, ffmpeg, briefs, audits, and long-to-short workflows. Use for existing footage or a finished video workflow. Not for code-generated motion graphics (hub-video-code).",
       "use_when": "The user has footage or a video brief and needs edit, repack, subtitle, voice, or showreel work.",
       "not_for": "Generating a new 3D scene or a code-driven motion graphic.",
-      "leaf_count": 16,
+      "leaf_count": 15,
       "leaves": [
         {
           "name": "bili-talk-repack",
@@ -291,12 +285,6 @@
         {
           "name": "course-repack",
           "path": "SKILL/video/tier0/course-repack/SKILL.md",
-          "category": "video",
-          "band": "tier0"
-        },
-        {
-          "name": "deliberate-practice-talk",
-          "path": "SKILL/video/tier0/deliberate-practice-talk/SKILL.md",
           "category": "video",
           "band": "tier0"
         },
@@ -430,7 +418,7 @@
       "description": "H5/HTML5 games, Phaser, single-file HTML games, web game prototypes, grid logic, platformer/tower-defense/top-down patterns, and web game testing. Use for browser games. Not for UE (hub-game-ue) or 3D asset production (hub-game-cg).",
       "use_when": "The game runs in a browser and can be built with HTML, Canvas, Phaser, or a tiny web runtime.",
       "not_for": "Native engine projects, heavy 3D art pipelines, or backend-only servers.",
-      "leaf_count": 15,
+      "leaf_count": 12,
       "leaves": [
         {
           "name": "cat-game-architecture",
@@ -475,18 +463,6 @@
           "band": "tier3"
         },
         {
-          "name": "game-template",
-          "path": "SKILL/game-dev/tier4/game-template/SKILL.md",
-          "category": "game-dev",
-          "band": "tier4"
-        },
-        {
-          "name": "game-template-engineering",
-          "path": "SKILL/game-dev/tier4/game-template-engineering/SKILL.md",
-          "category": "game-dev",
-          "band": "tier4"
-        },
-        {
           "name": "game-top-down-action",
           "path": "SKILL/game-dev/tier4/game-top-down-action/SKILL.md",
           "category": "game-dev",
@@ -509,12 +485,6 @@
           "path": "SKILL/game-dev/tier2/phaser-gamedev/SKILL.md",
           "category": "game-dev",
           "band": "tier2"
-        },
-        {
-          "name": "single-file-html-game",
-          "path": "SKILL/game-dev/tier0/single-file-html-game/SKILL.md",
-          "category": "game-dev",
-          "band": "tier0"
         },
         {
           "name": "webapp-testing",
@@ -874,7 +844,7 @@
       "description": "UI/UX design, web interfaces, Linear-style UI, anti-slop design gates, prototypes, visual feedback, and design systems. Use for product or web UI design. Not for slide decks (hub-design-presentation) or standalone illustrations (hub-design-visual).",
       "use_when": "The task is interface design, UX critique, prototype polish, or a design system.",
       "not_for": "Presentation decks, document formats, or generative video.",
-      "leaf_count": 12,
+      "leaf_count": 10,
       "leaves": [
         {
           "name": "anti-slop-design-gates",
@@ -913,18 +883,6 @@
           "band": "tier2"
         },
         {
-          "name": "taste-redesign",
-          "path": "SKILL/design/tier4/taste-redesign/SKILL.md",
-          "category": "design",
-          "band": "tier4"
-        },
-        {
-          "name": "taste-stitch",
-          "path": "SKILL/design/tier4/taste-stitch/SKILL.md",
-          "category": "design",
-          "band": "tier4"
-        },
-        {
           "name": "ui-mockups",
           "path": "SKILL/design/tier3/ui-mockups/SKILL.md",
           "category": "design",
@@ -958,7 +916,7 @@
       "description": "Slides, PPT/PPTX, HTML decks, pitch decks, presentation design, brand-docx/xlsx/pptx, and kiosk decks. Use for a presentation or deck. Not for general Word/PDF files (hub-content-docs) or UI design (hub-design-ui).",
       "use_when": "The user needs slides, a pitch deck, a presentation, or a branded document set.",
       "not_for": "General document conversion, code, or web UI.",
-      "leaf_count": 13,
+      "leaf_count": 10,
       "leaves": [
         {
           "name": "booth-kiosk-deck",
@@ -1003,12 +961,6 @@
           "band": "tier0"
         },
         {
-          "name": "opendeck",
-          "path": "SKILL/design/tier0/opendeck/SKILL.md",
-          "category": "design",
-          "band": "tier0"
-        },
-        {
           "name": "pitch-book-creation",
           "path": "SKILL/management/tier3/pitch-book-creation/SKILL.md",
           "category": "management",
@@ -1019,18 +971,6 @@
           "path": "SKILL/content/tier1/pptx/SKILL.md",
           "category": "content",
           "band": "tier1"
-        },
-        {
-          "name": "presentation-skill",
-          "path": "SKILL/design/tier1/presentation-skill/SKILL.md",
-          "category": "design",
-          "band": "tier1"
-        },
-        {
-          "name": "slideshow",
-          "path": "SKILL/design/tier2/slideshow/SKILL.md",
-          "category": "design",
-          "band": "tier2"
         },
         {
           "name": "stageshow",
@@ -1048,7 +988,7 @@
       "description": "Visual design, anatomy, explainer visuals, visual learning, image direction, brand kits, mockups, and illustration systems. Use for a visual artifact that is not UI or slides. Not for UI/UX (hub-design-ui) or video (hub-video-code).",
       "use_when": "The deliverable is an illustration, visual explanation, image system, brand kit, or art direction.",
       "not_for": "Product UI, slide decks, or video editing.",
-      "leaf_count": 15,
+      "leaf_count": 13,
       "leaves": [
         {
           "name": "agent-visual-campaign",
@@ -1079,12 +1019,6 @@
           "path": "SKILL/design/tier1/html-artifacts/SKILL.md",
           "category": "design",
           "band": "tier1"
-        },
-        {
-          "name": "humanize-ppt-team-lead",
-          "path": "SKILL/design/tier0/humanize-ppt-team-lead/SKILL.md",
-          "category": "design",
-          "band": "tier0"
         },
         {
           "name": "svg-fluid-shader",
@@ -1131,12 +1065,6 @@
         {
           "name": "visual-learner",
           "path": "SKILL/design/tier1/visual-learner/SKILL.md",
-          "category": "design",
-          "band": "tier1"
-        },
-        {
-          "name": "xiaoma-studio",
-          "path": "SKILL/design/tier1/xiaoma-studio/SKILL.md",
           "category": "design",
           "band": "tier1"
         }
@@ -1360,7 +1288,7 @@
       "description": "Coding, debugging, code review, architecture, TDD, implementation, verification, Git worktrees, handoff, shipping. 修复失败测试、代码审查. Use for writing or fixing code. Not for planning/prompt refactors (hub-software-planning) or agent design (hub-agents).",
       "use_when": "The user wants code implemented, debugged, reviewed, tested, or shipped.",
       "not_for": "Pure writing, strategy, or prompt/spec planning without code.",
-      "leaf_count": 25,
+      "leaf_count": 20,
       "leaves": [
         {
           "name": "ai-coding-pilot-decision",
@@ -1411,18 +1339,6 @@
           "band": "tier2"
         },
         {
-          "name": "handoff",
-          "path": "SKILL/software-development/tier4/handoff/SKILL.md",
-          "category": "software-development",
-          "band": "tier4"
-        },
-        {
-          "name": "implement",
-          "path": "SKILL/software-development/tier4/implement/SKILL.md",
-          "category": "software-development",
-          "band": "tier4"
-        },
-        {
           "name": "improve-codebase-architecture",
           "path": "SKILL/software-development/tier3/improve-codebase-architecture/SKILL.md",
           "category": "software-development",
@@ -1465,12 +1381,6 @@
           "band": "tier2"
         },
         {
-          "name": "resolving-merge-conflicts",
-          "path": "SKILL/software-development/tier4/resolving-merge-conflicts/SKILL.md",
-          "category": "software-development",
-          "band": "tier4"
-        },
-        {
           "name": "software-dev-loop",
           "path": "SKILL/software-development/tier2/software-dev-loop/SKILL.md",
           "category": "software-development",
@@ -1483,12 +1393,6 @@
           "band": "tier0"
         },
         {
-          "name": "systematic-debugging",
-          "path": "SKILL/software-development/tier1/systematic-debugging/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
           "name": "tdd",
           "path": "SKILL/software-development/tier3/tdd/SKILL.md",
           "category": "software-development",
@@ -1497,12 +1401,6 @@
         {
           "name": "technical-research-analysis-doc",
           "path": "SKILL/software-development/tier2/technical-research-analysis-doc/SKILL.md",
-          "category": "software-development",
-          "band": "tier2"
-        },
-        {
-          "name": "using-git-worktrees",
-          "path": "SKILL/software-development/tier2/using-git-worktrees/SKILL.md",
           "category": "software-development",
           "band": "tier2"
         },
@@ -1522,7 +1420,7 @@
       "description": "Agent loops, guardrails, review capacity, harness slimming, repo governance, skill inspection/distillation, self-improvement, and multi-agent coordination. Use to design or improve agents and skills. Not for app code (hub-software-core).",
       "use_when": "The task is agent architecture, skill maintenance, orchestration, or agent quality.",
       "not_for": "Application feature work, game code, or writing tasks.",
-      "leaf_count": 28,
+      "leaf_count": 27,
       "leaves": [
         {
           "name": "agent-blast-radius-gate",
@@ -1571,12 +1469,6 @@
           "path": "SKILL/video/tier1/article-prompts-to-skills/SKILL.md",
           "category": "video",
           "band": "tier1"
-        },
-        {
-          "name": "colleague-yuhang",
-          "path": "SKILL/agents/tier4/colleague-yuhang/SKILL.md",
-          "category": "agents",
-          "band": "tier4"
         },
         {
           "name": "dsh-delegate",
@@ -1702,7 +1594,7 @@
       "description": "Spec writing, prompt refactoring, rewrite rough request into executable prompt, prompt-pro, brainstorming, grilling, wayfinding, tickets, triage, truth-seeking research. Use before implementation or when requirements are unclear. Not for direct code changes (hub-software-core).",
       "use_when": "The user needs a spec, prompt, plan, research note, or structured decision before building.",
       "not_for": "Already-scoped implementation, debugging, or deployment.",
-      "leaf_count": 55,
+      "leaf_count": 33,
       "leaves": [
         {
           "name": "agent-desktop",
@@ -1741,12 +1633,6 @@
           "band": "tier2"
         },
         {
-          "name": "ds-adopt",
-          "path": "SKILL/software-development/tier1/ds-adopt/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
           "name": "ds-best-of-n",
           "path": "SKILL/software-development/tier1/ds-best-of-n/SKILL.md",
           "category": "software-development",
@@ -1759,26 +1645,8 @@
           "band": "tier1"
         },
         {
-          "name": "ds-blueprint",
-          "path": "SKILL/software-development/tier1/ds-blueprint/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
-          "name": "ds-catchup",
-          "path": "SKILL/software-development/tier1/ds-catchup/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
           "name": "ds-context-reset",
           "path": "SKILL/software-development/tier1/ds-context-reset/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
-          "name": "ds-design",
-          "path": "SKILL/software-development/tier1/ds-design/SKILL.md",
           "category": "software-development",
           "band": "tier1"
         },
@@ -1789,104 +1657,14 @@
           "band": "tier1"
         },
         {
-          "name": "ds-explain",
-          "path": "SKILL/software-development/tier1/ds-explain/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
-          "name": "ds-help",
-          "path": "SKILL/software-development/tier1/ds-help/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
           "name": "ds-jury",
           "path": "SKILL/software-development/tier1/ds-jury/SKILL.md",
           "category": "software-development",
           "band": "tier1"
         },
         {
-          "name": "ds-ledger",
-          "path": "SKILL/software-development/tier1/ds-ledger/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
-          "name": "ds-lessons",
-          "path": "SKILL/software-development/tier1/ds-lessons/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
-          "name": "ds-mode",
-          "path": "SKILL/software-development/tier1/ds-mode/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
-          "name": "ds-plan-loop",
-          "path": "SKILL/software-development/tier1/ds-plan-loop/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
-          "name": "ds-pr",
-          "path": "SKILL/software-development/tier1/ds-pr/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
-          "name": "ds-pr-comments",
-          "path": "SKILL/software-development/tier1/ds-pr-comments/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
-          "name": "ds-principles",
-          "path": "SKILL/software-development/tier1/ds-principles/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
-          "name": "ds-ready",
-          "path": "SKILL/software-development/tier1/ds-ready/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
-          "name": "ds-review-loop",
-          "path": "SKILL/software-development/tier1/ds-review-loop/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
-          "name": "ds-revive",
-          "path": "SKILL/software-development/tier1/ds-revive/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
           "name": "ds-sharpen",
           "path": "SKILL/software-development/tier1/ds-sharpen/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
-          "name": "ds-ship",
-          "path": "SKILL/software-development/tier1/ds-ship/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
-          "name": "ds-swarm",
-          "path": "SKILL/software-development/tier1/ds-swarm/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
-          "name": "ds-tdd",
-          "path": "SKILL/software-development/tier1/ds-tdd/SKILL.md",
           "category": "software-development",
           "band": "tier1"
         },
@@ -1909,12 +1687,6 @@
           "band": "tier1"
         },
         {
-          "name": "ds-watch-pr",
-          "path": "SKILL/software-development/tier1/ds-watch-pr/SKILL.md",
-          "category": "software-development",
-          "band": "tier1"
-        },
-        {
           "name": "edithere",
           "path": "SKILL/software-development/tier0/edithere/SKILL.md",
           "category": "software-development",
@@ -1925,18 +1697,6 @@
           "path": "SKILL/software-development/tier3/governance-doc-design/SKILL.md",
           "category": "software-development",
           "band": "tier3"
-        },
-        {
-          "name": "grill-me",
-          "path": "SKILL/software-development/tier4/grill-me/SKILL.md",
-          "category": "software-development",
-          "band": "tier4"
-        },
-        {
-          "name": "grill-with-docs",
-          "path": "SKILL/software-development/tier4/grill-with-docs/SKILL.md",
-          "category": "software-development",
-          "band": "tier4"
         },
         {
           "name": "grilling",
@@ -2288,27 +2048,15 @@
       "id": "hub-execution",
       "title": "Team execution, management, and reports",
       "description": "Project planning, management loops, one-on-ones, performance reviews, weekly reports, meeting summaries, process design, proposals, and PRDs. Use for team execution. Not for strategy/finance (hub-strategy) or code (hub-software-core).",
-      "use_when": "The user needs planning, reporting, management, process, or team coordination.",
+      "use_when": "The user needs a one-on-one, performance review plan, weekly report, project planning, management process, or team coordination.",
       "not_for": "Valuation, market strategy, or personal wellbeing.",
-      "leaf_count": 26,
+      "leaf_count": 23,
       "leaves": [
-        {
-          "name": "action-substitution",
-          "path": "SKILL/management/tier4/action-substitution/SKILL.md",
-          "category": "management",
-          "band": "tier4"
-        },
         {
           "name": "ai-task-shift-map",
           "path": "SKILL/management/tier0/ai-task-shift-map/SKILL.md",
           "category": "management",
           "band": "tier0"
-        },
-        {
-          "name": "concentrate-forces",
-          "path": "SKILL/management/tier4/concentrate-forces/SKILL.md",
-          "category": "management",
-          "band": "tier4"
         },
         {
           "name": "consolidation",
@@ -2393,12 +2141,6 @@
           "path": "SKILL/management/tier4/prd/SKILL.md",
           "category": "management",
           "band": "tier4"
-        },
-        {
-          "name": "process-friction-cut",
-          "path": "SKILL/management/tier3/process-friction-cut/SKILL.md",
-          "category": "management",
-          "band": "tier3"
         },
         {
           "name": "process-motivation-design",
@@ -2566,20 +2308,8 @@
       "description": "Turning analyses/books/files into durable notes, graph knowledge, growing research wikis, and a filesystem system of record. Use to capture or synthesize knowledge. Not for one-off chat answers or code (hub-software-core).",
       "use_when": "The user wants durable notes, a knowledge graph, or a research wiki.",
       "not_for": "Temporary brainstorming or application code.",
-      "leaf_count": 6,
+      "leaf_count": 4,
       "leaves": [
-        {
-          "name": "analysis-to-vault",
-          "path": "SKILL/knowledge-vault/tier0/analysis-to-vault/SKILL.md",
-          "category": "knowledge-vault",
-          "band": "tier0"
-        },
-        {
-          "name": "book-chapter-to-vault",
-          "path": "SKILL/knowledge-vault/tier0/book-chapter-to-vault/SKILL.md",
-          "category": "knowledge-vault",
-          "band": "tier0"
-        },
         {
           "name": "domestication-claim-audit",
           "path": "SKILL/knowledge-vault/tier0/domestication-claim-audit/SKILL.md",
@@ -2641,16 +2371,16 @@
     }
   ],
   "category_counts": {
-    "agents": 24,
+    "agents": 23,
     "content": 27,
-    "design": 36,
+    "design": 28,
     "devops": 17,
-    "game-dev": 72,
-    "knowledge-vault": 8,
-    "management": 60,
+    "game-dev": 69,
+    "knowledge-vault": 6,
+    "management": 57,
     "math": 2,
-    "software-development": 84,
-    "video": 56,
+    "software-development": 57,
+    "video": 55,
     "writing": 3
   }
 }

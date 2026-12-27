@@ -40,7 +40,7 @@ license: MIT
 # 技能库根，然后拼上这个技能的目录名 agent-blast-radius-gate
 S="$HOME/.agents"
 S="$S/skills/agent-blast-radius-gate"      # git-bash / macOS / Linux
-# PowerShell: $S = Join-Path $HOME ".agents\skills\agent-blast-radius-gate"
+# PowerShell: $S = Join-Path $env:YH_KB_SKILLS "SKILL\agents\tier0\agent-blast-radius-gate" # base: $env:YH_KB_SKILLS
 ```
 
 约定：**卡片与账本放你的项目**（`my-cards/`），**脚本从 `$S` 调**。下文两处路径按这个规则写。

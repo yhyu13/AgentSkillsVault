@@ -13,9 +13,9 @@ The task is agent architecture, skill maintenance, orchestration, or agent quali
 Application feature work, game code, or writing tasks.
 
 ## How to route
-Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
+MANDATORY TWO-HOP RULE: This hub is a router, never the skill itself — do NOT act from the trigger summary alone; immediately read_file the matched leaf SKILL.md in the same turn (or run `kb skill <keyword>`). Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
 
-Leaf count: 28
+Leaf count: 27
 
 | Leaf skill | Vault path | Trigger |
 |---|---|---|
@@ -27,7 +27,6 @@ Leaf count: 28
 | <code>ai-coworker-factory</code> | <code>SKILL/agents/tier0/ai-coworker-factory/SKILL.md</code> | 把 AI 队友当员工组织成一座能自己跑起来的工厂：定岗位、发权限、闭内层循环、接外层触发器、把要求压进代码库、给不该自动发的改动设门。Use when 用户要把 Agent 从聊天窗口接进真实团队工作 |
 | <code>aris-install-and-run</code> | <code>SKILL/agents/tier0/aris-install-and-run/SKILL.md</code> | 在 Windows + Git Bash 上把 ARIS（Auto-claude-code-research-in-sleep）更到最新、装成可执行命令，并在 Claude Code / DeepSe |
 | <code>article-prompts-to-skills</code> | <code>SKILL/video/tier1/article-prompts-to-skills/SKILL.md</code> | Convert an article, tutorial, or prompt pack into focused reusable AgentSkills, one independent capa |
-| <code>colleague-yuhang</code> | <code>SKILL/agents/tier4/colleague-yuhang/SKILL.md</code> | 按俞航（心动 XD 引擎工程师）的方式判断和推进火炬打包效率与渲染链路的活儿：要实测数据、拒绝 mock、先稳定版、授权极简。 |
 | <code>dsh-delegate</code> | <code>SKILL/agents/tier0/dsh-delegate/SKILL.md</code> | Use when a task passes the quantified fit gate for delegating to the local DeepSeek Harness cli-work |
 | <code>expert-team-orchestration</code> | <code>SKILL/agents/tier0/expert-team-orchestration/SKILL.md</code> | 把一件跨领域、要整合交付的活，设计成"团长 + 独立上下文成员 + 阶段闸门"的专家团，并用机检规则验收规格。Use when 用户要搭专家团 / 多智能体团队 / AI 专家团、要复刻某个产品的"召 |
 | <code>expert-thinking-distiller</code> | <code>SKILL/agents/tier2/expert-thinking-distiller/SKILL.md</code> | 从专家技术文、复盘或决策记录萃取可迁移的专业技能。用于逐段拆解、把旧 Skill 改成可取证和人工评审的结构，以及设计同模型匿名对照。普通摘要或单次故障排查不用本技能。 |
@@ -40,7 +39,7 @@ Leaf count: 28
 | <code>search-fallback</code> | <code>SKILL/agents/tier0/search-fallback/SKILL.md</code> | Fallback web search when the host search tool is unavailable, quota-exhausted (QUOTA_EXHAUSTED) or t |
 | <code>self-improvement</code> | <code>SKILL/software-development/tier3/self-improvement/SKILL.md</code> | Review recent work to identify repeated manual workflows worth packaging as skills, custom subagents |
 | <code>skill-ablation-bench</code> | <code>SKILL/agents/tier0/skill-ablation-bench/SKILL.md</code> | 验证 Agent Skill / SKILL.md 是否被真正加载、是否比不装或旧版更有效。用于 Skill 没触发、没增益、候选版本选型、WITH/WITHOUT 配对消融、Pass@k、评分器隔离 |
-| <code>skill-distill</code> | <code>SKILL/software-development/tier3/skill-distill/SKILL.md</code> | 把一轮活儿里学到的东西自动沉淀成仓库 skill（.claude/skills/<name>/SKILL.md）。在"做完一段、准备交付或收工"时先跑这个：判定哪些值得沉淀、写成什么粒度、放哪个 sk |
+| <code>skill-distill</code> | <code>SKILL/software-development/tier3/skill-distill/SKILL.md</code> | 把一轮活儿里学到的东西自动沉淀成仓库 skill（项目内 `.claude/skills/<name>/SKILL.md` 或全局 `$YH_KB_SKILLS/SKILL/<cat>/<tier>/ |
 | <code>skill-inspector</code> | <code>SKILL/software-development/tier2/skill-inspector/SKILL.md</code> | Review AI agent skills before installation using NVIDIA SkillSpector and source-aware semantic revie |
 | <code>skillopt-sleep</code> | <code>SKILL/software-development/tier2/skillopt-sleep/SKILL.md</code> | Use when the user wants their Claude agent to self-improve from past usage, asks about a nightly/off |
 | <code>stigmergic-agent-coordination</code> | <code>SKILL/agents/tier0/stigmergic-agent-coordination/SKILL.md</code> | Design, implement, or audit multi-agent coordination that runs on a shared durable environment (task |

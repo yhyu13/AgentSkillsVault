@@ -63,7 +63,9 @@ def box_smooth(x, k):
 
 def bed(total, spans):
     """Quiet harmonic bed that gets out of the way when someone speaks."""
-    n = int(total * SR)
+    # round(), not int(): main() sizes the voice track with round(total*SR), and a
+    # one-sample difference is enough to make the two arrays un-broadcastable.
+    n = int(round(total * SR))
     t = np.arange(n) / SR
     out = np.zeros(n, dtype=np.float32)
     chords = [

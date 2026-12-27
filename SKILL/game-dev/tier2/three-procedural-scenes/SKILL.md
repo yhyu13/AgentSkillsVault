@@ -5,7 +5,7 @@ metadata:
   version: 1.0.1
   category: 3d-rendering
   parent-skill: procedural-3d-scenes
-  source-of-truth: .claude/skills/three-procedural-scenes
+  source-of-truth: $YH_KB_SKILLS/SKILL/game-dev/tier2/three-procedural-scenes
 ---
 
 # Three.js Fully Procedural Scenes

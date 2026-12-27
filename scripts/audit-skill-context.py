@@ -125,8 +125,15 @@ def main() -> int:
     seen_store_names = set()
     store_rows = []
     if store.exists():
-        for md in sorted(store.rglob("SKILL.md")):
-            name, desc = parse_frontmatter(md)
+        for root_dir, dirnames, filenames in os.walk(store, onerror=lambda _e: None):
+            dirnames[:] = sorted(d for d in dirnames if not d.startswith("."))
+            if "SKILL.md" not in filenames:
+                continue
+            md = Path(root_dir) / "SKILL.md"
+            try:
+                name, desc = parse_frontmatter(md)
+            except OSError:
+                continue
             chars = len(name) + len(desc) + 4
             store_names.append(name)
             if name not in seen_store_names:
@@ -149,12 +156,18 @@ def main() -> int:
         for child in sorted(cindy_root.iterdir()):
             if child.name.startswith("."):
                 continue
-            if (child / "SKILL.md").exists():
-                cindy_entries.append((child.name, f"r0/{child.name}/SKILL.md"))
-            elif child.is_dir():
-                for sub in sorted(child.iterdir()):
-                    if (sub / "SKILL.md").exists():
-                        cindy_entries.append((sub.name, f"r0/{child.name}/{sub.name}/SKILL.md"))
+            try:
+                if (child / "SKILL.md").exists():
+                    cindy_entries.append((child.name, f"r0/{child.name}/SKILL.md"))
+                elif child.is_dir():
+                    for sub in sorted(child.iterdir()):
+                        try:
+                            if (sub / "SKILL.md").exists():
+                                cindy_entries.append((sub.name, f"r0/{child.name}/{sub.name}/SKILL.md"))
+                        except OSError:
+                            continue
+            except OSError:
+                continue
     cindy_lines = [f"- {n}: (file: {p})" for n, p in cindy_entries]
     cindy_chars = sum(len(line) + 1 for line in cindy_lines)
 

@@ -10,7 +10,7 @@ set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LIB="$ROOT/library"
-DEST="${CINDY_SKILLS_DIR:-C:/Users/Intel/.claude/skills}/h3-seedance-prompt-library"
+DEST="${CINDY_SKILLS_DIR:-${YH_KB_SKILLS}/SKILL/video/tier0}/h3-seedance-prompt-library"
 
 PASS=0; FAIL=0
 ok()   { PASS=$((PASS+1)); printf '  \033[32m✓\033[0m %s\n' "$*"; }

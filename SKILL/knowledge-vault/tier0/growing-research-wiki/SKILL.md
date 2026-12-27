@@ -201,3 +201,4 @@ Do not claim the wiki is healthy from a description. Run the audit and report it
 - `references/security.md` — privacy, secrets, external processors, and gateway boundaries.
 - `references/source-map.md` — video claims, primary sources, and verified boundaries.
 - `references/cli.md` — bundled command contracts and examples.
+- `references/intake-templates-eval4.md` — long-form analysis argument maps and book-chapter cheatsheet intake templates.

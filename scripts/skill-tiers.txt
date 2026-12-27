@@ -44,7 +44,6 @@
 3d-virtual-tour|B
 3d-wood-lighting-scorecard|B
 3d-wood-material|B
-action-substitution|A
 agent-browser|A
 agent-desktop|A
 agent-eval-loop|A
@@ -58,7 +57,6 @@ ai-video-production|A
 aigc-image-control|A
 aigc-video-creation|B
 algorithmic-art|B
-analysis-to-vault|A
 anatomy|B
 anidoodle|B
 animation|B
@@ -78,7 +76,6 @@ blender-director|A
 blender-modeler|B
 blog-to-linkedin-post|A
 blog-to-twitter-post|A
-book-chapter-to-vault|A
 booth-kiosk-deck|B
 brainstorming|B
 brand-docx|A
@@ -92,11 +89,9 @@ claude-api|B
 code-review|B
 codebase-design|B
 cofounder-working-trial|A
-colleague-yuhang|A
 collision-proxy|B
 comparable-analysis|B
 compositing|B
-concentrate-forces|B
 consolidation|B
 content-craft|A
 contradiction-analysis|A
@@ -109,7 +104,6 @@ deal-structuring|B
 deep-learning-experiment-design|A
 deep-research|B
 deliberate-practice|A
-deliberate-practice-talk|A
 diagnosing-bugs|A
 discernment-nudge|B
 distilly|B
@@ -135,8 +129,6 @@ game-gdd-writing|B
 game-grid-logic|B
 game-platformer|B
 game-production-agent-workflows|A
-game-template|B
-game-template-engineering|B
 game-top-down-action|B
 game-tower-defense|B
 game-ui-heavy-narrative|B
@@ -162,15 +154,12 @@ grafana-pyroscope|B
 grafana-skill-authoring|B
 grafana-tempo|B
 graphify-knowledge-graph|A
-grill-me|B
-grill-with-docs|B
 grilling|B
 growing-research-wiki|A
 guizang-product-video-skill|B
 h3-seedance-prompt-library|B
 hackathon-pitch-pipeline|A
 hair-groom|B
-handoff|B
 hands-on-deck|A
 hard-surface|B
 harness-slimming-eval|A
@@ -205,7 +194,6 @@ hub-wellbeing|A
 huberman-compulsion-plan|A
 hyperframes|B
 ifrs-standards|B
-implement|B
 improve-codebase-architecture|B
 investigation-first|A
 investment-masters|B
@@ -240,7 +228,6 @@ one-on-one-prep|A
 one-page-gdd|A
 one-take-film-audit|A
 onetake|A
-opendeck|A
 optimize-web-animations|B
 opus-video-prompts|B
 overall-planning|B
@@ -256,9 +243,7 @@ pstack|A
 practice-cognition|B
 prd|B
 precedent-transactions|B
-presentation-skill|A
 procedural-3d-scenes|B
-process-friction-cut|A
 process-motivation-design|A
 process-reward-boost|A
 progress-doc-style|B
@@ -278,7 +263,6 @@ remotion-interactivity|B
 remotion-markup|B
 rendering|B
 renzhengfei-advisor|B
-resolving-merge-conflicts|B
 retopology|B
 revenue-recognition|B
 rigging|B
@@ -288,14 +272,12 @@ sculpting|B
 sector-analysis|B
 self-improvement|B
 shuorenhua|A
-single-file-html-game|A
 skill-distill|B
 skill-doctor|A
 skill-inspector|A
 skill-trigger|A
 skillopt-sleep|B
 slack-gif-creator|B
-slideshow|A
 social-push|B
 software-dev-loop|A
 software-factory-anti-slop|A
@@ -312,13 +294,10 @@ style-google|A
 style-microsoft|A
 style-report|B
 style-tencent|A
-systematic-debugging|A
 taste-brandkit|B
 taste-director|B
 taste-imagegen-mobile|B
 taste-imagegen-web|B
-taste-redesign|B
-taste-stitch|B
 tdd|A
 tech-design-to-zhihu|B
 technical-design-document|B
@@ -338,11 +317,9 @@ uiux-design-contract|A
 uiverse-galaxy-ui|A
 unsplash-asset-images|B
 upward-email|B
-using-git-worktrees|B
 uv-workflow|B
 verification-before-completion|A
 vfx-fx|B
-video-production|B
 video-to-deck-reel|A
 video-to-superprompt|B
 video-use|B
@@ -356,7 +333,6 @@ webapp-testing|A
 weekly-report|A
 wizard|B
 workflows|B
-xiaoma-studio|A
 xlsx|A
 yu-hang-writing-style|A
 zhangyiming-advisor|B
@@ -403,7 +379,6 @@ feishu-kdocs-cli|A
 # 2026-11-18 local distilled writing skill
 truly-anti-ai-flavor|A
 # 2026-11-20 distilled packs promoted from DISTILLED/ (tier0 by capacity score)
-humanize-ppt-team-lead|A
 opc-orchestrator|A
 aris-install-and-run|A
 
@@ -441,35 +416,15 @@ opc-value-proposition|A
 01-bug-repro-skill|A
 edithere|A
 deepseek-stack|B
-ds-adopt|B
 ds-best-of-n|B
 ds-blast-radius|B
-ds-blueprint|B
-ds-catchup|B
 ds-context-reset|B
-ds-design|B
 ds-design-audit|B
-ds-explain|B
-ds-help|B
 ds-jury|B
-ds-ledger|B
-ds-lessons|B
-ds-mode|B
-ds-plan-loop|B
-ds-pr|B
-ds-pr-comments|B
-ds-principles|B
-ds-ready|B
-ds-review-loop|B
-ds-revive|B
 ds-sharpen|B
-ds-ship|B
-ds-swarm|B
-ds-tdd|B
 ds-unslop|B
 ds-unstick|B
 ds-verify-loop|B
-ds-watch-pr|B
 bili-talk-repack|A
 mg-code-to-video|A
 humanizer-zh|A

@@ -22,14 +22,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\sync-skills.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-install.ps1 -Manifest scripts\install-manifest.txt
 ```
 
-同步后，真实副本在 `~/.agents/skills/pstack`，其他宿主是 junction 视图。
+同步后，真实副本在 `$YH_KB_SKILLS/SKILL/software-development/tier0/pstack`，其他宿主是 junction 视图。
 
 ### 在别的宿主里
 
 把整个 `pstack` 目录复制到宿主的技能目录：
 
-- Cindy / 通用 agent：`~/.agents/skills/pstack`
-- Claude Code：`~/.claude/skills/pstack` 或项目 `.claude/skills/pstack`
+- Cindy / 通用 agent：`$YH_KB_SKILLS/SKILL/software-development/tier0/pstack`
+- Claude Code：`$YH_KB_SKILLS/SKILL/software-development/tier0/pstack` 或项目 `.claude/skills/pstack`
 - Codex：Codex 的技能目录或项目内
 - 普通 LLM：把 `RULES.md`、`TEAM.md` 和匹配的 playbook 贴进上下文
 

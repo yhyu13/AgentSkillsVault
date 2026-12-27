@@ -1,6 +1,6 @@
 ---
 name: skill-distill
-description: 把一轮活儿里学到的东西自动沉淀成仓库 skill（.claude/skills/<name>/SKILL.md）。在"做完一段、准备交付或收工"时先跑这个：判定哪些值得沉淀、写成什么粒度、放哪个 skill、防重复与防膨胀，最后走 PR 合入。也负责定期体检已有 skill 是否过时。
+description: 把一轮活儿里学到的东西自动沉淀成仓库 skill（项目内 `.claude/skills/<name>/SKILL.md` 或全局 `$YH_KB_SKILLS/SKILL/<cat>/<tier>/<name>/SKILL.md`）。在"做完一段、准备交付或收工"时先跑这个：判定哪些值得沉淀、写成什么粒度、放哪个 skill、防重复与防膨胀，最后走 PR 合入。也负责定期体检已有 skill 是否过时。
 version: 1.1.0
 ---
 

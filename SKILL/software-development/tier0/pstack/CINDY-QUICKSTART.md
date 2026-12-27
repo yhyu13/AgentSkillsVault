@@ -4,7 +4,7 @@
 
 ## 0. 先确认三件事
 
-- 技能位置：`~/.agents/skills/pstack/`
+- 技能位置：`$YH_KB_SKILLS/SKILL/software-development/tier0/pstack/`
 - 触发方式：说“pstack mode”“按 pstack 规矩做”“用 pstack 做这个任务”，或直接点 `pstack` 技能。
 - 工作目录：你的项目根目录。所有任务写到 `<项目>/.pstack/tasks/<id>/`。
 
@@ -12,7 +12,7 @@
 
 ```bash
 # 1) 建任务
-node ~/.agents/skills/pstack/scripts/pstack.mjs new-task fix-login \
+node $YH_KB_SKILLS/SKILL/software-development/tier0/pstack/scripts/pstack.mjs new-task fix-login \
   --title "Fix login redirect" --owner @alice --risk yellow --deadline 2026-11-20
 
 # 2) 填 task.md 和 plan.md
@@ -22,7 +22,7 @@ node ~/.agents/skills/pstack/scripts/pstack.mjs new-task fix-login \
 # 4) 填 result.md，状态改为 done
 
 # 5) 跑检查
-node ~/.agents/skills/pstack/scripts/pstack.mjs check fix-login
+node $YH_KB_SKILLS/SKILL/software-development/tier0/pstack/scripts/pstack.mjs check fix-login
 ```
 
 看到 `PASS fix-login (status: done, evidence: 1)` 且退出码为 0，才算完成。
@@ -284,7 +284,7 @@ done
 ### 跑一个任务
 
 ```bash
-node ~/.agents/skills/pstack/scripts/pstack.mjs check fix-login
+node $YH_KB_SKILLS/SKILL/software-development/tier0/pstack/scripts/pstack.mjs check fix-login
 ```
 
 通过时输出：
@@ -300,13 +300,13 @@ PASS fix-login (status: done, evidence: 1)
 ### 跑全部任务
 
 ```bash
-node ~/.agents/skills/pstack/scripts/pstack.mjs check --all
+node $YH_KB_SKILLS/SKILL/software-development/tier0/pstack/scripts/pstack.mjs check --all
 ```
 
 ### 看状态
 
 ```bash
-node ~/.agents/skills/pstack/scripts/pstack.mjs status
+node $YH_KB_SKILLS/SKILL/software-development/tier0/pstack/scripts/pstack.mjs status
 ```
 
 ### 常见失败与修法
@@ -346,7 +346,7 @@ node ~/.agents/skills/pstack/scripts/pstack.mjs status
 
 ### 技能列表看不到 pstack
 
-检查 `~/.agents/skills/pstack` 是否存在，以及各宿主技能目录是否是指向它的 junction。让宿主重新扫描技能目录。
+检查 `$YH_KB_SKILLS/SKILL/software-development/tier0/pstack` 是否存在，以及各宿主技能目录是否是指向它的 junction。让宿主重新扫描技能目录。
 
 ### 不要运行上游脚本
 
@@ -374,8 +374,8 @@ node ~/.agents/skills/pstack/scripts/pstack.mjs status
 套件自带一个能通过检查的样例：
 
 ```bash
-node ~/.agents/skills/pstack/scripts/pstack.mjs check fix-login \
-  --root ~/.agents/skills/pstack/examples/sample-task
+node $YH_KB_SKILLS/SKILL/software-development/tier0/pstack/scripts/pstack.mjs check fix-login \
+  --root $YH_KB_SKILLS/SKILL/software-development/tier0/pstack/examples/sample-task
 ```
 
 目录在 `examples/sample-task/.pstack/tasks/fix-login/`。可以把它复制到你的项目里改。

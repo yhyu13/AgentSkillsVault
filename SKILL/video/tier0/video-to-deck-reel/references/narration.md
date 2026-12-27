@@ -56,3 +56,26 @@
 
 短句读一遍，长句读一遍，数字单独读一遍。读起来不像人说话的地方，就是该改的地方——
 不是加标点，是换句式。
+
+## 外部数字：`--evidence`
+
+原片说不出数字时（一分钟推介片、快讯、剪辑合集），口播里要用的外部数字必须先在
+`evidence/facts.json` 里钉一个锚点，再让闸门读它：
+
+```bash
+python scripts/check_evidence.py evidence/facts.json source/source.meta.json     source/transcript/transcript_clean.txt
+python scripts/check_narration.py reel/narration.json     source/transcript/transcript_clean.txt --evidence evidence/facts.json
+```
+
+规则与逐字稿一致，只是白名单多了一份验过的事实：数字必须字面出现在锚点里，
+或是 `count_of` 数出来的；`--evidence` 不会跳过 `check_evidence.py`，两份都要过。
+
+两个真实误报，别急着关闸门：
+
+- “第二步”“两处说法”里的 `二` 会被归一成 2，而 2 既不在逐字稿也不在证据里。
+  章节序号也是观众会看到的数字，改措辞比放宽规则便宜。
+- `chapter` / `metric.value` / `tags` 同样过数字闸门。`metric.value` 想写 `04` 就得有 4 的锚点，
+  否则写中文。
+
+写法上：外部数字一次讲清归属（“仓库快照是 9982 星”“协议是 AGPL-3.0”），
+不要用它去支撑原片没说过的判断；全稿外部数字控制在 4 个以内。

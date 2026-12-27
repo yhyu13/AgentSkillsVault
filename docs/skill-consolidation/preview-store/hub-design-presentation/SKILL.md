@@ -13,9 +13,9 @@ The user needs slides, a pitch deck, a presentation, or a branded document set.
 General document conversion, code, or web UI.
 
 ## How to route
-Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
+MANDATORY TWO-HOP RULE: This hub is a router, never the skill itself — do NOT act from the trigger summary alone; immediately read_file the matched leaf SKILL.md in the same turn (or run `kb skill <keyword>`). Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
 
-Leaf count: 13
+Leaf count: 10
 
 | Leaf skill | Vault path | Trigger |
 |---|---|---|
@@ -26,11 +26,8 @@ Leaf count: 13
 | <code>hackathon-pitch-pipeline</code> | <code>SKILL/content/tier2/hackathon-pitch-pipeline/SKILL.md</code> | 把黑客松 / 竞赛里一个模糊想法，推到可提交的完整交付：三栏收敛 → 选题大纲 → 正文 → 独立评审回路 → PRD → 夜班交接（demo / poster / presentation）。适用于 |
 | <code>hands-on-deck</code> | <code>SKILL/design/tier0/hands-on-deck/SKILL.md</code> | Modify an EXISTING .pptx. |
 | <code>html-ppt</code> | <code>SKILL/design/tier0/html-ppt/SKILL.md</code> | HTML PPT Studio — author professional static HTML presentations in many styles, layouts, and animati |
-| <code>opendeck</code> | <code>SKILL/design/tier0/opendeck/SKILL.md</code> | Build animated, narrated HTML presentation decks — slides that reveal step-by-step as you click, hov |
 | <code>pitch-book-creation</code> | <code>SKILL/management/tier3/pitch-book-creation/SKILL.md</code> | Pitch book and CIM creation for M&A and capital markets |
 | <code>pptx</code> | <code>SKILL/content/tier1/pptx/SKILL.md</code> | Create a NEW .pptx or .potx from scratch. |
-| <code>presentation-skill</code> | <code>SKILL/design/tier1/presentation-skill/SKILL.md</code> | Build, edit, redesign, render, and verify content-led, structurally diverse, clean, editable, reprod |
-| <code>slideshow</code> | <code>SKILL/design/tier2/slideshow/SKILL.md</code> | Build a HyperFrames slideshow to present live - slides, fragment reveals, branching hotspots and pre |
 | <code>stageshow</code> | <code>SKILL/design/tier0/stageshow/SKILL.md</code> | Build faux product UI that looks like a real product, as a still illustration or an animated demo wi |
 
 ## Escalate

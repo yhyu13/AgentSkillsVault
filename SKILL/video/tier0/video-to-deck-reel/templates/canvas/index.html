@@ -60,7 +60,12 @@ function wrap(text, maxWidth, font) {
 
 function segmentAt(t) {
   const segs = TL.segments || [];
+  // Segments are separated by TL.gap seconds of silence. Returning the next
+  // segment inside that gap makes its progress 0, so the copy disappears for a
+  // beat while the world keeps moving — a visible flicker at every join. Hold
+  // the previous segment through the gap; the next one fades in at its start.
   for (let i = 0; i < segs.length; i++) {
+    if (t < segs[i].start) return { seg: segs[Math.max(0, i - 1)], index: Math.max(0, i - 1) };
     if (t < segs[i].end || i === segs.length - 1) return { seg: segs[i], index: i };
   }
   return { seg: { id: "-", chapter: "", text: "", start: 0, end: 1 }, index: 0 };

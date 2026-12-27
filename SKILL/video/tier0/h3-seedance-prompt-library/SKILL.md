@@ -91,7 +91,7 @@ h3-seedance-prompt-library/
 
 一条命令：`bash scripts/update.sh`（Windows 可双击 `update.cmd`）。
 
-1. **同步** src/ → `C:\Users\Intel\.claude\skills\h3-seedance-prompt-library`
+1. **同步** src/ → `$YH_KB_SKILLS\SKILL\video\tier0\h3-seedance-prompt-library`
 2. **索引** 重建 `library/index.md`
 3. **情报** 抓 MiniMax 官方仓库与火山引擎文档原件，与上次快照比对，产出 `library/intel/CHANGES-<时间戳>.md`
 

@@ -16,7 +16,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LIB="$ROOT/library"
 INTEL="$LIB/intel"
-DEST="${CINDY_SKILLS_DIR:-C:/Users/Intel/.claude/skills}/h3-seedance-prompt-library"
+DEST="${CINDY_SKILLS_DIR:-${YH_KB_SKILLS}/SKILL/video/tier0}/h3-seedance-prompt-library"
 SKILL_NAME="h3-seedance-prompt-library"
 
 NO_INTEL=0

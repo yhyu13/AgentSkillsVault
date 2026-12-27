@@ -2,7 +2,15 @@
 """Gate the narration script before any TTS is paid for.
 
     python check_narration.py reel/narration.json source/transcript/transcript_clean.txt [reel/timeline.json]
+    python check_narration.py ... --evidence evidence/facts.json
     python check_narration.py --selftest
+
+--evidence widens the set of backed numbers from "spoken in the source" to
+"spoken in the source, or anchored in an evidence file that check_evidence.py
+already verified". A short promo says almost no figures; without this flag the
+only honest scripts are figure-free, which is an accident of source length, not
+a quality bar. The flag does not skip check_evidence: run that gate first, and
+this one still refuses numbers that no verified fact declares.
 
 Exit codes
   0  clean
@@ -68,6 +76,7 @@ def spoken_value(token):
     if token.isdigit():
         return int(token)
     total, section, number, last_big = 0, 0, 0, 1
+    unit_after_big = False
     for ch in token:
         if ch in DIGITS:
             number = DIGITS[ch]
@@ -77,6 +86,7 @@ def spoken_value(token):
                 number = 1          # 十二 / 百 的省略写法
             section += number * unit
             number = 0
+            unit_after_big = True
         elif ch in ("万", "亿"):
             unit = UNITS[ch]
             section += number
@@ -87,12 +97,18 @@ def spoken_value(token):
                 total += section * unit
             section = 0
             last_big = unit
+            unit_after_big = False
         else:
             return None
     # 口语省掉下一级：一万二 = 12000，两万九 = 29000。有「零」就不放大。
-    if number and last_big >= 10000 and "零" not in token:
+    # 但「一万二千三百四十五」已经把各级单位说全了，末尾的 五 就是个位，
+    # 再放大十倍会算成 17340，正好给误写的 17340 背书（评审发现）。
+    if number and last_big >= 10000 and "零" not in token and not unit_after_big:
         return total + section + number * (last_big // 10)
     return total + section + number
+
+
+FOLD = re.compile(r"(?<=\d)[,，](?=\d{3}(?!\d))")
 
 
 def numbers_in(text):
@@ -100,6 +116,7 @@ def numbers_in(text):
 
     Decimals and 万/千/亿 are normalised, so 2.9 万 (290 万) never equals 2.1 万.
     """
+    text = FOLD.sub("", text)                          # 1,000 与 1000 是同一个数
     text = re.sub(r"\[[^\]]*\]", " ", text)           # drop [mm:ss-mm:ss]
     # 人工校正稿常见 00:16.00-00:55.00 或表格式时间码：不剥掉就会被当成 16/55 两个数字
     text = re.sub(r"\d{1,2}:\d{2}(?:[.:]\d{2})?", " ", text)
@@ -161,7 +178,8 @@ def transcript_is_usable(transcript):
 
 
 def check(spec, transcript, timeline=None, min_chars=70, max_chars=130,
-          min_segments=None, max_segments=None):
+          min_segments=None, max_segments=None, evidence=None,
+          evidence_path="", evidence_transcript=""):
     bad = []
     broken = transcript_is_usable(transcript)
     if broken:
@@ -178,6 +196,16 @@ def check(spec, transcript, timeline=None, min_chars=70, max_chars=130,
         bad.append("段数 %d 超出 %d..%d：少了讲不完，多了变成念稿" % (n_seg, lo, hi))
 
     backed = numbers_in(transcript)
+    if evidence_path:
+        # Verify, then trust. Re-scanning the JSON would let a facts file that
+        # check_evidence just rejected still supply "backed" numbers (review
+        # finding, 2026-11-18). The gate runs here for the same reason.
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from check_evidence import load_and_verify
+        problems, extra = load_and_verify(evidence_path, evidence_transcript)
+        if problems:
+            return ["evidence 未通过校验：%s" % bad for bad in problems]
+        backed |= extra
     seen = set()
     for seg in spec["segments"]:
         sid = (seg.get("id") or "").strip()
@@ -218,8 +246,8 @@ def check(spec, transcript, timeline=None, min_chars=70, max_chars=130,
             bad.append("%s 正文 %d 字，超出 %d..%d" % (sid, n, min_chars, max_chars))
         seconds = estimate_seconds(text)
         if not (MIN_SEC <= seconds <= MAX_SEC):
-            bad.append("%s 估算 %.1fs（4.4 字/秒），超出 %.0f..%.0f 秒"
-                       % (sid, seconds, MIN_SEC, MAX_SEC))
+            bad.append("%s 估算 %.1fs（%.1f 字/秒），超出 %.0f..%.0f 秒"
+                       % (sid, seconds, CPS, MIN_SEC, MAX_SEC))
         for sentence in sentences(text):
             for value in sorted(numbers_in(sentence)):
                 if value not in backed:
@@ -305,7 +333,11 @@ def _selftest():
                 and spoken_value("二十一万") == 210000
                 and spoken_value("二十万") == 200000
                 and spoken_value("十一万") == 110000
-                and spoken_value("十万") == 100000)
+                and spoken_value("十万") == 100000
+                # 满写式不能被省略式规则放大：一万二=12000，一万二千三百四十五=12345。
+                # 旧实现把后者算成 17340，正好给误写的 17340 背书。
+                and spoken_value("一万二千三百四十五") == 12345
+                and spoken_value("一千二百") == 1200)
     print("parse     ->", "PASS" if parse_ok else "NO FAIL (broken): %s"
           % [(t, spoken_value(t)) for t in ("一万二", "二十一万", "二十万")])
 
@@ -329,6 +361,14 @@ def main():
     argv = [a for a in sys.argv[1:]]
     if "--selftest" in argv:
         return _selftest()
+    evidence_path = ""
+    if "--evidence" in argv:
+        i = argv.index("--evidence")
+        if i + 1 >= len(argv):
+            print("--evidence 需要一个 facts.json 路径")
+            return 2
+        evidence_path = argv[i + 1]
+        del argv[i:i + 2]
     if len(argv) < 2:
         print(__doc__)
         return 2
@@ -337,7 +377,8 @@ def main():
     timeline = json.load(open(argv[2], encoding="utf-8")) if len(argv) > 2 else None
     min_chars = int(os.environ.get("NARR_MIN_CHARS", 70))
     max_chars = int(os.environ.get("NARR_MAX_CHARS", 130))
-    bad = check(spec, transcript, timeline, min_chars, max_chars)
+    bad = check(spec, transcript, timeline, min_chars, max_chars,
+                evidence_path=evidence_path, evidence_transcript=argv[1])
     if bad:
         print("\n".join(bad))
         return 1

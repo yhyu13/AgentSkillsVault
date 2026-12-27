@@ -9,6 +9,7 @@ Stages, in order:
 
     fetch     B站 -> source/source.mp4 + source.meta.json      (public API)
     asr       source -> source/transcript/transcript_clean.txt (Chinese ASR)
+    evidence  evidence/facts.json anchors -> verified numbers (skipped if absent)
     narration check_narration.py on reel/narration.json        (no TTS yet)
     tts       edge-tts -> reel/audio/narration/*.mp3 + timings
     timeline  timeline.json/.js + final.wav/.mp3 + bed and ducking
@@ -18,7 +19,8 @@ Stages, in order:
     verify    probe the mp4 and the pptx, print the evidence table
 
 Every stage is idempotent: a rerun skips work that is already on disk
-(asr chunks, frames, an existing deck). A stage that fails prints the command
+(asr chunks, frames). `deck` is always rebuilt: pptxgenjs takes seconds, and a
+stale deck that looks fine is the failure this pipeline exists to avoid. A stage that fails prints the command
 it ran, so the failure is reproducible without this script.
 
 The steps that need a human decision (writing narration.json, choosing deck
@@ -35,7 +37,19 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CJK = re.compile(r"[\u3400-\u9fff]")
-ORDER = ["fetch", "asr", "narration", "tts", "timeline", "frames", "video", "deck", "verify"]
+ORDER = ["fetch", "asr", "evidence", "narration", "tts", "timeline", "frames", "video", "deck", "verify"]
+
+
+def evidence_path(root):
+    """evidence/facts.json is optional. When it exists it is a gate, not a hint:
+    a stale anchor must stop the run before a deck quotes it."""
+    path = os.path.join(root, "evidence", "facts.json")
+    return path if os.path.exists(path) else ""
+
+
+def evidence_args(root):
+    path = evidence_path(root)
+    return ["--evidence", path] if path else ""
 
 
 def run(cmd, cwd, label):
@@ -105,6 +119,16 @@ def stage_asr(root, engine="whisper"):
     run(py("transcribe_all.py", *args), root, "asr")
 
 
+def stage_evidence(root):
+    path = evidence_path(root)
+    if not path:
+        print("evidence: 没有 evidence/facts.json，跳过（外部数字将无处可查）")
+        return
+    run(py("check_evidence.py", path,
+           "source/source.meta.json",
+           "source/transcript/transcript_clean.txt"), root, "evidence")
+
+
 def stage_narration(root):
     path = os.path.join(root, "reel", "narration.json")
     if not os.path.exists(path):
@@ -115,7 +139,7 @@ def stage_narration(root):
         raise SystemExit(4)
     need(root, "source/transcript/transcript_clean.txt", "先跑 asr")
     run(py("check_narration.py", "reel/narration.json",
-           "source/transcript/transcript_clean.txt"), root, "narration")
+           "source/transcript/transcript_clean.txt", *evidence_args(root)), root, "narration")
 
 
 def stage_tts(root):
@@ -129,7 +153,8 @@ def stage_timeline(root):
     need(root, "reel/audio/timings.json", "先跑 tts")
     run(py("build_timeline.py", root), root, "timeline")
     run(py("check_narration.py", "reel/narration.json",
-           "source/transcript/transcript_clean.txt", "reel/timeline.json"), root, "narration")
+           "source/transcript/transcript_clean.txt", "reel/timeline.json",
+           *evidence_args(root)), root, "narration")
 
 
 def stage_frames(root):
@@ -177,12 +202,15 @@ def deck_check_args(root):
     args = []
     meta = os.path.join(root, "source", "source.meta.json")
     if os.path.exists(meta):
-        seconds = json.load(open(meta, encoding="utf-8")).get("duration_sec") or 0
+        data = json.load(open(meta, encoding="utf-8"))
+        # fetch_bili writes duration_sec; hand-written meta often writes duration
+        seconds = data.get("duration_sec") or data.get("duration") or 0
         if seconds:
             args += ["--duration", str(int(seconds))]
     transcript = os.path.join(root, "source", "transcript", "transcript_clean.txt")
     if os.path.exists(transcript):
         args += ["--transcript", transcript]
+    args += evidence_args(root)
     return args
 
 
@@ -203,6 +231,7 @@ def stage_deck(root):
 
 
 def stage_verify(root, allow_partial=False):
+    stage_evidence(root)
     rows = []
     meta_path = os.path.join(root, "source", "source.meta.json")
     timeline_path = os.path.join(root, "reel", "timeline.json")
@@ -286,7 +315,8 @@ def stage_verify(root, allow_partial=False):
         print("WARN --allow-partial-verify：逐字稿或帧目录缺失，本次没有跑满四道闸门")
     if os.path.exists(tr) and os.path.exists(timeline_path):
         run(py("check_narration.py", "reel/narration.json",
-               "source/transcript/transcript_clean.txt", "reel/timeline.json"), root, "verify")
+               "source/transcript/transcript_clean.txt", "reel/timeline.json",
+               *evidence_args(root)), root, "verify")
     if have_frames:
         tl2 = json.load(open(timeline_path, encoding="utf-8"))
         run(py("check_frames.py", frames,
@@ -295,10 +325,12 @@ def stage_verify(root, allow_partial=False):
                "--width", str(tl2.get("width", 1920)),
                "--height", str(tl2.get("height", 1080))), root, "verify")
     run(py("check_deck.py", pptx, *deck_check_args(root)), root, "verify")
-    print("verify PASS")
+    print("verify PARTIAL PASS（有闸门没跑，见上面的 WARN）" if allow_partial and
+          (not os.path.exists(tr) or not have_frames) else "verify PASS")
 
 
 STAGES = {
+    "evidence": stage_evidence,
     "fetch": stage_fetch,
     "asr": stage_asr,
     "narration": stage_narration,
@@ -313,7 +345,8 @@ STAGES = {
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("project")
+    ap.add_argument("project", nargs="?", default="",
+                    help="project dir; optional only when --list is used")
     ap.add_argument("--url", default="")
     ap.add_argument("--file", dest="src_file", default="",
                     help="local video instead of a URL")
@@ -335,6 +368,9 @@ def main():
         print(" -> ".join(ORDER))
         return 0
 
+    if not a.project:
+        print("需要一个 project 目录（只有 --list 可以不带）")
+        return 2
     root = os.path.abspath(a.project)
     os.makedirs(root, exist_ok=True)
     if a.only:

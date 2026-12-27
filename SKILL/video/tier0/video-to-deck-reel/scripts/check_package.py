@@ -37,6 +37,7 @@ REQUIRED = [
     "scripts/transcribe_zh.py",
     "scripts/transcribe_all.py",
     "scripts/check_narration.py",
+    "scripts/check_evidence.py",
     "scripts/tts_edge.py",
     "scripts/build_timeline.py",
     "scripts/render_frames.mjs",
@@ -153,6 +154,17 @@ def main():
         problems.append("SKILL.md 写了 %s，但没有脚本接受这个参数" % flag)
 
     ex = os.path.join(root, "examples")
+    if os.path.isdir(ex) and os.path.isfile(os.path.join(ex, "demo", "evidence", "facts.json")):
+        # the demo is a runnable project, so it gets the real gate, not a shape check
+        demo = os.path.join(ex, "demo")
+        proc = subprocess.run([sys.executable, os.path.join(root, "scripts", "check_evidence.py"),
+                               os.path.join(demo, "evidence", "facts.json"),
+                               os.path.join(demo, "source", "source.meta.json"),
+                               os.path.join(demo, "source", "transcript", "transcript_clean.txt"),
+                               "--quiet"], capture_output=True, text=True)
+        if proc.returncode != 0:
+            problems.append("examples/demo 的 facts.json 过不了 check_evidence：%s"
+                            % (proc.stdout + proc.stderr).strip().splitlines()[-1:])
     for f in sorted(os.listdir(ex)) if os.path.isdir(ex) else []:
         if not f.endswith(".json"):
             continue
@@ -172,6 +184,11 @@ def main():
             problems.append("examples/deck.json 缺 slides")
         if f == "theme.json" and "colors" not in data:
             problems.append("examples/theme.json 缺 colors")
+        if f == "evidence.json":
+            if not (data.get("repo") or {}).get("commit"):
+                problems.append("examples/evidence.json 缺 repo.commit")
+            if not data.get("facts"):
+                problems.append("examples/evidence.json 缺 facts")
 
     if problems:
         print("\n".join(problems))

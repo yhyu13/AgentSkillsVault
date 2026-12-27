@@ -46,7 +46,7 @@ cd C:/Git-repo-my/个人成长/fable5.2-repro/reproduction/spec-html/neon-runner
 python -m http.server 8000 --directory .
 # in another shell, with Playwright + Chromium installed:
 python test-playwright.py
-python C:/Users/yuhang/.agents/skills/quality-first-delivery/scripts/check_contract.py quality-contract.json --base-dir .
+python $YH_KB_SKILLS/SKILL/software-development/tier0/quality-first-delivery/scripts/check_contract.py quality-contract.json --base-dir .
 ```
 
 Artifact hashes: contract `ef47de00…`, observations `df7bfae4…`, desktop play `088fd558…`, mobile `547d5385…`, menu `c97b2b23…`, pause `8cd71c4b…`, over `2fe1b8e5…`.
