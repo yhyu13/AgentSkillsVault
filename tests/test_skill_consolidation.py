@@ -323,6 +323,44 @@ class SkillConsolidationTests(unittest.TestCase):
             self.assertEqual(json.loads(scope.read_text(encoding="utf-8"))["mode"], "skills")
             self.assertEqual([p.name for p in store.iterdir() if p.is_dir()], ["old-skill"])
 
+    def test_strict_verifier_honors_external_allowlist_and_blocks_rogue_dir(self):
+        with tempfile.TemporaryDirectory() as td:
+            store = Path(td) / "store"
+            store.mkdir()
+            r = run([sys.executable, "scripts/install-skill-hubs.py", "--store", str(store), "--apply"])
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            (store / "debug-live").mkdir()
+            (store / "debug-live" / "SKILL.md").write_text(
+                "---" + NL + "name: debug-live" + NL + "description: host builtin" + NL + "---" + NL,
+                encoding="utf-8",
+            )
+            # Without allowlist, strict must fail with exit 2.
+            r_no_allow = run([sys.executable, "scripts/verify-skill-hubs.py", "--store", str(store), "--strict"])
+            self.assertEqual(r_no_allow.returncode, 2, r_no_allow.stdout + r_no_allow.stderr)
+            # With .external-allow.txt (matching skill_sync.py), allowlisted dir passes.
+            (store / ".external-allow.txt").write_text(
+                "# Intentional host built-in skills" + NL + "debug-live" + NL + "../bad" + NL,
+                encoding="utf-8-sig",
+            )
+            r_allow = run([sys.executable, "scripts/verify-skill-hubs.py", "--store", str(store), "--strict"])
+            self.assertEqual(r_allow.returncode, 0, r_allow.stdout + r_allow.stderr)
+            data_ok = json.loads(r_allow.stdout)
+            self.assertTrue(data_ok["strict_ok"])
+            self.assertEqual(data_ok["allowlisted_dirs"], ["debug-live"])
+            self.assertEqual(data_ok["non_hub_dirs"], 0)
+            # Adding an un-allowlisted rogue dir must still fail closed with exit 2.
+            (store / "rogue-skill").mkdir()
+            (store / "rogue-skill" / "SKILL.md").write_text(
+                "---" + NL + "name: rogue-skill" + NL + "description: rogue" + NL + "---" + NL,
+                encoding="utf-8",
+            )
+            r_rogue = run([sys.executable, "scripts/verify-skill-hubs.py", "--store", str(store), "--strict"])
+            self.assertEqual(r_rogue.returncode, 2, r_rogue.stdout + r_rogue.stderr)
+            data_bad = json.loads(r_rogue.stdout)
+            self.assertFalse(data_bad["strict_ok"])
+            self.assertEqual(data_bad["non_hub_dirs"], 1)
+            self.assertEqual(data_bad["non_hub_sample"], ["rogue-skill"])
+
     def test_build_manifest_holdback_out_in_skills_mode(self):
         powershell = shutil.which("powershell")
         if not powershell:
