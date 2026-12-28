@@ -42,8 +42,19 @@ def main() -> int:
             top_dirs.append(n)
         except OSError:
             acl_locked_dirs.append(n)
+    allow_file = store / ".external-allow.txt"
+    allowed_ext: set[str] = set()
+    if allow_file.exists():
+        for raw_line in allow_file.read_text(encoding="utf-8-sig").splitlines():
+            entry = raw_line.strip()
+            if not entry or entry.startswith("#"):
+                continue
+            if "/" in entry or "\\" in entry or entry in (".", "..") or entry.startswith("."):
+                continue
+            allowed_ext.add(entry)
     present_hubs = [n for n in top_dirs if n in hub_defs]
-    non_hubs = [n for n in top_dirs if n not in hub_defs]
+    allowlisted_dirs = [n for n in top_dirs if n not in hub_defs and n in allowed_ext]
+    non_hubs = [n for n in top_dirs if n not in hub_defs and n not in allowed_ext]
     missing_hubs = sorted(set(hub_defs) - set(present_hubs))
     invalid_hubs = []
     for hub_id in sorted(set(hub_defs) & set(present_hubs)):
@@ -88,6 +99,7 @@ def main() -> int:
         "store": str(store), "hubs_expected": len(hub_defs), "hubs_present": len(present_hubs),
         "missing_hubs": missing_hubs, "invalid_hubs": invalid_hubs,
         "non_hub_dirs": len(non_hubs), "non_hub_sample": non_hubs[:20],
+        "allowlisted_dirs": allowlisted_dirs,
         "acl_locked_dirs": acl_locked_dirs,
         "hidden_dirs": hidden_dirs,
         "entries_measured": entries, "chars": chars, "tokens_3_5": round(chars/3.5), "tokens_4": round(chars/4),
