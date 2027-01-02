@@ -15,12 +15,13 @@ Already-scoped implementation, debugging, or deployment.
 ## How to route
 MANDATORY TWO-HOP RULE: This hub is a router, never the skill itself — do NOT act from the trigger summary alone; immediately read_file the matched leaf SKILL.md in the same turn (or run `kb skill <keyword>`). Open one leaf skill at a time. If a task genuinely spans two domains (for example DOCX -> PDF plus Excel cleanup), open the matching leaves in sequence, not in parallel. Resolve vault root in this order: (1) env YH_KB_SKILLS; (2) the path in vault-root.txt next to this SKILL.md (written by the hub installer); (3) if neither exists, ask the user for the AgentSkillsVault path. Read the leaf SKILL.md at <vault-root>/<vault path>. If it is missing, stop and report the missing path instead of guessing.
 
-Leaf count: 33
+Leaf count: 34
 
 | Leaf skill | Vault path | Trigger |
 |---|---|---|
 | <code>agent-desktop</code> | <code>SKILL/software-development/tier2/agent-desktop/SKILL.md</code> | Operate desktop applications on macOS, Windows and Linux through native accessibility trees, using t |
 | <code>agent-eval-loop</code> | <code>SKILL/software-development/tier0/agent-eval-loop/SKILL.md</code> | Build a Skill + Eval + Verification triad for any agent workflow, then ascend the trust curve from l |
+| <code>ai-coding-fundamentals-audit</code> | <code>SKILL/software-development/tier0/ai-coding-fundamentals-audit/SKILL.md</code> | 用五个软件基本功给「AI 辅助编码工作流」做一次可打分的体检：共享设计概念、通用语言、反馈循环与 TDD、深模块、设计接口委托实现。输入一份自报 JSON brief（20 项能力开关 + 9 个计数 |
 | <code>ask-matt</code> | <code>SKILL/software-development/tier3/ask-matt/SKILL.md</code> | Ask which skill or flow fits your situation. |
 | <code>brainstorming</code> | <code>SKILL/software-development/tier2/brainstorming/SKILL.md</code> | You MUST use this before any creative work - creating features, building components, adding function |
 | <code>deepseek-stack</code> | <code>SKILL/software-development/tier1/deepseek-stack/SKILL.md</code> | Route a coding task to one of 29 child skills that make a cheaper model plan, check, and stop. |

@@ -1,7 +1,7 @@
 # Aggregated Skill Hubs
 
 - Hubs: **22**
-- Leaves covered: **344/344**
+- Leaves covered: **345/345**
 - Simulated listing: **5,752 chars ≈ 1,438–1,643 tokens**
 - Max hub description: **278 chars**
 
@@ -20,7 +20,7 @@
 - <code>hub-content-writing</code> — Writing, repurposing, and content strategy (19 leaves)
 - <code>hub-software-core</code> — Software engineering: code, debug, test, ship (20 leaves)
 - <code>hub-agents</code> — Agent systems, skills, and orchestration (27 leaves)
-- <code>hub-software-planning</code> — Specs, prompts, research, and decisions before code (33 leaves)
+- <code>hub-software-planning</code> — Specs, prompts, research, and decisions before code (34 leaves)
 - <code>hub-strategy</code> — Business strategy, finance, and decision analysis (31 leaves)
 - <code>hub-wellbeing</code> — Wellbeing, attention, and learning practice (6 leaves)
 - <code>hub-execution</code> — Team execution, management, and reports (23 leaves)

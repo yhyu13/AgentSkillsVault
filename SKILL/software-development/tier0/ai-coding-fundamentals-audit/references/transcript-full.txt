@@ -1,0 +1,246 @@
+[00:00:00.200] Wonderful. I have a message for you that I hope will be a comforting message for folks
+[00:00:07.320] who believe that their skill set is no longer worth anything in this new age, which is I
+[00:00:14.040] believe that software fundamentals matter now more than they actually ever have. And I'm
+[00:00:20.960] a teacher and I've been recently teaching a course called Claude Code for Real Engineers,
+[00:00:26.820] nice and provocative and in the process of kind of working on this course I had
+[00:00:31.500] to come up with a curriculum about AI coding which is a bit of a nightmare
+[00:00:37.320] because things are changing all the time right AI is a whole new paradigm we need
+[00:00:42.660] to chuck out all of the old rules surely so that we can bring in the new stuff
+[00:00:46.500] and there's a kind of movement that has come up around this which is the specs
+[00:00:53.860] to code movement. The specs to code movement says that you can write a specification about how an application is supported
+[00:01:00.000] to work then you can use ai to turn it into code if there's a problem with the application you then
+[00:01:06.160] go back to the spec you don't really look at the code you just change the spec you run the compiler
+[00:01:10.960] again and you end up with more code raise your hand if you've heard of that keep your hand raised
+[00:01:17.780] if you've tried it okay i've tried it too you can put your hands down and what i noticed was i would
+[00:01:24.270] run it and i would try not to look at the code but i would look at the code and i realized i would
+[00:01:30.820] would get code out first of all and then I would run it I would get worse code and I did it again
+[00:01:35.400] I got even worse code and I got it again I kept running the compiler kept running the compiler and
+[00:01:40.360] I would just end up with garbage you know raise your hand if that's happened to you yes I don't
+[00:01:47.700] think this works the idea that we can just ignore the code and just have the code let it manage
+[00:01:52.580] itself it's just sort of vibe coding by another name and I didn't believe that back then I thought
+[00:01:59.320] well, okay, how do I,
+[00:02:00.000] fix the compiler? How do I make it
+[00:02:02.000] so that it doesn't produce bad code each time
+[00:02:03.900] or worse code? And so I thought
+[00:02:05.900] okay, I need to explain to the LLM
+[00:02:08.320] in English
+[00:02:09.460] what a good code base looks like.
+[00:02:11.660] Let me dig out one of my old favourite
+[00:02:13.860] books, which is a philosophy of software
+[00:02:15.980] design by John Amsterhout.
+[00:02:17.720] Go on Amazon, get it.
+[00:02:20.260] And he has a definition for
+[00:02:22.380] what bad code looks like.
+[00:02:25.310] He calls it complex code.
+[00:02:26.750] Complexity is anything related to the structure
+[00:02:28.530] of a software system that makes it
+[00:02:30.390] hard to understand and modify the system, right? So a bad code base is a code base that's hard to
+[00:02:36.370] change. If you can't change a code base without causing bugs, then it's a bad code base. Good
+[00:02:41.750] code bases are easy to change. So I thought, oh, that was good. Let's try another book. Let's try
+[00:02:46.950] the pragmatic programmer. Go on Amazon, get it. They have a whole chapter on something called
+[00:02:52.840] software entropy, and this is exactly what I was seeing. Entropy is the idea that things tend towards
+[00:02:58.860] disasters
+[00:03:00.000] and floating away from each other and collapse.
+[00:03:03.280] And this is exactly how most software systems behave too,
+[00:03:05.700] is that every time you make a change to a code base,
+[00:03:08.120] if you're only thinking about that change,
+[00:03:09.680] not thinking about the design of the whole system,
+[00:03:12.380] your code base is going to get worse and worse and worse.
+[00:03:14.980] And that's what I was seeing.
+[00:03:16.980] Everything inside the specs to code idea
+[00:03:19.140] that you just run the compiler again and again
+[00:03:20.800] was making worse code.
+[00:03:23.250] Now, there's an idea that sort of drives
+[00:03:26.130] the specs to code movement,
+[00:03:27.830] which is that code is cheap.
+[00:03:30.190] Raise your hand if you've heard that phrase before, that code is cheap.
+[00:03:32.770] Yeah.
+[00:03:34.920] Well, I don't think this is right.
+[00:03:37.520] I think code is not cheap.
+[00:03:39.360] In fact, bad code is the most expensive it's ever been.
+[00:03:43.500] Because if you have a code base that's hard to change,
+[00:03:45.800] you're not able to take all of the bounty that AI can offer.
+[00:03:50.040] Because AI in a good code base actually does really, really well.
+[00:03:55.150] And this means good code bases matter more than ever,
+[00:03:57.930] which means software fundamentals matter more than ever.
+[00:04:00.400] That's the thesis of this talk.
+[00:04:02.740] So let's actually get into practical stuff.
+[00:04:05.200] I'm going to talk about different failure modes that you may have experienced or you may not have experienced yet with AI
+[00:04:09.960] and how you can avoid them by just going back to old books and looking at good software practices.
+[00:04:14.860] Sound good?
+[00:04:16.610] So the first one is that the AI didn't do what I wanted.
+[00:04:21.050] I thought I had a good idea in my head and the AI just did something totally different
+[00:04:24.730] or it did some specs that I, you know, it just made something I didn't want.
+[00:04:29.130] Raise your hand if you've hit this mode.
+[00:04:31.750] Cool? Okay.
+[00:04:32.530] well this is what they say in the pragmatic programmer is that no one knows exactly what
+[00:04:37.960] they want is that you and the AI there is a communication barrier there right and so when
+[00:04:44.560] you're talking to the AI that's kind of like the AI doing its requirements gathering it's basically
+[00:04:49.080] working out from you what it is that you need and I realized that there was another book
+[00:04:56.520] Frederick P Brooks the design of design and it talks about this
+[00:05:00.000] idea called the design concept is that when you have more than one person designing something
+[00:05:04.740] together you have this idea sort of floating between you this ephemeral idea of the thing
+[00:05:10.640] that you're building and that thing that you're building or the idea of it is called the design
+[00:05:14.820] concept it's not an asset it's not something you can put in a markdown file it is the invisible
+[00:05:20.020] sort of theory of what you're building and so I thought okay that's what's going on me and the AI
+[00:05:27.220] don't share a design concept. So I came up with a skill. This skill is very, very simple. It's
+[00:05:33.520] called Grill Me, and it looks like this. Interview me relentlessly about every aspect of this plan
+[00:05:40.480] until we reach a shared understanding. Walk down each branch of the design tree, which is another
+[00:05:45.520] thing from Frederick P. Brooks, resolving dependencies between decisions one by one.
+[00:05:50.550] This skill is like, the repo containing this skill has like 13,000 stars or something. It just
+[00:05:55.610] went nuts went viral people love this thing it these couple of lines
+[00:06:00.000] means the AI asks you like 40 questions, 60 questions. I've had it ask people 100 questions
+[00:06:06.580] before it's satisfied they've reached a shared understanding. And it means it turns the AI into
+[00:06:11.880] a kind of adversary where it's just continually pinging you ideas and trying to reach a shared
+[00:06:16.660] understanding. And that means that the conversation that you then generate, you can take that and turn
+[00:06:22.500] it into a product requirements document or something. Or if it's a small change, you can just
+[00:06:27.700] to turn it directly into issues and then your afk agent will then pick it up and don't at me on this
+[00:06:36.380] but i personally believe this is better than the default plan mode in the tool that i use which is
+[00:06:43.100] claw code plan mode is extremely eager to create an asset it really wants to just create a plan
+[00:06:50.400] and start working whereas i think it's a lot nicer to reach a shared design concept first
+[00:06:58.110] So that's tip number one.
+[00:07:01.140] Now, failure mode number two is that the AI is just way too verbose.
+[00:07:05.980] It's like you're almost talking across purposes with the AI.
+[00:07:09.040] Raise your hand if you feel this, if you ever experienced that failure mode.
+[00:07:12.680] Yeah, it's kind of like the AI is like talking, just using too many words to try to communicate what it's doing.
+[00:07:18.280] It's not like you're talking using the same language.
+[00:07:21.670] And this to me felt very, very familiar, right?
+[00:07:25.190] If you've ever been a developer for a long time and you've worked with, let's say, domain experts, someone building an application,
+[00:07:31.490] Let's say the domain expert wants you to build something on microchips.
+[00:07:35.210] You have no idea what microchips are.
+[00:07:37.010] You need to establish some kind of shared language.
+[00:07:39.950] Because otherwise, they're going to be using terms you don't understand.
+[00:07:42.630] You're going to be translating that into code that maybe you don't even understand.
+[00:07:45.830] And certainly the domain expert won't.
+[00:07:47.750] And so there's this kind of language gap between you and the domain expert.
+[00:07:52.840] And so, I went back to domain-driven design.
+[00:07:56.560] DDD.
+[00:07:57.860] This is something I'm still kind of on the edge of exploring.
+[00:08:00.000] everything I'm reading about DDD is just music to my ears. I freaking love it. And DDD has a
+[00:08:06.850] concept of a ubiquitous language. With a ubiquitous language, conversations among developers and
+[00:08:14.340] expressions of the code and conversations with domain experts are all derived from the same
+[00:08:18.280] domain model. It's essentially a markdown file full of a list of terms that you and the AI have in
+[00:08:23.920] common. And you really focus on those terms and you really make sure that they're aligned with
+[00:08:28.540] what it actually means and you use them all the time in the code when you're talking about the
+[00:08:33.100] code when you're talking to domain experts or in our case when you're talking with ai so i made a
+[00:08:38.180] skill this skill is the ubiquitous language skill basically just scans your code base looks for
+[00:08:44.790] terminology and then creates a markdown file creates the ubiquitous language markdown file a
+[00:08:51.350] bunch of markdown tables with all of the terminology and this then i pass it to the ai
+[00:08:56.470] and I'm able to read it too
+[00:08:59.090] and I actually
+[00:09:00.000] have it open all the time when I'm grilling with the AI and planning and that. What I noticed by
+[00:09:04.700] reading the thinking traces of the AI, it not only improves the planning, but it allows the AI to think
+[00:09:10.340] in a less verbose way and actually means that the implementation is more aligned with what you
+[00:09:15.840] actually planned. So this has absolutely been a powerhouse. It's been unbelievably good. So that's
+[00:09:21.620] tip number two, create a shared language with the AI. So okay, let's imagine that you've aligned
+[00:09:27.860] with the AI, you know what it is
+[00:09:29.920] you're supposed to be building, the AI has built
+[00:09:31.820] the right thing, but it
+[00:09:33.840] doesn't work. Raise your hands if that's
+[00:09:36.200] happened to you. Yep?
+[00:09:38.400] It just doesn't work. Well, there's an obvious
+[00:09:40.660] thing that we can do to make that
+[00:09:42.320] better, which is we can use feedback loops.
+[00:09:45.100] We can use static types,
+[00:09:47.160] you know, if you're not using TypeScript,
+[00:09:48.560] that's crazy.
+[00:09:50.520] If you're not using, if you're building
+[00:09:52.720] a front-end app and you're not giving it
+[00:09:54.220] the LLM access to the browser so it can look around,
+[00:09:57.160] it absolutely needs that.
+[00:09:58.660] and you obviously
+[00:10:00.000] also need automated tests. And one sort of thing I notice here is that even with these feedback
+[00:10:08.760] loops, the LLM doesn't use them very well. It doesn't kind of like get the most out of its
+[00:10:14.400] feedback loops in the way that a veteran developer would. And so it does, what it tends to do is just
+[00:10:19.040] does way too much at once. It will produce huge amounts of code and then think, oh, I should probably
+[00:10:24.720] type check that actually. Or I should, you know, maybe check a test on that or maybe do something
+[00:10:29.120] and this in the pragmatic programmer they describe as outrunning your headlights as essentially
+[00:10:35.570] driving too fast because the rate of feedback is your speed limit the rate of feedback is your
+[00:10:43.430] speed limit which means that you should be testing as you go taking small deliberate steps
+[00:10:48.430] and the ai by default is really not very good at that so skill number three is tdd you should be
+[00:10:55.260] using test-driven developments because TDD forces the
+[00:11:00.000] LLM to really take small steps. You create a test first, you make that test pass, and then you
+[00:11:07.380] refactor the code to make it nicer and consider the design. But the issue here is that testing is
+[00:11:14.820] really hard. Testing has always been hard and the reason for that is there are a ton of different
+[00:11:23.760] decisions you need to make when you write a test. You need to figure out how big a unit do you want
+[00:11:29.300] to test. You need to figure out what to mock. You need to figure out what behaviors do you even want
+[00:11:34.440] to test in the first place. And all of these decisions are dependent. So if you are testing a
+[00:11:38.520] really big unit, like an entire massive application, then it might be quite flaky. You might not want
+[00:11:44.320] to test that many behaviors. You know, if you only test this unit, you need to mock this unit. You
+[00:11:49.120] know, it's all interlinked. And I've been thinking about this for years, my entire development
+[00:11:53.140] career. And what we notice is that good codebases are easy codebases to test.
+[00:12:00.000] right so here we're starting to get back to the idea of code being important is
+[00:12:04.860] that the better your code base is the better your feedback loops are because
+[00:12:09.120] you're able to give better feedback to the LLM it produces better code and so
+[00:12:15.920] I thought what does a good code base what does a testable code base look like
+[00:12:19.400] again we go to John Osterhout he talks about having deep modules in your code
+[00:12:25.660] base not shallow modules not lots of modules that expose type kind of lots of functions they should
+[00:12:32.800] be relatively few large deep modules with simple interfaces let's compare them quickly deep modules
+[00:12:40.120] lots of functionality hidden behind a simple interface hiding the complexity you can look
+[00:12:46.140] inside the deep module if you want to but you don't need to you can just use the interface
+[00:12:49.400] shallow modules not much functionality complex interface and I just wait for you
+[00:12:56.140] to take the photos shallow modules in a code base can have
+[00:13:00.000] look like this where you have a ton of different tiny little blobs that the AI has to walk through
+[00:13:05.620] and navigate and this is really hard for the AI to explore actually and so often what you'll see
+[00:13:12.100] is if you have a code base like this which AI is really good at creating code bases like this
+[00:13:15.980] is that you'll have a situation where AI doesn't understand what your code is doing. It will
+[00:13:21.360] attempt to explore the code but because it's poorly laid out and filled with shallow modules it doesn't
+[00:13:27.360] maybe get to the right module in time or doesn't understand all the dependencies all that stuff it
+[00:13:31.620] doesn't understand your code and so what does a code base full of deep modules look like well it
+[00:13:38.190] looks like this where it's the same code but it's just structured inside boundaries where you have
+[00:13:44.850] these interfaces on the top and these interfaces you should probably have a lot of control over
+[00:13:52.120] them and design them really well otherwise you know ai might mess up the design but the
+[00:13:57.380] implementation, you can kind of leave that to the AI a bit.
+[00:14:00.660] So how do you turn a code base that looks like this into a code base that looks like that?
+[00:14:08.860] Well, I've got a skill for that.
+[00:14:10.760] Improve code base architecture.
+[00:14:12.720] Turns out it's quite complicated to do this, but it's a set of steps that you can reusably do again and again.
+[00:14:20.420] You just sort of explore the code base, look for opportunities where there's code that's kind of related,
+[00:14:26.620] and wrap all of that in a deep module.
+[00:14:28.280] and this is a testable code base because the boundaries around this code are so so simple
+[00:14:35.380] you test at the interface you verify using that interface and you're good to go and so this is a
+[00:14:40.660] code base that rewards tdd but how about failure mode number six which is your okay let's say your
+[00:14:47.960] feedback loops are working let's say that things are kicking into gear you're able to ship more
+[00:14:52.100] code than you ever have before but your brain can't keep up right uh raise your hand if you
+[00:14:58.360] felt more tired than you have.
+[00:15:00.000] ever before in your development career.
+[00:15:02.410] Yeah, me too.
+[00:15:03.710] It's knackering.
+[00:15:05.240] And I think that this is a code base
+[00:15:07.660] that actually makes it harder for your brain
+[00:15:10.720] because you, as well as the AI,
+[00:15:12.180] need to keep all of that information in your head.
+[00:15:14.880] Whereas this, not only is it simpler
+[00:15:18.390] for you to read and understand,
+[00:15:20.530] it also means you can kind of treat these modules
+[00:15:23.730] or these deep modules as gray boxes.
+[00:15:27.460] You can kind of say, okay, I'm going to just design the interface, but I'm not going to worry too much or not review the implementation too much.
+[00:15:36.700] You can do this, obviously, with things that are less critical in your application.
+[00:15:40.480] You can't do this with various things like finance or whatever.
+[00:15:44.160] But in many, many modules in your app, you don't need to think about the implementation too much as long as you have a testable boundary outside the module and as long as you understand its purpose and can design it from the outside.
+[00:15:55.060] I have found this has really saved my brain because I can just go, okay.
+[00:16:00.000] The AI, I'll let you handle what's inside the big blob.
+[00:16:02.820] I'm just going to test from the outside and verify it.
+[00:16:06.020] So that's tip number five.
+[00:16:07.400] Design the interface, delegate the implementation.
+[00:16:12.020] But this means that whenever we're touching the code,
+[00:16:15.080] whenever we're planning stuff,
+[00:16:16.540] we need to think about and be aware of the modules in our application.
+[00:16:20.060] We need to know that map really well.
+[00:16:22.400] It needs to be part of our ubiquitous language.
+[00:16:24.600] We need to build it into our planning skills as well.
+[00:16:27.880] So my writer PRD, inside the PRD,
+[00:16:29.800] I'm specific about the module changes and the interfaces inside those modules, how they're
+[00:16:34.520] being modified. I'm thinking about them all the time. And this comes from Kent Beck. Invest in
+[00:16:39.570] the design of the system every day. And this is the core of it, right? Because specs to code,
+[00:16:45.830] we are not investing in the design of the system. We are divesting from it. We're getting rid of that.
+[00:16:52.280] Whereas this, I think, is absolutely key. And so code is not cheap. That's the message I
+[00:17:00.000] want you to take away. Code is important. And if we think about AI as a really great on-the-ground
+[00:17:06.240] programmer, a kind of tactical programmer, a sergeant on the ground making the code changes,
+[00:17:12.900] you need someone above that. You need someone thinking on the strategic level. And that's you.
+[00:17:19.540] And that requires software fundamental skills that we've been using for 20 years, for longer.
+[00:17:26.340] Now, if you were interested in any of the skills I put up here, it's in the GitHub repo, Matt
+[00:17:30.520] pokok skills and if you're interested in the training that i do or any free stuff i'm on
+[00:17:36.040] youtube i'm on twitter but i'm also at aihero.dev where i have a newsletter that you can check out
+[00:17:40.380] thank you so much i hope that this gives you confidence in this new ai age so you can actually
+[00:17:46.160] make a good impact thank you
