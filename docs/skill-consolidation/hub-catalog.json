@@ -1,8 +1,8 @@
 {
   "generated_for": "2026-12-18",
   "hub_count": 22,
-  "leaf_count": 344,
-  "assigned_leaf_count": 344,
+  "leaf_count": 345,
+  "assigned_leaf_count": 345,
   "listing_chars": 5752,
   "listing_tokens_3_5": 1643,
   "listing_tokens_4": 1438,
@@ -1594,7 +1594,7 @@
       "description": "Spec writing, prompt refactoring, rewrite rough request into executable prompt, prompt-pro, brainstorming, grilling, wayfinding, tickets, triage, truth-seeking research. Use before implementation or when requirements are unclear. Not for direct code changes (hub-software-core).",
       "use_when": "The user needs a spec, prompt, plan, research note, or structured decision before building.",
       "not_for": "Already-scoped implementation, debugging, or deployment.",
-      "leaf_count": 33,
+      "leaf_count": 34,
       "leaves": [
         {
           "name": "agent-desktop",
@@ -1605,6 +1605,12 @@
         {
           "name": "agent-eval-loop",
           "path": "SKILL/software-development/tier0/agent-eval-loop/SKILL.md",
+          "category": "software-development",
+          "band": "tier0"
+        },
+        {
+          "name": "ai-coding-fundamentals-audit",
+          "path": "SKILL/software-development/tier0/ai-coding-fundamentals-audit/SKILL.md",
           "category": "software-development",
           "band": "tier0"
         },
@@ -2379,7 +2385,7 @@
     "knowledge-vault": 6,
     "management": 57,
     "math": 2,
-    "software-development": 57,
+    "software-development": 58,
     "video": 55,
     "writing": 3
   }

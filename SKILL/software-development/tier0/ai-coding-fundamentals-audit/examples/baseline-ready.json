@@ -1,0 +1,76 @@
+{
+  "name": "illustrative-baseline",
+  "stage_claim": "baseline",
+  "dimensions": {
+    "shared_design_concept": {
+      "capabilities": {
+        "interrogation_before_plan": true,
+        "design_tree_walk": true,
+        "concept_handoff_artifact": false,
+        "no_eager_plan_mode": false
+      },
+      "evidence": {
+        "interrogation_before_plan": "doc:grill-me.prompt",
+        "design_tree_walk": "doc:grill-me.prompt"
+      }
+    },
+    "ubiquitous_language": {
+      "capabilities": {
+        "glossary_generated_from_code": false,
+        "glossary_in_context": false,
+        "term_discipline": false,
+        "glossary_maintenance": false
+      },
+      "evidence": {}
+    },
+    "feedback_loops_and_tdd": {
+      "capabilities": {
+        "static_types": true,
+        "runtime_access": true,
+        "automated_tests": true,
+        "small_steps_tdd": false
+      },
+      "evidence": {
+        "static_types": "config:tsconfig.json",
+        "runtime_access": "tool:browser-mcp",
+        "automated_tests": "ci:unit-tests"
+      }
+    },
+    "deep_modules": {
+      "capabilities": {
+        "module_map_known": true,
+        "few_deep_modules": false,
+        "interface_tests": true,
+        "architecture_refactor_routine": false
+      },
+      "evidence": {
+        "module_map_known": "doc:module-map.md",
+        "interface_tests": "ci:contract-tests"
+      }
+    },
+    "interface_first_delegation": {
+      "capabilities": {
+        "interface_designed_by_human": false,
+        "implementation_delegated_with_boundary": true,
+        "prd_specifies_module_changes": false,
+        "daily_design_investment": false
+      },
+      "evidence": {
+        "implementation_delegated_with_boundary": "policy:delegation.md"
+      }
+    }
+  },
+  "metrics": {
+    "questions_before_plan": 12,
+    "glossary_terms": 0,
+    "glossary_terms_in_code": 0,
+    "lines_per_feedback_event": 150,
+    "module_total": 14,
+    "shallow_modules": 5,
+    "critical_modules_total": 2,
+    "critical_modules_delegated_unreviewed": 0,
+    "plans_without_interview": 0,
+    "regenerates_without_reading": false
+  },
+  "notes": "Illustrative brief; metrics are made up to exercise the rules, not measured."
+}

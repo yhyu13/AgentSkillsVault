@@ -1,0 +1,64 @@
+{
+  "name": "service-name",
+  "stage_claim": "baseline",
+  "dimensions": {
+    "shared_design_concept": {
+      "capabilities": {
+        "interrogation_before_plan": false,
+        "design_tree_walk": false,
+        "concept_handoff_artifact": false,
+        "no_eager_plan_mode": false
+      },
+      "evidence": {}
+    },
+    "ubiquitous_language": {
+      "capabilities": {
+        "glossary_generated_from_code": false,
+        "glossary_in_context": false,
+        "term_discipline": false,
+        "glossary_maintenance": false
+      },
+      "evidence": {}
+    },
+    "feedback_loops_and_tdd": {
+      "capabilities": {
+        "static_types": false,
+        "runtime_access": false,
+        "automated_tests": false,
+        "small_steps_tdd": false
+      },
+      "evidence": {}
+    },
+    "deep_modules": {
+      "capabilities": {
+        "module_map_known": false,
+        "few_deep_modules": false,
+        "interface_tests": false,
+        "architecture_refactor_routine": false
+      },
+      "evidence": {}
+    },
+    "interface_first_delegation": {
+      "capabilities": {
+        "interface_designed_by_human": false,
+        "implementation_delegated_with_boundary": false,
+        "prd_specifies_module_changes": false,
+        "daily_design_investment": false
+      },
+      "evidence": {}
+    }
+  },
+  "metrics": {
+    "questions_before_plan": 0,
+    "glossary_terms": 0,
+    "glossary_terms_in_code": 0,
+    "lines_per_feedback_event": 0,
+    "module_total": 0,
+    "shallow_modules": 0,
+    "critical_modules_total": 0,
+    "critical_modules_delegated_unreviewed": 0,
+    "plans_without_interview": 0,
+    "regenerates_without_reading": false
+  },
+  "notes": "Starting point: every capability off and every metric 0. Fill true/false, evidence kind:id and your own counts (write where each count came from here)."
+}
